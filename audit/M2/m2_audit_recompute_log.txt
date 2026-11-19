@@ -1,0 +1,174 @@
+
+==== 0. Provenance of every recover_load-format archive
+  M2/experiments/00_design/M2_crowdparam_control.mat                             2026-09-07 20:48:39  9fac71c  DIRTY - uncommitted changes present
+  M2/experiments/00_design/M2_crowdparam_readback.mat                            2026-09-07 20:48:38  9fac71c  DIRTY - uncommitted changes present
+  M2/experiments/01_zero_force/M2_null.mat                                       2026-08-25 18:57:29  5b3861b  DIRTY - uncommitted changes present
+  M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat                      2026-08-25 18:57:32  5b3861b  DIRTY - uncommitted changes present
+  M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat                      2026-08-25 18:57:30  5b3861b  DIRTY - uncommitted changes present
+  M2/experiments/03_amplitude_sweep/M2_03_1000kN.mat                             2026-09-02 15:59:07  074fac6  DIRTY - uncommitted changes present
+  M2/experiments/03_amplitude_sweep/M2_03_100kN.mat                              2026-09-02 15:59:04  074fac6  DIRTY - uncommitted changes present
+  M2/experiments/03_amplitude_sweep/M2_03_10kN.mat                               2026-09-02 15:59:02  074fac6  DIRTY - uncommitted changes present
+  M2/experiments/03_amplitude_sweep/M2_03_200kN.mat                              2026-09-02 15:59:05  074fac6  DIRTY - uncommitted changes present
+  M2/experiments/03_amplitude_sweep/M2_03_500kN.mat                              2026-09-02 15:59:06  074fac6  DIRTY - uncommitted changes present
+  M2/experiments/03_amplitude_sweep/M2_03_50kN.mat                               2026-09-02 15:59:03  074fac6  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04_pilot_baseline.mat                     2026-09-04 21:27:18  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04_w0.314.mat                             2026-09-04 21:29:17  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04_w0.500.mat                             2026-09-04 21:29:17  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04_w0.700.mat                             2026-09-04 21:29:18  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04_w1.000.mat                             2026-09-04 21:29:19  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04_w1.360.mat                             2026-09-04 21:29:20  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04n_w0.314.mat                            2026-09-04 21:40:24  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04n_w0.500.mat                            2026-09-04 21:40:25  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04n_w0.700.mat                            2026-09-04 21:40:26  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04n_w1.000.mat                            2026-09-04 21:40:26  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/04_frequency_sweep/M2_04n_w1.360.mat                            2026-09-04 21:40:27  cba3bcb  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/M2_05_d4bias_7p75m.mat                   2026-11-09 16:47:19  460d872  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/M2_05_d4bias_8p75m.mat                   2026-11-09 16:47:21  460d872  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/M2_05_d4bias_9p77m.mat                   2026-11-09 16:47:22  460d872  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_control_Aq3_10.mat 2026-11-18 15:00:03  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_readback.mat 2026-11-18 15:00:02  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m10_d4_7p3.mat 2026-11-18 15:00:06  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m20_d4_7p3.mat 2026-11-18 15:00:05  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m3_d4_7p3.mat 2026-11-18 15:00:06  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m40_d4_7p3.mat 2026-11-18 15:00:04  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p0_d4_4p5.mat 2026-11-18 15:00:10  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p0_d4_7p3.mat 2026-11-18 15:00:07  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p0_d4_8p5.mat 2026-11-18 15:00:11  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p10_d4_7p3.mat 2026-11-18 15:00:08  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p20_d4_7p3.mat 2026-11-18 15:00:09  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p45_d4_7p3.mat 2026-11-18 15:00:10  15d918e  DIRTY - uncommitted changes present
+  M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat                  2026-08-28 18:25:14  01c2a44  DIRTY - uncommitted changes present
+  M2/experiments/06_identifiability/M2_wrongstation_narrowband.mat               2026-08-25 18:58:48  5b3861b  DIRTY - uncommitted changes present
+  M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat          20261118_130959  f433c76  clean
+  -> 39 of 40 archives carry a DIRTY working-tree flag
+
+==== 1. Recovery identity recomputed from raw signals (all recover_load archives)
+  file                                           Fy_pk kN     slope3     slope4     1-R2 q3   maxErr q3  relMax q3    dModel3
+  M2_crowdparam_control                             100.0  -1.000000  -1.000000  7.5803e-24  1.9993e-06  2.498e-12    2.9e-16
+  M2_crowdparam_readback                            100.0  -1.000000  -1.000000  7.6735e-24  1.9998e-06  2.724e-12    1.9e-16
+  M2_null                                        NULL  max|e3| 1.999550e-06 (rel 7.037e-13)  max|e4| 2.910383e-10 (rel 6.461e-16)
+  M2_100kN_0p1111Hz_s-1p32                          100.0  -1.378454  -1.000000  2.6918e-03  2.4346e+05  4.633e-01    1.9e-16
+  M2_100kN_0p1111Hz_sp1p50                          100.0  -1.000000  -1.000000  7.6735e-24  1.9998e-06  2.724e-12    1.9e-16
+  M2_03_1000kN                                     1000.0  -1.000000  -1.000000  7.6741e-26  2.0014e-06  2.726e-13    1.9e-16
+  M2_03_100kN                                       100.0  -1.000000  -1.000000  7.6735e-24  1.9998e-06  2.724e-12    1.9e-16
+  M2_03_10kN                                         10.0  -1.000000  -1.000000  7.6734e-22  1.9994e-06  2.723e-11    1.9e-16
+  M2_03_200kN                                       200.0  -1.000000  -1.000000  1.9184e-24  1.9993e-06  1.361e-12    1.9e-16
+  M2_03_500kN                                       500.0  -1.000000  -1.000000  3.0695e-25  2.0000e-06  5.448e-13    1.9e-16
+  M2_03_50kN                                         50.0  -1.000000  -1.000000  3.0694e-23  1.9994e-06  5.446e-12    1.9e-16
+  M2_04_pilot_baseline                              100.0  -1.000000  -1.000000  7.6735e-24  1.9998e-06  2.724e-12    1.9e-16
+  M2_04_w0.314                                      100.0  -1.000000  -1.000000  7.6735e-24  1.9998e-06  2.724e-12    1.9e-16
+  M2_04_w0.500                                      100.0  -1.000000  -1.000000  1.9942e-23  3.1805e-06  4.339e-12    1.6e-16
+  M2_04_w0.700                                      100.0  -1.000000  -1.000000  3.8942e-23  4.4497e-06  6.226e-12    1.9e-16
+  M2_04_w1.000                                      100.0  -1.000000  -1.000000  7.6988e-23  6.3479e-06  8.646e-12    1.5e-16
+  M2_04_w1.360                                      100.0  -1.000000  -1.000000  1.5242e-22  8.6145e-06  1.210e-11    1.2e-16
+  M2_04n_w0.314                                     100.0  -1.000000  -1.000000  6.1753e-24  1.9995e-06  2.104e-12    0.0e+00
+  M2_04n_w0.500                                     100.0  -1.000000  -1.000000  1.5490e-23  3.1805e-06  3.498e-12    0.0e+00
+  M2_04n_w0.700                                     100.0  -1.000000  -1.000000  2.9650e-23  4.4503e-06  4.673e-12    0.0e+00
+  M2_04n_w1.000                                     100.0  -1.000000  -1.000000  5.8120e-23  6.3484e-06  6.674e-12    0.0e+00
+  M2_04n_w1.360                                     100.0  -1.000000  -1.000000  1.3452e-22  8.6152e-06  1.079e-11    0.0e+00
+  M2_05_d4bias_7p75m                                100.0  -1.000000  -1.000000  9.2298e-24  1.9995e-06  2.644e-12    2.4e-16
+  M2_05_d4bias_8p75m                                100.0  -1.000000  -1.000000  7.5084e-24  1.9995e-06  2.373e-12    0.0e+00
+  M2_05_d4bias_9p77m                                100.0  -1.000000  -1.000000  6.2047e-24  1.9997e-06  2.149e-12    0.0e+00
+  MS02P05_20261118_145954_control_Aq3_10            100.0  -1.000000  -1.000000  3.2216e-24  1.3332e-06  1.836e-12    2.3e-16
+  MS02P05_20261118_145954_readback                  100.0  -1.000000  -1.000000  7.6735e-24  1.9998e-06  2.724e-12    1.9e-16
+  MS02P05_20261118_145954_spot_q3m10_d4_7p3         100.0  -1.000000  -1.000000  2.2412e-25  4.2538e-07  4.747e-13    2.7e-16
+  MS02P05_20261118_145954_spot_q3m20_d4_7p3         100.0  -1.000000  -1.000000  2.4562e-25  4.2538e-07  4.942e-13    4.3e-16
+  MS02P05_20261118_145954_spot_q3m3_d4_7p3          100.0  -1.000000  -1.000000  2.1830e-25  4.2550e-07  4.702e-13    2.7e-16
+  MS02P05_20261118_145954_spot_q3m40_d4_7p3         100.0  -1.000000  -1.000000  3.6746e-25  4.2509e-07  5.961e-13    3.4e-16
+  MS02P05_20261118_145954_spot_q3p0_d4_4p5          100.0  -1.000000  -1.000000  4.6663e-25  4.2503e-07  6.805e-13    2.6e-16
+  MS02P05_20261118_145954_spot_q3p0_d4_7p3          100.0  -1.000000  -1.000000  2.1783e-25  4.2596e-07  4.710e-13    2.7e-16
+  MS02P05_20261118_145954_spot_q3p0_d4_8p5          100.0  -1.000000  -1.000000  1.6885e-25  4.2538e-07  4.153e-13    0.0e+00
+  MS02P05_20261118_145954_spot_q3p10_d4_7p3         100.0  -1.000000  -1.000000  2.2503e-25  4.2521e-07  4.803e-13    4.1e-16
+  MS02P05_20261118_145954_spot_q3p20_d4_7p3         100.0  -1.000000  -1.000000  2.4773e-25  4.2527e-07  5.068e-13    2.8e-16
+  MS02P05_20261118_145954_spot_q3p45_d4_7p3         100.0  -1.000000  -1.000000  4.4051e-25  4.2527e-07  6.810e-13    3.7e-16
+  M2_wrongstation_bi_band                           100.0  -1.334832  -1.000000  2.9985e-05  2.4346e+05  3.445e-01    0.0e+00
+  M2_wrongstation_narrowband                        100.0  -1.380943  -1.000000  4.6952e-05  2.4346e+05  3.936e-01    0.0e+00
+
+==== 2. Specific claims.md values
+  P01 floor q3 [N m]         1.999550e-06   claim 2.0000e-06   MATCH
+  P01 floor d4 [N]           2.910383e-10   claim 2.9100e-10   MATCH
+  P01 rel q3                 7.036890e-13   claim 7.0400e-13   MATCH
+  P01 rel d4                 6.461301e-16   claim 6.4600e-16   MATCH
+  P02 1-R2 q3                7.673524e-24   claim 7.6700e-24   MATCH
+  P02 max err/peak           2.723520e-12   claim 2.7000e-12   MATCH
+  P03    10 kN: Fy_pk 10.0 kN, Fx_pk 0.0, slope -1.000000/-1.000000, maxErr 1.999448e-06, rel 2.7231e-11
+  P03    50 kN: Fy_pk 50.0 kN, Fx_pk 0.0, slope -1.000000/-1.000000, maxErr 1.999433e-06, rel 5.4461e-12
+  P03   100 kN: Fy_pk 100.0 kN, Fx_pk 0.0, slope -1.000000/-1.000000, maxErr 1.999782e-06, rel 2.7235e-12
+  P03   200 kN: Fy_pk 200.0 kN, Fx_pk 0.0, slope -1.000000/-1.000000, maxErr 1.999317e-06, rel 1.3614e-12
+  P03   500 kN: Fy_pk 500.0 kN, Fx_pk 0.0, slope -1.000000/-1.000000, maxErr 2.000015e-06, rel 5.4477e-13
+  P03  1000 kN: Fy_pk 1000.0 kN, Fx_pk 0.0, slope -1.000000/-1.000000, maxErr 2.001412e-06, rel 2.7257e-13
+  Wrong station (wide)       slope -1.378454  1-R2 2.691764e-03  (claim 1.378454 / 2.691764e-03)
+  Wrong station (Bi band)    slope -1.334832  1-R2 2.998519e-05  (claim 1.334832 / 2.998519e-05)
+  Collapse ratio            89.77x (claim 89.77x)
+  Crowd half-range A=2       1.999507 m (claim 1.999507)
+  Crowd half-range A=1       0.999753 m (claim 0.999753)
+
+==== 3. P04 sensitivity correlations recomputed from the per-frequency Simscape archives
+  M2_04_w      w=0.314  r(L,grav) 0.5388857718  r(L,in) 0.9613085  r(L,full) 0.8222157044  1-r_full 1.7778e-01  rms(s_in)/rms(s_co) 2.616
+  M2_04_w      w=0.500  r(L,grav) 0.4758065297  r(L,in) 0.9561451  r(L,full) 0.9319051173  1-r_full 6.8095e-02  rms(s_in)/rms(s_co) 2.459
+  M2_04_w      w=0.700  r(L,grav) 0.4698732251  r(L,in) 0.9578587  r(L,full) 0.9811378039  1-r_full 1.8862e-02  rms(s_in)/rms(s_co) 2.574
+  M2_04_w      w=1.000  r(L,grav) 0.4793298208  r(L,in) 0.9568979  r(L,full) 0.9965290218  1-r_full 3.4710e-03  rms(s_in)/rms(s_co) 2.460
+  M2_04_w      w=1.360  r(L,grav) 0.4948846479  r(L,in) 0.9596386  r(L,full) 0.9992314863  1-r_full 7.6851e-04  rms(s_in)/rms(s_co) 2.579
+  M2_04n_w     w=0.314  r(L,grav) 0.9999729034  r(L,in) 0.9986127  r(L,full) 0.9999919261  1-r_full 8.0739e-06  rms(s_in)/rms(s_co) 18.446
+  M2_04n_w     w=0.500  r(L,grav) 0.9999726845  r(L,in) 0.9985819  r(L,full) 0.9999995508  1-r_full 4.4921e-07  rms(s_in)/rms(s_co) 18.117
+  M2_04n_w     w=0.700  r(L,grav) 0.9999740062  r(L,in) 0.9986447  r(L,full) 0.9999903809  1-r_full 9.6191e-06  rms(s_in)/rms(s_co) 18.989
+  M2_04n_w     w=1.000  r(L,grav) 0.9999729500  r(L,in) 0.9985968  r(L,full) 0.9999556570  1-r_full 4.4343e-05  rms(s_in)/rms(s_co) 18.077
+  M2_04n_w     w=1.360  r(L,grav) 0.9999738851  r(L,in) 0.9986509  r(L,full) 0.9999153577  1-r_full 8.4642e-05  rms(s_in)/rms(s_co) 18.624
+
+==== 4. P05 rev2 Simscape spot checks recomputed
+  MS02P05_20261118_145954_spot_q3m10_d4_7p3.mat        q3   -9.8 deg  slope -1.000000000 / -1.000000000  1-R2 2.24e-25 / 1.67e-30  peak|Q4| 19.68 kN
+  MS02P05_20261118_145954_spot_q3m20_d4_7p3.mat        q3  -19.8 deg  slope -1.000000000 / -1.000000000  1-R2 2.46e-25 / 1.50e-30  peak|Q4| 36.37 kN
+  MS02P05_20261118_145954_spot_q3m3_d4_7p3.mat         q3   -2.8 deg  slope -1.000000000 / -1.000000000  1-R2 2.18e-25 / 1.88e-30  peak|Q4| 7.70 kN
+  MS02P05_20261118_145954_spot_q3m40_d4_7p3.mat        q3  -39.8 deg  slope -1.000000000 / -1.000000000  1-R2 3.67e-25 / 1.69e-30  peak|Q4| 66.02 kN
+  MS02P05_20261118_145954_spot_q3p0_d4_4p5.mat         q3   +0.2 deg  slope -1.000000000 / -1.000000000  1-R2 4.67e-25 / 2.51e-30  peak|Q4| 3.49 kN
+  MS02P05_20261118_145954_spot_q3p0_d4_7p3.mat         q3   +0.2 deg  slope -1.000000000 / -1.000000000  1-R2 2.18e-25 / 2.67e-30  peak|Q4| 3.49 kN
+  MS02P05_20261118_145954_spot_q3p0_d4_8p5.mat         q3   +0.2 deg  slope -1.000000000 / -1.000000000  1-R2 1.69e-25 / 2.41e-30  peak|Q4| 3.49 kN
+  MS02P05_20261118_145954_spot_q3p10_d4_7p3.mat        q3  +10.2 deg  slope -1.000000000 / -1.000000000  1-R2 2.25e-25 / 1.55e-30  peak|Q4| 20.79 kN
+  MS02P05_20261118_145954_spot_q3p20_d4_7p3.mat        q3  +20.2 deg  slope -1.000000000 / -1.000000000  1-R2 2.48e-25 / 1.48e-30  peak|Q4| 37.46 kN
+  MS02P05_20261118_145954_spot_q3p45_d4_7p3.mat        q3  +45.2 deg  slope -1.000000000 / -1.000000000  1-R2 4.41e-25 / 1.40e-30  peak|Q4| 73.13 kN
+  Part 1 coefficient 2.82*g/2 = 13.8274 m^2/s^2 (claim 13.83)
+  sin(2q)/sin(90deg): -21 deg 0.669, -10 deg 0.342, -3 deg 0.105 (claim 0.67 / 0.34 / 0.10)
+
+==== 5. P06 conditioning recomputed from the Simscape narrow-band archives (not analytic)
+  narrow w=0.314  kappa_saddle   497.71  kappa_joint(Ln=2.8)   41.47  (Ln=10)   22.45  argmin_Ln  10.0 -> 22.45
+  narrow w=0.500  kappa_saddle  2110.04  kappa_joint(Ln=2.8)  177.25  (Ln=10)   69.52  argmin_Ln 100.0 -> 51.24
+  narrow w=0.700  kappa_saddle   455.98  kappa_joint(Ln=2.8)   30.61  (Ln=10)   13.68  argmin_Ln  10.0 -> 13.68
+  narrow w=1.000  kappa_saddle   212.37  kappa_joint(Ln=2.8)   14.54  (Ln=10)    5.82  argmin_Ln  10.0 -> 5.82
+  narrow w=1.360  kappa_saddle   153.71  kappa_joint(Ln=2.8)   10.33  (Ln=10)    3.77  argmin_Ln  30.0 -> 3.18
+  fine sweep (narrow pi/10): min kappa_joint 22.44 at Ln = 9.55 m; kappa at 2.80 m = 41.47
+  frequency used by run_MS02P06_IdentifiabilityWeighting: 0.314; archives: 0.3141593 (pi/10)
+
+==== 6. P07 fingerprint projection re-derived, and direct identification with the wrong c
+  (a) as archived: project (wrong-c model error) on the NOMINAL basis -> dMd +756.6 kg, dIzz +415995, dfv3 +7294.1, dfc3 -367.85
+      fraction of error RMS left unexplained: 0.027
+  (b) identification with c fixed at -1.22 m (Md, Izz, fv3, fc3 free):
+      Md 53553.8 (-1.37%), Izz -122381 (-142.5%), fv3 -3394.2 (-189.3%), fc3 362.75
+
+==== 7. P08 Part A: NRMSE recomputed from raw signals vs. the copied value
+  m2_p08_held_out_validation copies R.q3.NRMSE_pct from each archive; max stored value 9.707e-10 %
+  max NRMSE_q3 recomputed over all correct-station archives: 9.707e-10 % (claim < 4.3e-10 %)
+
+==== 8. P08B rev2: Fy bias recomputed from the saved Simscape signals
+  E0  truth    Fy error bias   -0.000 kN  rms   0.000 kN   (stored -0.000)
+  E0  mismatch Fy error bias  +21.897 kN  rms  21.900 kN   (stored +21.897)
+  E0  gravity-term-only bias estimate   +21.937 kN
+  E1  truth    Fy error bias   -0.000 kN  rms   0.000 kN   (stored -0.000)
+  E1  mismatch Fy error bias  +21.320 kN  rms  21.325 kN   (stored +21.320)
+  E1  gravity-term-only bias estimate   +21.279 kN
+
+Saved C:\Users\IIT KGP\MATLAB Drive\shovel-dynamics\.claude\worktrees\m2-audit-findings-305062\audit\M2\m2_audit_recompute_results.mat
+
+ans = 
+
+  struct with fields:
+
+             date: '2026-11-19 14:33:20'
+             root: 'C:\Users\IIT KGP\MATLAB Drive\shovel-dynamics\.claude\worktrees\m2-audit-findings-305062'
+             head: '202ce39f38dd3dfe9de2d83dcc48594a8272ea65'
+    M2_tree_clean: 1
+       provenance: {404 cell}
+         recovery: {139 cell}
+              p04: [11 struct]
+              p06: [11 struct]
+              p07: [11 struct]
+

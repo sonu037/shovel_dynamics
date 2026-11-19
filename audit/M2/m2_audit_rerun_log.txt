@@ -1,0 +1,135 @@
+
+============================================================
+  audit_rerun
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : 202ce39 (DIRTY - uncommitted changes present)
+
+--- MODULE 01: ZERO-FORCE FLOOR ---
+q3  max|residual| = 1.999550e-06 N m   (7.037e-13 of torque scale)
+q3  rms|residual| = 1.407555e-06 N m
+d4  max|residual| = 2.910383e-10 N     (6.461e-16 of force scale)
+d4  rms|residual| = 7.837256e-11 N
+
+This is the floor. Module 02 cannot claim better.
+============================================================
+AUDIT-RERUN M2_null.mat                        floor q3 1.999550e-06 (archived 1.999550e-06)  d4 2.910383e-10 (archived 2.910383e-10)  max rel d(tau3_meas) 0.00e+00  max |dq3| 0.00e+00
+
+============================================================
+  audit_rerun
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : 202ce39 (DIRTY - uncommitted changes present)
+
+                           q3 channel     d4 channel
+slope (expect -1)           -1.000000      -1.000000
+intercept                      -0.000          0.000
+R^2                          1.000000       1.000000
+1 - R^2 (direct)         7.673389e-24   1.852886e-30
+NRMSE (%)                      0.0000         0.0000
+max err / peak ref          2.724e-12      3.868e-15
+peak mag err (%)               0.0000         0.0000
+peak time err (s)            0.000000       0.000000
+implied lag (s)              0.000000       0.000000
+============================================================
+AUDIT-RERUN M2_100kN_0p1111Hz_sp1p50.mat       slope -1.000000 (archived -1.000000)  1-R2 7.673389e-24 (archived 7.673389e-24)  max rel d(tau3_meas) 0.00e+00  max |dq3| 0.00e+00
+
+============================================================
+  audit_rerun
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : -1.32 m   (s = d_4 -1.32)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : 202ce39 (DIRTY - uncommitted changes present)
+
+                           q3 channel     d4 channel
+slope (expect -1)           -1.378454      -1.000000
+intercept                   -1662.762          0.000
+R^2                          0.997308       1.000000
+1 - R^2 (direct)         2.691764e-03   1.852886e-30
+NRMSE (%)                     13.7187         0.0000
+max err / peak ref          4.633e-01      3.868e-15
+peak mag err (%)              39.7425         0.0000
+peak time err (s)            9.000000       0.000000
+implied lag (s)              0.074349       0.000000
+============================================================
+AUDIT-RERUN M2_100kN_0p1111Hz_s-1p32.mat       slope -1.378454 (archived -1.378454)  1-R2 2.691764e-03 (archived 2.691764e-03)  max rel d(tau3_meas) 0.00e+00  max |dq3| 0.00e+00
+
+============================================================
+  audit_rerun
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : 202ce39 (DIRTY - uncommitted changes present)
+
+                           q3 channel     d4 channel
+slope (expect -1)           -1.000000      -1.000000
+intercept                      -0.000          0.000
+R^2                          1.000000       1.000000
+1 - R^2 (direct)         7.673299e-22   1.462454e-28
+NRMSE (%)                      0.0000         0.0000
+max err / peak ref          2.723e-11      3.721e-14
+peak mag err (%)               0.0000         0.0000
+peak time err (s)            0.000000       0.000000
+implied lag (s)              0.000000       0.000000
+============================================================
+AUDIT-RERUN M2_03_10kN.mat                     slope -1.000000 (archived -1.000000)  1-R2 7.673299e-22 (archived 7.673299e-22)  max rel d(tau3_meas) 0.00e+00  max |dq3| 0.00e+00
+
+============================================================
+  audit_rerun
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : 202ce39 (DIRTY - uncommitted changes present)
+
+                           q3 channel     d4 channel
+slope (expect -1)           -1.000000      -1.000000
+intercept                      -0.000          0.000
+R^2                          1.000000       1.000000
+1 - R^2 (direct)         7.673855e-26   1.417685e-31
+NRMSE (%)                      0.0000         0.0000
+max err / peak ref          2.726e-13      8.073e-16
+peak mag err (%)               0.0000         0.0000
+peak time err (s)            0.000000       0.000000
+implied lag (s)              0.000000       0.000000
+============================================================
+AUDIT-RERUN M2_03_1000kN.mat                   slope -1.000000 (archived -1.000000)  1-R2 7.673855e-26 (archived 7.673855e-26)  max rel d(tau3_meas) 0.00e+00  max |dq3| 0.00e+00
+
+============================================================
+  audit_rerun
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : 202ce39 (DIRTY - uncommitted changes present)
+
+                           q3 channel     d4 channel
+slope (expect -1)           -1.000000      -1.000000
+intercept                      -0.000          0.000
+R^2                          1.000000       1.000000
+1 - R^2 (direct)         7.580263e-24   2.093232e-30
+NRMSE (%)                      0.0000         0.0000
+max err / peak ref          2.498e-12      3.700e-15
+peak mag err (%)               0.0000         0.0000
+peak time err (s)            0.000000       0.000000
+implied lag (s)              0.000000       0.000000
+============================================================
+AUDIT-RERUN M2_crowdparam_control.mat          slope -1.000000 (archived -1.000000)  1-R2 7.580263e-24 (archived 7.580263e-24)  max rel d(tau3_meas) 0.00e+00  max |dq3| 0.00e+00
