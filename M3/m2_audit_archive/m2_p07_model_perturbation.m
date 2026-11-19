@@ -7,6 +7,13 @@ function P07 = m2_p07_model_perturbation(varargin)
 %
 %   Repository: M2/scripts/m2_p07_model_perturbation.m
 %   Project:    IIT/SRIC/R/AEH/2026/104 (CMPDI) - IIT Kharagpur
+%
+%   AUDIT 2026-11-19 (audit/M2/M2_AUDIT_FINDINGS.md F1): this file lives in
+%   M3/m2_audit_archive/, not M2/scripts/ as stated above, and runs 10 cases, not 15.
+%   est_theta3 = Phi3 \ err3 projects the (wrong model - truth) error onto the
+%   NOMINAL basis: a fingerprint, not an identification. For COG_c +0.10 m the
+%   identified values (c held wrong) are Izz = -122,381 kg m^2 and fv3 = -3,394,
+%   i.e. about the NEGATION of est_theta3. One trajectory only; no commit stored.
 
 ip = inputParser;
 ip.addParameter('ArchivePath', fullfile('M2','experiments','02_known_load','M2_100kN_0p1111Hz_sp1p50.mat'), @ischar);

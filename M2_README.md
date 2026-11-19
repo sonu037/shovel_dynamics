@@ -2,7 +2,14 @@
 
 ## Status
 
-STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
+STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17; RE-AUDITED 2026-11-19):
+
+M2 is CLOSED WITH OPEN ITEMS. The 2026-11-19 audit (audit/M2/M2_AUDIT_FINDINGS.md)
+recomputed every headline number from the raw saved signals and re-simulated six
+archived cases with the current model (bit-identical). Load recovery (P01-P05,
+P08B rev2) stands. Open items: P07 leakage sign corrected (F1); the P06
+"optimal L_n = 2.80 m" run is an unsourced design point (F2); Test2 calibration
+was run from uncommitted code after an unexplained FAIL -> PASS (F3).
 
 - MS02P01: CLOSED (Simulation-Verified). Numerical floor: 2.00e-06 N m (q3), 2.91e-10 N (d4).
 - MS02P02: CLOSED (Simulation-Verified). Exact recovery under motion-prescribed trajectory: slope -1.000000, 1-R^2 = 7.67e-24 (q3).
@@ -13,15 +20,19 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
   - Like-for-Like at handle rate comparable to Rasuli field data (omega_traj = 0.314 rad/s, peak q3dot ~ 0.082 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a 22x reduction at s_bar = 10 m, provisional until noise-based weighting via P05 Map 3).
   - Fast Trajectory Stress Test (omega_traj = 1.36 rad/s, 4.4x field speed): Single-channel kappa_2 = 153.71 -> Joint 2-channel kappa_2 = 3.77 (41x reduction).
   - Note on Dimensional Weighting: Both kappa_2 and the joint subspace angle depend on crowd weighting s_bar (ratio of N m to N): for Narrow Bi at omega_traj = 0.314 rad/s, theta_joint changes with s_bar (1.08 deg at s_bar=1 m, 5.10 deg at s_bar=10 m, 1.30 deg at s_bar=100 m; verified in m2_check_kappa_repro.m).
-- MS02P07: FULL PARAMETER LEAKAGE REPORTED (2026-11-17). Basis regression on analytical inverse equations confirms that a +0.10 m error in COG lever arm c leaks severely into all parameters:
-  - Rotational Inertia: +415,995 kg m^2 (+144.5% leakage)
-  - Viscous Friction: +7,294 N m s/rad (+191.9% leakage)
-  - Dipper Mass: +756.6 kg (+1.4% leakage)
-  - Coulomb Friction: -368 N m
-  - Scientific Takeaway: Front-end geometry and COG lever arms must be calibrated accurately before rotational inertia or friction identification can be trusted.
-- MS02P08: AUDITED & RECLASSIFIED (2026-11-17):
-  - Part A (In-Sample Archive Cross-Check): 17 motion-prescribed Simscape archives cross-checked; algebraic recovery holds to numerical precision (NRMSE_q3 < 4.3e-10%).
-  - Part B (Forward Torque-Driven Code Verification): Initial execution in build_M2_TorqueDriven.m used an internal forward ODE solver with identical plant and observer parameters (code verification, not independent Simscape sensor validation). Planned for re-run against compliant Simscape Multibody plant with deliberately perturbed estimator parameters.
+  - 2026-11-19 audit: 497.71 -> 22.45 and 153.71 -> 3.77 recomputed from the Simscape archives (match). The 2026-11-18 noise-weighting run ("optimal L_n = 2.80 m", 495.87 -> 41.42, 12x) is NOT a result: L_n = 2.80 m is a hard-coded, unsourced constant, it is not the conditioning optimum (22.44 at L_n = 9.55 m), its pass thresholds were not pre-registered, and it used omega = 0.314 instead of pi/10. The 22x figure at s_bar = 10 m stays the provisional headline until drive noise is measured.
+- MS02P07: CORRECTED (2026-11-19 audit F1). The archived "+144.5% inertia / +191.9% viscous" figures are a projection of the wrong-c model error onto the nominal parameter directions (model minus truth), not an identification result. Identifying Md, Izz, fv3, fc3 with c held 0.10 m too large gives:
+  - Rotational Inertia: Izz = -122,381 kg m^2 (-142.5%, negative: non-physical)
+  - Viscous Friction: fv3 = -3,394 N m s/rad (-189.3%, negative)
+  - Dipper Mass: 53,554 kg (-1.37%)
+  - Coulomb Friction: +363 N m (true 0)
+  - One trajectory only (wide E0, 45 +/- 15 deg, 0.698 rad/s, saddle channel); magnitudes are trajectory-dependent.
+  - Scientific Takeaway (unchanged, stronger): front-end geometry and COG lever arms must be calibrated before rotational inertia or friction identification can be trusted.
+- MS02P08:
+  - Part A (In-Sample Archive Tabulation): 17 motion-prescribed Simscape archives; recovery holds to numerical precision, max NRMSE_q3 = 9.71e-10% (corrected 2026-11-19 from "< 4.3e-10%"). The 2026-11-09 script only copied stored metrics; the 2026-11-19 audit recomputed them from raw signals.
+  - Part B Rev 1 (in-script forward ODE, code check): SUPERSEDED.
+  - Part B Rev 2 (MS02P08B): CLOSED (Simulation check under parameter mismatch, PASS 2026-11-18, run 20261118_130959 from clean f433c76). Torque-driven Simscape plant; wrong parameters (+5% Md, +10% Izz, c +0.05 m) give Fy bias +21.90 kN (E0) / +21.32 kN (E1), as predicted. The bias is almost entirely the gravity term, so this tests mass/COG errors, not inertia errors. Results: M2/experiments/08_held_out/rev2/.
+  - Test2 calibration on the P08B data (2026-11-18): consistency check only. Run from uncommitted code; the first run failed (Izz -17.8%, fv3 +200%) and a run 3.5 min later passed after an unrecorded change; not pre-registered; uses the known applied force. Not citable until the change is explained.
 
 The excitation-trilemma gate is conditionally resolved; fails near q3 = 0 deg where quasi-static separability vanishes.
 I_zz ambiguity was resolved on 2026-07-23 (claims.md line 13, status V).
@@ -69,24 +80,35 @@ Results summary:
     MS02P04  04_frequency_sweep
              10 Simscape trajectories (5 wide, 5 narrow). Dynamic ratio
              follows omega^2 scaling. Demonstrates common-frequency limitations.
+             Narrow 1-r 8.07e-06 -> 8.46e-05 end to end, not monotonic
+             (4.49e-07 at 0.5 rad/s).
 
     MS02P05  05_configuration_sweep
-             Pilot spot-checks across d4 bias (7.75, 8.75, 9.77 m). Full 2D
-             configuration and singularity map (q3 in [-45, +25] deg) frozen.
+             Rev 2 (run 20261118_145954): Part 2 Simscape recovery slope
+             -1.000000 on both channels at all 10 centres, including q3 = 0.
+             Part 1 analytic separability map over q3 in [-60, +70] deg and
+             d4 in [4, 11] m with E0/E1/E2 overlays (E2 = [-45, +25] deg);
+             separability is zero at q3 = 0. The 9 Nov d4-bias runs
+             (7.75, 8.75, 9.77 m) remain pilot spot-checks.
 
     MS02P06  06_identifiability
              Formal SVD suite on 12 trajectories. Like-for-like at 0.314 rad/s:
              saddle collinearity (kappa_2 = 497.71) resolved by joint 2-channel
              estimation (kappa_2 = 22.45, 22x reduction). Fast trajectory reaches
              kappa_2 = 3.77 under 1.36 rad/s (4.4x normal speed).
+             The 2026-11-18 "L_n = 2.80 m, 12x" run is an unsourced design
+             point, not a result (audit 2026-11-19, F2).
 
     MS02P07  07_model_perturbation
-             10 parameter perturbation cases. Confirms severe parameter leakage
-             under lever arm error dc = +0.10 m (+144% inertia, +192% viscous).
+             10 parameter perturbation cases, one trajectory. With the lever
+             arm c held 0.10 m too large, identification drives Izz and fv3
+             negative (-142.5%, -189.3%). The earlier "+144% / +192%" was a
+             projection of the model error, sign reversed (audit F1).
 
     MS02P08  08_held_out
-             Part A: 17 in-sample Simscape archives cross-checked (NRMSE < 4.3e-10%).
-             Part B: Torque-driven forward ODE code verification (planned for Simscape re-run).
+             Part A: 17 in-sample Simscape archives (max NRMSE 9.71e-10%).
+             Part B Rev 2 (MS02P08B): torque-driven Simscape plant under
+             parameter mismatch, all gates G0-G5 pass; Fy bias +21.90 / +21.32 kN.
 
 Scope of these results. Module 02 and P05 verify the force-to-generalized-force
 mapping and the subtraction identity under motion-prescribed joints with exact

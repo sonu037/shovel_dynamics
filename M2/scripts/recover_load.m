@@ -491,12 +491,23 @@ prov.gitDirty  = 'unknown';
 try
     [st, hash] = system('git rev-parse --short HEAD');
     if st == 0, prov.gitCommit = strtrim(hash); end
-    [st, dirty] = system('git status --porcelain');
+    % AUDIT 2026-11-19 (audit/M2/M2_AUDIT_FINDINGS.md F5): plain
+    % 'git status --porcelain' also counted untracked OUTPUT files, so 39 of 40
+    % archives were flagged DIRTY and the flag could not show modified code.
+    % Now: modified/staged tracked files, or untracked CODE files (.m .mlx
+    % .slx .py), make the tree DIRTY; untracked results/logs/figures do not.
+    [st, dirty] = system('git status --porcelain --untracked-files=all');
     if st == 0
-        if isempty(strtrim(dirty))
-            prov.gitDirty = 'clean';
+        L = strtrim(splitlines(strtrim(dirty)));
+        L = L(~cellfun(@isempty, L));
+        isUntracked = startsWith(L, '??');
+        isCode = ~cellfun(@isempty, regexp(L, '\.(m|mlx|slx|py)"?$', 'once'));
+        if any(~isUntracked) || any(isUntracked & isCode)
+            prov.gitDirty = 'DIRTY - modified tracked files or untracked code present';
+        elseif any(isUntracked)
+            prov.gitDirty = 'clean (untracked non-code files only)';
         else
-            prov.gitDirty = 'DIRTY - uncommitted changes present';
+            prov.gitDirty = 'clean';
         end
     end
 catch

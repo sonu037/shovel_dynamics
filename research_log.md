@@ -1894,6 +1894,32 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-11-19 — M2 audit (MS02P01-P08B, P06 weighting run, Test2) and record corrections
+
+**What was done:**
+- Audited all M2 sub-experiments, the M2 rows of claims.md, M2_README.md, the generator scripts and all 51 .mat archives. Full report: audit/M2/M2_AUDIT_FINDINGS.md.
+- Recomputed every headline number from the raw saved signals with independent code (audit/M2/m2_audit_recompute.m: own M1 inverse dynamics, own J'F, own regression; P06 from the Simscape archives; P07 by direct identification).
+- Re-simulated six archived cases (P01 null, P02 bail and wrong station, P03 10 and 1000 kN, crowd control) with the current committed M2_LoadInjection.slx (audit/M2/m2_audit_rerun.m, nothing saved).
+
+**Key result:**
+- Load recovery stands: slope -1.000000 on both channels in every archive; P01-P05 and P08B rev2 values reproduce to the printed digit; the six re-simulations are bit-identical to the archives.
+- F1 (HIGH) P07: the "+144.5% Izz / +191.9% fv3" figures are a projection of the wrong-c model error onto the nominal basis, sign reversed. Identifying with c held 0.10 m too large gives Izz = -122,381 kg m^2 (-142.5%) and fv3 = -3,394 (-189.3%), both negative. One trajectory only.
+- F2 (HIGH) P06 weighting run: L_n = 2.80 m is hard-coded and unsourced; not the conditioning optimum (22.44 at 9.55 m vs 41.47 at 2.80 m on the Simscape archive); thresholds not pre-registered; omega 0.314 instead of pi/10.
+- F3 (HIGH) Test2: all runs from uncommitted code (887fb8b DIRTY); first run FAILED (Izz -17.8%, fv3 +200%), PASS 3.5 min later after an unrecorded change; no frozen spec; uses the known applied force.
+- F4-F9: P08 Part A max NRMSE is 9.71e-10% (not 4.28e-10%) and its script only copies stored values; the recover_load dirty flag counted untracked outputs (39/40 archives DIRTY); README stale; P04 narrow 1-r at 1.36 rad/s is 8.46e-05 and non-monotonic; row 94 pilot trajectory wording; P08B bias is almost all gravity term.
+
+**Decisions & why:**
+- Approved in the audit session (2026-11-19): apply the audit's recommended record changes. claims.md: P07 row CORRECTED, rows 91/94/99/101/126 corrected or annotated, new rows for the P06 weighting run (UNSOURCED DESIGN POINT) and Test2 (consistency check, uncommitted code), M2 roadmap status changed to CLOSED WITH OPEN ITEMS. Row-number cross-references in rows 97-98 replaced by row names. Nothing deleted.
+- M2_README.md status and results summary rewritten to match claims.md.
+- recover_load.m provenance check now flags modified tracked files and untracked CODE files (.m .mlx .slx .py) as DIRTY, but not untracked results; a plain --untracked-files=no would have hidden the Test2 case, where the producing script itself was untracked. No change to any computed quantity.
+- Comment-only audit notes added to run_MS02P06_IdentifiabilityWeighting.m/.py, run_Test2_simscape_calibration.m (plus its mislabelled "2N" print), and the P07/P08 scripts in M3/m2_audit_archive/.
+
+**Next step:**
+- Explain the Test2 FAIL -> PASS change and re-run Test2 from a clean commit, or withdraw it.
+- Decide whether to keep or withdraw the P06 L_n = 2.80 m run; P06 stays provisional (s_bar = 10 m) until drive noise is measured.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

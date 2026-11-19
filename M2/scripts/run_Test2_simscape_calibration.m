@@ -4,6 +4,14 @@ function RESULTS = run_Test2_simscape_calibration(varargin)
 %   theta = [Md, Md*c, Md*c^2 + Izz, fv3, fc3, fv4, fc4]' on the empty-dipper
 %   P08B rev2 Simscape 30 Hz export.
 %
+%   AUDIT 2026-11-19 (audit/M2/M2_AUDIT_FINDINGS.md F3): the four 2026-11-18
+%   logs were produced from UNCOMMITTED code (commit 887fb8b [DIRTY]; this file
+%   was first committed in 202ce39). Run 20261118_215547 FAILED (Izz -17.8 %,
+%   fv3 +200 %); run 20261118_215909 PASSED after an unrecorded change. No spec
+%   was frozen before the run. The regression uses the KNOWN applied force and a
+%   plant with the same structure, so a PASS is a consistency check only.
+%   Re-run from a clean commit, and record the FAIL -> PASS change, before citing.
+%
 %   GOVERNING EQUATIONS (2-DOF planar dynamics of Machine A dipper handle):
 %     tau3 = (Izz + Md*(d4+c)^2)*qdd3 + 2*Md*(d4+c)*qd4*qd3 + Md*g*(d4+c)*cos(q3)
 %            + fv3*qd3 + fc3*tanh(qd3/eps_c) + Q3
@@ -378,7 +386,9 @@ end
 % =========================================================================
 function local_print_case_report(cname, cs, T)
     fprintf('--- Calibration Metrics (Case: %s) ---\n', cname);
-    fprintf('  Regressor Rows: 2N = %d | Rank = %d | cond(Y_scaled) = %.2f (Limit < 100)\n', ...
+    % AUDIT 2026-11-19 (F3): the 2026-11-18 logs print "Regressor Rows: 2N = 7";
+    % that value was size(Cov_theta,1), the PARAMETER count, not the row count.
+    fprintf('  Parameters: %d | Rank = %d | cond(Y_scaled) = %.2f (Limit < 100)\n', ...
             size(cs.Cov_theta, 1), cs.rank, cs.cond_scaled);
     fprintf('  Model Fit: R^2 = %.8f (Limit > 0.9999) | Residual RMS = %.2f N/Nm\n', cs.R2, cs.res_rms);
     fprintf('  Algebraic Consistency Error: %.2e (Limit < 1e-12)\n\n', cs.alg_err);

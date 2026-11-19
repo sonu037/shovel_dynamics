@@ -9,6 +9,15 @@ Demonstrates:
   3. Sweeps Ln across [0.1, 100] m to demonstrate the statistical sensitivity curve.
 Saves results to M2/experiments/06_identifiability/M2_identifiability_weighting_results.mat
 and M2/experiments/06_identifiability/M2_identifiability_weighting_report.txt
+
+   AUDIT 2026-11-19 (audit/M2/M2_AUDIT_FINDINGS.md F2): Ln = 2.80 m below is a
+   HARD-CODED constant; no sigma_tau3 or sigma_f4 is computed, measured or cited.
+   It is not statistically optimal (no noise data) and not the conditioning
+   optimum (Simscape archive, omega = pi/10: kappa 41.47 at 2.80 m, min 22.44 at
+   9.55 m). The >10x and >= 2.5 deg thresholds were not in the frozen spec, which
+   lists L_n = 1, 3, 10 m. This file uses omega = 0.314, not pi/10 as the archives
+   do. The weighting multiplies the crowd rows by Ln (inverse-sigma weights), not
+   W = diag(1, Ln^-2) as written. Treat the output as one design point.
 """
 
 import os

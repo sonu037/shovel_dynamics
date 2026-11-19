@@ -7,6 +7,12 @@ function P08 = m2_p08_held_out_validation(varargin)
 %
 %   Repository: M2/scripts/m2_p08_held_out_validation.m
 %   Project:    IIT/SRIC/R/AEH/2026/104 (CMPDI) - IIT Kharagpur
+%
+%   AUDIT 2026-11-19 (audit/M2/M2_AUDIT_FINDINGS.md F4): this file lives in
+%   M3/m2_audit_archive/, not M2/scripts/. It COPIES R.q3.NRMSE_pct from each
+%   archive and recomputes nothing; no M3 observer is used. Max value is
+%   9.707e-10 % (P03 10 kN), not 4.28e-10 %. Raw-signal recomputation:
+%   audit/M2/m2_audit_recompute.m section 7.
 
 ip = inputParser;
 ip.addParameter('DataDir', fullfile('M2','experiments'), @ischar);
