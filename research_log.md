@@ -1914,6 +1914,36 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-11-25 — CAD mega prompt for a WK-20 envelope model (HeyPuter Parametric)
+
+**What was done:**
+- Provenance (rule 3): cad/WK20_CAD_MEGA_PROMPT.md was written by Claude (AI) in this session. It is a staged prompt for the AI assistant in HeyPuter Parametric (browser 3D CAD that exports STEP, STL and PDF drawings), or a build sheet to follow by hand. It is for a LOD-200 general-arrangement envelope model of the TZ WK-20.
+- Installed the Parametric app locally (C:\Users\IIT KGP\Apps\heyputer-everything, launcher name `cad`, http://localhost:5581). Checked that it serves and renders. Nothing inside the repo.
+- Every number is tagged V (OEM spec sheet), D (derived, formula shown) or A (assumed placeholder, from shovel_params_wk20.m [ESTIMATE] where one exists). A script re-checked all 14 V values against the spec-sheet text and recomputed every D value; all matched.
+
+**Key result:**
+- Boom foot pin derived from the OEM sheave clearances: fwd 3415 mm, up 3955 mm from the swing axis at ground level. This assumes the clearances are measured to the top and front of the sheave, and the 15.5 m boom length runs foot pin to sheave centre.
+- With the repo's front-end estimates, a hand calculation does not reproduce the OEM working ranges:
+
+  | Quantity | Model | OEM |
+  |-|-|-|
+  | Maximum reach | about 18.8 m | 21.02 m |
+  | Cut height at q3 = +25° | about 11.6 m | 13.54 m |
+  | Floor-level radius | about 15.7 m | 13.77 m |
+
+  The estimates are the shipper shaft 5.5 m up the boom, a 4.2 to 8.8 m crowd stroke and the tooth tip at d4 + 2.65 m. The mismatch is recorded as an open question, not a result; it needs the OEM GA drawing (B2).
+
+**Decisions & why:**
+- The prompt follows the OEM sheet (15.5 m boom) and shovel_params_wk20.m (52 mm ropes). It does not use reference/media_asset_utilization_plan.md, which gives a 21.5 m boom and 64 to 72 mm ropes and marks study-notebook values as [V].
+- The assistant is told to report the envelope mismatch and not to tune any value. The drawing title block says "NOT FOR PUBLICATION" while A values remain.
+- The Parametric assistant runs on Puter AI and needs a Puter sign-in. Photos are attached only with CMPDI/NCL permission and never with people in them.
+
+**Next step:**
+- Suhail runs the prompt (or builds by hand) and saves the STEP, STL and PDF exports in cad/.
+- When the GA drawing arrives, replace A values and rerun the Stage 6 envelope check.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
