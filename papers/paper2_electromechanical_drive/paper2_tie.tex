@@ -1,0 +1,99 @@
+% =====================================================================
+% Paper 2 — SKELETON ONLY (created 2026-11-25; no results, no numbers).
+% Working target: IEEE Transactions on Industrial Electronics (IEEEtran).
+% For an Elsevier target (e.g. Automation in Construction) switch to
+% \documentclass[review]{elsarticle} and \bibliographystyle{elsarticle-num}.
+%
+% PROJECT RULES (README.md, claims.md):
+%  * Every number in this file must trace to a script that regenerates it
+%    and have a row in claims.md.
+%  * A figure that cannot be regenerated from its experiment folder does
+%    not go in a paper.
+%  * figures/fig1-fig3 in this folder come from M5/scripts/
+%    generate_paper2_figures.m and are marked "Not for publication" in
+%    claims.md. M5 and M6 are frozen as model drafts (decision 2026-11-18,
+%    option A) and may not be cited until reopened. Do not \includegraphics
+%    them.
+%
+% Bibliography: shared project library ../../papers_library/papers_library.bib
+% Build: VS Code + LaTeX Workshop (save = build), or by hand:
+%   pdflatex paper2_tie && bibtex paper2_tie && pdflatex paper2_tie && pdflatex paper2_tie
+% =====================================================================
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{cite}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}}
+
+% Visible placeholder marker; remove \todo{} calls before submission.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{\todo{Working title: electromechanical drive model and tooth wear for electric rope shovels}}
+
+\author{Suhail~Majeed~Sheikh,
+        Sunita~Das~Mishra,
+        and~Aurobinda~Routray%
+\thanks{This work was supported by the Central Mine Planning and Design Institute (CMPDI), Coal India Limited, under Project IIT/SRIC/R/AEH/2026/104 (MT-189).}
+\thanks{S. M. Sheikh and S. D. Mishra are with the Department of Mining Engineering, Indian Institute of Technology Kharagpur, Kharagpur 721302, India.}
+\thanks{A. Routray is with the Department of Electrical Engineering, Indian Institute of Technology Kharagpur, Kharagpur 721302, India.}
+}
+
+\markboth{IEEE Transactions on Industrial Electronics,~Draft}%
+{Sheikh \MakeLowercase{\textit{et al.}}: \todo{short title}}
+
+\maketitle
+
+\begin{abstract}
+\todo{Write last. Problem, gap, method, main quantitative result (with claims.md row), significance.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Electric rope shovel, \todo{keywords}.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{E}{lectric} rope shovels \todo{motivation}.
+% Citation example (key from papers_library.bib) — keep or replace:
+Drive-based payload estimation on a rope shovel was demonstrated in~\cite{Rasuli2014Dynamic}.
+\todo{Gap and contributions as a numbered list.}
+
+\section{System Description and Modelling}
+\todo{Machine, drive train, notation. Cite the source of every parameter.}
+
+\section{Method}
+\todo{Estimator / digital-twin formulation.}
+
+\section{Experiments}
+\todo{Data source, test cases. Figures must be produced by a script in the experiment folder.}
+
+% Figure template (replace file name; keep the PDF vector version):
+% \begin{figure}[!t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{figname.pdf}
+%   \caption{\todo{caption}}
+%   \label{fig:figname}
+% \end{figure}
+
+\section{Results and Discussion}
+\todo{Results with claims.md rows.}
+
+\section{Conclusion}
+\todo{Conclusion and limitations.}
+
+\section*{Acknowledgment}
+The authors thank CMPDI and NCL Amlohri for \todo{acknowledgment}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{../../papers_library/papers_library}
+
+\end{document}

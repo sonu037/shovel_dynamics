@@ -512,7 +512,7 @@
   booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
   pages     = {634--639},
   doi       = {10.1109/ROBOT.2003.1241665},
-  note      = {FOUNDATIONAL for M3. Introduces the generalized-momentum residual:
+  annote      = {FOUNDATIONAL for M3. Introduces the generalized-momentum residual:
                external/fault torque estimated WITHOUT joint acceleration.
                Directly answers the q-ddot problem M1 exposed (56% Izz bias
                under differentiated velocities).}
@@ -524,7 +524,7 @@
   year      = {2005},
   booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
   pages     = {999--1004},
-  note      = {Extends the momentum residual from actuator faults to EXTERNAL
+  annote      = {Extends the momentum residual from actuator faults to EXTERNAL
                contact forces. This is the exact structure of tau_load.}
 }
 
@@ -537,7 +537,7 @@
   number  = {6},
   pages   = {1292--1312},
   doi     = {10.1109/TRO.2017.2723903},
-  note    = {READ FIRST. Field-defining survey. Gives the detection / isolation /
+  annote    = {READ FIRST. Field-defining survey. Gives the detection / isolation /
              identification pipeline and the vocabulary a robotics reviewer expects.}
 }
 
@@ -548,7 +548,7 @@
   booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
   pages     = {1623--1630},
   doi       = {10.1109/IROS.2006.282053},
-  note      = {Experimental validation of the momentum observer on hardware.}
+  annote      = {Experimental validation of the momentum observer on hardware.}
 }
 
 @article{Chen2018Collision,
@@ -559,7 +559,7 @@
   volume  = {79},
   pages   = {144--153},
   doi     = {10.1016/j.conengprac.2018.07.004},
-  note    = {Alternative to the momentum observer; useful as a comparison
+  annote    = {Alternative to the momentum observer; useful as a comparison
              baseline at M3.}
 }
 
@@ -569,7 +569,7 @@
   year      = {2015},
   booktitle = {IEEE International Conference on Automation Science and Engineering (CASE)},
   pages     = {1230--1235},
-  note      = {Momentum observer + Kalman filter; adds uncertainty quantification
+  annote      = {Momentum observer + Kalman filter; adds uncertainty quantification
                to the residual. Relevant to giving tau_load error bars.}
 }
 
@@ -579,7 +579,7 @@
   year      = {2019},
   booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
   pages     = {6117--6123},
-  note      = {Sliding-mode variant; also RECOVERS joint acceleration as a
+  annote      = {Sliding-mode variant; also RECOVERS joint acceleration as a
                by-product, which is directly interesting for M3.}
 }
 
@@ -592,7 +592,7 @@
   number  = {4},
   pages   = {3365--3375},
   doi     = {10.1109/TIE.2017.2748056},
-  note    = {Semiparametric = rigid-body physics + learned residual. Structurally
+  annote    = {Semiparametric = rigid-body physics + learned residual. Structurally
              the same idea as M9's physics-informed layer, but with a Kalman
              filter instead of a network.}
 }
@@ -605,7 +605,7 @@
   volume  = {13},
   number  = {5},
   pages   = {730--740},
-  note    = {THE excitation-design standard. Finite Fourier series guarantees
+  annote    = {THE excitation-design standard. Finite Fourier series guarantees
              periodic excitation, enables time-domain averaging and noise
              characterisation, and permits analytic velocity/acceleration.
              Converts our excitation from "chosen" to "designed".}
@@ -619,7 +619,7 @@
   volume  = {8},
   number  = {6},
   pages   = {28--48},
-  note    = {Establishes that convergence rate and noise immunity depend directly
+  annote    = {Establishes that convergence rate and noise immunity depend directly
              on the CONDITION NUMBER of the persistent-excitation matrix, and that
              intuitively chosen trajectories are often badly conditioned.
              Direct commentary on our cond(Y) = 82.2.}
@@ -630,7 +630,7 @@
   author  = {Maxime Gautier and Alexandre Janot and Pierre-Olivier Vandanjon},
   year    = {2013},
   journal = {IEEE Transactions on Automatic Control},
-  note    = {Identification from torque alone, avoiding noisy differentiation.
+  annote    = {Identification from torque alone, avoiding noisy differentiation.
              VERIFY volume/pages before citing.}
 }
 
@@ -643,7 +643,7 @@
   number  = {5},
   pages   = {766--778},
   doi     = {10.1109/70.795790},
-  note    = {Foundational parameter identification of viscous and Coulomb friction
+  annote    = {Foundational parameter identification of viscous and Coulomb friction
              in heavy excavators. Primary physical anchor for Rasuli (2014) baseline
              parameters (fc3 = 340 N*m, fc4 = 480 N).}
 }
@@ -656,7 +656,7 @@
   volume  = {60},
   pages   = {245--268},
   doi     = {10.1007/s11044-023-09945-8},
-  note    = {Rigorous analysis of velocity-regularized Coulomb friction laws across
+  annote    = {Rigorous analysis of velocity-regularized Coulomb friction laws across
              zero-velocity crossings in multibody simulations. Directly justifies
              tanh(v / v_th) smoothing over discontinuous signum laws to eliminate
              numerical ODE solver stalling.}
@@ -671,7 +671,7 @@
   number  = {4},
   pages   = {62},
   doi     = {10.3390/robotics13040062},
-  note    = {Validates MATLAB Simscape Multibody digital twins integrating joint
+  annote    = {Validates MATLAB Simscape Multibody digital twins integrating joint
              friction, gearboxes, and electric actuator dynamics. Direct modeling
              precedent for our M1C canvas implementation.}
 }
@@ -685,7 +685,7 @@
   number  = {2},
   pages   = {175--184},
   doi     = {10.1109/TAC.1970.1099422},
-  note    = {Seminal paper establishing Innovation-Based Adaptive Estimation (IAE).
+  annote    = {Seminal paper establishing Innovation-Based Adaptive Estimation (IAE).
              Mathematically proves covariance matching from innovation sequences,
              providing theoretical pedigree for our adaptive process noise gate
              Q_k <- Q_0 + gamma * ||y_tilde_k||^2.}
@@ -700,7 +700,7 @@
   number  = {4},
   pages   = {193--203},
   doi     = {10.1007/s001900050236},
-  note    = {Formulates practical maximum-likelihood innovation covariance matching
+  annote    = {Formulates practical maximum-likelihood innovation covariance matching
              for real-time Kalman filtering under sudden dynamic state transitions.}
 }
 
@@ -713,7 +713,7 @@
   number  = {2},
   pages   = {825--835},
   doi     = {10.1109/TASE.2017.2691340},
-  note    = {Comprehensive journal expansion of sensorless Cartesian force estimation
+  annote    = {Comprehensive journal expansion of sensorless Cartesian force estimation
              using motor currents and Kalman-filtered momentum observers. Direct
              pedigree for our electric shovel digital twin observer.}
 }
@@ -727,7 +727,7 @@
   number  = {5},
   pages   = {4135--4144},
   doi     = {10.1109/TPWRS.2017.2655389},
-  note    = {Recursive innovation-gated scaling of process noise covariance Q_k
+  annote    = {Recursive innovation-gated scaling of process noise covariance Q_k
              during sudden step jumps, preventing phase delay while rejecting
              steady-state sensor jitter.}
 }
@@ -744,7 +744,7 @@
   year      = {1993},
   pages     = {551--561},
   address   = {Kingston, ON, Canada},
-  note      = {Seminal early multibody dynamic formulation of cable shovel mechanics establishing foundational kinematic frame transformations.}
+  annote      = {Seminal early multibody dynamic formulation of cable shovel mechanics establishing foundational kinematic frame transformations.}
 }
 
 @article{Dunbabin2006Autonomous,
@@ -756,7 +756,7 @@
   number  = {6--7},
   pages   = {379--394},
   doi     = {10.1002/rob.20140},
-  note    = {Field robotics benchmark for autonomous electric rope shovel excavation, dipper stall detection, and swing-to-truck trajectory coordination.}
+  annote    = {Field robotics benchmark for autonomous electric rope shovel excavation, dipper stall detection, and swing-to-truck trajectory coordination.}
 }
 
 @book{Costello1997WireRope,
@@ -768,7 +768,7 @@
   series    = {Mechanical Engineering Series},
   address   = {New York, NY, USA},
   doi       = {10.1007/978-1-4612-1956-9},
-  note      = {Definitive solid mechanics treatise deriving axial tensile rigidity EA, metallic fill factor, and contact friction of helical multi-strand steel wire ropes.}
+  annote      = {Definitive solid mechanics treatise deriving axial tensile rigidity EA, metallic fill factor, and contact friction of helical multi-strand steel wire ropes.}
 }
 
 @article{Zhu2000Translating,
@@ -780,7 +780,7 @@
   number  = {3},
   pages   = {295--304},
   doi     = {10.1115/1.1303112},
-  note    = {Derives variable-length cable energetics via Reynolds transport theorem, proving that shortening cables inject vibratory energy while lengthening extracts energy.}
+  annote    = {Derives variable-length cable energetics via Reynolds transport theorem, proving that shortening cables inject vibratory energy while lengthening extracts energy.}
 }
 
 @article{Kaczmarczyk2003Hoisting,
@@ -792,7 +792,7 @@
   number  = {2},
   pages   = {219--244},
   doi     = {10.1016/S0022-460X(02)01138-9},
-  note    = {Formulates Rayleigh-Ritz modal discretization for variable-length mine hoisting cables and establishes the exact one-third distributed cable modal mass contribution.}
+  annote    = {Formulates Rayleigh-Ritz modal discretization for variable-length mine hoisting cables and establishes the exact one-third distributed cable modal mass contribution.}
 }
 
 @article{Tomei1991Elastic,
@@ -804,7 +804,7 @@
   number  = {10},
   pages   = {1208--1213},
   doi     = {10.1109/9.90238},
-  note    = {Establishes the canonical block-diagonal inertia structure M = blkdiag(D_L, J_m) and global Lyapunov passivity conditions for elastic-joint robotic systems.}
+  annote    = {Establishes the canonical block-diagonal inertia structure M = blkdiag(D_L, J_m) and global Lyapunov passivity conditions for elastic-joint robotic systems.}
 }
 
 @inproceedings{DeLuca2012pHRI,
@@ -814,7 +814,7 @@
   year      = {2012},
   pages     = {298--305},
   doi       = {10.1109/BioRob.2012.6290875},
-  note      = {Formulates the decoupled Link-Side Generalized Momentum Observer for elastic-joint robots using transmission deflection as internal driving effort.}
+  annote      = {Formulates the decoupled Link-Side Generalized Momentum Observer for elastic-joint robots using transmission deflection as internal driving effort.}
 }
 
 @article{Caverly2014Cable,
@@ -826,5 +826,5 @@
   number  = {6},
   pages   = {1386--1397},
   doi     = {10.1109/TRO.2014.2347573},
-  note    = {Derives passivity-preserving Lagrangian dynamics and non-collocated winch-to-payload control of flexible cable manipulators with significant winch drum inertia.}
+  annote    = {Derives passivity-preserving Lagrangian dynamics and non-collocated winch-to-payload control of flexible cable manipulators with significant winch drum inertia.}
 }

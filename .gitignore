@@ -33,3 +33,14 @@ stage1_results.mat
 # Working presentation drafts in root
 MT-189_Review_Nov2026_CMPDI_Format*.pptx
 
+# LaTeX build output (sources, .bib and figures/ stay tracked)
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+papers/*/*.pdf
+

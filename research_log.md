@@ -1894,6 +1894,26 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-11-25 — Local LaTeX toolchain; papers_library.bib note fields fixed
+
+**What was done:**
+- Installed MiKTeX 25.12 (user scope, winget; AutoInstall of missing packages on) and the VS Code extension LaTeX Workshop; build recipe pdflatex -> bibtex -> pdflatex x2 in VS Code user settings (no Perl/latexmk).
+- Built papers/paper1_identifiability_gmo/paper1_tmech.tex locally: 8 pages, 15 references, no errors or undefined citations (7 overfull-box warnings). Paper text not changed.
+- Provenance (rule 3): papers/paper2_electromechanical_drive/paper2_tie.tex (IEEEtran skeleton, headings and TODOs only, no numbers) and papers/LATEX_SETUP.md written by Claude (AI) in this session. .gitignore gained LaTeX build-output patterns.
+- Side check (no repo change): reference/mtex-6.0.0.zip is MTEX, a crystallographic texture (EBSD/XRD) toolbox; not used by M1-M9. Reference only.
+
+**Key result:**
+- papers_library.bib: all 26 `note` fields held personal reading notes. IEEEtran prints `note` in the reference list, so citing any of those entries would have published the notes; 7 also broke the build (unescaped `_` in tau_load, Q_k, v_th, D_L). Renamed `note` -> `annote` (field name only, text unchanged). A \nocite{*} build of all 84 entries now has 0 BibTeX warnings and 0 LaTeX errors.
+
+**Decisions & why:**
+- Paper 2 skeleton does not include figures/fig1-fig3: claims.md marks them "Not for publication" and M5/M6 are frozen (2026-11-18, option A). Warning written at the top of paper2_tie.tex.
+- Paper 2 skeleton cites the shared papers_library.bib; Paper 1 keeps its own references.bib.
+
+**Next step:**
+- Suhail reviews and commits (branch claude/mtex-library-evaluation-318fe3).
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
