@@ -2030,6 +2030,76 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-11-25 (night) — Realism sources for CAD v02 (4 reference PDFs + web)
+
+**What was done:**
+- Provenance (rule 3): cad/v02_realism_findings.md was written by Claude (AI).
+- Read the four PDFs in reference/oem_specifications:
+  - P&H 4100XPC operating spec and assembly procedure;
+  - Bucyrus 495HR manual, sections 1-14 to 1-17 and 1-34 to 1-39;
+  - Cat 7495 rope-crowd spec.
+- Searched the web for WK-20 data.
+
+**Key result:**
+- In line with V28 (Zero-Borrowing), only topology and shapes are taken from the four PDFs, and no numbers.
+  - Examples: twin-leg rack-and-pinion handle, gantry tension members, 4 suspension strands, double-twin hoist reeving (explains the 4 rope lines in the WK-20 photo), and the parts of the dipper, crawler and truck frame.
+  - Fifteen v02 shape upgrades are listed.
+- The only WK-20-specific numeric source online is TYHI's parameter list (Sina blog). New: dig depth 1.64 m. It conflicts with the OEM sheet on four values:
+
+  | Item | Blog | OEM sheet |
+  |-|-|-|
+  | Max dig height | 13.58 m | 13.54 m |
+  | Operating weight | 731 t | 779 t |
+  | Hoist motors | 2 x 560 kW | 2 x 600 kW |
+  | Travel speed | 1.08 km/h | 1.25 km/h |
+
+  The OEM sheet stays the reference.
+- The WK-20 bucket paper (AMM 563) could not be fetched (HTTP 403).
+
+**Decisions & why:**
+- No V value is changed by a secondary web source. Dig depth would enter only as a check-only value.
+
+**Next step:**
+- User to approve the v02 upgrade list.
+- Obtain the GA drawing (B2), side-on photos with scale, and the AMM 563 paper. Numeric realism (the 2 m reach error) depends on these.
+
+---
+
+## 2026-11-25 (night, later) — CAD v02 built (shape upgrades), static and motion
+
+**What was done:**
+- Provenance (rule 3), all by Claude (AI):
+  - cad/wk20_envelope_params_v02.json: v01 values unchanged, plus 64 new A_ placeholders and G_detail = 2.
+  - cad/build_wk20_envelope.ps1: detail level 2 added to the shared stages, plus new options `-ParamFile` and `-OutDir`.
+  - Generated outputs: cad/out/WK20_GA_LOD200_v02.* and cad/out/motion_v02/.
+- Detail 2 adds:
+  - crawler belt, tumbler, idler, 7 rollers, frame and propel gearcase;
+  - chamfered truck frame, toothed swing rack, roller circle and pintle;
+  - counterweight hanging below the deck;
+  - walkways, boarding stair, roof railings and filter housings;
+  - cab windows and roof;
+  - twin sheaves, boom walkway and crowd gear case;
+  - hoist back falls to the drum;
+  - rack teeth on the handle legs and a cross-tie;
+  - dipper lip, shrouds, back door, latch, snubbers, pitch braces and equalizer;
+  - 4 hoist rope lines and 4 suspension strands;
+  - photo colours.
+- Not done: the crowd pinions themselves. The M1-convention handle axis passes through the shipper shaft, so pinions can't sit under the legs without changing the kinematics. The dipper trip mechanism (optional item 13) was also not modelled.
+- The handle-angle check now uses the leg's top corners, which the rack teeth don't touch. It gives the same result on v01.
+
+**Key result:**
+- v01 regression (rebuilt into a scratch folder): identical values to the committed v01 report.
+- v02 static: 88 solid bodies, 23/23 checks pass, 0 unintended overlaps, 88 bodies in the STEP export.
+- v02 motion: 92 frames, 0 collisions, including the upper works against the lower works at every swing angle. Displayed pose matches (0 mm) and the mates restore cleanly.
+- Envelope unchanged from v01: reach 18.8 m vs 21.02 m. Model dig depth is about 1.1 m vs 1.64 m in the TYHI list.
+- The shape upgrades don't move any kinematic point; only the GA drawing can.
+
+**Next step:**
+- Commit on the user's approval.
+- Then side-on photos with scale and the GA drawing, for numbers.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
