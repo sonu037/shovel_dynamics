@@ -1,0 +1,964 @@
+{
+  "_about": "v03 parameters (detail level 3) for build_wk20_envelope.ps1: the v02 values plus A_ placeholders for the v03 upgrades (individual track shoes and pins, lugged tumbler, holed idler, open-backed dipper tube with hinged door, adapters/points/retaining pins, lip shrouds, U-yoke bail with side pins and equalizer, handle lugs and pins, pitch-brace pins, trip rope, trailing cable, boarding ladder, raised rear house section, gantry apex box, propel motion). Evidence for the changed values is in cad/v03_scope_notes.md (field video VID20261008125835.mp4 and the two WK-20 photos). Tags as in wk20_envelope_params.json. Per Audit Rule V28 no value here is taken or scaled from the P&H, Bucyrus or Cat documents.",
+  "coordinates": "origin on ground at swing axis; fwd = +X toward boom; up = +Y; lat = +Z = the machine's RIGHT side (operator facing the dipper; corrected in v03, v01/v02 said 'left'). v03 body suffixes _L/_R follow the machine's own left/right. Handle frame: s along handle from shipper-shaft centre, n perpendicular (+ up when q3 = 0).",
+  "V": {
+    "V_crawler_len": {
+      "value": 10170,
+      "note": "overall length of crawlers"
+    },
+    "V_crawler_wid": {
+      "value": 8713,
+      "note": "overall width of crawlers, 1321 mm shoes"
+    },
+    "V_shoe_wid": {
+      "value": 1321,
+      "note": "crawler shoe width = width of one track"
+    },
+    "V_ground_clear": {
+      "value": 670,
+      "note": "ground clearance (drive device) = lowest carbody point"
+    },
+    "V_house_wid": {
+      "value": 8530,
+      "note": "machinery house width ('main cab' in spec sheet)"
+    },
+    "V_house_top": {
+      "value": 7300,
+      "note": "machinery house height above ground"
+    },
+    "V_rear_rad": {
+      "value": 9340,
+      "note": "rear end radius from swing axis"
+    },
+    "V_eye_up": {
+      "value": 8450,
+      "note": "operator eye height above ground"
+    },
+    "V_boom_len": {
+      "value": 15500,
+      "note": "boom length, foot pin to boom-point sheave centre"
+    },
+    "V_boom_ang": {
+      "value": 45,
+      "note": "boom angle from horizontal, deg"
+    },
+    "V_sheave_dia": {
+      "value": 2170,
+      "note": "boom-point sheave diameter"
+    },
+    "V_sheave_clear_up": {
+      "value": 16000,
+      "note": "clearance height of boom-point sheave (top of sheave)"
+    },
+    "V_sheave_clear_fwd": {
+      "value": 15460,
+      "note": "clearance radius of boom-point sheave (front of sheave)"
+    },
+    "V_handle_len": {
+      "value": 9700,
+      "note": "effective dipper handle length (modelled as leg length)"
+    }
+  },
+  "V_check_only": {
+    "max_digging_radius": 21020,
+    "max_height_of_cut": 13540,
+    "floor_level_radius": 13770,
+    "dipper_struck_capacity_m3": 20.0,
+    "dig_depth_secondary_m": 1.64,
+    "_dig_depth_source": "TYHI parameter list (Sina blog), secondary source; report only"
+  },
+  "D": {
+    "D_track_cl_lat": {
+      "value": 3696,
+      "note": "V_crawler_wid/2 - V_shoe_wid/2"
+    },
+    "D_carbody_wid": {
+      "value": 6071,
+      "note": "V_crawler_wid - 2*V_shoe_wid"
+    },
+    "D_boom_foot_fwd": {
+      "value": 3414.8,
+      "note": "V_sheave_clear_fwd - V_sheave_dia/2 - V_boom_len*cos(V_boom_ang); assumes clearances are to top/front of sheave"
+    },
+    "D_boom_foot_up": {
+      "value": 3954.8,
+      "note": "V_sheave_clear_up - V_sheave_dia/2 - V_boom_len*sin(V_boom_ang)"
+    },
+    "D_sheave_fwd": {
+      "value": 14375,
+      "note": "V_sheave_clear_fwd - V_sheave_dia/2"
+    },
+    "D_sheave_up": {
+      "value": 14915,
+      "note": "V_sheave_clear_up - V_sheave_dia/2"
+    },
+    "D_shipper_fwd": {
+      "value": 7303.9,
+      "note": "D_boom_foot_fwd + A_shipper_along*cos(V_boom_ang) (depends on an A value)"
+    },
+    "D_shipper_up": {
+      "value": 7843.9,
+      "note": "D_boom_foot_up + A_shipper_along*sin(V_boom_ang) (depends on an A value)"
+    }
+  },
+  "A": {
+    "A_track_ht": {
+      "value": 2100,
+      "note": "crawler track height; stadium ends radius = half"
+    },
+    "A_carbody_len": {
+      "value": 5000,
+      "note": "carbody length, centred on swing axis"
+    },
+    "A_carbody_top": {
+      "value": 2400,
+      "note": "carbody top"
+    },
+    "A_swing_dia": {
+      "value": 4800,
+      "note": "swing circle diameter (study notebook ch 6, bull gear; unverified)"
+    },
+    "A_swing_top": {
+      "value": 2800,
+      "note": "swing circle top = revolving frame underside"
+    },
+    "A_deck_top": {
+      "value": 3800,
+      "note": "revolving frame (deck) top"
+    },
+    "A_deck_front": {
+      "value": 4300,
+      "note": "deck front edge"
+    },
+    "A_cw_front": {
+      "value": -6800,
+      "note": "counterweight front face; counterweight runs back to the rear arc"
+    },
+    "A_cw_top": {
+      "value": 6300,
+      "note": "counterweight top"
+    },
+    "A_house_front": {
+      "value": 2600,
+      "note": "machinery house front"
+    },
+    "A_cab_fwd_min": {
+      "value": -200,
+      "note": "operator cab rear face"
+    },
+    "A_cab_fwd_max": {
+      "value": 2600,
+      "note": "operator cab front face"
+    },
+    "A_cab_lat_min": {
+      "value": 2000,
+      "note": "operator cab inner side (cab on the left; confirm from photos)"
+    },
+    "A_cab_lat_max": {
+      "value": 4265,
+      "note": "operator cab outer side (= V_house_wid/2)"
+    },
+    "A_cab_top": {
+      "value": 10000,
+      "note": "cab roof; floor = V_house_top"
+    },
+    "A_eye_back": {
+      "value": 600,
+      "note": "eye reference point behind cab front face"
+    },
+    "A_gantry_apex_fwd": {
+      "value": -1500,
+      "note": "gantry apex"
+    },
+    "A_gantry_apex_up": {
+      "value": 13000,
+      "note": "gantry apex height"
+    },
+    "A_gantry_ffoot": {
+      "value": 1800,
+      "note": "gantry front leg foot on house roof"
+    },
+    "A_gantry_rfoot": {
+      "value": -5500,
+      "note": "gantry rear leg foot on house roof"
+    },
+    "A_gantry_lat": {
+      "value": 1200,
+      "note": "A-frames at lat +/- this"
+    },
+    "A_gantry_leg": {
+      "value": 600,
+      "note": "square gantry leg section"
+    },
+    "A_gantry_cross_half": {
+      "value": 1000,
+      "note": "half-length of the apex cross-member (overlaps the A-frames so they merge)"
+    },
+    "A_boom_wid": {
+      "value": 1500,
+      "note": "boom width"
+    },
+    "A_boom_dep_foot": {
+      "value": 1800,
+      "note": "boom depth at the end of the foot neck"
+    },
+    "A_boom_dep_point": {
+      "value": 1400,
+      "note": "boom depth at the point"
+    },
+    "A_boom_neck": {
+      "value": 400,
+      "note": "boom depth at the foot pin (neck keeps the boom above the deck)"
+    },
+    "A_boom_neck_len": {
+      "value": 2500,
+      "note": "length over which the boom grows from neck to full depth"
+    },
+    "A_boom_end_gap": {
+      "value": 100,
+      "note": "gap between boom main body end and sheave rim"
+    },
+    "A_cheek_lat_in": {
+      "value": 400,
+      "note": "boom-point cheek plates span lat from this to A_boom_wid/2"
+    },
+    "A_cheek_overrun": {
+      "value": 400,
+      "note": "cheek plates extend this far past the sheave centre"
+    },
+    "A_footpin_dia": {
+      "value": 300,
+      "note": "boom foot pin diameter"
+    },
+    "A_footpin_half": {
+      "value": 1000,
+      "note": "foot pin half-length"
+    },
+    "A_sheave_wid": {
+      "value": 700,
+      "note": "sheave width"
+    },
+    "A_shipper_along": {
+      "value": 5500,
+      "note": "shipper shaft distance along boom from foot pin (M1/scripts/shovel_params_wk20.m [ESTIMATE])"
+    },
+    "A_shipper_dia": {
+      "value": 500,
+      "note": "shipper shaft diameter"
+    },
+    "A_shipper_half": {
+      "value": 840,
+      "note": "shipper shaft half-length (through boom and saddle inner walls, stops short of the handle legs)"
+    },
+    "A_leg_gap": {
+      "value": 1700,
+      "note": "clear gap between handle legs"
+    },
+    "A_leg_wid": {
+      "value": 500,
+      "note": "handle leg lateral width"
+    },
+    "A_leg_dep": {
+      "value": 700,
+      "note": "handle leg depth"
+    },
+    "A_saddle_len": {
+      "value": 1400,
+      "note": "saddle block length along handle"
+    },
+    "A_saddle_wall": {
+      "value": 80,
+      "note": "saddle wall thickness"
+    },
+    "A_saddle_clear": {
+      "value": 10,
+      "note": "running clearance between saddle and leg"
+    },
+    "A_dip_len": {
+      "value": 2250,
+      "note": "dipper body length along handle"
+    },
+    "A_dip_wid": {
+      "value": 3600,
+      "note": "dipper outer width = lip width (media plan; unverified)"
+    },
+    "A_dip_n_bot": {
+      "value": -1300,
+      "note": "dipper body bottom (n)"
+    },
+    "A_dip_n_top": {
+      "value": 1540,
+      "note": "dipper body top (n)"
+    },
+    "A_dip_wall": {
+      "value": 80,
+      "note": "dipper shell wall; front face open"
+    },
+    "A_teeth_n": {
+      "value": 7,
+      "note": "number of teeth: 7 counted on the full-resolution front frame of VID20261008125835.mp4 (one frame; confirm on site)"
+    },
+    "A_tooth_len": {
+      "value": 400,
+      "note": "tooth length; tip at s = P_d4 + A_dip_len + A_tooth_len = P_d4 + 2650 (shovel_params x_tip)"
+    },
+    "A_tooth_wid": {
+      "value": 250,
+      "note": "tooth width"
+    },
+    "A_tooth_ht": {
+      "value": 200,
+      "note": "tooth height at the lip; tip n = A_dip_n_bot + A_tooth_ht/2 = -1200"
+    },
+    "A_bail_s_off": {
+      "value": 1500,
+      "note": "bail pin at s = P_d4 + this (shovel_params x_ref)"
+    },
+    "A_bail_n": {
+      "value": 2000,
+      "note": "equalizer pin (hoist rope anchor) height above the handle axis; v02 1940"
+    },
+    "A_bail_pin_dia": {
+      "value": 300,
+      "note": "bail pin diameter"
+    },
+    "A_bail_link_w": {
+      "value": 300,
+      "note": "bail side link width (s)"
+    },
+    "A_bail_link_t": {
+      "value": 100,
+      "note": "bail side link thickness (lat), outside the dipper sides"
+    },
+    "A_bail_link_n_bot": {
+      "value": 1000,
+      "note": "bail side link lower end (n)"
+    },
+    "A_hoist_rope_dia": {
+      "value": 52,
+      "note": "twin hoist ropes (shovel_params; media plan says 64-72)"
+    },
+    "A_hoist_rope_lat": {
+      "value": 250,
+      "note": "hoist ropes at lat +/- this"
+    },
+    "A_susp_rope_dia": {
+      "value": 90,
+      "note": "boom suspension ropes"
+    },
+    "A_susp_rope_lat": {
+      "value": 600,
+      "note": "suspension ropes at lat +/- this"
+    },
+    "A_susp_end_back": {
+      "value": 600,
+      "note": "suspension rope ends this far behind the sheave centre along the boom"
+    },
+    "A_susp_end_n": {
+      "value": 750,
+      "note": "suspension rope end height above boom axis (above the cheek plates)"
+    },
+    "A_belt_t": {
+      "value": 250,
+      "note": "crawler shoe belt thickness (band around tumbler and idler)"
+    },
+    "A_wheel_gap": {
+      "value": 20,
+      "note": "gap between tumbler/idler/rollers and the belt"
+    },
+    "A_roller_n": {
+      "value": 7,
+      "note": "lower rollers per crawler (count to be checked on photos)"
+    },
+    "A_roller_dia": {
+      "value": 500,
+      "note": "lower roller diameter"
+    },
+    "A_cframe_inset": {
+      "value": 150,
+      "note": "crawler frame inset from each belt edge (lat)"
+    },
+    "A_gearcase_dia": {
+      "value": 1300,
+      "note": "propel gearcase diameter (at the rear tumbler, inboard)"
+    },
+    "A_gearcase_len": {
+      "value": 700,
+      "note": "propel gearcase length inboard of the crawler"
+    },
+    "A_cb_chamfer": {
+      "value": 600,
+      "note": "truck frame (carbody) chamfer at front and rear top edges"
+    },
+    "A_rack_teeth": {
+      "value": 120,
+      "note": "swing rack tooth count (visual)"
+    },
+    "A_rack_depth": {
+      "value": 60,
+      "note": "swing rack tooth depth"
+    },
+    "A_rack_width": {
+      "value": 300,
+      "note": "swing rack ring radial width"
+    },
+    "A_rack_top": {
+      "value": 2600,
+      "note": "swing rack ring top"
+    },
+    "A_roller_circle_dia": {
+      "value": 3800,
+      "note": "roller circle mean diameter"
+    },
+    "A_roller_ring_w": {
+      "value": 300,
+      "note": "roller circle ring radial width"
+    },
+    "A_pintle_dia": {
+      "value": 600,
+      "note": "centre pintle diameter"
+    },
+    "A_cw_bot": {
+      "value": 1500,
+      "note": "counterweight box bottom (hangs below the deck; clears the crawlers at every swing angle)"
+    },
+    "A_walkway_out": {
+      "value": 5100,
+      "note": "deck walkways on both sides reach lat +/- this"
+    },
+    "A_walkway_t": {
+      "value": 100,
+      "note": "walkway plate thickness (top = A_deck_top)"
+    },
+    "A_rail_h": {
+      "value": 1100,
+      "note": "roof railing height"
+    },
+    "A_rail_bar": {
+      "value": 60,
+      "note": "railing bar and post section"
+    },
+    "A_rail_pitch": {
+      "value": 1500,
+      "note": "railing post spacing"
+    },
+    "A_stair_x0": {
+      "value": -4500,
+      "note": "left boarding stair from deck walkway (fwd)"
+    },
+    "A_stair_x1": {
+      "value": -1000,
+      "note": "left boarding stair to house roof (fwd)"
+    },
+    "A_stair_steps": {
+      "value": 14,
+      "note": "stair step count"
+    },
+    "A_stair_w": {
+      "value": 800,
+      "note": "stair width (lat), outside the house on the left walkway"
+    },
+    "A_filter_size": {
+      "value": 1400,
+      "note": "roof filter housing plan size (square)"
+    },
+    "A_filter_h": {
+      "value": 1200,
+      "note": "roof filter housing height"
+    },
+    "A_filter_fwd": {
+      "value": -4500,
+      "note": "roof filter housings centre (fwd)"
+    },
+    "A_filter_lat": {
+      "value": 2900,
+      "note": "roof filter housings centre (lat +/-)"
+    },
+    "A_cab_win_t": {
+      "value": 30,
+      "note": "cab window panel thickness"
+    },
+    "A_cab_win_bot": {
+      "value": 8300,
+      "note": "cab window band bottom (up)"
+    },
+    "A_cab_win_top": {
+      "value": 9600,
+      "note": "cab window band top (up)"
+    },
+    "A_cab_roof_t": {
+      "value": 100,
+      "note": "cab roof plate thickness"
+    },
+    "A_cab_roof_over": {
+      "value": 200,
+      "note": "cab roof overhang"
+    },
+    "A_sheave_gap": {
+      "value": 100,
+      "note": "gap between the twin boom point sheaves (each sheave width = (A_sheave_wid - gap)/2)"
+    },
+    "A_boom_walk_w": {
+      "value": 600,
+      "note": "boom top walkway width"
+    },
+    "A_boom_walk_t": {
+      "value": 60,
+      "note": "boom top walkway thickness"
+    },
+    "A_gearcase_s0": {
+      "value": 4800,
+      "note": "crowd gear case on the boom top, from (boom s)"
+    },
+    "A_gearcase_s1": {
+      "value": 6200,
+      "note": "crowd gear case to (boom s)"
+    },
+    "A_crowdcase_h": {
+      "value": 700,
+      "note": "crowd gear case height above the boom top"
+    },
+    "A_crowdcase_w": {
+      "value": 1000,
+      "note": "crowd gear case width (lat)"
+    },
+    "A_drum_fwd": {
+      "value": 2600,
+      "note": "hoist rope back fall ends at the house front face (drum inside the house)"
+    },
+    "A_drum_up": {
+      "value": 6800,
+      "note": "hoist rope back fall end height"
+    },
+    "A_backfall_lat": {
+      "value": 200,
+      "note": "two back falls at lat +/- this"
+    },
+    "A_rack_pitch": {
+      "value": 200,
+      "note": "handle rack tooth pitch (cut into the underside of each leg)"
+    },
+    "A_rack_tooth": {
+      "value": 80,
+      "note": "handle rack tooth depth"
+    },
+    "A_tie_len": {
+      "value": 600,
+      "note": "handle cross-tie (torsion box) length along the handle"
+    },
+    "A_tie_gap": {
+      "value": 1200,
+      "note": "handle cross-tie set back from the handle end (v02 100) to clear the dipper lugs and the trip rope"
+    },
+    "A_brace_dia": {
+      "value": 250,
+      "note": "adjustable pitch brace diameter (one per leg)"
+    },
+    "A_brace_s_handle": {
+      "value": 1500,
+      "note": "pitch brace lower end: this far behind the dipper back, on the leg top"
+    },
+    "A_brace_s_dipper": {
+      "value": -30,
+      "note": "v03: pitch brace ends at the dipper top-back corner, 30 mm behind the back face (v02 +500 put it on the top plate, over the bucket); photo IMG20261008125059 shows nothing crossing the dipper top"
+    },
+    "A_lip_len": {
+      "value": 600,
+      "note": "lip casting length under the dipper front"
+    },
+    "A_lip_t": {
+      "value": 150,
+      "note": "lip casting thickness below the dipper floor"
+    },
+    "A_shroud_len": {
+      "value": 250,
+      "note": "corner shroud length in front of the lip"
+    },
+    "A_shroud_w": {
+      "value": 90,
+      "note": "corner (wing) shroud width; v02 150 reduced so 7 adapters fit"
+    },
+    "A_door_top": {
+      "value": -420,
+      "note": "back door top edge (n); door hangs behind the back wall below the handle legs"
+    },
+    "A_door_t": {
+      "value": 80,
+      "note": "back door plate thickness"
+    },
+    "A_latch_w": {
+      "value": 600,
+      "note": "door latch block width (lat)"
+    },
+    "A_snubber_dia": {
+      "value": 200,
+      "note": "door snubber diameter (2, lateral axis)"
+    },
+    "A_equalizer_w": {
+      "value": 1000,
+      "note": "bail equalizer block width (lat)"
+    },
+    "A_hoist_lat_in": {
+      "value": 130,
+      "note": "four hoist rope lines at lat +/- A_hoist_lat_in and +/- A_hoist_lat_out"
+    },
+    "A_hoist_lat_out": {
+      "value": 270,
+      "note": "outer hoist rope lines"
+    },
+    "A_susp_lat_in": {
+      "value": 480,
+      "note": "four suspension strands at lat +/- A_susp_lat_in and +/- A_susp_lat_out"
+    },
+    "A_susp_lat_out": {
+      "value": 720,
+      "note": "outer suspension strands"
+    },
+    "A_shoe_n": {
+      "value": 40,
+      "note": "track shoes per crawler (not countable in the photos)"
+    },
+    "A_shoe_gap": {
+      "value": 40,
+      "note": "gap between neighbouring shoes at the ground face"
+    },
+    "A_shoe_inner_cut": {
+      "value": 30,
+      "note": "inner face shorter by this much at each end so shoes clear each other round the wheels"
+    },
+    "A_grouser_h": {
+      "value": 60,
+      "note": "grouser bar height on the ground face of each shoe"
+    },
+    "A_grouser_w": {
+      "value": 160,
+      "note": "grouser bar width along the belt"
+    },
+    "A_track_pin_dia": {
+      "value": 120,
+      "note": "track pin diameter"
+    },
+    "A_track_pin_inset": {
+      "value": 20,
+      "note": "track pin shorter than the shoe width at each end"
+    },
+    "A_tumbler_lugs": {
+      "value": 6,
+      "note": "drive lugs on the tumbler"
+    },
+    "A_lug_depth": {
+      "value": 120,
+      "note": "tumbler lug depth (root radius = wheel radius - this)"
+    },
+    "A_idler_holes": {
+      "value": 4,
+      "note": "lightening holes in the idler"
+    },
+    "A_idler_hole_dia": {
+      "value": 300,
+      "note": "idler hole diameter"
+    },
+    "A_idler_hole_pcd": {
+      "value": 900,
+      "note": "idler hole pitch-circle diameter"
+    },
+    "A_adapter_w": {
+      "value": 310,
+      "note": "tooth adapter width"
+    },
+    "A_adapter_back": {
+      "value": 300,
+      "note": "adapter reaches this far behind the lip edge"
+    },
+    "A_adapter_fwd": {
+      "value": 150,
+      "note": "adapter nose ahead of the lip edge (tooth point starts here)"
+    },
+    "A_adapter_n_lo": {
+      "value": -150,
+      "note": "adapter bottom below the dipper floor line"
+    },
+    "A_adapter_n_hi": {
+      "value": 230,
+      "note": "adapter top above the dipper floor line"
+    },
+    "A_tooth_base_lo": {
+      "value": -60,
+      "note": "tooth point base bottom (from the floor line)"
+    },
+    "A_tooth_base_hi": {
+      "value": 260,
+      "note": "tooth point base top (from the floor line)"
+    },
+    "A_tooth_pin_dia": {
+      "value": 60,
+      "note": "tooth retaining pin diameter (lateral pin)"
+    },
+    "A_lip_shroud_back": {
+      "value": 250,
+      "note": "lip shroud reach behind the lip edge"
+    },
+    "A_lip_shroud_fwd": {
+      "value": 120,
+      "note": "lip shroud nose ahead of the lip edge"
+    },
+    "A_lip_shroud_n_lo": {
+      "value": -140,
+      "note": "lip shroud bottom (from the floor line)"
+    },
+    "A_lip_shroud_n_hi": {
+      "value": 160,
+      "note": "lip shroud top (from the floor line)"
+    },
+    "A_lip_shroud_gap": {
+      "value": 20,
+      "note": "gap between a lip shroud and the adapters beside it"
+    },
+    "A_bailpin_n": {
+      "value": 700,
+      "note": "bail side-pin height (handle frame); the video frame shows the bail pinned to the side walls below the top"
+    },
+    "A_bailpin_dia": {
+      "value": 250,
+      "note": "bail side-pin diameter"
+    },
+    "A_bail_bar_n": {
+      "value": 1730,
+      "note": "bail cross-bar centre height (1730 keeps the equalizer pin clear of the bar)"
+    },
+    "A_bail_bar_h": {
+      "value": 260,
+      "note": "bail cross-bar depth"
+    },
+    "A_bail_arm_w": {
+      "value": 300,
+      "note": "bail arm width along the handle"
+    },
+    "A_bail_arm_t": {
+      "value": 100,
+      "note": "bail arm thickness (lateral)"
+    },
+    "A_bail_gap": {
+      "value": 20,
+      "note": "gap between bail arm and dipper side wall"
+    },
+    "A_eq_n_lo": {
+      "value": 1850,
+      "note": "equalizer bottom"
+    },
+    "A_eq_n_hi": {
+      "value": 2250,
+      "note": "equalizer top"
+    },
+    "A_eq_s_half": {
+      "value": 250,
+      "note": "equalizer half length along the handle"
+    },
+    "A_eqpin_dia": {
+      "value": 250,
+      "note": "equalizer pin diameter (hoist rope anchor)"
+    },
+    "A_hinge_dia": {
+      "value": 160,
+      "note": "door hinge pin diameter"
+    },
+    "A_hinge_z0": {
+      "value": 1450,
+      "note": "door hinge pin inner end (lateral)"
+    },
+    "A_hinge_z1": {
+      "value": 1700,
+      "note": "door hinge pin outer end (lateral)"
+    },
+    "A_snubber_z0": {
+      "value": 1700,
+      "note": "door snubber inner end, coaxial with the hinge"
+    },
+    "A_snubber_z1": {
+      "value": 1790,
+      "note": "door snubber outer end"
+    },
+    "A_snubber_dia3": {
+      "value": 220,
+      "note": "door snubber diameter (v03)"
+    },
+    "A_door_open": {
+      "value": 55,
+      "note": "door opening angle at dump (no video of the door; assumed)"
+    },
+    "A_dlug_t": {
+      "value": 60,
+      "note": "dipper lug plate thickness either side of each handle leg"
+    },
+    "A_dlug_len": {
+      "value": 300,
+      "note": "dipper lug length back along the leg"
+    },
+    "A_dlug_n": {
+      "value": 330,
+      "note": "dipper lug half height (330 keeps the lugs clear of the door edge when it opens to A_door_open)"
+    },
+    "A_hpin_dia": {
+      "value": 200,
+      "note": "handle-to-dipper pin diameter"
+    },
+    "A_hpin_s": {
+      "value": 150,
+      "note": "handle-to-dipper pin centre behind the dipper back"
+    },
+    "A_bpin_dia": {
+      "value": 150,
+      "note": "pitch-brace end pin diameter"
+    },
+    "A_bpin_len": {
+      "value": 350,
+      "note": "pitch-brace end pin length"
+    },
+    "A_trip_dia": {
+      "value": 32,
+      "note": "dipper trip rope diameter"
+    },
+    "A_trip_boom_s": {
+      "value": 11500,
+      "note": "trip rope upper end: distance along the boom from the foot pin (underside)"
+    },
+    "A_hoist_line_lat": {
+      "value": 200,
+      "note": "hoist rope lines at +/- this (one per sheave): 2 lines seen in the front video, 2 ropes leave the drum"
+    },
+    "A_cable_dia": {
+      "value": 65,
+      "note": "trailing cable outside diameter (V: 300 m, 6.6 kV, 6-core 3x70 + 2x35 earth + 1x35 pilot; diameter assumed)"
+    },
+    "A_cable_exit_up": {
+      "value": 900,
+      "note": "trailing cable exit height at the carbody rear"
+    },
+    "A_cable_run": {
+      "value": 6000,
+      "note": "length of trailing cable shown on the ground"
+    },
+    "A_ladder_x": {
+      "value": 3900,
+      "note": "boarding ladder position (fwd) under the right walkway"
+    },
+    "A_ladder_bot": {
+      "value": 2300,
+      "note": "boarding ladder bottom, stowed (clears the crawlers when swinging)"
+    },
+    "A_ladder_w": {
+      "value": 500,
+      "note": "boarding ladder width"
+    },
+    "A_ladder_bar": {
+      "value": 50,
+      "note": "ladder stringer and rung size"
+    },
+    "A_ladder_pitch": {
+      "value": 300,
+      "note": "ladder rung pitch"
+    },
+    "A_rear_box_x0": {
+      "value": -6000,
+      "note": "front edge of the raised rear house section (photo 1); behind the gantry rear foot"
+    },
+    "A_rear_box_top": {
+      "value": 9300,
+      "note": "top of the raised rear house section (photo 1, height assumed)"
+    },
+    "A_rear_box_inset": {
+      "value": 200,
+      "note": "raised section set in from the house sides"
+    },
+    "A_apex_box_s": {
+      "value": 900,
+      "note": "gantry apex box size along X (blue box in photo 1)"
+    },
+    "A_apex_box_h": {
+      "value": 800,
+      "note": "gantry apex box height"
+    },
+    "A_apex_box_w": {
+      "value": 1600,
+      "note": "gantry apex box lateral size"
+    },
+    "A_propel_dist": {
+      "value": 4000,
+      "note": "motion: straight propel distance"
+    },
+    "A_pivot_deg": {
+      "value": 20,
+      "note": "motion: pivot turn about the left crawler"
+    },
+    "A_ground_x0": {
+      "value": -18000,
+      "note": "motion: ground plate rear edge"
+    },
+    "A_ground_x1": {
+      "value": 10000,
+      "note": "motion: ground plate front edge (dipper digs beyond it)"
+    },
+    "A_ground_z": {
+      "value": 16000,
+      "note": "motion: ground plate half width"
+    },
+    "A_ground_tile": {
+      "value": 4000,
+      "note": "motion: ground checker tile size"
+    },
+    "A_brand_x0": {
+      "value": 0,
+      "note": "name plate (branding) front-to-back start on the right house wall"
+    },
+    "A_brand_x1": {
+      "value": 2600,
+      "note": "name plate end (house front edge)"
+    },
+    "A_brand_y0": {
+      "value": 4900,
+      "note": "name plate bottom"
+    },
+    "A_brand_y1": {
+      "value": 6100,
+      "note": "name plate top"
+    },
+    "A_brand_h": {
+      "value": 600,
+      "note": "name plate letter height (letters placed one by one at 0.85 x height)"
+    },
+    "A_brace_end_drop": {
+      "value": 150,
+      "note": "v03: pitch brace end this far below the dipper top"
+    },
+    "A_hoist_lines": {
+      "value": 4,
+      "note": "hoist rope lines bail-to-sheave: 4 red lines in photo IMG20261008125059 (2 per sheave; the front video resolved only 2)"
+    }
+  },
+  "P": {
+    "P_q3": {
+      "value": 0,
+      "note": "handle angle from horizontal, deg (+ = front up); project digging range -45 to +25"
+    },
+    "P_d4": {
+      "value": 6500,
+      "note": "crowd extension, mm; project range 4200 to 8800"
+    }
+  },
+  "changes_from_prompt": [
+    "A_footpin_dia 400 -> 300: a 400 mm pin at the derived foot-pin height would cut 45 mm into the deck top (A_deck_top 3800).",
+    "A_shipper_dia length: prompt formula A_leg_gap + 2*A_leg_wid + 400 = 3100 mm would pass through the sliding handle legs; shaft now spans +/-840 mm (boom and saddle inner walls only).",
+    "Saddle: prompt 'leg section + 200 all round' would cut 100 mm into the boom with A_leg_gap 1700; now 80 mm walls with 10 mm running clearance.",
+    "Boom foot: added a neck (A_boom_neck 400 at the pin, growing to A_boom_dep_foot over A_boom_neck_len) so the boom stays above the deck.",
+    "Boom point: main boom stops A_boom_end_gap short of the sheave rim; side cheek plates carry the sheave.",
+    "Suspension ropes end A_susp_end_n above the boom axis (prompt: on the axis) so they do not pass through the boom.",
+    "Toolbox-style detail, the hoist rope back fall to the drum, and the crawler shoes are not modelled.",
+    "v02: shape upgrades per cad/v02_realism_findings.md (detail level 2); all new sizes are A_ placeholders."
+  ],
+  "G": {
+    "G_detail": {
+      "value": 3,
+      "note": "geometry detail level: 1 = v01 envelope, 2 = v02 shape upgrades, 3 = v03 parts, propel, door, materials"
+    }
+  }
+}
