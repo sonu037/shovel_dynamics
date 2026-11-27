@@ -2180,6 +2180,285 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-11-26 (evening) — CAD files renamed and organised; pictures-only PDF
+
+**What was done:**
+- Provenance (rule 3): all by Claude (AI), at the user's request for "organised and good names". The user approved the proposed layout before the rename.
+- New layout in `structural/machine_b/cad/models/`:
+  - one folder per version: `v01_simple_envelope`, `v02_shape_details`, `v03_full_detail_parts`;
+  - each with `1_full_machine/`, `2_motion_study/` and `3_parts/`.
+- Files now say what they are:
+  - `WK20_GA_v03` → `WK20_full_machine_v03`;
+  - `WK20_motion_v03` → `WK20_motion_study_v03`;
+  - parts: `lower` → `lower_works`, `upper` → `upper_works_house_boom`, `front` → `dipper_and_handle`, `door` → `dipper_door`, `tumbler` → `crawler_drive_tumbler`, `idler` → `crawler_front_idler`, `saddle` → `saddle_blocks`;
+  - outputs: `_iso.png` → `_picture.png`, `_report.md` → `_checks.md`;
+  - PDFs: `WK20_CAD_full_report_v03.pdf` and `WK20_CAD_pictures_v03.pdf`.
+- 63 files moved with git mv. 34 references inside the assemblies and drawings were repointed and read back (0 missing).
+- The build and report scripts write the new names. Part fingerprints are unchanged, so the parts were reused, not rebuilt.
+- New `report/make_cad_images_pdf.py`: 11 landscape pages of pictures and drawings only, one per page, for showing the model.
+
+**Key result:**
+- All four assemblies open with no missing files, and SolidWorks shows the new part names inside them.
+- v03 rebuilt from the new layout:
+  - all 8 parts reused under their new names;
+  - 30/30 checks;
+  - 0 unintended overlaps;
+  - 291 bodies with materials;
+  - STEP holds all 128 bodies.
+- Both PDFs were rebuilt (12 and 11 pages).
+
+**Next step:**
+- Commit on the user's approval. Merging the branch into main also needs the user's approval; until then the files are only on the branch.
+- The v01/v02 builds were not re-run after the rename. Their files were renamed and repointed only.
+
+---
+
+## 2026-11-26 (night) — CAD v04 step 1: rope files fixed, rope checks measured, open stair with landing and gate
+
+**What was done:**
+- Provenance (rule 3): all by Claude (AI), on the user's review of v03 and the agreed v04 plan. See `structural/machine_b/cad/notes/v04_scope_notes.md`.
+- Two real faults found by inspecting the saved v03 files (reopened read-only, body boxes measured):
+  - **Rope files were 1 m stubs on disk.** Rope parts were saved at their first 1000 mm length, and the pose length lived only in memory. The v03 build pictures looked right because SolidWorks still held the new length.
+  - **The rope check was circular.** "Hoist rope tangent to sheave" compared the pose formula with itself.
+- Stair fault confirmed from close-up views: the stair to the cab ended at a closed roof railing, with no landing ("no deck, grills closed").
+- Fixes, in `build_wk20_envelope.ps1` and `params/wk20_envelope_params_v04.json`:
+  - Rope parts are saved after the pose sets their length (full machine, motion study, and the v01/v02 motion builder).
+  - New rope checks are measured on the built bodies: count, length vs tangent length, lower end at the equalizer pin, upper end on the sheave circle, tangency, and trip-rope ends. The saved rope files are also reopened from disk and their length checked.
+  - Open stair (2 stringers, 14 grating treads) with a 2 m landing beside the cab, a handrail along the stair, railings round the landing, a gate where the roof railing stops at the stair top, and a cab door onto the landing. All sizes are A values; switch `G_stair_landing`.
+  - New versions copy an earlier version's part when the fingerprint matches (7 of 8 parts came over from v03 unchanged).
+- Layout references the user shared, used for topology and names only (V28):
+  - NCL rope-shovel schematic citing Mathur and Singh, *Coal Mining and Management*;
+  - a labelled motion drawing (stair to a platform with a railing opening);
+  - an ANSYS front-end model, a later use of the STEP export.
+
+**Key result:**
+- v04 full machine:
+  - 37/37 checks pass, including the 8 new rope checks;
+  - hoist ropes 5040 mm and trip rope 5065 mm on disk, where v03 had 1000 mm;
+  - 0 unintended overlaps;
+  - 311 body instances with materials;
+  - STEP holds all 148 unique bodies.
+- v04 motion study: 138 frames, 0 collisions, 10/10 checks, including both saved-rope-file checks.
+- Reopened from disk:
+  - the hoist ropes run from the equalizer to the sheave (top at 14 882 mm; before, 10 844 mm);
+  - the stair, landing, gate and door all show.
+- v03 files are unchanged; their rope stub fault is noted in the README.
+
+**Decisions & why:**
+- New features are switched by parameters (`G_stair_landing`), not by a new detail level. The other parts' fingerprints stay the same, so they are copied instead of rebuilt (the user's "reuse unchanged parts" rule).
+- The stair layout follows the user's review and the shared drawings; every dimension is an A value.
+
+**Next step:**
+- Commit on the user's approval.
+- v04 step 2: pins and bolts at the joints (sizes and counts A-tagged until the TZ parts book).
+- Then drives and the electrical diagrams (use the 9 October machinery photos), motor-driven motion, and the real dipper.
+
+---
+
+## 2026-11-26 (late night) — CAD v04 step 2: pins and bolts at the joints
+
+**What was done:**
+- Provenance (rule 3): all by Claude (AI), v04 step 2 of the plan agreed with the user. Details in `structural/machine_b/cad/notes/v04_scope_notes.md` (step 2).
+- No source we hold gives WK-20 bolt sizes or counts, or the new pin sizes, so every value is an A parameter placed at the real joint (switch `G_pins_bolts`). Bolts are hexagon heads only (1.5 d across flats, 0.62 d high); shanks, nuts and holes are not modelled.
+- Lower works:
+  - 48 M36 ring-gear bolts;
+  - 36 M30 roller-path bolts;
+  - two crawler mounting pads (carbody side to frame, between the belt runs), with 24 M48 frame bolts;
+  - 16 M30 gearcase cover bolts;
+  - 4 tumbler and idler axles.
+- Upper works:
+  - sheave shaft through both sheaves and the cheeks, with keeper plates;
+  - boom foot lugs on the deck, with keeper plates;
+  - 4 gantry foot pins;
+  - 3 suspension rope pins (one across the gantry top, one per side at the boom point).
+- Dipper and handle: keeper plates and bolts on the equalizer, bail and handle pins.
+- New checks count every bolt head, keeper plate and new pin against the parameters.
+- New materials (bolts in Alloy Steel for property class 10.9, keeper plates in Plain Carbon Steel, pins and axles in AISI 4340) and colours. The new rows sit first, because the first match wins.
+- Report tables: the pins table gains 4 rows, and a bolts table replaces "not modelled".
+
+**Key result:**
+- The first build found 8 unintended overlaps, and both causes were real:
+  - The boom-point suspension pin ran through both sheaves (9.4 litres each), because the strands end inside the sheave radius. It is now one pin per side, outboard of the sheaves.
+  - The handle-pin keeper plates poked 10 mm into the dipper back. Their size is now capped at the pin's distance from the dipper back.
+- After the fixes:
+  - v04 full machine: 40/40 checks, 0 unintended overlaps;
+  - 496 body instances with materials (160 bolt heads, 10 keeper plates, 12 new pins);
+  - STEP holds all 333 unique bodies.
+- v04 motion study: 138 frames, 0 collisions with the new parts in every pose, 10/10 checks.
+- Rebuild cost: the materials and colour change rebuilt all 8 parts once; the fix build rebuilt only the upper works and the dipper-and-handle part (6 reused).
+
+**Decisions & why:**
+- Bolts are bodies inside the parts they fasten, not separate bolt components. The scripted motion moves every component each frame, so hundreds of bolt components would make the study very slow. As bodies they move with their part.
+- Heads only, so bolts never overlap the plates they clamp. That keeps the interference check meaningful.
+
+**Next step:**
+- Commit on the user's approval (the rename, step 1 and step 2 are all uncommitted).
+- v04 step 3: drives and electrical, starting with the 9 October machinery photos for the layout.
+
+---
+
+## 2026-11-27 — CAD v04 step 3: drives and electrical inside a hollow house; power and control diagrams
+
+**What was done:**
+- Checked the machinery photos and video frames that `reference/media_asset_utilization_plan.md` describes. Several of its captions do not match the pictures; details in `structural/machine_b/cad/notes/v04_scope_notes.md`. Examples:
+  - IMG20261008113831-841 shows the logging set-up beside the drive cabinets, not the hoist winch.
+  - IMG20261008115639-730 shows current clamps on cables, not the swing gear.
+  - IMG20261009111046 and 111054 show transformer controllers and a plate, not a PLC rack.
+- The only layout evidence is the drum video VID20261009112113: the drum is inside the house, two ropes rise through a slot in the roof, a large disc sits beside the drum, and there is a small winch.
+- Read the auxiliary transformer plate (IMG20261009111026-111030): ZLSC-300/6.6, cast resin, three windings, 6600 V / 690 V (50 kVA) / 415 V (250 kVA). M1 lists only 6600/415 V.
+- Built, behind the new switch `G_drives` (all positions and sizes A; motor counts V from M1):
+  - the house as walls and a roof, with an opening where the hoist back falls pass;
+  - the hoist drum (pitch diameter from M1 R_drum, a Table II prior), its gearcase, 2 hoist motors with disc brakes, and a trip winch;
+  - 2 swing drives with pinions through the deck at the meshing distance from the rack;
+  - collector rings on the swing axis with a housing in the house;
+  - 8 drive cabinets, the auxiliary transformer, an assumed main drive transformer and 6.6 kV switchgear;
+  - the crowd motor on the boom and 2 propel motors.
+- The hoist back falls now run tangent from the drum's pitch circle to the sheave. New checks measure the rope ends on both pitch circles, the drum tangency, the motor count and the pinion clearance.
+- Wrote `report/make_drive_diagrams.py` (one-line power diagram and control diagram, every box tagged V / M1 / A) and `report/render_drive_views.ps1` (read-only machinery pictures with the roof and walls hidden).
+
+**Key result:**
+- The first build found two unintended overlaps, both real:
+  - the hoist brake discs overlapped each other: motor spacing raised from 1200 to 1450 mm;
+  - the crowd motor touched its gearcase along a line: it now sits 5 mm clear.
+- It also showed a colour fault present since v03: bodies with Cast Carbon Steel or Gray Cast Iron lost their colour on saving. The sheaves, counterweight, shoes, tumblers and gearcases all looked light grey. Fixed by also setting the colour on every face, tested on the saved part first.
+- After the fixes:
+  - v04 full machine: 47/47 checks, 0 unintended overlaps, 550 body instances with materials, STEP holds all 387 unique bodies.
+  - Motion study: see the next line once it finishes.
+- Build time: 2.4 h, of which 1 h 54 min was one stall while building the unchanged dipper keeper plates. Every other stage took its usual time.
+
+**Decisions & why:**
+- The house is hollow only when `G_drives = 1`, so v01-v03 builds are unchanged.
+- The swing pinion is drawn as its root cylinder at the true meshing distance. Pinion teeth would collide with the rack in the scripted swing, which moves the house without turning the pinion.
+- The main drive transformer and the switchgear are modelled although they were not photographed: 690 V drives on a 6.6 kV supply need them. Both are labelled assumed in the model, the report and the diagram.
+
+**Next step:**
+- Commit on the user's approval (the rename and steps 1-3 are all uncommitted).
+- v04 step 4: motor-driven motion (each joint from its motor through its gear ratio; the front end from hoist rope length and crowd).
+
+---
+
+## 2026-11-27 (afternoon) — WK-20 electrical system from the NCL spec; dimension, material and mass audit
+
+**What was done:**
+- Read the NCL WK-20 specification (`reference/3. AMLOHRI WK-20 TZ ROPE SHOVEL - Technical Specifications (1).docx`) in full. It confirms:
+  - the S120 AC drive, the S7-300/400 PLC with CPU 319-3, PROFIBUS DP and ET200 remote I/O;
+  - the 110 V control circuit, a 6.6 kV vacuum field switch (150 MVA), the trailing cable and a 2000 kVA minimum supply transformer;
+  - the design forces: hoist 1540 kN, crowd 745 kN, crawler drag 3734 kN.
+- Read the hoist motor plate myself (IMG20261009104119): 600 kW, 690 V, 628 A, 25.4 Hz, 4850 kg. **No speed or pole count is on the plate.**
+- Read the OEM files in `reference/oem_specifications/` for arrangement only:
+  - the P&H 4100XPC sheet is a **digital DC drive** machine, so only its house plan is used;
+  - the Cat 7495 (IGBT AC) and the Bucyrus 495HR manual (AC) give the AC arrangement: collector rings with propel and low-voltage rings, two drive transformers, air-released brakes on every motor, blowers, lube room.
+- Searched the web for WK-20 electrical papers:
+  - TZ's product page (snippet): AFE rectifier/regenerative common DC bus drive with a PLC and supervisory monitoring;
+  - a 2026 news item: a WK-20 drive replaced by a TZ-made drive;
+  - a WK-35 article: two hoist motors rigidly coupled to one gearcase, run as a synchronised pair on S120.
+- Wrote `structural/machine_b/cad/notes/v04_electrical_system_and_audit.md`: input power, medium-voltage path, drive, auxiliary and control circuits, cables, sensors, actuators, loads for stress analysis, and the dimension, material and mass audit. Every item is tagged V / M1 / T / A / D.
+- Redrew both diagrams from the spec. The S120, PLC, PROFIBUS and ET200 are now V, and the arrangement items are tagged T.
+
+**Key result:**
+- No WK-20 wiring schematic exists in any source held or found; the document gives a system-level circuit and lists what to request from NCL.
+- **Mass audit:** the CAD weighs 3884 t against the specified 779 t, with a 650 t counterweight against 135 t; the solid envelopes make it unusable for mass or stiffness in stress analysis. Individual parts are also heavy: hoist motor 13.7 t (plate: 4.85 t), auxiliary transformer enclosure 26 t (2.35 t).
+- **Dimension audit:**
+  - All 14 OEM dimensions are exact.
+  - The front-end ranges are off: reach -2.20 m, height of cut -1.95 m, floor radius +1.96 m. They trace to `A_shipper_along` and the other front-end A values.
+  - The dumping radius and height are not yet checked.
+- **Power-to-force checks:**
+  - The crowd is consistent: 437.5 kW × 0.92 / 0.54 m/s = 745 kN, exactly the spec force.
+  - The hoist is not: with M1's ratio and drum, 1.58 m/s needs 496 rpm. That fits a 6-pole motor at 25.4 Hz (508 rpm), not M1's 4-pole 762 rpm.
+- **Material audit:**
+  - The A36 stand-in underrates a Chinese structural grade.
+  - The "Alloy Steel" bolts (620 MPa) underrate class 10.9 (940 MPa).
+  - The ropes need the rope axial stiffness, not solid steel.
+  - The Cast Alloy Steel density of 7300 is low.
+- M1 errors found (not changed; outside the CAD folder): the auxiliary transformer's missing 690 V winding, the unverified hoist pole count, and the tags on the S120 and PLC.
+
+**Decisions & why:**
+- P&H, Cat and Bucyrus give arrangement only, never numbers (Audit Rule V28). The user allowed their use; the DC/AC difference makes P&H drive circuits inapplicable anyway.
+- The motion study was stopped and SolidWorks restarted. The old process held about 46 GB of private memory with most of it paged out; one frame took 7.5 min, against about 17 s per frame in step 2. Only build documents were open; their saved files were untouched.
+
+**Next step:**
+- The user to decide: correct M1 (transformer, hoist poles, tags); fit or source the front-end values; set real masses (nameplates, 135 t counterweight) for stress analysis; request the TZ drawing set from NCL (list in the audit, section 10).
+
+---
+
+## 2026-11-27 (evening) — Motion study 60× faster; ropes wrapped over spoked sheaves; connection audit; saddle per Rasuli
+
+**What was done:**
+- **Motion speed.** One motion frame had taken 1.5 to 7.5 min. Each frame copied about 380 bodies and asked SolidWorks for two bounding boxes per body pair (about 50,000 calls), then redrew the screen. Three changes:
+  - boxes are fetched once per body;
+  - a pair check is cached when the relative pose of the two groups repeats (upper and lower differ only by swing, the front only by pitch and crowd, and nothing during propel except the belts);
+  - the screen is redrawn only at the 12 key frames.
+  Every key frame still runs the full old check and must match the fast one (a new check). The 138-frame cycle now takes 8 to 18 min.
+- **Ropes (user review).** The user saw 4 rope lines in front and 2 behind, with ropes entering solid sheave discs. Photo IMG20261008125059 at full resolution shows 2 ropes over each spoked sheave. Under `G_rope_wrap`:
+  - 4 back falls in the same grooves as the 4 front lines;
+  - spoked, grooved sheaves;
+  - each hoist rope part is a straight run plus a wrap over its groove, driven by the pose.
+  The OEM sheave clearances showed that 2.17 m is the flange diameter, so the ropes run on a 2050 mm pitch circle.
+- **Connection audit.** `report/audit_connections.ps1` runs SolidWorks' interference check, with touching faces counted, on 958 close body pairs.
+- **Saddle.** Read Rasuli 2013 (UBC thesis, `papers_library/`), Fig. 8. The saddle wraps the handle and the shipper pinion, and the handle rack rides on the pinion.
+
+**Key result:**
+- Full machine: 47/47 checks. Ropes: 4 found, ends at the equalizer pin, straight runs tangent, wraps on the pitch circle and meeting their back falls with 0 gap, no overlaps.
+- Motion study with the wrapped ropes: 11/11, 0 collisions in 138 frames, cached check = full check at every key frame.
+- **Audit, floating parts:** propel gearcases (with motors), all 14 rollers, the 4 wheel axles, the crowd motor, the hoist brake calipers.
+- **Audit, resting without fasteners:** most equipment, and track shoes touching the carbody sides.
+- **Audit, front end:** the dipper and handle touch nothing in the saddle. There are no shipper pinions, and the CAD (following M1) runs the handle axis through the shaft centre.
+
+**Decisions & why:**
+- The handle offset onto real pinions (Rasuli's a3, about 0.6-0.7 m) changes the front kinematics that M1 also uses, so the user decides between CAD only and CAD plus M1.
+- Restarting a build from a closed terminal tab ends the SolidWorks it started; later runs attach to a SolidWorks kept open in its own tab.
+
+**Next step:**
+- On the user's answer: shipper pinions, saddle sleeve and handle offset.
+- Fix the floating parts and add bolted mounts.
+- Model the dipper trip (latch bar, keeper, lever, trip rope over a boom sheave) and sequence the door release in the motion study.
+- Commit on approval.
+
+---
+
+## 2026-11-27 (night) — Handle on shipper pinions, connections fixed, dipper trip, one-way access route; PaperOrchestra installed
+
+**What was done:**
+- **Front end (user: "CAD now, M1 later").** The handle axis now runs `HOFF` = 650 mm above the shipper shaft (pinion pitch radius 340 + leg depth/2 − rack tooth/2). Added:
+  - shipper pinions under both legs;
+  - saddles as sleeves (cap plus side plates with a lobe round the shaft), per Rasuli 2013 Fig. 8;
+  - a shipper shaft long enough to reach through both saddles.
+- **Connections** (from the audit): wheel bearing plates, roller brackets and shafts, the propel gearcase on its bearing plate, 50 mm carbody clearance to the shoes, a crowd motor cradle, caliper posts, and 37 bolted base flanges with 130 bolt heads.
+- **Dipper trip:** the latch bar is its own moving part, engaging a catch under the dipper floor. A new key frame, "Trip", pulls it out before the door falls open, and it goes back in once the door is shut.
+- **Access route (user review):** the boarding ladder was at the front of the right walkway, but the stair climbing to the cab started 8.4 m behind it and filled the walkway, so there was no way through. Now:
+  - the ladder hangs on the walkway edge 300 mm behind the stair foot;
+  - the route is ladder → walkway → stair climbing forward → landing → cab door;
+  - grab handles carry on 1 m above the walkway;
+  - walkway edge railings run on both sides, open at the ladder top.
+- **PaperOrchestra** (user asked whether it helps, then to install it): cloned to `Downloads/paper-orchestra`. Python 3.11 `.venv` via uv, requirements installed, empty `.env`. A `sitecustomize.py` in the venv makes Python use the Windows certificate store, because this network's HTTPS inspection broke Python's certificate check.
+
+**Key result:**
+- Full machine: 51/51 checks, 0 unintended overlaps.
+- New checks:
+  - shipper pinions under the legs (2);
+  - rack clears the pinion root circle (0 error);
+  - ladder outside the crawler plan at every swing angle (7004 vs 6696 mm from the swing axis);
+  - ladder top rung level with the walkway.
+- Envelope after HOFF (report only): reach 18767 vs 21020, tip height 12184 vs 13540, floor radius 15663 vs 13770.
+- Connection audit (781 bodies, 1535 pairs):
+  - no real floating bodies (the two saddles are separate bodies by design);
+  - no shoes touching the carbody;
+  - 29 of 43 equipment items fastened, 14 touch their supports without modelled bolts (listed in `notes/v04_scope_notes.md`).
+- Motion: 11/11, 142 frames, 0 collisions, 647 s.
+
+**Decisions & why:**
+- The ladder goes behind the swing axis on the cab side. That way boarding is away from the dipper and boom, and the walk to the cab runs one way.
+- Outboard of the walkway edge, the ladder stays outside the crawler plan at every swing angle, so it can be drawn lowered (450 mm above ground).
+- PaperOrchestra targets ML conference papers, needs a paid Gemini or OpenAI key, and sends material to that provider. It is useful at most as a draft scaffold once results are final; every number, tag and citation is to be checked by hand.
+
+**Next step:**
+- Bolt the 14 remaining items if the stress model needs them.
+- Fit the front-end A values to the spec envelope.
+- Update M1 for the handle offset (on approval).
+- Commit on approval.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

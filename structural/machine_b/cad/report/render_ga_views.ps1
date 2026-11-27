@@ -1,10 +1,10 @@
-# render_ga_views.ps1 - saves report pictures of the WK-20 GA assembly (structural/machine_b/cad/out/v03/WK20_GA_v03.SLDASM) into report/img.
+# render_ga_views.ps1 - saves report pictures of the WK-20 GA assembly (structural/machine_b/cad/models/v03_full_detail_parts/1_full_machine/WK20_full_machine_v03.SLDASM) into report/img.
 # Read-only on the model: opens the assembly, changes only the view, saves PNGs, closes it again without saving.
 # Written by Claude (AI) on 2026-11-26 for project MT-189 (CAD report for the supervisor).
 param([string]$Assembly = '', [string]$OutDir = '')
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-if (-not $Assembly) { $Assembly = Join-Path $here '..\out\v03\WK20_GA_v03.SLDASM' }
+if (-not $Assembly) { $Assembly = Join-Path $here '..\models\v03_full_detail_parts\1_full_machine\WK20_full_machine_v03.SLDASM' }
 if (-not $OutDir) { $OutDir = Join-Path $here 'img' }
 $Assembly = (Resolve-Path $Assembly).Path; New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $api = 'C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist'
@@ -38,8 +38,8 @@ public static class GAViews {
     View("*Back"); Save("ga_side_left.png");
     View("*Top"); Save("ga_top.png");
     View("*Trimetric"); Save("ga_trimetric.png");
-    d.ShowNamedView2("*Isometric", -1); ZoomTo(new[] { "WK20_door" }, 3); Save("zoom_dipper.png");
-    d.ShowNamedView2("*Isometric", -1); ZoomTo(new[] { "WK20_tumbler", "WK20_idler" }, 1); Save("zoom_crawler.png");
+    d.ShowNamedView2("*Isometric", -1); ZoomTo(new[] { "WK20_dipper_door" }, 3); Save("zoom_dipper.png");
+    d.ShowNamedView2("*Isometric", -1); ZoomTo(new[] { "WK20_crawler_drive_tumbler", "WK20_crawler_front_idler" }, 1); Save("zoom_crawler.png");
     d.ShowNamedView2("*Front", -1); Box(-400, 4600, 4000, 2900, 6400, 4400); Save("zoom_nameplate.png");
     d.ShowNamedView2("*Isometric", -1); Box(-9500, 2500, -4700, 3000, 13600, 4700); Save("zoom_upper.png");
     d.ShowNamedView2("*Isometric", -1); d.ViewZoomtofit2();

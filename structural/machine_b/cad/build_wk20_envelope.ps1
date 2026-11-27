@@ -1,21 +1,21 @@
 # build_wk20_envelope.ps1 - builds the TZ WK-20 (Machine B) CAD model in SolidWorks.
 # Location: structural/machine_b/cad/ (see README.md there). Layout:
 #   params/  wk20_envelope_params.json (v01), _v02.json, _v03.json  - every number, tagged V/D/A/P (see each file's _about)
-#   notes/   CAD prompt, v02 findings, v03 notes;  report/  PDF report and its generator
-#   out/<version>/  everything the script generates for that version
+#   notes/   CAD prompt, v02 findings, v03 notes;  report/  PDF reports and their generators
+#   models/<version folder>/  everything the script generates for that version, in three numbered folders:
+#     v01_simple_envelope, v02_shape_details, v03_full_detail_parts  (see $verFolder below)
+#       1_full_machine/  WK20_full_machine_<ver> (.SLDASM for v03, one .SLDPRT for v01/v02) + .STEP, _drawing.SLDDRW/.PDF,
+#                        _picture.png, _checks.md (and for v03 the rope parts of this pose)
+#       2_motion_study/  WK20_motion_study_<ver>.SLDASM, _keyframes.png, _checks.md and its rope parts
+#       3_parts/         the component parts, named for what they are (WK20_lower_works_<ver>, WK20_dipper_door_<ver>, ...)
 # Run (from this folder):
 #   powershell -ExecutionPolicy Bypass -File .\build_wk20_envelope.ps1 -ParamFile wk20_envelope_params_v03.json -Version v03
 #   ... -Mode motion            motion assembly and the live cycle
 #   v01/v02: -ParamFile wk20_envelope_params.json -Version v01 (or _v02.json / v02); options -Q3, -D4, -PauseMs, -Brand, -Force, -OutDir
-# Outputs:
-#   v01/v02 static -> out/<ver>/WK20_GA_LOD200_<ver>.SLDPRT, .STEP, _drawing.SLDDRW/.PDF, _iso.png, _report.md
-#   v01/v02 motion -> out/<ver>/motion_<ver>/: 5 parts, WK20_motion_<ver>.SLDASM, key-frame sheet, report
-#   v03 = component parts + assemblies (production CAD structure):
-#     out/v03/parts_v03/  component library: lower works, track shoe, tumbler, idler, upper works, saddle, front, door, ground.
-#                         Each part carries a fingerprint (<file>.buildinfo) of the parameters it read and the code that builds it;
-#                         unchanged parts are opened from disk instead of re-sketched; -Force rebuilds all.
-#     static -> out/v03/WK20_GA_v03.SLDASM (+ .STEP, _drawing, _iso.png, _report.md): GA assembly at the design pose, all checks
-#     motion -> out/v03/motion_v03/WK20_motion_v03.SLDASM: same components + ground, dig cycle, propel, belts, door
+# v03 = component parts + assemblies (production CAD structure): each part in 3_parts carries a fingerprint (<file>.buildinfo)
+#   of the parameters it read and the code that builds it; unchanged parts are opened from disk instead of re-sketched;
+#   -Force rebuilds all. The full-machine assembly is checked at the design pose; the motion study adds the ground and runs
+#   the dig cycle, propel, belts and door.
 #   Every build first closes the documents earlier builds left open, and closes its part windows when done.
 # SolidWorks is started (or reused) visibly, so each component can be watched as it is built, and is left open.
 # Written by Claude (AI) on 2026-11-25 for project MT-189; the model is NOT FOR PUBLICATION while A values remain.
@@ -32,7 +32,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$outDir = if ($OutDir) { $OutDir } else { Join-Path (Join-Path $here 'out') $Version }   # out/<version>/
+$verFolder = @{ v01 = 'v01_simple_envelope'; v02 = 'v02_shape_details'; v03 = 'v03_full_detail_parts'; v04 = 'v04_machinery_details' }[$Version]
+if (-not $verFolder) { $verFolder = $Version }
+$outDir = if ($OutDir) { $OutDir } else { Join-Path (Join-Path $here 'models') $verFolder }   # models/<version folder>/
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
 # --- parameters (params/ folder; a path relative to this folder also works) ------------------------
@@ -123,6 +125,11 @@ public static class WK20
     {
         string path = Path.Combine(dir, name + ".SLDPRT"), info = path + ".buildinfo";
         pd = null;
+        if (!Force && !File.Exists(path))
+        {   // a new version starts from the earlier versions' library: an identical part (same fingerprint) is copied, not rebuilt
+            string src = CarryOver(dir, name, methods, extra);
+            if (src != null) Log("carried over " + Path.GetFileName(src) + " as " + name + ".SLDPRT (unchanged since that version)");
+        }
         if (!Force && File.Exists(path) && File.Exists(info))
         {
             var lines = File.ReadAllLines(info);
@@ -149,6 +156,167 @@ public static class WK20
         partsBuilt.Add(name); pd = doc; return p;
     }
     static List<string> partsReused = new List<string>(), partsBuilt = new List<string>();
+    public static string VERSFX = "";   // "_v04" etc.: the version suffix of the part names being built
+    // look in the other version folders (models/<version>/3_parts) for the same part with a matching fingerprint; copy the newest match
+    static string CarryOver(string dir, string name, string[] methods, string extra)
+    {
+        if (VERSFX == "" || !name.EndsWith(VERSFX)) return null;
+        string baseName = name.Substring(0, name.Length - VERSFX.Length);
+        var verDir = Directory.GetParent(dir); if (verDir == null || verDir.Parent == null) return null;
+        var others = Directory.GetDirectories(verDir.Parent.FullName); Array.Sort(others); Array.Reverse(others);
+        foreach (var vd in others)
+        {
+            string pd2 = Path.Combine(vd, "3_parts");
+            if (!Directory.Exists(pd2) || string.Equals(Path.GetFullPath(pd2).TrimEnd('\\'), Path.GetFullPath(dir).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) continue;
+            foreach (var f in Directory.GetFiles(pd2, baseName + "_v*.SLDPRT"))
+            {
+                string inf = f + ".buildinfo"; if (!File.Exists(inf)) continue;
+                var lines = File.ReadAllLines(inf); if (lines.Length < 2) continue;
+                var keys = new HashSet<string>(lines[1].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)); foreach (var k in GEOKEYS) keys.Add(k);
+                if (Fingerprint(methods, keys, extra) != lines[0]) continue;
+                string dst = Path.Combine(dir, name + ".SLDPRT"); File.Copy(f, dst); File.Copy(inf, dst + ".buildinfo");
+                return f;
+            }
+        }
+        return null;
+    }
+    // save the rope parts after their length is set by the pose: the assembly save does not save its modified parts
+    static void SaveRopeParts(params ModelDoc2[] docs)
+    {
+        foreach (var d in docs) { int e = 0, w = 0; bool ok = d.Save3(1, ref e, ref w); Log("saved rope part " + Path.GetFileName(d.GetPathName()) + ": " + (ok ? "ok" : "error " + e)); }
+    }
+    // v04: hoist rope part that wraps over its sheave groove. Origin at the front tangent point, +x along the rope towards the sheave:
+    // a straight run back to the bail (x = -L) and a revolve about the sheave axis (y = h, parallel to z) by the wrap angle, ending
+    // where the back fall starts. The pose drives L (extrusion D1) and the wrap angle (revolve angle).
+    static Feature WrapRopePart(out Dimension wrapDim)
+    {
+        double r = V("A_hoist_rope_dia") / 2;
+        var T0 = Tangent(BAIL); double th0 = Math.Atan2(T0[1] - BAIL[1], T0[0] - BAIL[0]);
+        double h = (SHV[0] - T0[0]) * -Math.Sin(th0) + (SHV[1] - T0[1]) * Math.Cos(th0);   // sheave centre in the rope's local y: +/- RS
+        NewPart(); doc.ClearSelection2(true); doc.Extension.SelectByID2("Right Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
+        doc.SketchManager.InsertSketch(true); doc.SketchManager.CreateCircleByRadius(0, 0, 0, r * MM);
+        var rf = doc.FeatureManager.FeatureExtrusion2(true, false, true, (int)swEndConditions_e.swEndCondBlind, 0, 1000 * MM, 0, false, false, false, false, 0, 0,
+            false, false, false, false, false, true, true, (int)swStartConditions_e.swStartSketchPlane, 0, false);   // reversed: x from -L to 0
+        if (rf == null) throw new Exception("rope extrusion failed");
+        Name(rf, FeatBodies(rf), "Hoist_rope");
+        doc.ClearSelection2(true); doc.Extension.SelectByID2("Right Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
+        doc.SketchManager.InsertSketch(true); var xf = (MathTransform)((Sketch)doc.SketchManager.ActiveSketch).ModelToSketchTransform;
+        var o0 = ToSk(xf, new double[] { 0, 0, 0 }); doc.SketchManager.CreateCircleByRadius(o0[0], o0[1], 0, r * MM);
+        var a0 = ToSk(xf, new double[] { 0, h * MM, -0.2 }); var a1 = ToSk(xf, new double[] { 0, h * MM, 0.2 });
+        doc.SketchManager.CreateCenterLine(a0[0], a0[1], 0, a1[0], a1[1], 0);
+        double alpha0 = WrapAngle(T0);
+        var wf = doc.FeatureManager.FeatureRevolve2(true, true, false, false, false, false, (int)swEndConditions_e.swEndCondBlind, (int)swEndConditions_e.swEndCondBlind,
+            alpha0, 0, false, false, 0, 0, 0, 0, 0, true, true, true);
+        if (wf == null) throw new Exception("rope wrap (revolve) failed");
+        wf.Name = "Hoist_rope_wrap";
+        // the far end must lie where the rope arrives after turning by alpha about the sheave axis, towards the sheave side (sign of h)
+        double[] want = { Math.Abs(h) * Math.Sin(alpha0), h * (1 - Math.Cos(alpha0)) };
+        Func<double> endErr = () =>
+        {
+            double best = 1e9;
+            foreach (var bd in FeatBodies(wf)) foreach (var c in CapCentres(bd)) if (c[0] > -500) best = Math.Min(best, Math.Sqrt(Math.Pow(c[0] - want[0], 2) + Math.Pow(c[1] - want[1], 2) + c[2] * c[2]));
+            return best;
+        };
+        if (endErr() > 1)
+        {   // revolved the other way round: reverse it
+            var def = (RevolveFeatureData2)wf.GetDefinition(); def.AccessSelections(doc, null); def.ReverseDirection = !def.ReverseDirection; wf.ModifyDefinition(def, doc, null);
+            doc.EditRebuild3();
+        }
+        double e1 = endErr(); if (e1 > 1) throw new Exception(string.Format("rope wrap ends {0:0.0} mm from the expected point", e1));
+        foreach (var bd in FeatBodies(wf)) { try { bd.Name = "Hoist_rope"; } catch { } }
+        wrapDim = null;
+        for (var dd = (DisplayDimension)wf.GetFirstDisplayDimension(); dd != null && wrapDim == null; dd = (DisplayDimension)wf.GetNextDisplayDimension(dd))
+        { var dm = (Dimension)dd.GetDimension2(0); if (dm != null && Math.Abs(((double[])dm.GetSystemValue3((int)swInConfigurationOpts_e.swThisConfiguration, null))[0] - alpha0) < 1e-6) wrapDim = dm; }
+        if (wrapDim == null) throw new Exception("rope wrap angle dimension not found");
+        Log(string.Format("hoist rope part: straight run plus a wrap of {0:0.0} deg over the sheave groove (h = {1:0} mm)", alpha0 * 180 / Math.PI, h));
+        return rf;
+    }
+    // the rope part as it is ON DISK: a copy is opened (the original stays open in the assembly) and its body length measured
+    // (a wrapped hoist rope: the straight run, from the bail cap at x = -L to the part origin)
+    static double SavedRopeLength(string partPath, bool wrapped = false)
+    {
+        string tmp = Path.Combine(Path.GetTempPath(), "wk20_ropecheck_" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".SLDPRT");
+        File.Copy(partPath, tmp); double L = -1; int e = 0, w = 0;
+        try
+        {
+            var d = sw.OpenDoc6(tmp, (int)swDocumentTypes_e.swDocPART, (int)(swOpenDocOptions_e.swOpenDocOptions_Silent | swOpenDocOptions_e.swOpenDocOptions_ReadOnly), "", ref e, ref w);
+            if (d != null)
+            {
+                var bodies = (object[])((PartDoc)d).GetBodies2((int)swBodyType_e.swSolidBody, false);
+                if (bodies != null && bodies.Length > 0)
+                {
+                    if (wrapped) { foreach (var c in CapCentres((Body2)bodies[0])) L = Math.Max(L, -c[0]); }
+                    else { var bx = (double[])((Body2)bodies[0]).GetBodyBox(); L = (bx[3] - bx[0]) / MM; }
+                }
+                sw.CloseDoc(d.GetTitle());
+            }
+        }
+        finally { try { File.Delete(tmp); } catch { } }
+        return L;
+    }
+    // rope checks measured on the built rope bodies (end-cap centres) against the measured sheave and equalizer-pin bodies
+    static double[] Centroid(Body2 b) { var m = (double[])b.GetMassProperties(1.0); return new[] { m[0] / MM, m[1] / MM, m[2] / MM }; }
+    static List<double[]> CapCentres(Body2 b)
+    {   // centres of the planar end faces (the box of a flat disc is centred on the disc)
+        var l = new List<double[]>();
+        foreach (var o in (object[])b.GetFaces())
+        {
+            var f = (Face2)o; if (!((Surface)f.GetSurface()).IsPlane()) continue;
+            var x = (double[])f.GetBox(); l.Add(new[] { (x[0] + x[3]) / 2 / MM, (x[1] + x[4]) / 2 / MM, (x[2] + x[5]) / 2 / MM });
+        }
+        return l;
+    }
+    static void RopeChecks(Dictionary<string, Body2> bd, double[] latchW, double[] tripW)
+    {
+        double worstLen = 0, worstLow = 0, worstTop = 0, worstTan = 0, worstJoin = 0; int n = 0; bool wrapped = RopeWrap();
+        var pin = Centroid(bd["Equalizer_pin"]);
+        var fallTops = new List<double[]>();   // upper ends of the back falls (at the sheave)
+        foreach (var kv in bd) if (kv.Key.StartsWith("Hoist_backfall")) { var cf = CapCentres(kv.Value); if (cf.Count == 2) fallTops.Add(cf[0][1] > cf[1][1] ? cf[0] : cf[1]); }
+        foreach (var kv in bd)
+        {
+            if (!kv.Key.StartsWith("Hoist_rope")) continue;
+            var caps = CapCentres(kv.Value); if (caps.Count != 2) { worstLen = 1e9; worstJoin = 1e9; continue; }
+            var lo = caps[0][1] < caps[1][1] ? caps[0] : caps[1]; var up = caps[0][1] < caps[1][1] ? caps[1] : caps[0];
+            var shv = Centroid(bd[up[2] > 0 ? SideName("Sheave_L") : SideName("Sheave_R")]);   // the sheave on the rope's side
+            worstLow = Math.Max(worstLow, Math.Sqrt(Math.Pow(lo[0] - pin[0], 2) + Math.Pow(lo[1] - pin[1], 2)));
+            worstTop = Math.Max(worstTop, Math.Abs(Math.Sqrt(Math.Pow(up[0] - shv[0], 2) + Math.Pow(up[1] - shv[1], 2)) - RopeR()));
+            if (!wrapped)
+            {
+                double dP = Math.Sqrt(Math.Pow(pin[0] - shv[0], 2) + Math.Pow(pin[1] - shv[1], 2)), need = Math.Sqrt(Math.Max(0, dP * dP - RS * RS));
+                double ux = up[0] - lo[0], uy = up[1] - lo[1], L = Math.Sqrt(ux * ux + uy * uy);
+                worstLen = Math.Max(worstLen, Math.Abs(L - need));
+                worstTan = Math.Max(worstTan, Math.Abs(Math.Abs((shv[0] - lo[0]) * uy - (shv[1] - lo[1]) * ux) / L - RS));
+            }
+            else
+            {   // straight run: the line through the bail end along its end-face normal must be tangent to the pitch circle;
+                // the wrap's far end must meet a back fall's upper end (one continuous rope from the bail to the drum)
+                double[] nrm = null;
+                foreach (var o in (object[])kv.Value.GetFaces())
+                {
+                    var f = (Face2)o; if (!((Surface)f.GetSurface()).IsPlane()) continue; var x = (double[])f.GetBox();
+                    if (Math.Abs((x[1] + x[4]) / 2 / MM - lo[1]) < 1) nrm = (double[])f.Normal;
+                }
+                if (nrm == null) { worstTan = 1e9; }
+                else { double ux = -nrm[0], uy = -nrm[1], ul = Math.Sqrt(ux * ux + uy * uy); worstTan = Math.Max(worstTan, Math.Abs(Math.Abs((shv[0] - lo[0]) * uy - (shv[1] - lo[1]) * ux) / ul - RopeR())); }
+                double gap = 1e9; foreach (var ft in fallTops) gap = Math.Min(gap, Math.Sqrt(Math.Pow(ft[0] - up[0], 2) + Math.Pow(ft[1] - up[1], 2) + Math.Pow(ft[2] - up[2], 2)));
+                worstJoin = Math.Max(worstJoin, gap);
+            }
+            n++;
+        }
+        Check("Hoist ropes found in the assembly (measured)", HoistLats().Length, n, 0, "ropes");
+        if (!wrapped) Check("Hoist ropes reach the sheave: length vs tangent length (worst, measured)", 0, worstLen, 2, "mm");
+        Check("Hoist ropes: lower end at the equalizer pin (worst, measured)", 0, worstLow, 2, "mm");
+        Check(wrapped ? "Hoist ropes: wrap over the sheave ends on the pitch circle (worst, measured)" : "Hoist ropes: upper end on the sheave pitch circle (worst, measured)", 0, worstTop, 2, "mm");
+        Check(wrapped ? "Hoist ropes: straight run tangent to the sheave (worst, measured from the bail end face)" : "Hoist ropes: tangent to the sheave (worst, measured)", 0, worstTan, 2, "mm");
+        if (wrapped) Check("Hoist ropes: wrap meets its back fall to the drum (worst gap, measured)", 0, worstJoin, 2, "mm");
+        var tc = CapCentres(bd["Trip_rope"]); double worstTrip = 1e9;
+        if (tc.Count == 2)
+        {
+            Func<double[], double[], double> d3 = (a, b) => Math.Sqrt(Math.Pow(a[0] - b[0], 2) + Math.Pow(a[1] - b[1], 2) + Math.Pow(a[2] - b[2], 2));
+            worstTrip = Math.Min(Math.Max(d3(tc[0], latchW), d3(tc[1], tripW)), Math.Max(d3(tc[1], latchW), d3(tc[0], tripW)));
+        }
+        Check("Trip rope: ends at the door latch and the boom anchor (worst end, measured)", 0, worstTrip, 2, "mm");
+    }
     // document hygiene: close what earlier builds left open (saved files under cad\out or a Claude scratchpad, and unsaved parts the
     // scripts made, recognised by their features). Unsaved assemblies/drawings and anything else are left alone.
     static readonly string[] SCRIPT_FEATURES = { "Shoe_L_01", "Shoe_R_01", "Crawler_L", "Crawler_frame_R", "Deck", "Boom_main", "Handle_R", "Shoe", "Shoe_plate", "Hoist_rope",
@@ -174,7 +342,7 @@ public static class WK20
             try
             {
                 var d = kv.Value; string t = d.GetTitle(), p = d.GetPathName().ToLowerInvariant(); bool mine = false;
-                if (p != "") mine = (p.Contains("shovel-dynamics") && p.Contains(@"\cad\out\")) || p.Contains(@"\appdata\local\temp\claude\");
+                if (p != "") mine = (p.Contains("shovel-dynamics") && (p.Contains(@"\cad\out\") || p.Contains(@"\cad\models\"))) || p.Contains(@"\appdata\local\temp\claude\");
                 else if (kv.Key == (int)swDocumentTypes_e.swDocPART) foreach (var f in SCRIPT_FEATURES) if (((PartDoc)d).FeatureByName(f) != null) { mine = true; break; }
                 if (mine) { sw.CloseDoc(t); n++; }
             }
@@ -188,7 +356,8 @@ public static class WK20
     static double[] Add(double[] a, double[] b) { return new double[] { a[0] + b[0], a[1] + b[1] }; }
     static double[] Mul(double[] a, double k) { return new double[] { a[0] * k, a[1] * k }; }
     static double[] Boom(double s, double n) { return Add(Add(FOOT, Mul(UB, s)), Mul(NB, n)); }   // boom frame
-    static double[] Hnd(double s, double n) { return Add(Add(O3, Mul(U, s)), Mul(NV, n)); }      // handle frame
+    static double[] Hnd(double s, double n) { return Add(Add(O3, Mul(U, s)), Mul(NV, n + HOFF)); }      // handle frame (axis HOFF above the shipper shaft)
+    static double HOFF = 0;   // v04: handle axis height above the shipper shaft axis, so the rack rides on the shipper pinions (Rasuli's a3)
 
     // ---------- sketch helpers ----------
     static double[] SideM(double[] p) { return new double[] { p[0] * MM, p[1] * MM, 0 }; }          // (fwd, up)
@@ -344,7 +513,7 @@ public static class WK20
     // tooth-tip position for a pose (same formulas as the model)
     static double[] Tip(double qdeg, double d4)
     {
-        double q = qdeg * Math.PI / 180, s = d4 + V("A_dip_len") + V("A_tooth_len"), n = V("A_dip_n_bot") + V("A_tooth_ht") / 2;
+        double q = qdeg * Math.PI / 180, s = d4 + V("A_dip_len") + V("A_tooth_len"), n = V("A_dip_n_bot") + V("A_tooth_ht") / 2 + HOFF;
         return new double[] { O3[0] + s * Math.Cos(q) - n * Math.Sin(q), O3[1] + s * Math.Sin(q) + n * Math.Cos(q) };
     }
 
@@ -367,6 +536,8 @@ public static class WK20
         U = P2(Math.Cos(q), Math.Sin(q)); NV = P2(-Math.Sin(q), Math.Cos(q));
         D4 = V("P_d4");
         DETAIL = Has("G_detail") ? (int)V("G_detail") : 1;
+        // v04 (Rasuli 2013 Fig. 8): the rack's pitch line (half a tooth above the leg bottom) touches the shipper pinion's pitch circle
+        HOFF = DETAIL >= 3 && Has("G_shipper_pinions") && V("G_shipper_pinions") > 0 ? V("A_crowd_pinion_pitch_r") + V("A_leg_dep") / 2 - V("A_rack_tooth") / 2 : 0;
     }
 
     // --- detail-2 helpers ---
@@ -504,16 +675,18 @@ public static class WK20
                 Cyl("Tumbler" + sfx, new double[] { xr, r, z0 + inset }, new double[] { xr, r, z1 - inset }, 2 * rw);           // drive tumbler (rear)
                 Cyl("Idler" + sfx, new double[] { xf, r, z0 + inset }, new double[] { xf, r, z1 - inset }, 2 * rw);             // front idler
                 }
-                double xa = xr + rw + gap + rr, xb = xf - rw - gap - rr;
-                for (int i = 0; i < nr; i++) { double x = xa + (xb - xa) * i / Math.Max(1, nr - 1); Cyl("Roller" + sfx + "_" + (i + 1), new double[] { x, t + gap + rr, z0 + inset }, new double[] { x, t + gap + rr, z1 - inset }, 2 * rr); }
+                double xa = xr + rw + gap + rr, xb = xf - rw - gap - rr, rbt = Connections() ? V("A_roller_bracket_t") : 0;   // v04: room for the roller brackets
+                for (int i = 0; i < nr; i++) { double x = xa + (xb - xa) * i / Math.Max(1, nr - 1); Cyl("Roller" + sfx + "_" + (i + 1), new double[] { x, t + gap + rr, z0 + inset + rbt }, new double[] { x, t + gap + rr, z1 - inset - rbt }, 2 * rr); }
                 Side("Crawler_frame" + sfx, new List<List<Seg>> { SideRect(xr + rw + gap, xf - rw - gap, t + 2 * gap + 2 * rr, 2 * r - t - gap) }, z0 + inset, z1 - inset, false);
                 double zin = side > 0 ? z0 : z1;   // inner face of this crawler
-                Cyl("Propel_gearcase" + sfx, new double[] { xr, r, zin }, new double[] { xr, r, zin - side * V("A_gearcase_len") }, V("A_gearcase_dia"));
+                double zg0 = Connections() ? side * (cl - w / 2 + inset - V("A_frame_end_plate_t")) : zin;   // v04: bolted to the tumbler bearing plate
+                Cyl("Propel_gearcase" + sfx, new double[] { xr, r, zg0 }, new double[] { xr, r, zin - side * V("A_gearcase_len") }, V("A_gearcase_dia"));
                 Show(SideName("Crawler" + sfx) + (DETAIL >= 3 ? (MOTION ? " (" + nr + " rollers, frame, propel gearcase; shoes and wheels are separate parts)" : " (tumbler, idler, " + nr + " rollers, frame, propel gearcase)") : " (belt, tumbler, idler, " + nr + " rollers, frame, propel gearcase)"));
             }
             double cbL = V("A_carbody_len") / 2, ch = V("A_cb_chamfer"), y0 = V("V_ground_clear"), y1 = V("A_carbody_top");
+            double cbw = V("D_carbody_wid") / 2 - (Connections() ? V("A_carbody_clear") : 0);   // v04: running clearance to the track shoes
             Side("Carbody", new List<List<Seg>> { SidePoly(P2(-cbL, y0), P2(cbL, y0), P2(cbL, y1 - ch), P2(cbL - ch, y1), P2(-cbL + ch, y1), P2(-cbL, y1 - ch)) },
-                -V("D_carbody_wid") / 2, V("D_carbody_wid") / 2, false); Show("Carbody (truck frame, chamfered)");
+                -cbw, cbw, false); Show("Carbody (truck frame, chamfered)");
             // swing rack: toothed ring; roller circle ring; centre pintle
             int nt = (int)V("A_rack_teeth"); double ro = V("A_swing_dia") / 2, ri = ro - V("A_rack_width"), td = V("A_rack_depth");
             var gear = new List<double[]>();
@@ -558,7 +731,13 @@ public static class WK20
     {
         Log("--- Stage 2: revolving upper works");
         double W2 = V("V_house_wid") / 2, Rr = V("V_rear_rad"), xc = -Math.Sqrt(Rr * Rr - W2 * W2);
-        Plan("Deck", new List<List<Seg>> { PlanRect(V("A_cw_front"), V("A_deck_front"), -W2, W2) }, V("A_swing_top"), V("A_deck_top")); Show("Deck");
+        var deck = new List<List<Seg>> { PlanRect(V("A_cw_front"), V("A_deck_front"), -W2, W2) };
+        if (Drives())
+        {   // v04 step 3: holes for the collector rings (swing centre) and the two swing pinion shafts
+            deck.Add(PlanCircle(0, 0, V("A_collector_hole_dia") / 2));
+            foreach (int side in new[] { 1, -1 }) { var su = SwingUnit(side); deck.Add(PlanCircle(su[0], su[1], V("A_swing_hole_dia") / 2)); }
+        }
+        Plan("Deck", deck, V("A_swing_top"), V("A_deck_top")); Show("Deck");
         var cw = new List<Seg> {
             new Seg(PlanM(V("A_cw_front"), -W2), PlanM(V("A_cw_front"), W2), null),
             new Seg(PlanM(V("A_cw_front"), W2), PlanM(xc, W2), null),
@@ -566,7 +745,8 @@ public static class WK20
             new Seg(PlanM(xc, -W2), PlanM(V("A_cw_front"), -W2), null) };
         double cwBot = DETAIL >= 2 ? V("A_cw_bot") : V("A_swing_top");
         Plan("Counterweight", new List<List<Seg>> { cw }, cwBot, V("A_cw_top")); Show("Counterweight (rear arc R = V_rear_rad)");
-        Plan("House", new List<List<Seg>> { PlanRect(V("A_cw_front"), V("A_house_front"), -W2, W2) }, V("A_deck_top"), V("V_house_top")); Show("House");
+        if (Drives()) HouseShell(W2);
+        else { Plan("House", new List<List<Seg>> { PlanRect(V("A_cw_front"), V("A_house_front"), -W2, W2) }, V("A_deck_top"), V("V_house_top")); Show("House"); }
         Plan("Operator_cab", new List<List<Seg>> { PlanRect(V("A_cab_fwd_min"), V("A_cab_fwd_max"), V("A_cab_lat_min"), V("A_cab_lat_max")) }, V("V_house_top"), V("A_cab_top")); Show("Operator_cab");
         EYE = new double[] { V("A_cab_fwd_max") - V("A_eye_back"), V("V_eye_up"), (V("A_cab_lat_min") + V("A_cab_lat_max")) / 2 };
         doc.ClearSelection2(true); doc.SketchManager.Insert3DSketch(true); doc.SketchManager.CreatePoint(EYE[0] * MM, EYE[1] * MM, EYE[2] * MM); doc.SketchManager.Insert3DSketch(true);
@@ -603,16 +783,48 @@ public static class WK20
         Side("Walkway_L", new List<List<Seg>> { SideRect(x0, V("A_deck_front"), dt - wt, dt) }, W2, wo, false);
         Side("Walkway_R", new List<List<Seg>> { SideRect(x0, V("A_deck_front"), dt - wt, dt) }, -wo, -W2, false);
         int ns = (int)V("A_stair_steps"); double sx0 = V("A_stair_x0"), sx1 = V("A_stair_x1"), rise = (Ht - dt) / ns, run = (sx1 - sx0) / ns;
-        var stair = new List<double[]> { P2(sx0, dt) };
-        for (int i = 0; i < ns; i++) { stair.Add(P2(sx0 + i * run, dt + (i + 1) * rise)); stair.Add(P2(sx0 + (i + 1) * run, dt + (i + 1) * rise)); }
-        stair.Add(P2(sx1, Ht - 2 * rise)); stair.Add(P2(sx0 + 2 * run, dt));
-        Side("Stairs_L", new List<List<Seg>> { SidePoly(stair.ToArray()) }, W2 + 50, W2 + 50 + V("A_stair_w"), false);
-        Show(DETAIL >= 3 ? "Deck walkways and stair to the roof (right side)" : "Deck walkways and boarding stair (front left)");
         double rh = V("A_rail_h"), rb = V("A_rail_bar"), rp = V("A_rail_pitch");
         Func<double, double, double[]> sideM = (a, y) => SideM(P2(a, y));
-        Side("Railing_R", RailingLoops(sideM, x0 + 100, x1 - 100, Ht, rh, rb, rp), -W2, -W2 + rb, false);
-        Side("Railing_L", RailingLoops(sideM, x0 + 100, V("A_cab_fwd_min") - 100, Ht, rh, rb, rp), W2 - rb, W2, false);
         Func<double, double, double[]> latM = (a, y) => LatM(y, a);
+        // v04: open stair (two stringers and grating treads) to a landing beside the cab, handrail, gate in the roof railing, cab door
+        bool openStair = Has("G_stair_landing") && V("G_stair_landing") > 0;
+        double zin = W2 + 50, zout = zin + V("A_stair_w"), landEnd = openStair ? sx1 + V("A_landing_len") : sx1;
+        if (!openStair)
+        {
+            var stair = new List<double[]> { P2(sx0, dt) };
+            for (int i = 0; i < ns; i++) { stair.Add(P2(sx0 + i * run, dt + (i + 1) * rise)); stair.Add(P2(sx0 + (i + 1) * run, dt + (i + 1) * rise)); }
+            stair.Add(P2(sx1, Ht - 2 * rise)); stair.Add(P2(sx0 + 2 * run, dt));
+            Side("Stairs_L", new List<List<Seg>> { SidePoly(stair.ToArray()) }, zin, zout, false);
+        }
+        else
+        {
+            double st = V("A_stringer_t"), sd = V("A_stringer_d"), tt = V("A_tread_t"), slope = rise / run;
+            Func<double, double> yn = a => dt + rise + (a - sx0) * slope;   // nosing line (front top edge of every tread)
+            var stringer = SidePoly(P2(sx0, dt), P2(sx0 + (sd - rise) / slope, dt), P2(sx1, yn(sx1) - sd), P2(sx1, Ht), P2(sx1 - run, Ht), P2(sx0, dt + rise));
+            Side("Stairs_stringer_inner", new List<List<Seg>> { stringer }, zin, zin + st, false);
+            Side("Stairs_stringer_outer", new List<List<Seg>> { stringer }, zout - st, zout, false);
+            var treads = new List<List<Seg>>();
+            for (int i = 0; i < ns; i++) treads.Add(SideRect(sx0 + i * run, sx0 + (i + 1) * run, dt + (i + 1) * rise - tt, dt + (i + 1) * rise));
+            Side("Stairs_tread", treads, zin + st, zout - st, false);
+            Plan("Stairs_landing", new List<List<Seg>> { PlanRect(sx1, landEnd, W2, zout) }, Ht - wt, Ht);
+            // handrail along the stair (posts vertical, rails parallel to the nosing line), then round the landing
+            var sl = new List<List<Seg>> { Poly(new List<double[]> { sideM(sx0, yn(sx0)), sideM(sx1 - run, Ht), sideM(sx1 - run, Ht + rh), sideM(sx0, yn(sx0) + rh) }) };
+            int nb = Math.Max(1, (int)Math.Round((sx1 - run - sx0) / rp)); double pb = (sx1 - run - sx0) / nb;
+            for (int i = 0; i < nb; i++)
+            {
+                double b0 = sx0 + i * pb + rb / 2 + (i == 0 ? rb / 2 : 0), b1 = sx0 + (i + 1) * pb - rb / 2 - (i == nb - 1 ? rb / 2 : 0);
+                sl.Add(Poly(new List<double[]> { sideM(b0, yn(b0) + rb), sideM(b1, yn(b1) + rb), sideM(b1, yn(b1) + rh / 2 - rb / 2), sideM(b0, yn(b0) + rh / 2 - rb / 2) }));
+                sl.Add(Poly(new List<double[]> { sideM(b0, yn(b0) + rh / 2 + rb / 2), sideM(b1, yn(b1) + rh / 2 + rb / 2), sideM(b1, yn(b1) + rh - rb), sideM(b0, yn(b0) + rh - rb) }));
+            }
+            Side("Railing_stair", sl, zout, zout + rb, false);
+            Side("Railing_landing_outer", RailingLoops(sideM, sx1 - run, landEnd, Ht, rh, rb, rp), zout, zout + rb, false);
+            LatSolid("Railing_landing_front", RailingLoops(latM, zin, zout, Ht, rh, rb, rp), landEnd - rb, landEnd);
+            Show("v04: open stair, landing beside the cab, handrails");
+        }
+        Show(DETAIL >= 3 ? "Deck walkways and stair to the roof (right side)" : "Deck walkways and boarding stair (front left)");
+        Side("Railing_R", RailingLoops(sideM, x0 + 100, x1 - 100, Ht, rh, rb, rp), -W2, -W2 + rb, false);
+        // v04: the roof railing on the stair side stops at the stair top, leaving the gate onto the landing
+        Side("Railing_L", RailingLoops(sideM, x0 + 100, openStair ? sx1 : V("A_cab_fwd_min") - 100, Ht, rh, rb, rp), W2 - rb, W2, false);
         if (DETAIL < 3) LatSolid("Railing_rear", RailingLoops(latM, -W2 + rb, W2 - rb, Ht, rh, rb, rp), x0, x0 + rb);   // v03: the raised rear section closes the rear
         LatSolid("Railing_front", RailingLoops(latM, -W2 + rb, V("A_cab_lat_min") - 100, Ht, rh, rb, rp), x1 - rb, x1);
         double fs = V("A_filter_size") / 2, ff = V("A_filter_fwd"), fl = V("A_filter_lat");
@@ -621,7 +833,9 @@ public static class WK20
         Show("Roof railings and filter housings");
         double ct = V("A_cab_win_t"), wb = V("A_cab_win_bot"), wtop = V("A_cab_win_top"), cf0 = V("A_cab_fwd_min"), cf1 = V("A_cab_fwd_max"), cl0 = V("A_cab_lat_min"), cl1 = V("A_cab_lat_max");
         LatSolid("Cab_window_front", new List<List<Seg>> { LatRect(wb, wtop, cl0 + 150, cl1 - 150) }, cf1, cf1 + ct);
-        Side("Cab_window_side", new List<List<Seg>> { SideRect(cf0 + 300, cf1 - 150, wb, wtop) }, cl1, cl1 + ct, false);
+        double winX0 = openStair ? cf0 + 100 + V("A_cab_door_w") + 200 : cf0 + 300;   // v04: the door takes the rear of the side wall
+        Side("Cab_window_side", new List<List<Seg>> { SideRect(winX0, cf1 - 150, wb, wtop) }, cl1, cl1 + ct, false);
+        if (openStair) Side("Cab_door", new List<List<Seg>> { SideRect(cf0 + 100, cf0 + 100 + V("A_cab_door_w"), Ht, Ht + V("A_cab_door_h")) }, cl1, cl1 + ct, false);
         double ov = V("A_cab_roof_over"), at = V("A_cab_top");
         Plan("Cab_roof", new List<List<Seg>> { PlanRect(cf0 - ov, cf1 + ov, cl0 - ov, cl1 + ov) }, at, at + V("A_cab_roof_t"));
         Show("Operator cab windows and roof");
@@ -638,11 +852,31 @@ public static class WK20
         double bs2 = V("A_apex_box_s") / 2, bh2 = V("A_apex_box_h") / 2;
         Side("Gantry_apex_box", new List<List<Seg>> { SideRect(Ap[0] - bs2, Ap[0] + bs2, Ap[1] - bh2, Ap[1] + bh2) }, -V("A_apex_box_w") / 2, V("A_apex_box_w") / 2, false);
         Show("Gantry apex box");
-        double lx = V("A_ladder_x"), lb = V("A_ladder_bot"), lbar = V("A_ladder_bar"), lz0 = W2 + 250, lz1 = lz0 + V("A_ladder_w"), ltop = dt - wt;
-        var ladder = new List<List<Seg>> { LatRect(lb, ltop, lz0, lz1) };
-        for (double y = lb + lbar; y + V("A_ladder_pitch") - lbar <= ltop - lbar + 1e-6; y += V("A_ladder_pitch")) ladder.Add(LatRect(y, y + V("A_ladder_pitch") - lbar, lz0 + lbar, lz1 - lbar));
-        LatSolid("Boarding_ladder", ladder, lx, lx + lbar);
-        Show("Boarding ladder (stowed) under the right-hand walkway");
+        double lbar = V("A_ladder_bar"), lpit = V("A_ladder_pitch");
+        if (!(Has("G_access_route") && V("G_access_route") > 0))
+        {   // v03: stowed ladder under the front of the right walkway
+            double lx = V("A_ladder_x"), lb = V("A_ladder_bot"), lz0 = W2 + 250, lz1 = lz0 + V("A_ladder_w"), ltop = dt - wt;
+            var ladder = new List<List<Seg>> { LatRect(lb, ltop, lz0, lz1) };
+            for (double y = lb + lbar; y + lpit - lbar <= ltop - lbar + 1e-6; y += lpit) ladder.Add(LatRect(y, y + lpit - lbar, lz0 + lbar, lz1 - lbar));
+            LatSolid("Boarding_ladder", ladder, lx, lx + lbar);
+            Show("Boarding ladder (stowed) under the right-hand walkway");
+        }
+        else
+        {   // v04 access route, one way from the ground to the cab on the cab side: boarding ladder on the outer edge of the right walkway,
+            // just behind the stair foot (the climber faces the house and steps over the top rung onto the walkway), then the stair
+            // climbing forward, the landing and the cab door. Walkway edge railings on both sides, open at the ladder top; along the
+            // stair the stair handrail takes over.
+            double lx1 = sx0 - V("A_ladder_to_stair"), lx0 = lx1 - V("A_ladder_w"), lb = V("A_ladder_bot_route"), gh = V("A_ladder_grab");
+            var ladder = new List<List<Seg>> { SideRect(lx0, lx1, lb, dt) };
+            for (double y = lb + lbar; y + lpit - lbar <= dt - lbar + 1e-6; y += lpit) ladder.Add(SideRect(lx0 + lbar, lx1 - lbar, y, y + lpit - lbar));
+            Side("Boarding_ladder", ladder, wo, wo + lbar, false);
+            Side("Boarding_ladder_grab", new List<List<Seg>> { SideRect(lx0, lx0 + lbar, dt, dt + gh), SideRect(lx1 - lbar, lx1, dt, dt + gh) }, wo, wo + lbar, false);
+            Show("v04: boarding ladder on the right walkway edge behind the stair foot, grab handles above the walkway");
+            Side("Railing_walkway_L_rear", RailingLoops(sideM, x0 + 100, lx0 - 100, dt, rh, rb, rp), wo - rb, wo, false);
+            Side("Railing_walkway_L_front", RailingLoops(sideM, sx1 + 100, V("A_deck_front") - 100, dt, rh, rb, rp), wo - rb, wo, false);
+            Side("Railing_walkway_R", RailingLoops(sideM, x0 + 100, V("A_deck_front") - 100, dt, rh, rb, rp), -wo, -wo + rb, false);
+            Show("v04: walkway edge railings (open at the ladder top)");
+        }
         StageBrand(W2);
     }
     // name plate with raised letters on the right-hand house wall (branding requested by the user; text from -Brand)
@@ -693,9 +927,18 @@ public static class WK20
             return;
         }
         double g = V("A_sheave_gap") / 2, sw2 = V("A_sheave_wid") / 2;
-        Cyl("Sheave_L", new double[] { SHV[0], SHV[1], g }, new double[] { SHV[0], SHV[1], sw2 }, V("V_sheave_dia"));
-        Cyl("Sheave_R", new double[] { SHV[0], SHV[1], -sw2 }, new double[] { SHV[0], SHV[1], -g }, V("V_sheave_dia"));
-        Show("Twin boom point sheaves (D = V_sheave_dia)");
+        if (RopeWrap())
+        {   // v04: spoked pulleys with one groove per rope line, so the ropes run over them instead of into a solid disc
+            var gp = new List<double>(); var gn = new List<double>(); foreach (var l in HoistLats()) { if (l > 0) gp.Add(l); else gn.Add(l); }
+            SheavePulley("Sheave_L", g, sw2, gp); SheavePulley("Sheave_R", -sw2, -g, gn);
+            Show("Twin boom point sheaves as spoked pulleys, one groove per rope (pitch D = V_sheave_dia)");
+        }
+        else
+        {
+            Cyl("Sheave_L", new double[] { SHV[0], SHV[1], g }, new double[] { SHV[0], SHV[1], sw2 }, V("V_sheave_dia"));
+            Cyl("Sheave_R", new double[] { SHV[0], SHV[1], -sw2 }, new double[] { SHV[0], SHV[1], -g }, V("V_sheave_dia"));
+            Show("Twin boom point sheaves (D = V_sheave_dia)");
+        }
         // walkway on the boom top (split around the crowd gear case), crowd gear case above the shipper shaft
         double ww = V("A_boom_walk_w") / 2, wt = V("A_boom_walk_t"), c0 = V("A_gearcase_s0"), c1 = V("A_gearcase_s1");
         Func<double, double, List<Seg>> walk = (a, b) => SidePoly(Boom(a, BoomH(a)), Boom(b, BoomH(b)), Boom(b, BoomH(b) + wt), Boom(a, BoomH(a) + wt));
@@ -706,13 +949,21 @@ public static class WK20
             -V("A_crowdcase_w") / 2, V("A_crowdcase_w") / 2, false);
         Show("Boom walkway and crowd gear case");
         // hoist rope back falls: from the rear of the sheaves down to the hoist drum inside the house
-        double[] D = P2(V("A_drum_fwd"), V("A_drum_up"));
-        double dx = D[0] - SHV[0], dy = D[1] - SHV[1], dd = Math.Sqrt(dx * dx + dy * dy), ph = Math.Atan2(dy, dx), al = Math.Acos(RS / dd);
-        double[] Ta = P2(SHV[0] + RS * Math.Cos(ph + al), SHV[1] + RS * Math.Sin(ph + al)), Tb = P2(SHV[0] + RS * Math.Cos(ph - al), SHV[1] + RS * Math.Sin(ph - al));
-        double[] Tt = Ta[1] > Tb[1] ? Ta : Tb;    // upper tangent: the rope comes over the top of the sheave
-        foreach (int side in new[] { 1, -1 })
-            Cyl(side > 0 ? "Hoist_backfall_L" : "Hoist_backfall_R", new double[] { Tt[0], Tt[1], side * V("A_backfall_lat") }, new double[] { D[0], D[1], side * V("A_backfall_lat") }, V("A_hoist_rope_dia"));
-        Show("Hoist rope back falls to the drum");
+        double[] D, Tt;
+        if (Drives()) { var tg = BackfallLine(); D = tg[0]; Tt = tg[1]; }   // v04 step 3: tangent to the modelled drum's pitch circle, through the roof opening
+        else
+        {
+            D = P2(V("A_drum_fwd"), V("A_drum_up"));
+            double dx = D[0] - SHV[0], dy = D[1] - SHV[1], dd = Math.Sqrt(dx * dx + dy * dy), ph = Math.Atan2(dy, dx), al = Math.Acos(RS / dd);
+            double[] Ta = P2(SHV[0] + RS * Math.Cos(ph + al), SHV[1] + RS * Math.Sin(ph + al)), Tb = P2(SHV[0] + RS * Math.Cos(ph - al), SHV[1] + RS * Math.Sin(ph - al));
+            Tt = Ta[1] > Tb[1] ? Ta : Tb;    // upper tangent: the rope comes over the top of the sheave
+        }
+        // v04 rope wrap: one back fall per front line, in the same groove (4 lines); before: 2 back falls at +/- A_backfall_lat
+        double[] bl = RopeWrap() ? HoistLats() : new[] { V("A_backfall_lat"), -V("A_backfall_lat") };
+        for (int i = 0; i < bl.Length; i++)
+            Cyl(bl.Length == 2 ? (bl[i] > 0 ? "Hoist_backfall_L" : "Hoist_backfall_R") : "Hoist_backfall_" + (i + 1),
+                new double[] { Tt[0], Tt[1], bl[i] }, new double[] { D[0], D[1], bl[i] }, V("A_hoist_rope_dia"));
+        Show(Drives() ? "Hoist rope back falls from the drum through the roof to the sheaves" : "Hoist rope back falls to the drum");
     }
 
     static void StageSaddles()
@@ -727,7 +978,21 @@ public static class WK20
                 SidePoly(Hnd(-sl, ld + c), Hnd(sl, ld + c), Hnd(sl, ld + c + t), Hnd(-sl, ld + c + t)),
                 SidePoly(Hnd(-sl, -ld - c - t), Hnd(sl, -ld - c - t), Hnd(sl, -ld - c), Hnd(-sl, -ld - c)) };
             var wall = new List<List<Seg>> { SidePoly(Hnd(-sl, -ld - c - t), Hnd(sl, -ld - c - t), Hnd(sl, ld + c + t), Hnd(-sl, ld + c + t)) };
-            if (side > 0) { Side(nm + "_plates", plates, in0, out1, false); Side(nm + "_inner", wall, in0, in1, true); Side(nm, wall, out0, out1, true); }
+            if (Pinions())
+            {   // v04 (Rasuli 2013 Fig. 8): a sleeve round the leg whose side plates wrap down round the shipper pinion and carry the shaft;
+                // the cap rests on the leg top (the wear-liner contact); no bottom plate, the pinion is there
+                double Rl = V("A_crowd_pinion_pitch_r") + V("A_saddle_lobe"), top = ld + t;
+                Func<List<List<Seg>>> sidePlate = () =>
+                {
+                    double[] A = Hnd(-sl, top), B = Hnd(sl, top), C = Hnd(sl, -ld), Dd = Hnd(Rl, -HOFF), E = Hnd(-Rl, -HOFF), F = Hnd(-sl, -ld), M = Hnd(0, -HOFF - Rl);
+                    return new List<List<Seg>> { new List<Seg> { new Seg(SideM(A), SideM(B), null), new Seg(SideM(B), SideM(C), null), new Seg(SideM(C), SideM(Dd), null),
+                        new Seg(SideM(Dd), SideM(E), SideM(M)), new Seg(SideM(E), SideM(F), null), new Seg(SideM(F), SideM(A), null) } };
+                };
+                var cap = new List<List<Seg>> { SidePoly(Hnd(-sl, ld), Hnd(sl, ld), Hnd(sl, top), Hnd(-sl, top)) };
+                if (side > 0) { Side(nm + "_cap", cap, in0, out1, false); Side(nm + "_inner", sidePlate(), in0, in1, true); Side(nm, sidePlate(), out0, out1, true); }
+                else { Side(nm + "_cap", cap, -out1, -in0, false); Side(nm + "_inner", sidePlate(), -in1, -in0, true); Side(nm, sidePlate(), -out1, -out0, true); }
+            }
+            else if (side > 0) { Side(nm + "_plates", plates, in0, out1, false); Side(nm + "_inner", wall, in0, in1, true); Side(nm, wall, out0, out1, true); }
             else { Side(nm + "_plates", plates, -out1, -in0, false); Side(nm + "_inner", wall, -in1, -in0, true); Side(nm, wall, -out1, -out0, true); }
             Show(SideName(nm));
         }
@@ -761,7 +1026,16 @@ public static class WK20
     static void StageShipperShaft()
     {
         Cyl("Shipper_shaft", new double[] { O3[0], O3[1], -V("A_shipper_half") }, new double[] { O3[0], O3[1], V("A_shipper_half") }, V("A_shipper_dia")); Show("Shipper_shaft");
+        if (Pinions())
+        {   // v04: shipper (crowd) pinions under the legs, drawn as their root cylinders. The rack teeth on the leg underside (tips at the
+            // leg bottom) clear them by A_pinion_clear; teeth are not drawn on either, so the slide is not blocked in the motion study
+            double lg0 = V("A_leg_gap") / 2, lg1 = lg0 + V("A_leg_wid"), rr = V("A_crowd_pinion_pitch_r") - V("A_rack_tooth") / 2 - V("A_pinion_clear");
+            Cyl("Shipper_pinion_L", new[] { O3[0], O3[1], lg0 }, new[] { O3[0], O3[1], lg1 }, 2 * rr);
+            Cyl("Shipper_pinion_R", new[] { O3[0], O3[1], -lg1 }, new[] { O3[0], O3[1], -lg0 }, 2 * rr);
+            Show(string.Format("v04: shipper pinions on the shaft under the handle legs (pitch radius {0:0} mm; handle axis {1:0} mm above the shaft)", V("A_crowd_pinion_pitch_r"), HOFF));
+        }
     }
+    static bool Pinions() { return HOFF > 0; }
 
     static void StageDipper()
     {
@@ -853,6 +1127,7 @@ public static class WK20
         Cyl("Door_snubber_L", new double[] { hp[0], hp[1], sz0 }, new double[] { hp[0], hp[1], sz1 }, V("A_snubber_dia3"));
         Cyl("Door_snubber_R", new double[] { hp[0], hp[1], -sz1 }, new double[] { hp[0], hp[1], -sz0 }, V("A_snubber_dia3"));
         if (!MOTION) StageDoor(0);
+        if (TripMech()) StageLatchKeeper();
         Show("Door hinge pins and snubbers" + (MOTION ? "" : ", door and latch (closed)"));
         // handle-to-dipper lugs and pins
         double lg0 = V("A_leg_gap") / 2, lg1 = lg0 + V("A_leg_wid"), lt = V("A_dlug_t"), ln = V("A_dlug_n"), lsz = V("A_dlug_len");
@@ -897,8 +1172,26 @@ public static class WK20
     {
         double s0 = D4, nb = V("A_dip_n_bot"), nh = V("A_door_top"), dth = V("A_door_t"), W = V("A_dip_wid") / 2;
         Side("Dipper_door", new List<List<Seg>> { SidePoly(Hnd(s0 - dth, nb), Hnd(s0, nb), Hnd(s0, nh), Hnd(s0 - dth, nh)) }, -W + 100, W - 100, false);
-        Side("Door_latch", new List<List<Seg>> { SidePoly(Hnd(s0 - dth - 150, nb), Hnd(s0 - dth, nb), Hnd(s0 - dth, nb + 200), Hnd(s0 - dth - 150, nb + 200)) }, -V("A_latch_w") / 2, V("A_latch_w") / 2, false);
+        double lb = TripMech() ? nb - 90 : nb;   // v04: the latch housing reaches down round the sliding latch bar
+        Side("Door_latch", new List<List<Seg>> { SidePoly(Hnd(s0 - dth - 150, lb), Hnd(s0 - dth, lb), Hnd(s0 - dth, nb + 200), Hnd(s0 - dth - 150, nb + 200)) }, -V("A_latch_w") / 2, V("A_latch_w") / 2, false);
     }
+    // ---------- v04: dipper trip (switch G_trip_mech). The trip rope pulls the latch bar back out of its catch under the dipper floor;
+    // the door then swings open under its own weight about its hinge (snubbers damp it) and the bar drops back in when the door shuts.
+    static bool TripMech() { return DETAIL >= 3 && Has("G_trip_mech") && V("G_trip_mech") > 0; }
+    static void StageLatchBar()
+    {   // the bar, in the closed door's frame: from inside the latch housing, under the door's bottom edge, into the catch slot (5 mm clear)
+        double s0 = D4, nb = V("A_dip_n_bot"), dth = V("A_door_t"), w = V("A_latch_w") / 4;
+        Side("Door_latch_bar", new List<List<Seg>> { SidePoly(Hnd(s0 - dth - 140, nb - 65), Hnd(s0 + V("A_keeper_len") - 20, nb - 65), Hnd(s0 + V("A_keeper_len") - 20, nb - 25), Hnd(s0 - dth - 140, nb - 25)) }, -w, w, false);
+        Show("v04: dipper latch bar (slides back when the trip rope pulls)");
+    }
+    static void StageLatchKeeper()
+    {   // catch welded under the dipper floor at the back edge: a U open towards the door, slot 50 mm high
+        double s0 = D4, nb = V("A_dip_n_bot"), kl = V("A_keeper_len"), w = V("A_latch_w") / 2;
+        Side("Latch_keeper", new List<List<Seg>> { SidePoly(Hnd(s0 + 0, nb), Hnd(s0 + kl + 50, nb), Hnd(s0 + kl + 50, nb - 90), Hnd(s0 + 0, nb - 90), Hnd(s0 + 0, nb - 70),
+            Hnd(s0 + kl, nb - 70), Hnd(s0 + kl, nb - 20), Hnd(s0 + 0, nb - 20)) }, -w, w, false);
+        Show("v04: latch catch under the dipper floor");
+    }
+    static void LatchBarPart() { StageLatchBar(); }
     static void StageTripRope(double[] a, double[] b)
     {
         Cyl("Trip_rope", new double[] { a[0], a[1], 0 }, new double[] { b[0], b[1], 0 }, V("A_trip_dia"));
@@ -908,9 +1201,37 @@ public static class WK20
     // front tangent point on the sheave pitch circle for a rope coming down to point B (both in the upper-works frame)
     static double[] Tangent(double[] B)
     {
-        double dxB = B[0] - SHV[0], dyB = B[1] - SHV[1], dB = Math.Sqrt(dxB * dxB + dyB * dyB), phi = Math.Atan2(dyB, dxB), alf = Math.Acos(RS / dB);
-        double[] T1 = P2(SHV[0] + RS * Math.Cos(phi + alf), SHV[1] + RS * Math.Sin(phi + alf)), T2 = P2(SHV[0] + RS * Math.Cos(phi - alf), SHV[1] + RS * Math.Sin(phi - alf));
+        double R = RopeR(), dxB = B[0] - SHV[0], dyB = B[1] - SHV[1], dB = Math.Sqrt(dxB * dxB + dyB * dyB), phi = Math.Atan2(dyB, dxB), alf = Math.Acos(R / dB);
+        double[] T1 = P2(SHV[0] + R * Math.Cos(phi + alf), SHV[1] + R * Math.Sin(phi + alf)), T2 = P2(SHV[0] + R * Math.Cos(phi - alf), SHV[1] + R * Math.Sin(phi - alf));
         return T1[0] > T2[0] ? T1 : T2;
+    }
+    // v04 (user review 2026-11-27): the ropes run in grooves over spoked sheaves and every front line continues to the drum, so there
+    // are 4 lines in front and 4 behind. Photo IMG20261008125059 shows two ropes over each spoked sheave.
+    static bool RopeWrap() { return Drives() && Has("G_rope_wrap") && V("G_rope_wrap") > 0; }
+    // rope pitch radius on the boom-point sheaves. The OEM clearances (sheave top 16.00 m, front 15.46 m) are to the outside of the
+    // sheave, so V_sheave_dia (2.17 m) is the flange diameter and the ropes run A_sheave_flange_h inside it. Without flanges: RS.
+    static double RopeR() { return RopeWrap() ? RS - V("A_sheave_flange_h") : RS; }
+    static double WrapAngle(double[] Tg)   // over the top of the sheave, from the front tangent point to the back fall's tangent point (rad)
+    {
+        var Tt = BackfallLine()[1]; double a = Math.Atan2(Tt[1] - SHV[1], Tt[0] - SHV[0]) - Math.Atan2(Tg[1] - SHV[1], Tg[0] - SHV[0]);
+        while (a <= 0) a += 2 * Math.PI; return a;
+    }
+    static void SheavePulley(string name, double z0, double z1, List<double> grooves)
+    {   // spoked pulley: rim with one groove per rope (rope centre on the pitch circle, A_groove_clear all round), flanges between the
+        // grooves, a web with lightening holes (the spokes), and a hub bored for the sheave shaft. Built up by merged extrusions.
+        double rr = V("A_hoist_rope_dia") / 2, c = V("A_groove_clear"), Rp = RopeR(), Rg = Rp - rr - c, hw = rr + c, Rf = Rp + V("A_sheave_flange_h");
+        double Ri = Rg - V("A_sheave_rim_t"), Rh = V("A_sheave_hub_dia") / 2, cx = SHV[0], cy = SHV[1];
+        Func<double, double, List<List<Seg>>> ring = (ro, ri) => new List<List<Seg>> { CircleLoop(cx, cy, ro), CircleLoop(cx, cy, ri) };
+        Side(name + "_rim", ring(Rg, Ri), z0, z1, false);
+        var gs = new List<double>(grooves); gs.Sort(); double za = z0;
+        foreach (var gz in gs) { if (gz - hw > za + 1) Side(name + "_flange", ring(Rf, Rg), za, gz - hw, true); za = gz + hw; }
+        if (z1 > za + 1) Side(name + "_flange", ring(Rf, Rg), za, z1, true);
+        int n = (int)V("A_sheave_spokes"); double rp = (Ri + Rh) / 2, hr = V("A_sheave_hole_dia") / 2, wt = V("A_sheave_web_t"), zc = (z0 + z1) / 2;
+        var web = ring(Ri, Rh);
+        for (int k = 0; k < n; k++) { double a = 2 * Math.PI * (k + 0.5) / n; web.Add(CircleLoop(cx + rp * Math.Cos(a), cy + rp * Math.Sin(a), hr)); }
+        Side(name + "_web", web, zc - wt / 2, zc + wt / 2, true);
+        var hub = new List<List<Seg>> { CircleLoop(cx, cy, Rh) }; if (PinsBolts()) hub.Add(CircleLoop(cx, cy, V("A_sheave_shaft_dia") / 2));
+        Side(name, hub, z0, z1, true);   // the last merge carries the final name
     }
     static double[] HoistLats()
     {
@@ -943,6 +1264,383 @@ public static class WK20
         Show(DETAIL < 2 ? "Suspension ropes" : "Four suspension strands");
     }
 
+    // ================= v04: pins and bolts at the joints (switch G_pins_bolts; every size and count is an A value) =================
+    // Bolts are shown as hexagon heads (across flats 1.5 d, height 0.62 d, about ISO 4014) sitting on the face they clamp;
+    // shanks, nuts and holes are not modelled. Pins end flush with the keeper plate that holds them.
+    static bool PinsBolts() { return Has("G_pins_bolts") && V("G_pins_bolts") > 0; }
+    static List<Seg> Hex(Func<double, double, double[]> M, double ca, double cb, double s)
+    {
+        double R = s / Math.Sqrt(3); var pts = new List<double[]>();
+        for (int i = 0; i < 6; i++) { double a = Math.PI / 3 * i + Math.PI / 6; pts.Add(M(ca + R * Math.Cos(a), cb + R * Math.Sin(a))); }
+        return Poly(pts);
+    }
+    // heads standing on a horizontal face at height y0; centres as {fwd, lat}
+    static void BoltsPlan(string name, List<double[]> xz, double d, double y0)
+    {
+        var loops = new List<List<Seg>>(); foreach (var p in xz) loops.Add(Hex((a, b) => PlanM(a, b), p[0], p[1], 1.5 * d));
+        Plan(name, loops, y0, y0 + 0.62 * d);
+    }
+    // heads standing on a lateral face at z0, pointing +z (dir 1) or -z (dir -1); centres as {fwd, up}
+    static void BoltsSide(string name, List<double[]> xy, double d, double z0, int dir)
+    {
+        var loops = new List<List<Seg>>(); foreach (var p in xy) loops.Add(Hex((a, b) => SideM(P2(a, b)), p[0], p[1], 1.5 * d));
+        double k = 0.62 * d; Side(name, loops, dir > 0 ? z0 : z0 - k, dir > 0 ? z0 + k : z0, false);
+    }
+    // keeper plate over a pin end (plate face at the pin end z0, thickness t outward), bolted at the given offsets from the pin centre c
+    static void Keeper(string name, double[] c, double z0, int dir, double hx, double hy, double t, double bd, double[][] offs)
+    {
+        Side("Keeper_" + name, new List<List<Seg>> { SideRect(c[0] - hx, c[0] + hx, c[1] - hy, c[1] + hy) }, dir > 0 ? z0 : z0 - t, dir > 0 ? z0 + t : z0, false);
+        var xy = new List<double[]>(); foreach (var o in offs) xy.Add(new[] { c[0] + o[0], c[1] + o[1] });
+        BoltsSide("Bolt_keeper_" + name, xy, bd, dir > 0 ? z0 + t : z0 - t, dir);
+    }
+    static double[][] Corners(double hx, double hy) { return new[] { new[] { -hx, -hy }, new[] { hx, -hy }, new[] { hx, hy }, new[] { -hx, hy } }; }
+    // lower works: ring gear and roller path bolts, crawler frame mounting pads and bolts, propel gearcase covers, tumbler and idler axles
+    static void LowerPinsBolts()
+    {
+        if (DETAIL < 3 || !PinsBolts()) return;
+        double ro = V("A_swing_dia") / 2, ri = ro - V("A_rack_width"), rg = (ro + ri) / 2;
+        int n1 = (int)V("A_bolt_ring_gear_n"); var p1 = new List<double[]>();
+        for (int i = 0; i < n1; i++) { double a = 2 * Math.PI * (i + 0.5) / n1; p1.Add(new[] { rg * Math.Cos(a), rg * Math.Sin(a) }); }
+        BoltsPlan("Bolt_ring_gear", p1, V("A_bolt_ring_gear_d"), V("A_rack_top"));
+        int n2 = (int)V("A_bolt_roller_path_n"); double rr2 = V("A_bolt_roller_path_r"); var p2 = new List<double[]>();
+        for (int i = 0; i < n2; i++) { double a = 2 * Math.PI * i / n2; p2.Add(new[] { rr2 * Math.Cos(a), rr2 * Math.Sin(a) }); }
+        BoltsPlan("Bolt_roller_path", p2, V("A_bolt_roller_path_d"), V("A_carbody_top"));
+        Show("v04: ring gear bolts (swing rack to carbody) and roller path bolts");
+        double cl = V("D_track_cl_lat"), w = V("V_shoe_wid"), inset = V("A_cframe_inset"), cbW = V("D_carbody_wid") / 2 - (Connections() ? V("A_carbody_clear") : 0);
+        double mx = V("A_crawler_mount_x"), my0 = V("A_crawler_mount_y0"), my1 = V("A_crawler_mount_y1"), bdc = V("A_bolt_crawler_d");
+        int nc = (int)V("A_bolt_crawler_n"); double xr = CXR(), xf = CXF(), r = CR();
+        double gl = V("A_gearcase_len"), grr = V("A_bolt_gearcase_r"), ad = V("A_axle_dia"), ah = w / 2 - inset + V("A_axle_out");
+        int ng = (int)V("A_bolt_gearcase_n");
+        foreach (int side in new[] { 1, -1 })
+        {
+            string sfx = side > 0 ? "_L" : "_R"; double zFrameIn = side * (cl - w / 2 + inset), zFrameOut = side * (cl + w / 2 - inset);
+            // pad between the carbody side face and the crawler frame's inner face, at mid height between the belt runs
+            Side("Crawler_mount" + sfx, new List<List<Seg>> { SideRect(-mx, mx, my0, my1) }, Math.Min(side * cbW, zFrameIn), Math.Max(side * cbW, zFrameIn), false);
+            var pc = new List<double[]>();
+            foreach (double y in new[] { my0 + 200, my1 - 200 })
+                for (int i = 0; i < nc; i++) pc.Add(new[] { -mx + 200 + i * (2 * mx - 400) / Math.Max(1, nc - 1), y });
+            BoltsSide("Bolt_crawler_frame" + sfx, pc, bdc, zFrameOut, side);
+            double zin = side > 0 ? cl - w / 2 : -cl + w / 2, zEnd = zin - side * gl;   // propel gearcase inner end (cover)
+            var pg = new List<double[]>(); for (int i = 0; i < ng; i++) { double a = 2 * Math.PI * (i + 0.5) / ng; pg.Add(new[] { xr + grr * Math.Cos(a), r + grr * Math.Sin(a) }); }
+            BoltsSide("Bolt_gearcase_cover" + sfx, pg, V("A_bolt_gearcase_d"), zEnd, -side);
+            double za0 = side * cl - ah, za1 = side * cl + ah;
+            if (Connections())
+            {   // v04: through both bearing plates; the tumbler axle runs on into its propel gearcase (which ends at the inner plate)
+                double pt = V("A_frame_end_plate_t"); za0 = side * (cl - w / 2 + inset - pt); za1 = side * (cl + w / 2 - inset + pt);
+            }
+            Cyl("Wheel_axle_tumbler" + sfx, new[] { xr, r, za0 }, new[] { xr, r, za1 }, ad);
+            Cyl("Wheel_axle_idler" + sfx, new[] { xf, r, za0 }, new[] { xf, r, za1 }, ad);
+            Show("v04: " + SideName("Crawler" + sfx) + " mounting pad and bolts, gearcase cover bolts, wheel axles");
+        }
+    }
+    // upper works: sheave shaft with keeper plates, boom foot lugs with keeper plates, gantry foot pins, suspension rope pins
+    static void UpperPinsBolts()
+    {
+        if (DETAIL < 3 || !PinsBolts()) return;
+        double kt = V("A_keeper_t"), kbd = V("A_keeper_bolt_d"), off = 0.9 * kbd, bw = V("A_boom_wid") / 2;
+        Cyl("Sheave_shaft", new[] { SHV[0], SHV[1], -bw }, new[] { SHV[0], SHV[1], bw }, V("A_sheave_shaft_dia"));
+        double ks = V("A_keeper_sheave_half");
+        Keeper("sheave_L", SHV, bw, 1, ks, ks, kt, kbd, Corners(ks - off, ks - off)); Keeper("sheave_R", SHV, -bw, -1, ks, ks, kt, kbd, Corners(ks - off, ks - off));
+        double fh = V("A_footpin_half"), dt = V("A_deck_top"), lx = V("A_boom_foot_lug_half"), lu = V("A_boom_foot_lug_above");
+        var lug = new List<List<Seg>> { SideRect(FOOT[0] - lx, FOOT[0] + lx, dt, FOOT[1] + lu) };
+        Side("Boom_foot_lug_L", lug, bw, fh, false); Side("Boom_foot_lug_R", lug, -fh, -bw, false);
+        double fx = V("A_keeper_foot_hx"), fy = Math.Min(V("A_keeper_foot_hy"), FOOT[1] - dt - 5);
+        Keeper("boom_foot_L", FOOT, fh, 1, fx, fy, kt, kbd, Corners(fx - off, fy - off)); Keeper("boom_foot_R", FOOT, -fh, -1, fx, fy, kt, kbd, Corners(fx - off, fy - off));
+        double Ht = V("V_house_top"), glat = V("A_gantry_lat"), hw = V("A_gantry_leg") / 2, gu = V("A_gantry_pin_up"), go = V("A_gantry_pin_out"), gd = V("A_gantry_pin_dia");
+        double[] Ap = P2(V("A_gantry_apex_fwd"), V("A_gantry_apex_up")); int gi = 0;
+        foreach (var foot in new[] { V("A_gantry_ffoot"), V("A_gantry_rfoot") })
+        {
+            double cx = foot + (Ap[0] - foot) * gu / (Ap[1] - Ht), cy = Ht + gu;   // on the leg centre line, gu above the roof
+            foreach (int side in new[] { 1, -1 }) { gi++; Cyl("Gantry_foot_pin_" + gi, new[] { cx, cy, side * (glat - hw - go) }, new[] { cx, cy, side * (glat + hw + go) }, gd); }
+        }
+        double sl = V("A_susp_lat_out") + V("A_susp_rope_dia") / 2 + V("A_susp_pin_out"), sdia = V("A_susp_pin_dia");
+        double[] E = Boom(V("V_boom_len") - V("A_susp_end_back"), V("A_susp_end_n"));
+        Cyl("Susp_pin_gantry", new[] { Ap[0], Ap[1], -sl }, new[] { Ap[0], Ap[1], sl }, sdia);
+        // at the boom point the strands end beside the sheaves (inside their radius), so one short pin per side, outboard of the sheaves
+        double si = V("A_susp_lat_in") - V("A_susp_rope_dia") / 2 - V("A_susp_pin_out");
+        Cyl("Susp_pin_boom_L", new[] { E[0], E[1], si }, new[] { E[0], E[1], sl }, sdia);
+        Cyl("Susp_pin_boom_R", new[] { E[0], E[1], -sl }, new[] { E[0], E[1], -si }, sdia);
+        Show("v04: sheave shaft and keepers, boom foot lugs and keepers, gantry foot pins, suspension rope pins");
+    }
+    // front: keeper plates and bolts on the equalizer pin, the bail side pins and the handle-to-dipper pins
+    static void FrontPinsBolts()
+    {
+        if (DETAIL < 3 || !PinsBolts()) return;
+        double kt = V("A_keeper_t"), kbd = V("A_keeper_bolt_d"), off = 0.9 * kbd;
+        double ez = V("A_equalizer_w") / 2 + 50, ex = V("A_keeper_eq_hx"), ey = V("A_keeper_eq_hy");
+        var two = new[] { new[] { -(ex - off), 0.0 }, new[] { ex - off, 0.0 } };
+        Keeper("equalizer_L", BAIL, ez, 1, ex, ey, kt, kbd, two); Keeper("equalizer_R", BAIL, -ez, -1, ex, ey, kt, kbd, two);
+        double bz = V("A_dip_wid") / 2 + V("A_bail_gap") + V("A_bail_arm_t") + 30, bh = V("A_keeper_bail_half");
+        var bp = Hnd(D4 + V("A_bail_s_off"), V("A_bailpin_n"));
+        Keeper("bail_pin_L", bp, bz, 1, bh, bh, kt, kbd, Corners(bh - off, bh - off)); Keeper("bail_pin_R", bp, -bz, -1, bh, bh, kt, kbd, Corners(bh - off, bh - off));
+        double hz = V("A_leg_gap") / 2 + V("A_leg_wid") + V("A_dlug_t"), hh = Math.Min(V("A_keeper_hpin_half"), V("A_hpin_s") - 10);   // stays behind the dipper back
+        var hpn = Hnd(D4 - V("A_hpin_s"), 0);
+        Keeper("handle_pin_L", hpn, hz, 1, hh, hh, kt, kbd, Corners(hh - off, hh - off)); Keeper("handle_pin_R", hpn, -hz, -1, hh, hh, kt, kbd, Corners(hh - off, hh - off));
+        Show("v04: keeper plates and bolts on the equalizer, bail and handle pins");
+    }
+    static int ExpectedBolts() { return (int)(V("A_bolt_ring_gear_n") + V("A_bolt_roller_path_n") + 4 * V("A_bolt_crawler_n") + 2 * V("A_bolt_gearcase_n")) + 2 * 4 + 2 * 4 + 2 * 2 + 2 * 4 + 2 * 4; }
+
+    // ---------- v04 step 3: drives and electrical (switch G_drives = 1) ----------
+    // Motor counts are V values (M1 parameters: OEM sheet and nameplates); the auxiliary transformer is read from its nameplate
+    // (IMG20261009111026-111030). Every size and position is an A value: the layout follows the drum video (VID20261009112113:
+    // drum in the house, two ropes up through a roof opening, small winch beside it) and the general rope-shovel arrangement.
+    static bool Drives() { return DETAIL >= 3 && Has("G_drives") && V("G_drives") > 0; }
+    static double[] DrumC() { return P2(V("A_hdrum_x"), V("A_hdrum_y")); }   // hoist drum axis (fwd, up); the drum runs across the house (lat)
+    static List<Seg> PlanCircle(double cx, double cz, double r)
+    {
+        return new List<Seg> { new Seg(PlanM(cx + r, cz), PlanM(cx - r, cz), PlanM(cx, cz + r)), new Seg(PlanM(cx - r, cz), PlanM(cx + r, cz), PlanM(cx, cz - r)) };
+    }
+    static double[][] UpperTangent(double[] c1, double r1, double[] c2, double r2)
+    {   // common tangent with both circles below it (rope over the top of the drum and of the sheave): {point on circle 1, point on circle 2}
+        double dx = c2[0] - c1[0], dy = c2[1] - c1[1], L = Math.Sqrt(dx * dx + dy * dy), ph = Math.Atan2(dy, dx), a = Math.Acos((r1 - r2) / L);
+        double th = Math.Sin(ph + a) > Math.Sin(ph - a) ? ph + a : ph - a;
+        return new[] { P2(c1[0] + r1 * Math.Cos(th), c1[1] + r1 * Math.Sin(th)), P2(c2[0] + r2 * Math.Cos(th), c2[1] + r2 * Math.Sin(th)) };
+    }
+    static double[][] BackfallLine() { return UpperTangent(DrumC(), V("A_hdrum_pitch_dia") / 2, SHV, RopeR()); }
+    static double[] RoofOpening()
+    {   // where the back falls cross the roof slab, plus a margin: {x0, x1, half width}
+        var tg = BackfallLine(); double Ht = V("V_house_top"), rt = V("A_house_roof_t"), m = V("A_roof_open_margin");
+        Func<double, double> xAt = y => tg[0][0] + (y - tg[0][1]) * (tg[1][0] - tg[0][0]) / (tg[1][1] - tg[0][1]);
+        double xa = xAt(Ht - rt), xb = xAt(Ht);
+        double lat = V("A_backfall_lat"); if (RopeWrap()) { lat = 0; foreach (var l in HoistLats()) lat = Math.Max(lat, Math.Abs(l)); }
+        return new[] { Math.Min(xa, xb) - m, Math.Max(xa, xb) + m, lat + V("A_hoist_rope_dia") / 2 + m };
+    }
+    static double[] SwingUnit(int side)
+    {   // swing gearcase axis {fwd, lat}: the pinion is drawn as its root cylinder at the meshing distance, root circle just clear of the rack tooth tips
+        double rc = V("A_swing_dia") / 2 + V("A_rack_depth") + V("A_swing_mesh_clear") + V("A_swing_pinion_dia") / 2, x = V("A_swing_unit_x");
+        return new[] { x, side * Math.Sqrt(rc * rc - x * x) };
+    }
+    static void HouseShell(double W2)
+    {   // hollow machinery house (walls and roof) so the machinery can stand inside; opening in the roof where the hoist ropes leave
+        double x0 = V("A_cw_front"), x1 = V("A_house_front"), dt = V("A_deck_top"), Ht = V("V_house_top"), t = V("A_house_wall_t"), rt = V("A_house_roof_t");
+        Plan("House", new List<List<Seg>> { PlanRect(x0, x1, -W2, W2), PlanRect(x0 + t, x1 - t, -W2 + t, W2 - t) }, dt, Ht);
+        var op = RoofOpening();
+        Plan("House_roof", new List<List<Seg>> { PlanRect(x0 + t, x1 - t, -W2 + t, W2 - t), PlanRect(op[0], op[1], -op[2], op[2]) }, Ht - rt, Ht);
+        Show(string.Format("v04: machinery house as walls and roof; hoist rope opening in the roof at x {0:0}..{1:0}", op[0], op[1]));
+    }
+    static void Caliper(string name, double x, double yTop, double z0, double z1)
+    {   // U-shaped brake caliper over the disc rim: 10 mm clear of each disc face, 20 mm above the rim
+        double a = V("A_caliper_side"), h = V("A_caliper_h"), L = V("A_caliper_len") / 2;
+        LatSolid(name, new List<List<Seg>> { Poly(new List<double[]> { LatM(yTop - h, z0 - 10 - a), LatM(yTop - h, z0 - 10), LatM(yTop + 20, z0 - 10), LatM(yTop + 20, z1 + 10),
+            LatM(yTop - h, z1 + 10), LatM(yTop - h, z1 + 10 + a), LatM(yTop + 20 + a, z1 + 10 + a), LatM(yTop + 20 + a, z0 - 10 - a) }) }, x - L, x + L);
+    }
+    static void UpperDrives()
+    {
+        if (!Drives()) return;
+        double dt = V("A_deck_top"), W2 = V("V_house_wid") / 2, t = V("A_house_wall_t");
+        // hoist: grooved drum (barrel = pitch circle less the rope radius), flanges, stub shafts, pedestal; gearcase on the machine's left end;
+        // two motors behind the drum on a plinth, each with a disc brake on its free end
+        var C = DrumC(); double rp = V("A_hdrum_pitch_dia") / 2, hl = V("A_hdrum_len") / 2, ft = V("A_hdrum_flange_t"), fr = V("A_hdrum_flange_dia") / 2, sd = V("A_hdrum_shaft_dia");
+        Cyl("Drum_hoist", new[] { C[0], C[1], -hl }, new[] { C[0], C[1], hl }, 2 * rp - V("A_hoist_rope_dia"));
+        Cyl("Drum_hoist_flange_1", new[] { C[0], C[1], -hl - ft }, new[] { C[0], C[1], -hl }, 2 * fr);
+        Cyl("Drum_hoist_flange_2", new[] { C[0], C[1], hl }, new[] { C[0], C[1], hl + ft }, 2 * fr);
+        double zg = hl + ft + V("A_hdrum_shaft_out"), pw = V("A_hdrum_ped_w"), ph = V("A_hdrum_ped_half");   // gearcase inner face at z = -zg; pedestal z = zg..zg + pw
+        Cyl("Drum_hoist_shaft_1", new[] { C[0], C[1], -hl - ft }, new[] { C[0], C[1], -zg }, sd);
+        Cyl("Drum_hoist_shaft_2", new[] { C[0], C[1], hl + ft }, new[] { C[0], C[1], zg + pw }, sd);
+        Plan("Drum_hoist_pedestal", new List<List<Seg>> { PlanRect(C[0] - ph, C[0] + ph, zg, zg + pw) }, dt, C[1] - sd / 2);
+        double mr = V("A_hmotor_dia") / 2, ml = V("A_hmotor_len"), my = dt + V("A_hmotor_foot") + mr, gw = V("A_hgear_w");
+        double[] mx = { C[0] - V("A_hmotor_back"), C[0] - V("A_hmotor_back") - V("A_hmotor_pitch") };
+        Side("Gearcase_hoist", new List<List<Seg>> { SideRect(mx[1] - mr - V("A_hgear_margin"), C[0] + V("A_hgear_front"), dt, C[1] + V("A_hgear_above")) }, -zg - gw, -zg, false);
+        Plan("Plinth_hoist_motors", new List<List<Seg>> { PlanRect(mx[1] - mr, mx[0] + mr, -zg, -zg + ml) }, dt, my - mr);
+        double bdi = V("A_brake_dia"), bt = V("A_brake_t"), bg = V("A_brake_gap"), z1 = -zg + ml;
+        for (int i = 0; i < 2; i++)
+        {
+            string k = "_" + (i + 1);
+            Cyl("Motor_hoist" + k, new[] { mx[i], my, -zg }, new[] { mx[i], my, z1 }, 2 * mr);
+            Cyl("Brake_shaft_hoist" + k, new[] { mx[i], my, z1 }, new[] { mx[i], my, z1 + bg }, V("A_brake_shaft_dia"));
+            Cyl("Brake_disc_hoist" + k, new[] { mx[i], my, z1 + bg }, new[] { mx[i], my, z1 + bg + bt }, bdi);
+            if (Connections()) CaliperFront("Brake_caliper_hoist" + k, mx[i], my, bdi / 2, z1 + bg, z1 + bg + bt, dt);   // v04: on a post from the deck
+            else Caliper("Brake_caliper_hoist" + k, mx[i], my + bdi / 2, z1 + bg, z1 + bg + bt);
+        }
+        // dipper trip winch: small drum and motor on a plinth beside the hoist drum
+        double tx = V("A_trip_winch_x"), tz = V("A_trip_winch_z0"), tr = V("A_trip_drum_dia") / 2, tl = V("A_trip_drum_len"), ty = dt + V("A_trip_foot") + tr;
+        Plan("Plinth_trip_winch", new List<List<Seg>> { PlanRect(tx - tr, tx + tr, tz, tz + tl + V("A_tmotor_len")) }, dt, ty - tr);
+        Cyl("Drum_trip_winch", new[] { tx, ty, tz }, new[] { tx, ty, tz + tl }, 2 * tr);
+        Cyl("Motor_trip_winch", new[] { tx, ty, tz + tl }, new[] { tx, ty, tz + tl + V("A_tmotor_len") }, 2 * tr);
+        Show("v04: hoist drum, gearcase, 2 hoist motors with disc brakes; dipper trip winch");
+        // swing: two vertical motors on planetary gearcases; output shafts through the deck to pinions meshing with the swing rack
+        double pr = V("A_swing_pinion_dia") / 2, py0 = V("A_carbody_top") + V("A_swing_pinion_gap"), py1 = V("A_rack_top"), gh = V("A_swing_gear_h");
+        foreach (int side in new[] { 1, -1 })
+        {
+            var su = SwingUnit(side); string s = side > 0 ? "_L" : "_R";
+            Cyl("Swing_pinion" + s, new[] { su[0], py0, su[1] }, new[] { su[0], py1, su[1] }, 2 * pr);
+            Cyl("Swing_pinion_shaft" + s, new[] { su[0], py1, su[1] }, new[] { su[0], dt, su[1] }, V("A_swing_shaft_dia"));
+            Cyl("Gearcase_swing" + s, new[] { su[0], dt, su[1] }, new[] { su[0], dt + gh, su[1] }, V("A_swing_gear_dia"));
+            Cyl("Motor_swing" + s, new[] { su[0], dt + gh, su[1] }, new[] { su[0], dt + gh + V("A_smotor_len"), su[1] }, V("A_smotor_dia"));
+        }
+        Show("v04: 2 swing drives (vertical motor, gearcase, pinion through the deck to the swing rack)");
+        // collector ring housing (turns with the house) over the rings on the swing axis
+        double chr = V("A_collector_house_dia") / 2, cht = V("A_collector_house_t"), chh = V("A_collector_house_h");
+        Plan("Collector_housing", new List<List<Seg>> { PlanCircle(0, 0, chr), PlanCircle(0, 0, chr - cht) }, dt, dt + chh);
+        Cyl("Collector_housing_lid", new[] { 0.0, dt + chh, 0 }, new[] { 0.0, dt + chh + cht, 0 }, 2 * chr);
+        // electrical room: drive cabinet line-up on the machine's right wall (grey louvred cabinets in IMG20261008113841; S120 modules per M1);
+        // auxiliary transformer (nameplate ZLSC-300/6.6, 6600/690/415 V), main drive transformer (assumed: needed, not photographed) and 6.6 kV switchgear on the left wall
+        int nc = (int)V("A_drive_cab_n"); double cw = V("A_drive_cab_w"), cd = V("A_drive_cab_d"), cx0 = V("A_drive_cab_x0"), zi = W2 - t - 10;
+        var cl = new List<List<Seg>>(); for (int i = 0; i < nc; i++) cl.Add(PlanRect(cx0 + i * (cw + 10), cx0 + i * (cw + 10) + cw, zi - cd, zi));
+        Plan("Cabinet_drive", cl, dt, dt + V("A_drive_cab_h"));
+        Action<string, string> box = (nm, key) => Plan(nm, new List<List<Seg>> { PlanRect(V(key + "_x0"), V(key + "_x0") + V(key + "_len"), -zi, -zi + V(key + "_dep")) }, dt, dt + V(key + "_h"));
+        box("Transformer_auxiliary", "A_auxtr"); box("Transformer_main_drive", "A_maintr"); box("Switchgear_hv", "A_hvsw");
+        Show("v04: collector ring housing; electrical room (" + nc + " drive cabinets, auxiliary and main transformers, 6.6 kV switchgear)");
+        // crowd motor on top of the crowd gearcase on the boom (rack-and-pinion crowd: the crowd machinery rides on the boom)
+        // 5 mm clear of the sloping gearcase top: a cylinder touching it along a line leaves a numerical sliver in the interference check
+        double sc = (V("A_gearcase_s0") + V("A_gearcase_s1")) / 2, cr = V("A_cmotor_dia") / 2; var cm = Boom(sc, BoomH(sc) + V("A_crowdcase_h") + cr + 5);
+        if (Connections())
+        {   // v04: the motor sits 10 mm deep in a cradle on the gearcase top (the cradle carries its feet)
+            double bh = V("A_cmotor_base_h"), b0 = sc - cr, b1 = sc + cr, cgh = V("A_crowdcase_h");
+            Side("Base_motor_crowd", new List<List<Seg>> { SidePoly(Boom(b0, BoomH(b0) + cgh), Boom(b1, BoomH(b1) + cgh), Boom(b1, BoomH(b1) + cgh + bh), Boom(b0, BoomH(b0) + cgh + bh)) },
+                -V("A_cmotor_len") / 2, V("A_cmotor_len") / 2, false);
+            cm = Boom(sc, BoomH(sc) + cgh + bh + cr - 10);
+        }
+        Cyl("Motor_crowd", new[] { cm[0], cm[1], -V("A_cmotor_len") / 2 }, new[] { cm[0], cm[1], V("A_cmotor_len") / 2 }, 2 * cr);
+        Show("v04: crowd motor on the crowd gearcase");
+    }
+    static void LowerDrives()
+    {
+        if (!Drives()) return;
+        // collector rings on the swing axis (stationary with the lower works; the brush housing turns with the house): 6.6 kV from the trailing cable
+        double y0 = V("A_swing_top"), top = V("A_collector_top"), rr = V("A_collector_ring_dia") / 2, rt = V("A_collector_ring_t"), pch = V("A_collector_ring_pitch"), cr = V("A_collector_core_dia") / 2;
+        Cyl("Collector_core", new[] { 0.0, y0, 0 }, new[] { 0.0, top, 0 }, 2 * cr);
+        int n = (int)V("A_collector_ring_n");
+        for (int i = 0; i < n; i++) { double yc = top - 100 - i * pch; Plan("Collector_ring_" + (i + 1), new List<List<Seg>> { PlanCircle(0, 0, rr), PlanCircle(0, 0, cr) }, yc - rt / 2, yc + rt / 2); }
+        Show("v04: collector rings on the swing centre (" + n + " rings)");
+        // propel: one motor per crawler, inboard of its gearcase, on an adapter that clears the cover bolts
+        double cl = V("D_track_cl_lat"), w = V("V_shoe_wid"), xr = CXR(), ya = CR() + V("A_pmotor_up"), gl = V("A_gearcase_len"), al = V("A_pmotor_adapter_len"), pl = V("A_pmotor_len");
+        foreach (int side in new[] { 1, -1 })
+        {
+            string sfx = side > 0 ? "_L" : "_R"; double zEnd = side * (cl - w / 2 - gl);
+            Cyl("Coupling_propel" + sfx, new[] { xr, ya, zEnd }, new[] { xr, ya, zEnd - side * al }, V("A_pmotor_adapter_dia"));
+            Cyl("Motor_propel" + sfx, new[] { xr, ya, zEnd - side * al }, new[] { xr, ya, zEnd - side * (al + pl) }, V("A_pmotor_dia"));
+        }
+        Show("v04: 2 propel motors on the propel gearcases");
+    }
+    // ---------- v04 connections (switch G_connections; the 2026-11-27 connection audit found floating and loose parts) ----------
+    static bool Connections() { return DETAIL >= 3 && Has("G_connections") && V("G_connections") > 0; }
+    static void LowerConnections()
+    {   // bearing plates carry the tumbler and idler axles from the crawler frame (inside and outside the wheel); brackets and shafts carry
+        // the bottom rollers from the frame underside
+        if (!Connections()) return;
+        double cl = V("D_track_cl_lat"), w = V("V_shoe_wid"), inset = V("A_cframe_inset"), pt = V("A_frame_end_plate_t"), rb = V("A_frame_boss_r");
+        double r = CR(), t = V("A_belt_t"), gap = V("A_wheel_gap"), rw = WheelR(), rr = V("A_roller_dia") / 2, xr = CXR(), xf = CXF(), fy0 = t + 2 * gap + 2 * rr;
+        int nr = (int)V("A_roller_n"); double xa = xr + rw + gap + rr, xb = xf - rw - gap - rr, bt = V("A_roller_bracket_t"), rs = V("A_roller_shaft_dia") / 2, yc = t + gap + rr;
+        foreach (int side in new[] { 1, -1 })
+        {
+            string sfx = side > 0 ? "_L" : "_R"; double zi = side * (cl - w / 2 + inset), zo = side * (cl + w / 2 - inset);
+            foreach (var wh in new[] { new { x = xr, dir = 1, n = "tumbler" }, new { x = xf, dir = -1, n = "idler" } })
+            {
+                double xe = wh.x + wh.dir * (rw + gap + 200);   // the strip runs 200 mm along the frame
+                double[] A = P2(wh.x, r + rb), Bp = P2(xe, r + rb), Cp = P2(xe, r - rb), Dp = P2(wh.x, r - rb), M = P2(wh.x - wh.dir * rb, r);
+                var plate = new List<List<Seg>> { new List<Seg> { new Seg(SideM(A), SideM(Bp), null), new Seg(SideM(Bp), SideM(Cp), null), new Seg(SideM(Cp), SideM(Dp), null), new Seg(SideM(Dp), SideM(A), SideM(M)) } };
+                Side("Crawler_frame_end_" + wh.n + "_in" + sfx, plate, Math.Min(zi, zi - side * pt), Math.Max(zi, zi - side * pt), false);
+                Side("Crawler_frame_end_" + wh.n + "_out" + sfx, plate, Math.Min(zo, zo + side * pt), Math.Max(zo, zo + side * pt), false);
+            }
+            var bi = new List<List<Seg>>(); var bo = new List<List<Seg>>();
+            for (int i = 0; i < nr; i++)
+            {
+                double x = xa + (xb - xa) * i / Math.Max(1, nr - 1);
+                bi.Add(SideRect(x - rs - 60, x + rs + 60, yc - rs - 60, fy0)); bo.Add(SideRect(x - rs - 60, x + rs + 60, yc - rs - 60, fy0));
+                Cyl("Crawler_roller_shaft" + sfx + "_" + (i + 1), new[] { x, yc, zi }, new[] { x, yc, zo }, 2 * rs);
+            }
+            Side("Crawler_roller_bracket_in" + sfx, bi, Math.Min(zi, zi + side * bt), Math.Max(zi, zi + side * bt), false);
+            Side("Crawler_roller_bracket_out" + sfx, bo, Math.Min(zo, zo - side * bt), Math.Max(zo, zo - side * bt), false);
+            Show("v04: " + SideName("Crawler" + sfx) + " wheel bearing plates, roller brackets and shafts");
+        }
+    }
+    static void BaseFlange(string name, double x0, double x1, double z0, double z1, double y, int sides)
+    {   // flange plate along the chosen sides of a rectangular foot (1 = -z, 2 = +z, 4 = -x, 8 = +x) standing on a face at height y, with a bolt
+        // head about every 600 mm. The x strips stop 1 mm short of the z strips, so the pieces stay separate bodies.
+        double fw = V("A_flange_w"), ft = V("A_flange_t"), bd = V("A_flange_bolt_d");
+        bool zm = (sides & 1) != 0, zp = (sides & 2) != 0, xm = (sides & 4) != 0, xp = (sides & 8) != 0;
+        double ex0 = xm ? x0 - fw : x0, ex1 = xp ? x1 + fw : x1;
+        var loops = new List<List<Seg>>(); var pts = new List<double[]>();
+        Action<double, double, double, double, bool> strip = (a0, a1, b0, b1, alongX) =>
+        {
+            loops.Add(PlanRect(a0, a1, b0, b1)); double L = alongX ? a1 - a0 : b1 - b0; int nb = Math.Max(2, (int)Math.Round(L / 600));
+            for (int i = 0; i < nb; i++) { double f = (i + 0.5) / nb; pts.Add(alongX ? new[] { a0 + f * (a1 - a0), (b0 + b1) / 2 } : new[] { (a0 + a1) / 2, b0 + f * (b1 - b0) }); }
+        };
+        if (zm) strip(ex0, ex1, z0 - fw, z0, true);
+        if (zp) strip(ex0, ex1, z1, z1 + fw, true);
+        if (xm) strip(x0 - fw, x0, z0 + 1, z1 - 1, false);
+        if (xp) strip(x1, x1 + fw, z0 + 1, z1 - 1, false);
+        Plan("Flange_" + name, loops, y, y + ft);
+        BoltsPlan("Bolt_flange_" + name, pts, bd, y + ft);
+    }
+    static void RingFlange(string name, double cx, double cz, double rIn, double y, int n)
+    {   // ring flange round a vertical cylinder of radius rIn standing on a face at height y, with n bolt heads
+        double fw = V("A_flange_w"), ft = V("A_flange_t"), bd = V("A_flange_bolt_d");
+        Plan("Flange_" + name, new List<List<Seg>> { PlanCircle(cx, cz, rIn + fw), PlanCircle(cx, cz, rIn) }, y, y + ft);
+        var pts = new List<double[]>(); for (int i = 0; i < n; i++) { double a = 2 * Math.PI * (i + 0.5) / n; pts.Add(new[] { cx + (rIn + fw / 2) * Math.Cos(a), cz + (rIn + fw / 2) * Math.Sin(a) }); }
+        BoltsPlan("Bolt_flange_" + name, pts, bd, y + ft);
+    }
+    static void CaliperFront(string name, double cx, double cy, double R, double z0, double z1, double yBase)
+    {   // brake caliper straddling the disc rim at its front (+x): in plan a U round the rim (10 mm clear of each disc face, 20 mm beyond the
+        // rim), on a post standing on the deck
+        double a = V("A_caliper_side"), h = V("A_caliper_h"), L = V("A_caliper_len") / 2, xr0 = cx + R + 20, xr1 = xr0 + a;
+        Plan(name, new List<List<Seg>> { Poly(new List<double[]> { PlanM(cx + R - h, z0 - 10 - a), PlanM(cx + R - h, z0 - 10), PlanM(xr0, z0 - 10), PlanM(xr0, z1 + 10),
+            PlanM(cx + R - h, z1 + 10), PlanM(cx + R - h, z1 + 10 + a), PlanM(xr1, z1 + 10 + a), PlanM(xr1, z0 - 10 - a) }) }, cy - L, cy + L);
+        Plan(name.Replace("caliper", "post"), new List<List<Seg>> { PlanRect(xr0, xr1, z0 - 10 - a, z1 + 10 + a) }, yBase, cy - L);
+    }
+    static void UpperConnections()
+    {   // bolted base flanges for the equipment that only stood on the deck or roof
+        if (!Connections() || !Drives()) return;
+        double dt = V("A_deck_top"), W2 = V("V_house_wid") / 2, t = V("A_house_wall_t"), zi = W2 - t - 10, Ht = V("V_house_top");
+        int nc = (int)V("A_drive_cab_n"); double cw = V("A_drive_cab_w"), cd = V("A_drive_cab_d"), cx0 = V("A_drive_cab_x0");
+        BaseFlange("drive_cabinets", cx0, cx0 + nc * (cw + 10) - 10, zi - cd, zi, dt, 1 | 8);   // room side and the end away from the rear wall
+        Action<string, string, int> wallBox = (nm, key, sides) => BaseFlange(nm, V(key + "_x0"), V(key + "_x0") + V(key + "_len"), -zi, -zi + V(key + "_dep"), dt, sides);
+        wallBox("transformer_auxiliary", "A_auxtr", 2 | 8); wallBox("transformer_main_drive", "A_maintr", 2 | 4 | 8); wallBox("switchgear_hv", "A_hvsw", 2 | 4 | 8);
+        var C = DrumC(); double hl = V("A_hdrum_len") / 2, ft = V("A_hdrum_flange_t"), zg = hl + ft + V("A_hdrum_shaft_out"), gw = V("A_hgear_w"), mr = V("A_hmotor_dia") / 2;
+        double mx0 = C[0] - V("A_hmotor_back"), mx1 = mx0 - V("A_hmotor_pitch"), ml = V("A_hmotor_len");
+        BaseFlange("gearcase_hoist", mx1 - mr - V("A_hgear_margin"), C[0] + V("A_hgear_front"), -zg - gw, -zg, dt, 1 | 4 | 8);
+        BaseFlange("plinth_hoist_motors", mx1 - mr, mx0 + mr, -zg, -zg + ml, dt, 2 | 4 | 8);
+        double tx = V("A_trip_winch_x"), tz = V("A_trip_winch_z0"), tr = V("A_trip_drum_dia") / 2;
+        BaseFlange("plinth_trip_winch", tx - tr, tx + tr, tz, tz + V("A_trip_drum_len") + V("A_tmotor_len"), dt, 15);
+        double ph = V("A_hdrum_ped_half"), pw = V("A_hdrum_ped_w");
+        BaseFlange("drum_hoist_pedestal", C[0] - ph, C[0] + ph, zg, zg + pw, dt, 15);
+        foreach (int side in new[] { 1, -1 })
+        {
+            var su = SwingUnit(side); string s = side > 0 ? "_L" : "_R";
+            RingFlange("gearcase_swing" + s, su[0], su[1], V("A_swing_gear_dia") / 2, dt, 8);
+            RingFlange("motor_swing" + s, su[0], su[1], V("A_smotor_dia") / 2, dt + V("A_swing_gear_h"), 8);
+        }
+        RingFlange("collector_housing", 0, 0, V("A_collector_house_dia") / 2, dt, 8);
+        double fs = V("A_filter_size") / 2, ff = V("A_filter_fwd"), fl = V("A_filter_lat");
+        BaseFlange("house_filter_L", ff - fs, ff + fs, fl - fs, fl + fs, Ht, 15); BaseFlange("house_filter_R", ff - fs, ff + fs, -fl - fs, -fl + fs, Ht, 15);
+        Show("v04: bolted base flanges under the cabinets, transformers, switchgear, gearcases, plinths, drum pedestal, collector housing, swing motors and roof filters");
+    }
+    // GA checks for step 3, measured on the assembled bodies (the house is at swing 0 in the GA, so machine coordinates apply)
+    static void DriveChecks(Dictionary<string, Body2> bd)
+    {
+        int nm = 0; foreach (var k in bd.Keys) if (System.Text.RegularExpressions.Regex.IsMatch(k, "^Motor_(hoist|swing|crowd|propel)")) nm++;
+        Check("Drive motors (2 hoist, 2 swing, 1 crowd, 2 propel: M1 counts)", V("V_hoist_motor_n") + V("V_swing_motor_n") + V("V_crowd_motor_n") + V("V_propel_motor_n"), nm, 0, "motors");
+        var dc = Centroid(bd["Drum_hoist"]); double rp = V("A_hdrum_pitch_dia") / 2, wDrum = 0, wShv = 0, wTan = 0; int n = 0;
+        foreach (var kv in bd)
+        {
+            if (!kv.Key.StartsWith("Hoist_backfall")) continue; n++;
+            var caps = CapCentres(kv.Value); if (caps.Count != 2) { wDrum = 1e9; continue; }
+            var lo = caps[0][1] < caps[1][1] ? caps[0] : caps[1]; var up = caps[0][1] < caps[1][1] ? caps[1] : caps[0];
+            var shv = Centroid(bd[up[2] > 0 ? SideName("Sheave_L") : SideName("Sheave_R")]);
+            wDrum = Math.Max(wDrum, Math.Abs(Math.Sqrt(Math.Pow(lo[0] - dc[0], 2) + Math.Pow(lo[1] - dc[1], 2)) - rp));
+            wShv = Math.Max(wShv, Math.Abs(Math.Sqrt(Math.Pow(up[0] - shv[0], 2) + Math.Pow(up[1] - shv[1], 2)) - RopeR()));
+            double ux = up[0] - lo[0], uy = up[1] - lo[1], ul = Math.Sqrt(ux * ux + uy * uy), rx = lo[0] - dc[0], ry = lo[1] - dc[1], rl = Math.Sqrt(rx * rx + ry * ry);
+            wTan = Math.Max(wTan, Math.Abs(Math.Asin(Math.Max(-1, Math.Min(1, (ux * rx + uy * ry) / (ul * rl))))) * 180 / Math.PI);
+        }
+        Check("Hoist back falls found (drum to sheave)", RopeWrap() ? HoistLats().Length : 2, n, 0, "ropes");
+        Check("Back fall lower end on the drum pitch circle (worst rope)", 0, wDrum, 1, "mm");
+        Check("Back fall upper end on the sheave pitch circle (worst rope)", 0, wShv, 1, "mm");
+        Check("Back fall leaves the drum on a tangent (worst angle error)", 0, wTan, 0.1, "deg");
+        // swing pinions: root circle clearance to the rack tooth tips, measured (pinion axis radius - pinion radius - largest rack radius facing it)
+        double worst = 0; int np = 0;
+        foreach (var kv in bd)
+        {
+            if (!System.Text.RegularExpressions.Regex.IsMatch(kv.Key, "^Swing_pinion_[LR]$")) continue; np++;
+            var c = Centroid(kv.Value); double rc = Math.Sqrt(c[0] * c[0] + c[2] * c[2]), ang = Math.Atan2(c[2], c[0]);
+            var ex = Ext(kv.Value, 1, 0, 0); double rpn = ex[0] - c[0], tip = 0;
+            for (double da = -2; da <= 2.0001; da += 0.05) { double a = ang + da * Math.PI / 180; var e = Ext(bd["Swing_rack"], Math.Cos(a), 0, Math.Sin(a)); tip = Math.Max(tip, e[0] * Math.Cos(a) + e[2] * Math.Sin(a)); }
+            worst = Math.Max(worst, Math.Abs(rc - rpn - tip - V("A_swing_mesh_clear")));
+        }
+        Check("Swing pinions found", 2, np, 0, "pinions");
+        Check("Swing pinion root circle clear of the rack tooth tips by A_swing_mesh_clear (worst error)", 0, worst, 0.5, "mm");
+    }
+
     // v02: colours from the WK-20 field photo (yellow house, black boom and handle, red sheaves and hoist ropes)
     static void Colorize()
     {
@@ -967,6 +1665,16 @@ public static class WK20
             new KeyValuePair<string, double[]>("Swing_rack", new double[] { 0.40, 0.40, 0.40 }), new KeyValuePair<string, double[]>("Pintle", new double[] { 0.40, 0.40, 0.40 }),
             new KeyValuePair<string, double[]>("", new double[] { 0.95, 0.74, 0.06 }) };   // everything else: house yellow
         if (DETAIL >= 3) map.InsertRange(0, new[] {
+            new KeyValuePair<string, double[]>("Flange_", new double[] { 0.35, 0.35, 0.35 }), new KeyValuePair<string, double[]>("Base_motor", new double[] { 0.30, 0.30, 0.30 }),
+            new KeyValuePair<string, double[]>("Door_latch_bar", new double[] { 0.55, 0.55, 0.55 }), new KeyValuePair<string, double[]>("Latch_keeper", new double[] { 0.34, 0.34, 0.34 }),
+            new KeyValuePair<string, double[]>("Motor_", new double[] { 0.36, 0.42, 0.50 }), new KeyValuePair<string, double[]>("Brake_", new double[] { 0.70, 0.70, 0.72 }),
+            new KeyValuePair<string, double[]>("Drum_", new double[] { 0.45, 0.45, 0.45 }), new KeyValuePair<string, double[]>("Gearcase_", new double[] { 0.25, 0.25, 0.25 }),
+            new KeyValuePair<string, double[]>("Cabinet_", new double[] { 0.82, 0.82, 0.80 }), new KeyValuePair<string, double[]>("Transformer_", new double[] { 0.76, 0.77, 0.74 }),
+            new KeyValuePair<string, double[]>("Switchgear", new double[] { 0.80, 0.80, 0.78 }), new KeyValuePair<string, double[]>("Collector_ring", new double[] { 0.72, 0.45, 0.20 }),
+            new KeyValuePair<string, double[]>("Collector_", new double[] { 0.55, 0.55, 0.55 }), new KeyValuePair<string, double[]>("Plinth_", new double[] { 0.30, 0.30, 0.30 }),
+            new KeyValuePair<string, double[]>("Coupling_", new double[] { 0.30, 0.30, 0.30 }),
+            new KeyValuePair<string, double[]>("Bolt_", new double[] { 0.28, 0.28, 0.28 }), new KeyValuePair<string, double[]>("Keeper_", new double[] { 0.45, 0.45, 0.45 }),
+            new KeyValuePair<string, double[]>("Sheave_shaft", new double[] { 0.50, 0.50, 0.50 }), new KeyValuePair<string, double[]>("Wheel_axle", new double[] { 0.50, 0.50, 0.50 }),
             new KeyValuePair<string, double[]>("Gantry_apex_box", new double[] { 0.10, 0.35, 0.75 }),   // blue box in photo 1
             new KeyValuePair<string, double[]>("Brand_text", new double[] { 0.97, 0.97, 0.97 }), new KeyValuePair<string, double[]>("Brand_plate", new double[] { 0.08, 0.20, 0.50 }),
             new KeyValuePair<string, double[]>("Ground_dark", new double[] { 0.55, 0.50, 0.42 }), new KeyValuePair<string, double[]>("Ground_light", new double[] { 0.80, 0.74, 0.62 }),
@@ -978,7 +1686,14 @@ public static class WK20
         {
             var b = (Body2)o; string n = b.Name;
             foreach (var kv in map) if (n.StartsWith(kv.Key) || (kv.Key != "" && n.Contains(kv.Key)))
-                { var c = kv.Value; try { b.MaterialPropertyValues2 = new double[] { c[0], c[1], c[2], 1, 1, 0.3, 0.3, 0, 0 }; } catch { } break; }
+                {
+                    var c = kv.Value; var mpv = new double[] { c[0], c[1], c[2], 1, 1, 0.3, 0.3, 0, 0 };
+                    try { b.MaterialPropertyValues2 = mpv; } catch { }
+                    // v04: bodies whose material has a textured appearance (Cast Carbon Steel, Gray Cast Iron) lost the body colour on
+                    // saving (red sheaves and the yellow counterweight showed grey since v03), so the colour is also set on every face
+                    if (DETAIL >= 3) foreach (var fo in (object[])b.GetFaces()) { try { ((Face2)fo).MaterialPropertyValues = mpv; } catch { } }
+                    break;
+                }
         }
         doc.GraphicsRedraw2();
     }
@@ -986,6 +1701,20 @@ public static class WK20
     // v03: a material for every body. SolidWorks library names are stand-ins for the real material classes (general engineering
     // practice for rope-shovel parts, not WK-20 OEM data). Per-body materials only stick once the part has been saved to disk.
     static readonly string[,] MATS = {
+        { "Shipper_pinion", "AISI 4340 Steel, normalized", "forged alloy-steel crowd pinion" }, { "Crawler_roller_shaft", "AISI 4340 Steel, normalized", "alloy-steel roller shaft" },
+        { "Door_latch_bar", "AISI 4340 Steel, normalized", "alloy-steel latch bar" }, { "Latch_keeper", "Cast Alloy Steel", "cast steel latch catch" },
+        { "Flange_", "Plain Carbon Steel", "bolted base flange (steel plate)" }, { "Base_motor", "Plain Carbon Steel", "fabricated motor cradle" },
+        { "Motor_", "Gray Cast Iron", "induction motor frame (cast iron or fabricated steel); stator, rotor and windings not modelled" },
+        { "Brake_", "Alloy Steel", "brake disc, shaft and caliper (steel)" }, { "Drum_", "Cast Carbon Steel", "rope drum, flanges, shafts and pedestal (cast or fabricated steel)" },
+        { "Gearcase_", "Cast Carbon Steel", "cast steel gearcase; gears not modelled" }, { "Swing_pinion", "AISI 4340 Steel, normalized", "forged alloy-steel pinion and shaft" },
+        { "Collector_ring", "Copper", "copper slip ring" }, { "Collector_", "Plain Carbon Steel", "collector core and brush housing (steel)" },
+        { "Cabinet_", "Plain Carbon Steel", "sheet-steel drive cabinet; power electronics not modelled" },
+        { "Transformer_", "Plain Carbon Steel", "sheet-steel enclosure; cast-resin coils and core not modelled" }, { "Switchgear", "Plain Carbon Steel", "sheet-steel switchgear cabinet" },
+        { "Plinth_", "Plain Carbon Steel", "fabricated steel machinery base" }, { "Coupling_", "Cast Carbon Steel", "motor-to-gearcase adapter" },
+        { "Bolt_", "Alloy Steel", "high-strength bolt, property class 10.9 (quenched and tempered alloy steel); head only" },
+        { "Keeper_", "Plain Carbon Steel", "pin keeper plate (mild steel)" }, { "Sheave_shaft", "AISI 4340 Steel, normalized", "forged alloy-steel shaft" },
+        { "Gantry_foot_pin", "AISI 4340 Steel, normalized", "alloy-steel pin" }, { "Susp_pin", "AISI 4340 Steel, normalized", "alloy-steel pin (rope sockets)" },
+        { "Wheel_axle", "AISI 4340 Steel, normalized", "alloy-steel axle" },
         { "Shoe_", "Cast Alloy Steel", "cast manganese or low-alloy steel track shoe" },
         { "Track_pin", "AISI 4340 Steel, normalized", "hardened alloy-steel pin" },
         { "Tooth_pin", "AISI 4340 Steel, normalized", "alloy-steel retaining pin" },
@@ -1070,6 +1799,20 @@ public static class WK20
         var C = new Xf { R = new double[3, 3], t = new double[3] };
         for (int i = 0; i < 3; i++) { for (int j = 0; j < 3; j++) { double s = 0; for (int k = 0; k < 3; k++) s += A.R[i, k] * B.R[k, j]; C.R[i, j] = s; } C.t[i] = A.t[i] + A.R[i, 0] * B.t[0] + A.R[i, 1] * B.t[1] + A.R[i, 2] * B.t[2]; }
         return C;
+    }
+    static Xf XInv(Xf A)   // rigid transform inverse: R^T, -R^T t
+    {
+        var B = new Xf { R = new double[3, 3], t = new double[3] };
+        for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) B.R[i, j] = A.R[j, i];
+        for (int i = 0; i < 3; i++) B.t[i] = -(B.R[i, 0] * A.t[0] + B.R[i, 1] * A.t[1] + B.R[i, 2] * A.t[2]);
+        return B;
+    }
+    static string XKey(Xf A)   // cache key of a relative pose (rotation to 1e-7, translation to 0.001 mm)
+    {
+        var sb = new StringBuilder(); var ci = System.Globalization.CultureInfo.InvariantCulture;
+        for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) sb.Append((Math.Round(A.R[i, j], 7) + 0.0).ToString("0.0000000", ci)).Append(',');
+        for (int i = 0; i < 3; i++) sb.Append((Math.Round(A.t[i], 3) + 0.0).ToString("0.000", ci)).Append(',');
+        return sb.ToString();
     }
     static double[] Apply(Xf A, double[] p) { var r = new double[3]; for (int i = 0; i < 3; i++) r[i] = A.R[i, 0] * p[0] + A.R[i, 1] * p[1] + A.R[i, 2] * p[2] + A.t[i]; return r; }
     static bool swTranspose = false;
@@ -1195,6 +1938,22 @@ public static class WK20
         foreach (var kv in src) { var c = (Body2)kv.Value.Copy(); c.ApplyTransform(mt); L.Add(new KeyValuePair<string, Body2>(kv.Key, c)); }
         return L;
     }
+    // v04 step 3: boxes fetched once per body (one SolidWorks call each) instead of twice per pair; the box test and the
+    // intersection are the same as in Overlap
+    static List<double[]> Boxes(List<KeyValuePair<string, Body2>> L) { var r = new List<double[]>(); foreach (var kv in L) r.Add((double[])kv.Value.GetBodyBox()); return r; }
+    static double OverlapB(Body2 a, double[] x, Body2 b, double[] y)
+    {
+        double e = 0.001;
+        if (x[0] > y[3] + e || y[0] > x[3] + e || x[1] > y[4] + e || y[1] > x[4] + e || x[2] > y[5] + e || y[2] > x[5] + e) return 0;
+        try
+        {
+            var ca = (Body2)a.Copy(); var cb = (Body2)b.Copy(); int err; double v = 0;
+            var res = ca.Operations2((int)swBodyOperationType_e.SWBODYINTERSECT, cb, out err);
+            if (res != null) foreach (var o in (object[])res) v += ((double[])((Body2)o).GetMassProperties(1.0))[3];
+            return v;
+        }
+        catch { return 0; }
+    }
     static double Overlap(Body2 a, Body2 b)
     {
         var x = (double[])a.GetBodyBox(); var y = (double[])b.GetBodyBox(); double e = 0.001;
@@ -1215,41 +1974,42 @@ public static class WK20
         Geometry(0);                       // parts are built at the reference pose: swing 0, q3 = 0, d4 = P_d4
         if (DETAIL >= 3) return BuildAssembly3(outDir, ver, exePath, false);
         double dRef = D4;
-        string sfx = "_" + ver;   // versioned folder and file names: a later version never changes the parts an earlier assembly uses
-        string dir = Path.Combine(outDir, "motion" + sfx); Directory.CreateDirectory(dir);
+        string sfx = "_" + ver;   // versioned file names: a later version never changes the parts an earlier assembly uses
+        string dir = Path.Combine(outDir, "2_motion_study"); Directory.CreateDirectory(dir);
+        string pdir = Path.Combine(outDir, "3_parts"); Directory.CreateDirectory(pdir);
         Log(string.Format("Motion model: reference pose q3 = 0 deg, d4 = {0} mm; output {1}", dRef, dir));
         Attach(exePath);
-        string asmName = "WK20_motion_" + ver;
-        foreach (var n in new[] { asmName + ".SLDASM", "WK20_lower" + sfx + ".SLDPRT", "WK20_upper" + sfx + ".SLDPRT", "WK20_saddle" + sfx + ".SLDPRT", "WK20_front" + sfx + ".SLDPRT", "WK20_hoist_rope" + sfx + ".SLDPRT" }) { try { sw.CloseDoc(n); } catch { } }
+        string asmName = "WK20_motion_study_" + ver;
+        foreach (var n in new[] { asmName + ".SLDASM", "WK20_lower_works" + sfx + ".SLDPRT", "WK20_upper_works_house_boom" + sfx + ".SLDPRT", "WK20_saddle_blocks" + sfx + ".SLDPRT", "WK20_dipper_and_handle" + sfx + ".SLDPRT", "WK20_hoist_ropes_motion" + sfx + ".SLDPRT" }) { try { sw.CloseDoc(n); } catch { } }
         CheckSwConvention();
 
         // ---------- 1. the rigid groups as separate parts (machine coordinates, reference pose) ----------
         Log("=== Building the 4 moving groups and the rope as separate parts ===");
         NewPart(); var pdLower = doc; StageLower();
         AxisFromPlanes("Swing_axis", "Front Plane", "Right Plane");
-        Colorize(); string pLower = SavePart(dir, "WK20_lower" + sfx);
+        Colorize(); string pLower = SavePart(pdir, "WK20_lower_works" + sfx);
 
         NewPart(); var pdUpper = doc; StageUpperWorks(); StageBoom(); StageShipperShaft(); StageSuspensionRopes();
         AxisFromPlanes("Swing_axis", "Front Plane", "Right Plane");
         OffsetPlane("Shipper_x", "Right Plane", O3[0]); OffsetPlane("Shipper_y", "Top Plane", O3[1]); AxisFromPlanes("Shipper_axis", "Shipper_x", "Shipper_y");
-        Colorize(); string pUpper = SavePart(dir, "WK20_upper" + sfx);
+        Colorize(); string pUpper = SavePart(pdir, "WK20_upper_works_house_boom" + sfx);
 
         NewPart(); var pdSaddle = doc; StageSaddles();
         OffsetPlane("Shipper_x", "Right Plane", O3[0]); OffsetPlane("Shipper_y", "Top Plane", O3[1]); AxisFromPlanes("Shipper_axis", "Shipper_x", "Shipper_y");
         AxisFromPlanes("Handle_axis", "Front Plane", "Shipper_y");
         OffsetPlane("Pitch_plane", "Right Plane", O3[0] + 1000); PointFromAxisPlane("Pitch_pt", "Handle_axis", "Pitch_plane");
-        Colorize(); string pSaddle = SavePart(dir, "WK20_saddle" + sfx);
+        Colorize(); string pSaddle = SavePart(pdir, "WK20_saddle_blocks" + sfx);
 
         NewPart(); var pdFront = doc; StageHandle(); StageDipper();
         OffsetPlane("Shipper_y", "Top Plane", O3[1]); AxisFromPlanes("Handle_axis", "Front Plane", "Shipper_y");
         OffsetPlane("Crowd_ref", "Right Plane", O3[0] + dRef);
-        Colorize(); string pFront = SavePart(dir, "WK20_front" + sfx);
+        Colorize(); string pFront = SavePart(pdir, "WK20_dipper_and_handle" + sfx);
 
         NewPart(); var pdRope = doc;
         doc.ClearSelection2(true); doc.Extension.SelectByID2("Right Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
         doc.SketchManager.InsertSketch(true); doc.SketchManager.CreateCircleByRadius(0, 0, 0, V("A_hoist_rope_dia") / 2 * MM);
         var ropeFeat = Extrude(0, 1000, false); Name(ropeFeat, FeatBodies(ropeFeat), DETAIL >= 2 ? "Hoist_rope" : "Rope"); Colorize();
-        string pRope = SavePart(dir, "WK20_hoist_rope" + sfx);
+        string pRope = SavePart(dir, "WK20_hoist_ropes_motion" + sfx);
         var ropeDim = (Dimension)ropeFeat.Parameter("D1");
         if (ropeDim == null) throw new Exception("rope length dimension not found");
 
@@ -1351,7 +2111,7 @@ public static class WK20
         SetMatesSuppressed(false); adoc.EditRebuild3();
         var back = (MathPoint)mu.CreatePoint(new double[] { tipRef[0] * MM, tipRef[1] * MM, tipRef[2] * MM });
         back = (MathPoint)back.MultiplyTransform((MathTransform)cFront.Transform2); var bp = (double[])back.ArrayData;
-        Check("Mates restored without moving the parts (tooth tip at reference pose)", 0, Math.Sqrt(Math.Pow(bp[0] / MM - tipRef[0], 2) + Math.Pow(bp[1] / MM - tipRef[1], 2) + Math.Pow(bp[2] / MM - tipRef[2], 2)), 1.0, "mm"); int se1 = 0, se2 = 0; bool saved = adoc.Save3(1, ref se1, ref se2);
+        Check("Mates restored without moving the parts (tooth tip at reference pose)", 0, Math.Sqrt(Math.Pow(bp[0] / MM - tipRef[0], 2) + Math.Pow(bp[1] / MM - tipRef[1], 2) + Math.Pow(bp[2] / MM - tipRef[2], 2)), 1.0, "mm"); SaveRopeParts(pdRope); int se1 = 0, se2 = 0; bool saved = adoc.Save3(1, ref se1, ref se2);
         Log("assembly saved at the reference pose: " + (saved ? "ok" : "error " + se1));
 
         // ---------- 4. key-frame contact sheet ----------
@@ -1391,11 +2151,11 @@ public static class WK20
         sb.AppendLine("## Moving groups and joints");
         sb.AppendLine();
         sb.AppendLine("| Part | Contents | Moves by |"); sb.AppendLine("|-|-|-|");
-        sb.AppendLine("| WK20_lower" + sfx + " | crawlers, carbody, swing circle | fixed to ground |");
-        sb.AppendLine("| WK20_upper" + sfx + " | deck, house, counterweight, cab, gantry, boom, sheave, shipper shaft, suspension ropes | swing (revolute, vertical axis, unlimited) |");
-        sb.AppendLine("| WK20_saddle" + sfx + " | saddle blocks | handle pitch q3 (revolute about the shipper shaft, " + qLo + " to +" + qHi + " deg) |");
-        sb.AppendLine("| WK20_front" + sfx + " | handle legs, dipper, teeth, bail | crowd d4 (prismatic through the saddle, " + dLo + " to " + dHi + " mm) |");
-        sb.AppendLine("| WK20_hoist_rope" + sfx + " (x" + ropeLats.Length + ") | hoist rope line | follows bail and sheave in the scripted cycle (length " + string.Format("{0:0}", minRope) + " to " + string.Format("{0:0}", maxRope) + " mm) |");
+        sb.AppendLine("| WK20_lower_works" + sfx + " | crawlers, carbody, swing circle | fixed to ground |");
+        sb.AppendLine("| WK20_upper_works_house_boom" + sfx + " | deck, house, counterweight, cab, gantry, boom, sheave, shipper shaft, suspension ropes | swing (revolute, vertical axis, unlimited) |");
+        sb.AppendLine("| WK20_saddle_blocks" + sfx + " | saddle blocks | handle pitch q3 (revolute about the shipper shaft, " + qLo + " to +" + qHi + " deg) |");
+        sb.AppendLine("| WK20_dipper_and_handle" + sfx + " | handle legs, dipper, teeth, bail | crowd d4 (prismatic through the saddle, " + dLo + " to " + dHi + " mm) |");
+        sb.AppendLine("| WK20_hoist_ropes_motion" + sfx + " (x" + ropeLats.Length + ") | hoist rope line | follows bail and sheave in the scripted cycle (length " + string.Format("{0:0}", minRope) + " to " + string.Format("{0:0}", maxRope) + " mm) |");
         sb.AppendLine();
         sb.AppendLine("Not modelled: propel (tracks), dipper door, rope stretch, rack-and-pinion teeth, hoist drum. Masses and forces are not part of this kinematic model.");
         sb.AppendLine();
@@ -1415,7 +2175,7 @@ public static class WK20
         sb.AppendLine();
         sb.AppendLine("## How to move it yourself"); sb.AppendLine();
         sb.AppendLine("Open `" + asmName + ".SLDASM`. Drag the house to swing; drag the dipper to pitch the handle and to crowd it in and out (the limit mates stop it at the ranges above). The hoist ropes only follow in the scripted cycle: rerun with `-Mode motion`.");
-        File.WriteAllText(Path.Combine(dir, asmName + "_report.md"), sb.ToString());
+        File.WriteAllText(Path.Combine(dir, asmName + "_checks.md"), sb.ToString());
         Log(string.Format("Motion report written. {0} frames, {1} with collisions, transform check {2:0.00} mm.", frames, clashFrames, maxCheckErr));
         return nFail;
     }
@@ -1425,7 +2185,7 @@ public static class WK20
     static void LowerPart()
     {
         MOTION = true; double cl = V("D_track_cl_lat"), xr = CXR(), xf = CXF(), r = CR(), rp = CRP();
-        StageLower();
+        StageLower(); LowerPinsBolts(); LowerDrives(); LowerConnections();
         AxisFromPlanes("Swing_axis", "Front Plane", "Right Plane");
         OffsetPlane("Tumbler_x", "Right Plane", xr); OffsetPlane("Idler_x", "Right Plane", xf); OffsetPlane("Wheel_y", "Top Plane", r);
         AxisFromPlanes("Tumbler_axis", "Tumbler_x", "Wheel_y"); AxisFromPlanes("Idler_axis", "Idler_x", "Wheel_y");
@@ -1455,7 +2215,7 @@ public static class WK20
     }
     static void UpperPart()
     {
-        StageUpperWorks(); StageBoom(); StageShipperShaft(); StageSuspensionRopes();
+        StageUpperWorks(); StageBoom(); StageShipperShaft(); StageSuspensionRopes(); UpperPinsBolts(); UpperDrives(); UpperConnections();
         AxisFromPlanes("Swing_axis", "Front Plane", "Right Plane");
         OffsetPlane("Shipper_x", "Right Plane", O3[0]); OffsetPlane("Shipper_y", "Top Plane", O3[1]); AxisFromPlanes("Shipper_axis", "Shipper_x", "Shipper_y");
     }
@@ -1469,7 +2229,7 @@ public static class WK20
     static void FrontPart()
     {
         MOTION = true; var hp = HingePt();
-        StageHandle(); StageDipper();
+        StageHandle(); StageDipper(); FrontPinsBolts();
         OffsetPlane("Shipper_y", "Top Plane", O3[1]); AxisFromPlanes("Handle_axis", "Front Plane", "Shipper_y");
         OffsetPlane("Crowd_ref", "Right Plane", O3[0] + D4);
         OffsetPlane("Hinge_x", "Right Plane", hp[0]); OffsetPlane("Hinge_y", "Top Plane", hp[1]); AxisFromPlanes("Hinge_axis", "Hinge_x", "Hinge_y");
@@ -1489,20 +2249,20 @@ public static class WK20
     }
 
     // ================= v03 MOTION: propel (travel + pivot turn), belt shoes circulating, wheels turning, dipper door, trip rope =================
-    // v03 machine = component parts (library in out/parts_<ver>, each rebuilt only when its fingerprint changes) + assemblies:
-    //   ga = true : GA assembly at the design pose (P_q3, P_d4): checks, STEP, drawing and report  -> out/WK20_GA_<ver>.*
-    //   ga = false: motion assembly with the ground: dig-swing-dump cycle, propel, belts, door      -> out/motion_<ver>/
+    // v03 machine = component parts (library in 3_parts, each rebuilt only when its fingerprint changes) + assemblies:
+    //   ga = true : GA assembly at the design pose (P_q3, P_d4): checks, STEP, drawing and report  -> 1_full_machine/WK20_full_machine_<ver>.*
+    //   ga = false: motion assembly with the ground: dig-swing-dump cycle, propel, belts, door      -> 2_motion_study/
     static int BuildAssembly3(string outDir, string ver, string exePath, bool ga)
     {
         MOTION = true;
-        double dRef = D4; string sfx = "_" + ver;
-        string pdir = Path.Combine(outDir, "parts" + sfx); Directory.CreateDirectory(pdir);
-        string dir = ga ? outDir : Path.Combine(outDir, "motion" + sfx); Directory.CreateDirectory(dir);
+        double dRef = D4; string sfx = "_" + ver; VERSFX = sfx;
+        string pdir = Path.Combine(outDir, "3_parts"); Directory.CreateDirectory(pdir);
+        string dir = Path.Combine(outDir, ga ? "1_full_machine" : "2_motion_study"); Directory.CreateDirectory(dir);
         Log(ga ? string.Format("GA assembly {0} from component parts (library {1})", ver, pdir)
                : string.Format("Motion model {0}: reference pose q3 = 0 deg, d4 = {1} mm; output {2}", ver, dRef, dir));
         Attach(exePath);
         CloseBuildDocs();
-        string asmName = ga ? "WK20_GA_" + ver : "WK20_motion_" + ver, ropePre = ga ? "WK20_GA_" : "WK20_";
+        string asmName = ga ? "WK20_full_machine_" + ver : "WK20_motion_study_" + ver, ropeSfx = (ga ? "_full_machine" : "_motion") + sfx;
         CheckSwConvention();
         double cl = V("D_track_cl_lat"), xr = CXR(), xf = CXF(), r = CR(), rp = CRP(), pch = ShoePitch(), w = V("V_shoe_wid"), inset = V("A_cframe_inset"), B = 2 * cl;
         int ns = (int)V("A_shoe_n");
@@ -1513,16 +2273,19 @@ public static class WK20
         GEOKEYS = new HashSet<string>(); usedKeys = GEOKEYS; Geometry(0); usedKeys = null; D4 = dRef;
         BAIL = Hnd(D4 + V("A_bail_s_off"), V("A_bail_n"));   // also set by StageDipper3 when the front is rebuilt (same formula)
         ModelDoc2 pdLower, pdShoe, pdTum, pdIdl, pdUpper, pdSaddle, pdFront, pdDoor, pdGround = null;
-        string pLower = PartOrReuse(pdir, "WK20_lower" + sfx, Cat(BELT, "LowerPart", "StageLower"), "", LowerPart, out pdLower);
+        string pLower = PartOrReuse(pdir, "WK20_lower_works" + sfx, Cat(BELT, "LowerPart", "StageLower", "LowerPinsBolts", "PinsBolts", "Hex", "BoltsPlan", "BoltsSide", "LowerDrives", "Drives", "PlanCircle", "Connections", "LowerConnections"), "", LowerPart, out pdLower);
         string pShoe = PartOrReuse(pdir, "WK20_track_shoe" + sfx, Cat(BELT, "ShoePart"), "", ShoePart, out pdShoe);
-        string pTumbler = PartOrReuse(pdir, "WK20_tumbler" + sfx, Cat(BELT, "TumblerPart"), "", TumblerPart, out pdTum);
-        string pIdler = PartOrReuse(pdir, "WK20_idler" + sfx, Cat(BELT, "IdlerPart"), "", IdlerPart, out pdIdl);
-        string pUpper = PartOrReuse(pdir, "WK20_upper" + sfx, new[] { "UpperPart", "StageUpperWorks", "StageBrand", "RailingLoops", "StageBoom", "BoomH", "StageShipperShaft", "StageSuspensionRopes" },
+        string pTumbler = PartOrReuse(pdir, "WK20_crawler_drive_tumbler" + sfx, Cat(BELT, "TumblerPart"), "", TumblerPart, out pdTum);
+        string pIdler = PartOrReuse(pdir, "WK20_crawler_front_idler" + sfx, Cat(BELT, "IdlerPart"), "", IdlerPart, out pdIdl);
+        string pUpper = PartOrReuse(pdir, "WK20_upper_works_house_boom" + sfx, new[] { "UpperPart", "StageUpperWorks", "StageBrand", "RailingLoops", "StageBoom", "BoomH", "StageShipperShaft", "StageSuspensionRopes", "UpperPinsBolts", "PinsBolts", "Hex", "BoltsSide", "Keeper", "Corners",
+            "UpperDrives", "Drives", "DrumC", "PlanCircle", "UpperTangent", "BackfallLine", "RoofOpening", "SwingUnit", "HouseShell", "Caliper",
+            "RopeWrap", "SheavePulley", "HoistLats", "RopeR", "Pinions", "Connections", "UpperConnections", "BaseFlange", "RingFlange", "CaliperFront", "BoltsPlan" },
             "brand=" + Brand, UpperPart, out pdUpper);
-        string pSaddle = PartOrReuse(pdir, "WK20_saddle" + sfx, new[] { "SaddlePart", "StageSaddles" }, "", SaddlePart, out pdSaddle);
-        string pFront = PartOrReuse(pdir, "WK20_front" + sfx, new[] { "FrontPart", "StageHandle", "StageDipper", "StageDipper3", "StageDoor", "StageTripRope", "HingePt", "LatchPt", "TripBoomPt", "BoomH" },
+        string pSaddle = PartOrReuse(pdir, "WK20_saddle_blocks" + sfx, new[] { "SaddlePart", "StageSaddles", "Pinions" }, "", SaddlePart, out pdSaddle);
+        string pFront = PartOrReuse(pdir, "WK20_dipper_and_handle" + sfx, new[] { "FrontPart", "StageHandle", "StageDipper", "StageDipper3", "StageDoor", "StageTripRope", "HingePt", "LatchPt", "TripBoomPt", "BoomH", "FrontPinsBolts", "PinsBolts", "Hex", "BoltsSide", "Keeper", "Corners", "TripMech", "StageLatchKeeper" },
             "", FrontPart, out pdFront);
-        string pDoor = PartOrReuse(pdir, "WK20_door" + sfx, new[] { "DoorPart", "StageDoor", "HingePt" }, "", DoorPart, out pdDoor);
+        string pDoor = PartOrReuse(pdir, "WK20_dipper_door" + sfx, new[] { "DoorPart", "StageDoor", "HingePt", "TripMech" }, "", DoorPart, out pdDoor);
+        ModelDoc2 pdLatch = null; string pLatch = TripMech() ? PartOrReuse(pdir, "WK20_dipper_latch_bar" + sfx, new[] { "LatchBarPart", "StageLatchBar", "TripMech" }, "", LatchBarPart, out pdLatch) : null;
         string pGround = ga ? null : PartOrReuse(pdir, "WK20_ground" + sfx, new[] { "GroundPart" }, "", GroundPart, out pdGround);
         Log(string.Format("Parts: {0} reused ({1}), {2} built ({3})", partsReused.Count, string.Join(", ", partsReused.ToArray()), partsBuilt.Count, string.Join(", ", partsBuilt.ToArray())));
         D4 = dRef; MOTION = true;
@@ -1535,8 +2298,10 @@ public static class WK20
         };
         Func<Feature, Dimension> lenDim = (rf) => { var dim = (Dimension)rf.Parameter("D1"); if (dim == null) throw new Exception("rope length dimension not found: " + rf.Name); return dim; };
         // ropes are driven parts (length set by the pose), so each assembly keeps its own pair next to it; they take a second to make
-        var ropeFeat = ropePart("Hoist_rope", V("A_hoist_rope_dia")); var pdRope = doc; string pRope = SavePart(dir, ropePre + "hoist_rope" + sfx); var ropeDim = lenDim(ropeFeat);
-        var tripFeat = ropePart("Trip_rope", V("A_trip_dia")); var pdTrip = doc; string pTrip = SavePart(dir, ropePre + "trip_rope" + sfx); var tripDim = lenDim(tripFeat);
+        Feature ropeFeat; Dimension wrapDim = null;
+        if (RopeWrap()) ropeFeat = WrapRopePart(out wrapDim); else ropeFeat = ropePart("Hoist_rope", V("A_hoist_rope_dia"));
+        var pdRope = doc; string pRope = SavePart(dir, "WK20_hoist_ropes" + ropeSfx); var ropeDim = lenDim(ropeFeat);
+        var tripFeat = ropePart("Trip_rope", V("A_trip_dia")); var pdTrip = doc; string pTrip = SavePart(dir, "WK20_trip_rope" + ropeSfx); var tripDim = lenDim(tripFeat);
 
         // ---------- 2. assembly and mates ----------
         Log("=== Assembly and mates ===");
@@ -1550,6 +2315,7 @@ public static class WK20
             c.Transform2 = ToSw(XI()); return c;
         };
         var cGround = ga ? null : insert(pGround); var cLower = insert(pLower); var cUpper = insert(pUpper); var cSaddle = insert(pSaddle); var cFront = insert(pFront); var cDoor = insert(pDoor);
+        var cLatch = pLatch == null ? null : insert(pLatch);
         foreach (var skn in new[] { "Belt_path_right", "Belt_path_left" })
         {   // the belt pitch paths are reference sketches for the chain pattern: keep them hidden in the assembly views
             try { adoc.ClearSelection2(true); CF(cLower, skn).Select2(false, 0); adoc.BlankSketch(); } catch (Exception ex) { Log("could not hide " + skn + ": " + ex.Message); }
@@ -1588,10 +2354,13 @@ public static class WK20
         double px = 0, pz = 0, yaw = 0, prevL = 0, prevR = 0; double[] lastBelt = null;
         var bailRef = new double[] { BAIL[0], BAIL[1], 0 }; var latch3 = new double[] { latchRef[0], latchRef[1], 0 };
         double nTipN = V("A_dip_n_bot") + V("A_tooth_ht") / 2, tipS = V("A_dip_len") + V("A_tooth_len");
-        double[] tipRef = new double[] { O3[0] + dRef + tipS, O3[1] + nTipN, 0 };
-        Xf Tm = XI(), Tup = XI(), Tsa = XI(), Tfr = XI(), Tdo = XI(), Tloc = XI(), Tdl = XI(); double ropeLen = 0, tripLen = 0;
-        Action<double, double, double, double, double, double> pose = (psi, q3, d4, door, aL, aR) =>
+        double[] tipRef = new double[] { O3[0] + dRef + tipS, O3[1] + nTipN + HOFF, 0 };
+        Xf Tm = XI(), Tup = XI(), Tsa = XI(), Tfr = XI(), Tdo = XI(), Tloc = XI(), Tdl = XI(), Tla = XI(); double ropeLen = 0, tripLen = 0, latchNow = 0;
+        Action<double, double, double, double, double, double, double> pose7 = null;   // swing, q3, d4, door, belts L/R, latch pulled (0..1)
+        Action<double, double, double, double, double, double> pose = (psi, q3, d4, door, aL, aR) => pose7(psi, q3, d4, door, aL, aR, latchNow);
+        pose7 = (psi, q3, d4, door, aL, aR, latch) =>
         {
+            latchNow = latch;
             double dL = aL - prevL, dR = aR - prevR, ds = (dL + dR) / 2, dy = (dR - dL) / B;   // exact for a constant-curvature step
             if (Math.Abs(dy) < 1e-12) { px += ds * Math.Cos(yaw); pz -= ds * Math.Sin(yaw); }
             else { double Rc = ds / dy; px += Rc * (Math.Sin(yaw + dy) - Math.Sin(yaw)); pz += Rc * (Math.Cos(yaw + dy) - Math.Cos(yaw)); yaw += dy; }
@@ -1601,6 +2370,7 @@ public static class WK20
             Tup = Mul(Tm, Tsw); Tsa = Mul(Tup, Tp); Tloc = Mul(Tp, Tc); Tfr = Mul(Tup, Tloc);
             Tdl = XRotZ(-door * Math.PI / 180, hp[0], hp[1]); Tdo = Mul(Tfr, Tdl);
             cLower.Transform2 = ToSw(Tm); cUpper.Transform2 = ToSw(Tup); cSaddle.Transform2 = ToSw(Tsa); cFront.Transform2 = ToSw(Tfr); cDoor.Transform2 = ToSw(Tdo);
+            if (cLatch != null) { Tla = Mul(Tdo, XTrans(-V("A_latch_travel") * latch, 0, 0)); cLatch.Transform2 = ToSw(Tla); }   // the bar slides back along the door
             for (int k = 0; k < cWheels.Count; k++) { double a = wheelDefs[k][1] > 0 ? aR : aL; cWheels[k].Transform2 = ToSw(Mul(Tm, Mul(XTrans(wheelDefs[k][0], r, wheelDefs[k][1] * cl), XRotZ(-a / rp, 0, 0)))); }
             var belt = new[] { aL, aR, px, pz, yaw };
             bool moved = lastBelt == null; if (!moved) for (int k = 0; k < 5; k++) if (Math.Abs(belt[k] - lastBelt[k]) > 1e-9) moved = true;
@@ -1616,8 +2386,11 @@ public static class WK20
             // hoist ropes: bail equalizer pin to the front tangent point of the sheave
             var Bu = Apply(Tloc, bailRef); var Tg = Tangent(Bu);
             ropeLen = Math.Sqrt((Tg[0] - Bu[0]) * (Tg[0] - Bu[0]) + (Tg[1] - Bu[1]) * (Tg[1] - Bu[1])); double th = Math.Atan2(Tg[1] - Bu[1], Tg[0] - Bu[0]);
-            ropeDim.SetSystemValue3(ropeLen * MM, (int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration, null); pdRope.EditRebuild3();
-            for (int ri = 0; ri < cRopes.Count; ri++) cRopes[ri].Transform2 = ToSw(Mul(Tup, Mul(XTrans(Bu[0], Bu[1], ropeLats[ri]), XRotZ(th, 0, 0))));
+            ropeDim.SetSystemValue3(ropeLen * MM, (int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration, null);
+            if (wrapDim != null) wrapDim.SetSystemValue3(WrapAngle(Tg), (int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration, null);
+            pdRope.EditRebuild3();
+            var Ro = wrapDim != null ? Tg : Bu;   // part origin: the tangent point (rope wrapped over the sheave) or the bail (straight rope)
+            for (int ri = 0; ri < cRopes.Count; ri++) cRopes[ri].Transform2 = ToSw(Mul(Tup, Mul(XTrans(Ro[0], Ro[1], ropeLats[ri]), XRotZ(th, 0, 0))));
             // trip rope: door latch (moves with the door) to the boom
             var Lu = Apply(Mul(Tloc, Tdl), latch3);
             tripLen = Math.Sqrt((tripRef[0] - Lu[0]) * (tripRef[0] - Lu[0]) + (tripRef[1] - Lu[1]) * (tripRef[1] - Lu[1])); double th2 = Math.Atan2(tripRef[1] - Lu[1], tripRef[0] - Lu[0]);
@@ -1628,6 +2401,7 @@ public static class WK20
         SetMatesSuppressed(true);   // otherwise the mate solver pulls the parts back on every rebuild
         if (ga) pose(0, V("P_q3"), V("P_d4"), 0, 0, 0); else pose(0, 0, dRef, 0, 0, 0);
         SetMatesSuppressed(false); adoc.EditRebuild3();
+        SaveRopeParts(pdRope, pdTrip);   // v04 fix: before, the rope files kept their first 1000 mm length on disk
         string asmPath = Path.Combine(dir, asmName + ".SLDASM");
         int ea = adoc.SaveAs3(asmPath, 0, 1); Log("saved assembly " + asmName + ".SLDASM: " + (ea == 0 ? "ok" : "error " + ea));
         adoc.ShowNamedView2("*Isometric", 7); adoc.ViewZoomtofit2();
@@ -1640,7 +2414,7 @@ public static class WK20
 
         if (ga)
         {   // ---------- GA: checks on the assembled machine, exports, drawing, report ----------
-            string stem = Path.Combine(outDir, asmName);
+            string stem = Path.Combine(dir, asmName);
             var bd = new Dictionary<string, Body2>(); int matTot = 0, matHave = 0;
             Action<ModelDoc2, Component2, Func<string, string>> addBodies = (pd, comp, rename) =>
             {   // copies of the component's bodies placed where the assembly shows them, named as in the v03 single-part model
@@ -1653,29 +2427,60 @@ public static class WK20
             };
             Func<string, string> same = nm => nm;
             addBodies(pdLower, cLower, same); addBodies(pdUpper, cUpper, same); addBodies(pdSaddle, cSaddle, same); addBodies(pdFront, cFront, same); addBodies(pdDoor, cDoor, same);
+            if (cLatch != null) addBodies(pdLatch, cLatch, same);
             for (int k = 0; k < cWheels.Count; k++) { string s2 = wheelDefs[k][1] > 0 ? "_R" : "_L"; addBodies(wheelDefs[k][2] == 0 ? pdTum : pdIdl, cWheels[k], nm => nm + s2); }
             for (int k = 0; k < cShoes.Count; k++) { string s2 = (shoeDefs[k][0] > 0 ? "_R_" : "_L_") + (shoeDefs[k][1] + 1).ToString("00"); addBodies(pdShoe, cShoes[k], nm => (nm == "Shoe_plate" ? "Shoe" : nm) + s2); }
             for (int k = 0; k < cRopes.Count; k++) { string s2 = "_" + (k + 1); addBodies(pdRope, cRopes[k], nm => nm + s2); }
             addBodies(pdTrip, cTrip, same);
-            int nComp = 6 + cShoes.Count + cWheels.Count + cRopes.Count;
+            int nComp = 6 + cShoes.Count + cWheels.Count + cRopes.Count + (cLatch != null ? 1 : 0);
             Log(string.Format("Assembled machine: {0} body instances from {1} components", bd.Count, nComp));
             // design pose for the checks (parts are modelled at q3 = 0; the assembly is posed at P_q3, P_d4)
             double qg = V("P_q3") * Math.PI / 180; U = P2(Math.Cos(qg), Math.Sin(qg)); NV = P2(-Math.Sin(qg), Math.Cos(qg));
             var Bw = Apply(Tloc, bailRef); var Bg = P2(Bw[0], Bw[1]); var Tgt = Tangent(Bg);
             double[] eyeG = { V("A_cab_fwd_max") - V("A_eye_back"), V("V_eye_up"), (V("A_cab_lat_min") + V("A_cab_lat_max")) / 2 };
             var res = RunChecks(bd, V("P_d4"), eyeG, Bg, Tgt, (int)V("A_teeth_n"), V("A_dip_wid") / 2, V("A_dip_n_bot"), V("A_dip_n_top"), RS);
+            RopeChecks(bd, Apply(Tup, Apply(Mul(Tloc, Tdl), latch3)), Apply(Tup, new[] { tripRef[0], tripRef[1], 0.0 }));
+            Check("Saved hoist rope file: length on disk = design-pose length", ropeLen, SavedRopeLength(pRope, wrapDim != null), 1, "mm");
+            Check("Saved trip rope file: length on disk = design-pose length", tripLen, SavedRopeLength(pTrip), 1, "mm");
+            if (PinsBolts())
+            {   // v04: every pin, keeper plate and bolt head the parameters ask for is in the assembled machine
+                int nb = 0, nk = 0, np = 0;
+                foreach (var k in bd.Keys)
+                {
+                    if (k.StartsWith("Bolt_") && !k.StartsWith("Bolt_flange_")) nb++; if (k.StartsWith("Keeper_")) nk++;   // flange bolts (v04 connections) counted apart
+                    if (k.StartsWith("Sheave_shaft") || k.StartsWith("Gantry_foot_pin") || k.StartsWith("Susp_pin") || k.StartsWith("Wheel_axle")) np++;
+                }
+                Check("Bolt heads in place (ring gear, roller path, crawler frames, gearcase covers, keepers)", ExpectedBolts(), nb, 0, "bolts");
+                Check("Keeper plates on pin ends (sheave shaft, boom foot, equalizer, bail and handle pins)", 10, nk, 0, "plates");
+                Check("Pins added in v04 (sheave shaft, 4 gantry feet, 3 suspension, 4 wheel axles)", 12, np, 0, "pins");
+            }
+            if (Drives()) DriveChecks(bd);   // v04 step 3
+            if (Pinions())
+            {   // v04 front end: the handle rides on the shipper pinions (rack pitch line on the pinion pitch circle) and under the saddle caps
+                int npin = 0; double worstGap = 0; foreach (var k in bd.Keys) if (k.StartsWith("Shipper_pinion_")) npin++;
+                foreach (var hn in new[] { "Handle_L", "Handle_R" })
+                {   // gap from the pinion root circle to the leg bottom (rack tooth tips), measured along the handle normal at the design pose
+                    var leg = bd[hn]; var pn = Centroid(bd[hn == "Handle_L" ? "Shipper_pinion_L" : "Shipper_pinion_R"]);
+                    var lb = Ext(leg, -NV[0], -NV[1], 0); double gap = (lb[0] - pn[0]) * NV[0] + (lb[1] - pn[1]) * NV[1] - (V("A_crowd_pinion_pitch_r") - V("A_rack_tooth") / 2 - V("A_pinion_clear"));
+                    worstGap = Math.Max(worstGap, Math.Abs(gap - V("A_pinion_clear")));
+                }
+                Check("Shipper pinions under the handle legs", 2, npin, 0, "pinions");
+                Check("Rack teeth clear the pinion root circle by A_pinion_clear (worst error, measured)", 0, worstGap, 0.5, "mm");
+                int nf = 0, nfb = 0; foreach (var k in bd.Keys) { if (k.StartsWith("Flange_")) nf++; if (k.StartsWith("Bolt_flange_")) nfb++; }
+                if (Connections()) Log(string.Format("bolted base flanges: {0} flange pieces, {1} bolt heads", nf, nfb));
+            }
             Check("Bodies with a material assigned (read back, every component instance)", matTot, matHave, 0, "bodies");
             var cpm = adoc.Extension.get_CustomPropertyManager("");
             Action<string, string> prop = (k2, v2) => cpm.Add3(k2, (int)swCustomInfoType_e.swCustomInfoText, v2, (int)swCustomPropertyAddOption_e.swCustomPropertyReplaceValue);
             prop("Title", "TZ WK-20 electric rope shovel - GA assembly from component parts, " + ver);
             prop("Description", "Project MT-189 (CMPDI), IIT Kharagpur. NOT FOR PUBLICATION: contains assumed (A_) dimensions.");
-            prop("Source", "structural/machine_b/cad/params/" + ParamFile + " via build_wk20_envelope.ps1; component parts in out/" + ver + "/parts" + sfx);
+            prop("Source", "structural/machine_b/cad/params/" + ParamFile + " via build_wk20_envelope.ps1; component parts in models/" + Path.GetFileName(outDir.TrimEnd(Path.DirectorySeparatorChar)) + "/3_parts");
             prop("Pose", string.Format("P_q3 = {0} deg, P_d4 = {1} mm", V("P_q3"), V("P_d4")));
             if (!string.IsNullOrEmpty(Brand)) { prop("Author", Brand); prop("Branding", Brand + " (name plate on the right-hand house wall)"); }
             adoc.ShowNamedView2("*Isometric", 7); adoc.ViewZoomtofit2(); adoc.ClearSelection2(true);
             int sv1 = 0, sv2 = 0; adoc.Save3(1, ref sv1, ref sv2);
             int eS = adoc.SaveAs3(stem + ".STEP", 0, 1); Log("exported STEP: " + (eS == 0 ? "ok" : "error " + eS));
-            int uniq = 0; foreach (var pd in new[] { pdLower, pdUpper, pdSaddle, pdFront, pdDoor, pdShoe, pdTum, pdIdl, pdRope, pdTrip }) uniq += ((object[])((PartDoc)pd).GetBodies2((int)swBodyType_e.swSolidBody, false)).Length;
+            int uniq = 0; foreach (var pd in new[] { pdLower, pdUpper, pdSaddle, pdFront, pdDoor, pdShoe, pdTum, pdIdl, pdRope, pdTrip, pdLatch }) if (pd != null) uniq += ((object[])((PartDoc)pd).GetBodies2((int)swBodyType_e.swSolidBody, false)).Length;
             try
             {
                 string stp = File.ReadAllText(stem + ".STEP"); int nStep = 0, ix2 = 0;
@@ -1684,13 +2489,13 @@ public static class WK20
                 Check("STEP export holds every component body (unique or per instance)", 1, (nStep == uniq || nStep == bd.Count) ? 1 : 0, 0, "");
             }
             catch (Exception ex) { Log("STEP body count skipped: " + ex.Message); }
-            try { int e3 = adoc.SaveAs3(stem + "_iso.png", 0, 1); Log("saved iso image: " + (e3 == 0 ? "ok" : "error " + e3)); } catch (Exception ex) { Log("iso image skipped: " + ex.Message); }
+            try { int e3 = adoc.SaveAs3(stem + "_picture.png", 0, 1); Log("saved iso image: " + (e3 == 0 ? "ok" : "error " + e3)); } catch (Exception ex) { Log("iso image skipped: " + ex.Message); }
             string drwNote = "";
             try { drwNote = MakeDrawing(stem, asmPath, res.maxF, res.maxU, res.floorR); } catch (Exception ex) { drwNote = "drawing failed: " + ex.Message; Log(drwNote); }
-            string head = string.Format("Assembly of {0} components from the part library `out/" + ver + "/parts{1}` (reused unchanged: {2}; built: {3}): lower works, upper works, saddle, front (handle and dipper), door, {4} track shoes, {5} wheels, {6} ropes. Each part is rebuilt only when its own parameters or code change.",
+            string head = string.Format("Assembly of {0} components from the part library `models/" + Path.GetFileName(outDir.TrimEnd(Path.DirectorySeparatorChar)) + "/3_parts` (reused unchanged: {2}; built: {3}): lower works, upper works, saddle, front (handle and dipper), door, {4} track shoes, {5} wheels, {6} ropes. Each part is rebuilt only when its own parameters or code change.",
                 nComp, sfx, partsReused.Count == 0 ? "none" : string.Join(", ", partsReused.ToArray()), partsBuilt.Count == 0 ? "none" : string.Join(", ", partsBuilt.ToArray()), cShoes.Count, cWheels.Count, cRopes.Count + 1);
-            WriteReport(stem + "_report.md", "# WK-20 GA assembly - build report (" + ver + ")", ver, V("P_d4"), res, bd,
-                new[] { asmPath, stem + ".STEP", stem + "_iso.png", stem + "_drawing.SLDDRW", stem + "_drawing.PDF", pdir }, drwNote, head);
+            WriteReport(stem + "_checks.md", "# WK-20 GA assembly - build report (" + ver + ")", ver, V("P_d4"), res, bd,
+                new[] { asmPath, stem + ".STEP", stem + "_picture.png", stem + "_drawing.SLDDRW", stem + "_drawing.PDF", pdir }, drwNote, head);
             closePartWindows();
             return nFail;
         }
@@ -1700,13 +2505,22 @@ public static class WK20
         var lowerB = PartBodies(pdLower); var upperB = PartBodies(pdUpper); var saddleB = PartBodies(pdSaddle); var frontB = PartBodies(pdFront); var doorB = PartBodies(pdDoor);
         var shoeB = PartBodies(pdShoe); var tumB = PartBodies(pdTum); var idlB = PartBodies(pdIdl);
         double dP = V("A_propel_dist"), aPiv = B * V("A_pivot_deg") * Math.PI / 180, dOpen = V("A_door_open");
-        var keys = new List<double[]> {   // swing, q3, d4, door, left belt advance, right belt advance
-            new double[] { 0, -45, 7250, 0, 0, 0 }, new double[] { 0, -20, 8800, 0, 0, 0 }, new double[] { 0, 15, 8800, 0, 0, 0 }, new double[] { 0, 15, 7000, 0, 0, 0 },
-            new double[] { 90, 15, 7000, 0, 0, 0 }, new double[] { 90, 15, 7000, dOpen, 0, 0 }, new double[] { 0, -45, 7250, 0, 0, 0 }, new double[] { 0, 0, dRef, 0, 0, 0 },
-            new double[] { 0, 0, dRef, 0, dP, dP }, new double[] { 0, 0, dRef, 0, dP, dP + aPiv }, new double[] { 0, 0, dRef, 0, dP, dP }, new double[] { 0, 0, dRef, 0, 0, 0 } };
-        var keyNames = new[] { "1 Start: teeth at the floor", "2 Crowd out", "3 Hoisted through the bank", "4 Crowd retracted", "5 Swung 90 deg", "6 Dump: door opens",
-            "7 Back at the face, door shut", "8 Reference pose", "9 Propel forward", "10 Pivot left about the left crawler", "11 Pivot back", "12 Propel back to the start" };
-        var steps = new[] { 0, 12, 15, 8, 20, 8, 20, 10, 12, 10, 10, 12 };
+        // key poses: swing, q3, d4, door, left belt advance, right belt advance, latch pulled (0..1). v04 trip: the rope first pulls the latch
+        // bar out of its catch, then the door falls open; it shuts and the bar drops back in on the way back to the face
+        bool trip = cLatch != null; var latchB = trip ? PartBodies(pdLatch) : new List<KeyValuePair<string, Body2>>();
+        var keys = new List<double[]> { new double[] { 0, -45, 7250, 0, 0, 0, 0 }, new double[] { 0, -20, 8800, 0, 0, 0, 0 }, new double[] { 0, 15, 8800, 0, 0, 0, 0 },
+            new double[] { 0, 15, 7000, 0, 0, 0, 0 }, new double[] { 90, 15, 7000, 0, 0, 0, 0 } };
+        var keyNames = new List<string> { "1 Start: teeth at the floor", "2 Crowd out", "3 Hoisted through the bank", "4 Crowd retracted", "5 Swung 90 deg" };
+        var stepsL = new List<int> { 0, 12, 15, 8, 20 };
+        Action<double[], string, int> addKey = (kv, nm, ns2) => { keys.Add(kv); keyNames.Add((keyNames.Count + 1) + " " + nm); stepsL.Add(ns2); };
+        if (trip) addKey(new double[] { 90, 15, 7000, 0, 0, 0, 1 }, "Trip: the rope pulls the latch bar out of its catch", 4);
+        addKey(new double[] { 90, 15, 7000, dOpen, 0, 0, trip ? 1 : 0 }, trip ? "Dump: the door falls open" : "Dump: door opens", 8);
+        addKey(new double[] { 0, -45, 7250, 0, 0, 0, trip ? 1 : 0 }, "Back at the face, door shut", 20);   // the bar stays back until the door is shut
+        addKey(new double[] { 0, 0, dRef, 0, 0, 0, 0 }, trip ? "Reference pose, latch bar back in its catch" : "Reference pose", 10);
+        int kProp = keys.Count;   // the first propel key
+        addKey(new double[] { 0, 0, dRef, 0, dP, dP, 0 }, "Propel forward", 12); addKey(new double[] { 0, 0, dRef, 0, dP, dP + aPiv, 0 }, "Pivot left about the left crawler", 10);
+        addKey(new double[] { 0, 0, dRef, 0, dP, dP, 0 }, "Pivot back", 10); addKey(new double[] { 0, 0, dRef, 0, 0, 0, 0 }, "Propel back to the start", 12);
+        var steps = stepsL.ToArray();
         var frameRows = new List<string>(); var clashRows = new List<string>(); var keyImgs = new List<string>();
         int frames = 0, clashFrames = 0, shoeChecks = 0; double minTipUp = 1e9, maxTipUp = -1e9, maxReach = 0, minRope = 1e9, maxRope = 0, minTrip = 1e9, maxTrip = 0, maxCheckErr = 0, maxShownErr = 0;
         double[] leftTrackAt9 = null, leftTrackAt10 = null; double[] slipShoe0 = null, slipShoe1 = null; int slipIdx = -1;
@@ -1714,38 +2528,88 @@ public static class WK20
         for (int i = 0; i < ns && slipIdx < 0; i++) { double uu = ((BeltU0() + i * pch) % BeltLen() + BeltLen()) % BeltLen(); if (uu > dP + pch && uu < (xf - xr) - pch) slipIdx = i; }
         Func<int, double[]> shoeWorld = (i) => { var ps = PathPose(BeltU0() + i * pch - prevR); return Apply(Tm, new double[] { ps[0], ps[1] - V("A_belt_t") / 2, cl }); };
         SetMatesSuppressed(true);
+        var clashCache = new Dictionary<string, List<string>>(); int cacheHits = 0, cacheMiss = 0, fullMismatch = 0;
+        var boxOf = new Dictionary<object, List<double[]>>();   // boxes of the unmoved part bodies (part frames), fetched once
+        foreach (var Lst in new[] { lowerB, upperB, saddleB, frontB, doorB, latchB }) boxOf[Lst] = Boxes(Lst);
+        Func<List<KeyValuePair<string, Body2>>, List<double[]>> boxesOf = (L) => { List<double[]> b; return boxOf.TryGetValue(L, out b) ? b : Boxes(L); };
+        // v04 step 3: the screen is redrawn only at the 12 key frames (their pictures). Every frame used to redraw the whole machine,
+        // which became the slowest part of a frame once the house interior and per-face colours were added.
+        var mvw = (ModelView)adoc.ActiveView; var cycleWatch = System.Diagnostics.Stopwatch.StartNew();
         for (int k = 0; k < keys.Count; k++)
         {
             int n = Math.Max(1, steps[k]);
             for (int st = 1; st <= n; st++)
             {
-                double f = (double)st / n; var a0 = k == 0 ? keys[0] : keys[k - 1]; var kk = keys[k]; var c = new double[6];
-                for (int j = 0; j < 6; j++) c[j] = a0[j] + (kk[j] - a0[j]) * f;
-                if (k == 8 && st == 1 && slipIdx >= 0) slipShoe0 = shoeWorld(slipIdx);
-                pose(c[0], c[1], c[2], c[3], c[4], c[5]);
+                if (mvw != null) mvw.EnableGraphicsUpdate = st == n;
+                double f = (double)st / n; var a0 = k == 0 ? keys[0] : keys[k - 1]; var kk = keys[k]; var c = new double[7];
+                for (int j = 0; j < 7; j++) c[j] = a0[j] + (kk[j] - a0[j]) * f;
+                if (k == kProp && st == 1 && slipIdx >= 0) slipShoe0 = shoeWorld(slipIdx);
+                pose7(c[0], c[1], c[2], c[3], c[4], c[5], c[6]);
                 frames++;
                 minRope = Math.Min(minRope, ropeLen); maxRope = Math.Max(maxRope, ropeLen); minTrip = Math.Min(minTrip, tripLen); maxTrip = Math.Max(maxTrip, tripLen);
                 var tipM = Apply(Mul(XRotY(c[0] * Math.PI / 180), Tloc), tipRef); var tipW = Apply(Tfr, tipRef);
                 minTipUp = Math.Min(minTipUp, tipM[1]); maxTipUp = Math.Max(maxTipUp, tipM[1]); maxReach = Math.Max(maxReach, Math.Sqrt(tipM[0] * tipM[0] + tipM[2] * tipM[2]));
-                // collisions between the moving groups (pins in their bores excluded; ground excluded)
-                var lowW = Moved(lowerB, Tm); var up = Moved(upperB, Tup); var sa = Moved(saddleB, Tsa); var fr = Moved(frontB, Tfr); var dr = Moved(doorB, Tdo);
-                var hits = new List<string>();
-                Action<List<KeyValuePair<string, Body2>>, List<KeyValuePair<string, Body2>>, string> clash = (A1, B1, skip) =>
-                { foreach (var m in A1) foreach (var o in B1) { if (skip != null && (o.Key.StartsWith(skip) || o.Key.StartsWith("Door_snubber"))) continue; if (Overlap(m.Value, o.Value) > 1e-7) hits.Add(m.Key + "/" + o.Key); } };
-                clash(fr, up, null); clash(fr, lowW, null); clash(sa, up, "Shipper_shaft"); clash(up, lowW, null);
-                clash(dr, up, null); clash(dr, lowW, null); clash(dr, fr, "Door_hinge_pin");
-                if (k >= 8)
-                {   // belt shoes against the crawler frame, rollers and the turning wheels
-                    var wh = new List<KeyValuePair<string, Body2>>(); for (int q = 0; q < cWheels.Count; q++) { double a = wheelDefs[q][1] > 0 ? c[5] : c[4]; var Tw = Mul(Tm, Mul(XTrans(wheelDefs[q][0], r, wheelDefs[q][1] * cl), XRotZ(-a / rp, 0, 0))); foreach (var kv in Moved(wheelDefs[q][2] == 0 ? tumB : idlB, Tw)) wh.Add(new KeyValuePair<string, Body2>(kv.Key + (wheelDefs[q][1] > 0 ? "_R" : "_L"), kv.Value)); }
+                // collisions between the moving groups (pins in their bores excluded; ground excluded).
+                // v04 step 3: each pair of groups is checked in the second group's own frame and the result is cached by their relative pose.
+                // Upper and lower differ only by the swing, the front only by pitch and crowd, and during propel only the belts move, so most
+                // frames repeat an earlier check (one frame had taken 1.5 min). Every key frame still runs the full check in machine
+                // coordinates, as before, and must give the same pairs (check "Cached collision check = full check").
+                var hits = new List<string>(); bool keyFrame = st == n;
+                Func<string, List<KeyValuePair<string, Body2>>, Xf, List<KeyValuePair<string, Body2>>, Xf, string, List<string>> rel = (tag, A0, Ta, B0, Tb, skip) =>
+                {
+                    var Rab = Mul(XInv(Tb), Ta); string key = tag + "|" + XKey(Rab); List<string> res;
+                    if (clashCache.TryGetValue(key, out res)) { cacheHits++; return res; }
+                    res = new List<string>(); var Am = Moved(A0, Rab); var xa = Boxes(Am); var xb = boxesOf(B0);
+                    for (int i = 0; i < Am.Count; i++) for (int j = 0; j < B0.Count; j++)
+                    { var o = B0[j]; if (skip != null && (o.Key.StartsWith(skip) || o.Key.StartsWith("Door_snubber"))) continue; if (OverlapB(Am[i].Value, xa[i], o.Value, xb[j]) > 1e-7) res.Add(Am[i].Key + "/" + o.Key); }
+                    clashCache[key] = res; cacheMiss++; return res;
+                };
+                hits.AddRange(rel("fr-up", frontB, Tfr, upperB, Tup, null)); hits.AddRange(rel("fr-lo", frontB, Tfr, lowerB, Tm, null));
+                hits.AddRange(rel("sa-up", saddleB, Tsa, upperB, Tup, "Shipper_shaft")); hits.AddRange(rel("up-lo", upperB, Tup, lowerB, Tm, null));
+                hits.AddRange(rel("dr-up", doorB, Tdo, upperB, Tup, null)); hits.AddRange(rel("dr-lo", doorB, Tdo, lowerB, Tm, null)); hits.AddRange(rel("dr-fr", doorB, Tdo, frontB, Tfr, "Door_hinge_pin"));
+                // belt shoes and turning wheels, placed by T0 (identity = in the lower works' own frame; Tm = machine coordinates)
+                Func<Xf, List<KeyValuePair<string, Body2>>> wheelsIn = (T0) =>
+                {
+                    var wh = new List<KeyValuePair<string, Body2>>(); for (int q = 0; q < cWheels.Count; q++) { double a = wheelDefs[q][1] > 0 ? c[5] : c[4]; var Tw = Mul(T0, Mul(XTrans(wheelDefs[q][0], r, wheelDefs[q][1] * cl), XRotZ(-a / rp, 0, 0))); foreach (var kv in Moved(wheelDefs[q][2] == 0 ? tumB : idlB, Tw)) wh.Add(new KeyValuePair<string, Body2>(kv.Key + (wheelDefs[q][1] > 0 ? "_R" : "_L"), kv.Value)); }
+                    return wh;
+                };
+                Func<Xf, List<KeyValuePair<string, Body2>>> shoesIn = (T0) =>
+                {
                     var shW = new List<KeyValuePair<string, Body2>>();
-                    for (int q = 0; q < cShoes.Count; q++) { int side = shoeDefs[q][0]; double a = side > 0 ? c[5] : c[4]; var ps = PathPose(BeltU0() + shoeDefs[q][1] * pch - a); var Ts = Mul(Tm, Mul(XTrans(ps[0], ps[1], side * cl), XRotZ(ps[2], 0, 0))); foreach (var kv in Moved(shoeB, Ts)) shW.Add(new KeyValuePair<string, Body2>(kv.Key + (side > 0 ? "_R_" : "_L_") + (shoeDefs[q][1] + 1).ToString("00"), kv.Value)); }
-                    clash(shW, lowW, null); clash(shW, wh, null); shoeChecks++;
+                    for (int q = 0; q < cShoes.Count; q++) { int side = shoeDefs[q][0]; double a = side > 0 ? c[5] : c[4]; var ps = PathPose(BeltU0() + shoeDefs[q][1] * pch - a); var Ts = Mul(T0, Mul(XTrans(ps[0], ps[1], side * cl), XRotZ(ps[2], 0, 0))); foreach (var kv in Moved(shoeB, Ts)) shW.Add(new KeyValuePair<string, Body2>(kv.Key + (side > 0 ? "_R_" : "_L_") + (shoeDefs[q][1] + 1).ToString("00"), kv.Value)); }
+                    return shW;
+                };
+                Action<List<KeyValuePair<string, Body2>>, List<KeyValuePair<string, Body2>>, List<string>> pairs = (A1, B1, outL) =>
+                {
+                    var xa = Boxes(A1); var xb = boxesOf(B1);
+                    for (int i = 0; i < A1.Count; i++) for (int j = 0; j < B1.Count; j++) if (OverlapB(A1[i].Value, xa[i], B1[j].Value, xb[j]) > 1e-7) outL.Add(A1[i].Key + "/" + B1[j].Key);
+                };
+                if (trip) hits.AddRange(rel("la-fr", latchB, Tla, frontB, Tfr, null));   // latch bar against the dipper (its catch)
+                if (k >= kProp) { var shL = shoesIn(XI()); pairs(shL, lowerB, hits); pairs(shL, wheelsIn(XI()), hits); shoeChecks++; }
+                List<KeyValuePair<string, Body2>> fr = null;
+                if (keyFrame)
+                {   // the full check in machine coordinates (the method before v04 step 3), to prove the cache
+                    var lowW = Moved(lowerB, Tm); var up = Moved(upperB, Tup); var sa = Moved(saddleB, Tsa); fr = Moved(frontB, Tfr); var dr = Moved(doorB, Tdo);
+                    var full = new List<string>();
+                    Action<List<KeyValuePair<string, Body2>>, List<KeyValuePair<string, Body2>>, string> clash = (A1, B1, skip) =>
+                    {
+                        var xa = Boxes(A1); var xb = Boxes(B1);
+                        for (int i = 0; i < A1.Count; i++) for (int j = 0; j < B1.Count; j++)
+                        { var o = B1[j]; if (skip != null && (o.Key.StartsWith(skip) || o.Key.StartsWith("Door_snubber"))) continue; if (OverlapB(A1[i].Value, xa[i], o.Value, xb[j]) > 1e-7) full.Add(A1[i].Key + "/" + o.Key); }
+                    };
+                    clash(fr, up, null); clash(fr, lowW, null); clash(sa, up, "Shipper_shaft"); clash(up, lowW, null);
+                    clash(dr, up, null); clash(dr, lowW, null); clash(dr, fr, "Door_hinge_pin");
+                    if (trip) clash(Moved(latchB, Tla), fr, null);
+                    if (k >= kProp) { var shW = shoesIn(Tm); pairs(shW, lowW, full); pairs(shW, wheelsIn(Tm), full); }
+                    var sA = new List<string>(hits); sA.Sort(StringComparer.Ordinal); var sB = new List<string>(full); sB.Sort(StringComparer.Ordinal);
+                    if (string.Join(";", sA.ToArray()) != string.Join(";", sB.ToArray()))
+                    { fullMismatch++; Log("  collision cache differs at key " + keyNames[k] + ": cached [" + string.Join(", ", sA.ToArray()) + "] full [" + string.Join(", ", sB.ToArray()) + "]"); }
                 }
                 if (hits.Count > 0) { clashFrames++; clashRows.Add(string.Format("| {0} | {1:0.#} | {2:0.#} | {3:0} | {4} |", frames, c[0], c[1], c[2], string.Join(", ", hits.ToArray()))); }
                 if (st == n)
                 {
-                    if (k == 8) { leftTrackAt9 = Apply(Tm, new double[] { 0, 0, -cl }); if (slipIdx >= 0) slipShoe1 = shoeWorld(slipIdx); }
-                    if (k == 9) leftTrackAt10 = Apply(Tm, new double[] { 0, 0, -cl });
+                    if (k == kProp) { leftTrackAt9 = Apply(Tm, new double[] { 0, 0, -cl }); if (slipIdx >= 0) slipShoe1 = shoeWorld(slipIdx); }
+                    if (k == kProp + 1) leftTrackAt10 = Apply(Tm, new double[] { 0, 0, -cl });
                     var dirW = Apply(new Xf { R = Mul(Tup, XRotZ(c[1] * Math.PI / 180, 0, 0)).R, t = new double[] { 0, 0, 0 } }, new double[] { 1, 0, 0 });
                     double best = double.MinValue; double[] bestP = null;
                     foreach (var m in fr) if (System.Text.RegularExpressions.Regex.IsMatch(m.Key, "^Tooth_[0-9]+$")) { var e = Ext(m.Value, dirW[0], dirW[1], dirW[2]); double pr = e[0] * dirW[0] + e[1] * dirW[1] + e[2] * dirW[2]; if (pr > best) { best = pr; bestP = e; } }
@@ -1767,6 +2631,9 @@ public static class WK20
         Check("Transforms match the built geometry (tooth tip, worst key frame)", 0, maxCheckErr, 1.0, "mm");
         Check("Displayed pose matches the commanded pose (tooth tip, worst key frame)", 0, maxShownErr, 1.0, "mm");
         Check("Frames with collisions (cycle and propel)", 0, clashFrames, 0, "frames");
+        if (mvw != null) mvw.EnableGraphicsUpdate = true;
+        Check("Cached collision check = full check (every key frame)", 0, fullMismatch, 0, "key frames");
+        Log(string.Format("collision checks: {0} computed, {1} reused from an identical relative pose; cycle took {2:0} s for {3} frames", cacheMiss, cacheHits, cycleWatch.Elapsed.TotalSeconds, frames));
         Check("Machine back at the start after propel (position)", 0, Math.Sqrt(px * px + pz * pz), 1.0, "mm");
         Check("Machine back at the start after propel (heading)", 0, Math.Abs(yaw * 180 / Math.PI), 0.01, "deg");
         if (leftTrackAt9 != null && leftTrackAt10 != null)
@@ -1787,6 +2654,9 @@ public static class WK20
             chainRows.Add("| " + (side > 0 ? "Right" : "Left") + " crawler | " + res + " |"); Log("Chain pattern " + (side > 0 ? "right" : "left") + ": " + res);
         }
         adoc.EditRebuild3();
+        SaveRopeParts(pdRope, pdTrip);
+        Check("Saved hoist rope file: length on disk = reference-pose length", ropeLen, SavedRopeLength(pRope, wrapDim != null), 1, "mm");
+        Check("Saved trip rope file: length on disk = reference-pose length", tripLen, SavedRopeLength(pTrip), 1, "mm");
         int se1 = 0, se2 = 0; bool saved = adoc.Save3(1, ref se1, ref se2);
         Log("assembly saved at the reference pose: " + (saved ? "ok" : "error " + se1));
 
@@ -1844,7 +2714,7 @@ public static class WK20
         foreach (var rw2 in checks) sb.AppendLine(rw2);
         sb.AppendLine(); sb.AppendLine("## How to move it yourself"); sb.AppendLine();
         sb.AppendLine("Open `" + asmName + ".SLDASM`. Drag the house to swing, the dipper to pitch and crowd, the door to open it about its hinge, the wheels to turn them, and the crawlers to slide the machine over the ground (the planar mate allows any direction; the real machine cannot slide sideways). Belt shoes and ropes only follow in the scripted cycle: rerun with `-Mode motion -ParamFile " + ParamFile + " -Version " + ver + "`.");
-        File.WriteAllText(Path.Combine(dir, asmName + "_report.md"), sb.ToString());
+        File.WriteAllText(Path.Combine(dir, asmName + "_checks.md"), sb.ToString());
         Log(string.Format("Motion report written. {0} frames, {1} with collisions, transform check {2:0.00} mm.", frames, clashFrames, maxCheckErr));
         closePartWindows();
         return nFail;
@@ -1907,7 +2777,7 @@ public static class WK20
     public static int Build(Dictionary<string, double> prm, string outDir, string ver, int pause, string exePath)
     {
         P = prm; pauseMs = pause;
-        string stem = Path.Combine(outDir, "WK20_GA_LOD200_" + ver);
+        string stem = Path.Combine(outDir, "1_full_machine", "WK20_full_machine_" + ver); Directory.CreateDirectory(Path.GetDirectoryName(stem));
 
         // ---- derived geometry, asserted against the D values in the parameter file ----
         double ang = V("V_boom_ang") * Math.PI / 180, R = V("V_sheave_dia") / 2;
@@ -2002,15 +2872,15 @@ public static class WK20
             Check("Solid bodies in STEP export", AllBodies().Count, nStep, 0, "bodies");
         }
         catch (Exception ex) { Log("STEP body count skipped: " + ex.Message); }
-        try { int e3 = doc.SaveAs3(stem + "_iso.png", 0, 1); Log("saved iso image: " + (e3 == 0 ? "ok" : "error " + e3)); } catch (Exception ex) { Log("iso image skipped: " + ex.Message); }
+        try { int e3 = doc.SaveAs3(stem + "_picture.png", 0, 1); Log("saved iso image: " + (e3 == 0 ? "ok" : "error " + e3)); } catch (Exception ex) { Log("iso image skipped: " + ex.Message); }
         doc.SaveAs3(stem + ".SLDPRT", 0, 1); // keep the open document pointing at the part file
         string drwNote = "";
         try { drwNote = MakeDrawing(stem, maxF, maxU, floorR); } catch (Exception ex) { drwNote = "drawing failed: " + ex.Message; Log(drwNote); }
         int actErr = 0; sw.ActivateDoc3(Path.GetFileName(stem + ".SLDPRT"), false, 0, ref actErr);
 
         // ================= REPORT (shared with the v03 GA assembly) =================
-        WriteReport(stem + "_report.md", "# WK-20 GA envelope model - build report (" + ver + ")", ver, d4, res, bd,
-            new[] { stem + ".SLDPRT", stem + ".STEP", stem + "_iso.png", stem + "_drawing.SLDDRW", stem + "_drawing.PDF" }, drwNote, "");
+        WriteReport(stem + "_checks.md", "# WK-20 GA envelope model - build report (" + ver + ")", ver, d4, res, bd,
+            new[] { stem + ".SLDPRT", stem + ".STEP", stem + "_picture.png", stem + "_drawing.SLDDRW", stem + "_drawing.PDF" }, drwNote, "");
         return nFail;
     }
 
@@ -2033,6 +2903,14 @@ public static class WK20
             Check("Track pins, left crawler", V("A_shoe_n"), cPL, 0, ""); Check("Track pins, right crawler", V("A_shoe_n"), cPR, 0, "");
             Check("Teeth on the lip (video frame count)", V("A_teeth_n"), cT, 0, "");
             Check("Cab on the machine's right side (+Z, as in the front video; 1 = yes)", 1, Ext(G("Operator_cab"), 0, 0, -1)[2] > 0 ? 1 : 0, 0, "");
+            if (Has("G_access_route") && V("G_access_route") > 0 && bd.ContainsKey("Boarding_ladder"))
+            {   // v04 access route: the ladder (behind the swing axis, on the cab side) swings with the house, so it must stay outside the crawler plan at every swing angle
+                var lad = bd["Boarding_ladder"];
+                double rl = Math.Sqrt(Math.Pow(Ext(lad, 1, 0, 0)[0], 2) + Math.Pow(Ext(lad, 0, 0, -1)[2], 2));
+                double rc = Math.Sqrt(Math.Pow(Math.Max(ext("Shoe_", 1, 0, 0), ext("Shoe_", -1, 0, 0)), 2) + Math.Pow(Math.Max(ext("Shoe_", 0, 0, 1), ext("Shoe_", 0, 0, -1)), 2));
+                Check(string.Format("Boarding ladder outside the crawler plan at every swing angle (1 = yes; ladder {0:0} mm, crawler corner {1:0} mm from the swing axis)", rl, rc), 1, rl > rc ? 1 : 0, 0, "");
+                Check("Boarding ladder top rung level with the walkway (measured)", V("A_deck_top"), Ext(lad, 0, 1, 0)[1], 0.5, "mm");
+            }
         }
         else
         {
@@ -2079,7 +2957,8 @@ public static class WK20
         double outer = 2 * W * V("A_dip_len") * (nt - nb) * 1e-9, shell = ((double[])G("Dipper").GetMassProperties(1.0))[3];
         Check("Dipper cavity volume (struck)", 20.0, outer - shell, 2.0, "m3");
         double ux = T[0] - B[0], uy = T[1] - B[1], ul = Math.Sqrt(ux * ux + uy * uy);
-        Check("Hoist rope tangent to sheave (distance)", R, Math.Abs((SHV[0] - B[0]) * uy - (SHV[1] - B[1]) * ux) / ul, 0.5, "mm");
+        // v01/v02 only: this one uses the pose formula, not the built ropes (v03+ assemblies run the measured RopeChecks instead)
+        if (DETAIL < 3) Check("Hoist rope tangent to sheave (computed from the pose, not measured)", R, Math.Abs((SHV[0] - B[0]) * uy - (SHV[1] - B[1]) * ux) / ul, 0.5, "mm");
 
         // interference: every pair whose boxes touch; intended overlaps (pins through holes, ropes seated) listed separately
         Log("Interference check ...");
@@ -2092,7 +2971,14 @@ public static class WK20
             "Door_hinge_pin_*|Dipper", "Door_hinge_pin_*|Dipper_door", "Door_snubber_*|Dipper", "Handle_pin_*|Handle_*", "Handle_pin_*|Dipper_lug_*",
             "Brace_pin_*|Pitch_brace_*", "Brace_pin_*|Handle_*", "Brace_pin_*|Dipper", "Bail_pin_*|Dipper", "Bail_pin_*|Bail", "Equalizer|Bail",
             "Equalizer_pin|Equalizer", "Hoist_rope_*|Equalizer_pin", "Trip_rope|Door_latch", "Trip_rope|Boom", "Trailing_cable_*|Carbody",
-            "Trailing_cable_*|Trailing_cable_*", "Suspension_strand_*|Gantry_apex_box", "Gantry_apex_box|Gantry" };
+            "Trailing_cable_*|Trailing_cable_*", "Suspension_strand_*|Gantry_apex_box", "Gantry_apex_box|Gantry",
+            // v04: pins through the parts they join
+            "Sheave_shaft|Sheave_*", "Sheave_shaft|Boom", "Boom_foot_pin|Boom_foot_lug_*", "Gantry_foot_pin_*|Gantry", "Gantry_foot_pin_*|Gantry_frame_*",
+            "Susp_pin_*|Gantry", "Susp_pin_*|Gantry_apex_box", "Susp_pin_*|Suspension_strand_*", "Susp_pin_*|Boom", "Wheel_axle_*|Tumbler_*", "Wheel_axle_*|Idler_*",
+            // v04 front end, connections and trip: pinions on their shaft, the latch bar in its housing, shafts and axles through their brackets,
+            // the crowd motor seated in its cradle
+            "Shipper_pinion_*|Shipper_shaft", "Door_latch_bar|Door_latch", "Wheel_axle_*|Crawler_frame_end_*", "Crawler_roller_shaft_*|Roller_*",
+            "Crawler_roller_shaft_*|Crawler_roller_bracket_*", "Motor_crowd|Base_motor_crowd" };
         Func<string, string, bool> pm = (pat, nm) => pat.EndsWith("*") ? nm.StartsWith(pat.Substring(0, pat.Length - 1)) : nm == pat;
         Func<string, string, bool> isIntended = (x, y) => { foreach (var pat in intended) { var pp = pat.Split('|'); if ((pm(pp[0], x) && pm(pp[1], y)) || (pm(pp[0], y) && pm(pp[1], x))) return true; } return false; };
         var names = new List<string>(bd.Keys); var boxes = new Dictionary<string, double[]>();
@@ -2195,12 +3081,57 @@ public static class WK20
         row("Shipper shaft", CountPre(names, "Shipper_shaft"), V("A_shipper_dia") + " mm", "handle pitch axis, carries the crowd pinions");
         row("Centre pintle", CountPre(names, "Pintle"), V("A_pintle_dia") + " mm", "swing centre");
         row("Hoist rope lines (bail to sheave)", CountPre(names, "Hoist_rope_"), V("A_hoist_rope_dia") + " mm", "4 red lines in photo IMG20261008125059 (2 per sheave)");
-        row("Hoist back falls (sheave to drum)", CountPre(names, "Hoist_backfall_"), V("A_hoist_rope_dia") + " mm", "2 ropes leave the drum (drum video)");
+        row("Hoist back falls (sheave to drum)", CountPre(names, "Hoist_backfall_"), V("A_hoist_rope_dia") + " mm", RopeWrap()
+            ? "one per front line, in the same sheave groove: each rope runs dipper - over its groove - drum (photo IMG20261008125059: 2 ropes over each spoked sheave)"
+            : "2 ropes leave the drum (drum video)");
+        if (RopeWrap()) row("Boom point sheaves", CountPre(names, "Sheave_") - CountPre(names, "Sheave_shaft"), "outer " + V("V_sheave_dia") + " mm (V), rope pitch " + (2 * RopeR()).ToString("0") + " mm",
+            "spoked pulleys (" + V("A_sheave_spokes") + " lightening holes), one groove per rope with " + V("A_groove_clear") + " mm clearance; the rope wrap over the top is part of each hoist rope");
         row("Suspension strands", CountPre(names, "Suspension_strand_"), V("A_susp_rope_dia") + " mm", "about 4 visible in photo 1");
         row("Dipper trip rope", CountPre(names, "Trip_rope"), V("A_trip_dia") + " mm", "door latch to boom");
         row("Trailing cable", 1, V("A_cable_dia") + " mm", "OEM sheet: 300 m, 6.6 kV, 6-core 3x70 mm2 power + 2x35 earth + 1x35 pilot (" + CountPre(names, "Trailing_cable_") + " bodies for the first metres)");
-        sb.AppendLine(); sb.AppendLine("## Bolted joints (not modelled; counts unknown)"); sb.AppendLine();
-        sb.AppendLine("No source we hold (OEM spec sheet, TYHI list, photos, videos) gives bolt counts, so none are invented. Bolted joints a later LOD should take from the TZ parts book: swing rack and roller-circle rail to the carbody and to the revolving frame; crawler frames to the carbody; propel gearcase mounting; boom foot and point cheek plates; gantry feet; crowd gearcase; sheave shaft caps; cab, walkways, railings and stairs; dipper lip to body (if bolted rather than welded); wear liners.");
+        if (CountPre(names, "Sheave_shaft") > 0)
+        {   // v04 pins
+            row("Sheave shaft (boom point pin)", CountPre(names, "Sheave_shaft"), V("A_sheave_shaft_dia") + " mm", "through both sheaves and the boom cheek plates; keeper plates both ends");
+            row("Gantry foot pins", CountPre(names, "Gantry_foot_pin_"), V("A_gantry_pin_dia") + " mm", "compression and tension members to the house roof");
+            row("Suspension rope pins", CountPre(names, "Susp_pin_"), V("A_susp_pin_dia") + " mm", "rope sockets at the gantry top and at the boom point");
+            row("Tumbler and idler axles", CountPre(names, "Wheel_axle_"), V("A_axle_dia") + " mm", "the wheels turn on these");
+        }
+        if (CountPre(names, "Motor_") > 0)
+        {   // v04 step 3
+            sb.AppendLine(); sb.AppendLine("## Drives and electrical (v04 step 3)"); sb.AppendLine();
+            sb.AppendLine("Counts and ratings are V values from `M1/scripts/shovel_params_wk20.m` (OEM sheet and the October 2026 nameplate photos); the auxiliary transformer was read from its nameplate. Every size and position is an assumed (A) value: the layout follows the drum video VID20261009112113 (drum inside the house, two ropes rising through a roof opening, a small winch beside the drum) and the usual rope-shovel arrangement. The house is now walls and a roof, so the machinery stands inside it.");
+            sb.AppendLine(); sb.AppendLine("| Item | In model | Rating (source) | Where (A) |"); sb.AppendLine("|-|-|-|-|");
+            row("Hoist motors", CountPre(names, "Motor_hoist"), "2 x 600 kW, 690 V, CRRC Yongji YJ56B1 (V, nameplate)", "behind the drum on a plinth, coupled to the gearcase on the machine's left; disc brake on each free end");
+            row("Hoist drum", CountPre(names, "Drum_hoist") > 0 ? 1 : 0, "pitch diameter " + V("A_hdrum_pitch_dia") + " mm (M1 R_drum = 0.985 m, Table II prior)", "across the house, axis " + V("A_hdrum_x") + " fwd, " + V("A_hdrum_y") + " up; ropes leave over the top");
+            row("Swing motors", CountPre(names, "Motor_swing"), "2 x 260 kW, 690 V, CRRC Yongji YJ80A1 (V, nameplate)", "vertical, on planetary gearcases; pinions under the deck at the meshing distance from the swing rack");
+            row("Crowd motor", CountPre(names, "Motor_crowd"), "1 x 350 kW, 690 V (V, OEM sheet via M1)", "on the crowd gearcase on the boom");
+            row("Propel motors", CountPre(names, "Motor_propel"), "2 x 450 kW (V, OEM sheet via M1)", "inboard of each propel gearcase");
+            row("Dipper trip winch motor", CountPre(names, "Motor_trip"), "not known (A)", "small winch beside the hoist drum (seen in the drum video)");
+            row("Collector rings", CountPre(names, "Collector_ring_"), "6.6 kV supply (V)", "on the swing axis, rising through the deck into a housing in the house");
+            row("Drive cabinets", CountPre(names, "Cabinet_drive"), "Siemens SINAMICS S120 line and motor modules (M1; cabinets seen in IMG20261008113841)", "line-up on the machine's right wall");
+            row("Auxiliary transformer", CountPre(names, "Transformer_auxiliary"), "300 kVA, 6600 / 690 / 415 V, Hainan Jinpan ZLSC-300/6.6 (V, nameplate)", "left wall, rear");
+            row("Main drive transformer", CountPre(names, "Transformer_main_drive"), "rating not known: assumed, not photographed (A)", "left wall");
+            row("6.6 kV switchgear", CountPre(names, "Switchgear"), "not photographed (A)", "left wall, front of the transformers");
+            sb.AppendLine(); sb.AppendLine("Not modelled yet: gears inside the gearcases, cables and bus bars, the braking resistors, lubrication and air systems, the operator's console. Motion is still scripted (step 4 drives it from the motors).");
+        }
+        if (CountPre(names, "Bolt_") > 0)
+        {
+            sb.AppendLine(); sb.AppendLine("## Bolts (v04; heads modelled, sizes and counts are A values)"); sb.AppendLine();
+            sb.AppendLine("No source we hold gives WK-20 bolt sizes or counts, so these are engineering assumptions (A) placed at the real bolted joints, to be replaced from the TZ parts book. Heads only: hexagon across flats 1.5 d, height 0.62 d; shanks, nuts and holes are not modelled.");
+            sb.AppendLine(); sb.AppendLine("| Joint | Bolts | Size (A) | Note |"); sb.AppendLine("|-|-|-|-|");
+            row("Ring gear (swing rack) to carbody", CountPre(names, "Bolt_ring_gear"), "M" + V("A_bolt_ring_gear_d"), "one ring on the rack flange");
+            row("Lower roller path to carbody", CountPre(names, "Bolt_roller_path"), "M" + V("A_bolt_roller_path_d"), "inside the roller circle");
+            row("Crawler frames to carbody", CountPre(names, "Bolt_crawler_frame"), "M" + V("A_bolt_crawler_d"), "through the frame into a mounting pad on each carbody side (2 rows per side)");
+            row("Propel gearcase covers", CountPre(names, "Bolt_gearcase_cover"), "M" + V("A_bolt_gearcase_d"), "inner end of each gearcase");
+            row("Pin keeper plates", CountPre(names, "Bolt_keeper_"), "M" + V("A_keeper_bolt_d"), CountPre(names, "Keeper_") + " plates: sheave shaft, boom foot pin, equalizer pin, bail pins, handle pins");
+            row("Total bolt heads", CountPre(names, "Bolt_"), "", "");
+            sb.AppendLine(); sb.AppendLine("Not yet bolted in the model: boom point cheek plates, crowd gearcase, cab, walkways, railings and stairs, dipper lip and wear liners.");
+        }
+        else
+        {
+            sb.AppendLine(); sb.AppendLine("## Bolted joints (not modelled; counts unknown)"); sb.AppendLine();
+            sb.AppendLine("No source we hold (OEM spec sheet, TYHI list, photos, videos) gives bolt counts, so none are invented. Bolted joints a later LOD should take from the TZ parts book: swing rack and roller-circle rail to the carbody and to the revolving frame; crawler frames to the carbody; propel gearcase mounting; boom foot and point cheek plates; gantry feet; crowd gearcase; sheave shaft caps; cab, walkways, railings and stairs; dipper lip to body (if bolted rather than welded); wear liners.");
+        }
     }
 
     static string MakeDrawing(string stem, double maxF, double maxU, double floorR) { return MakeDrawing(stem, stem + ".SLDPRT", maxF, maxU, floorR); }

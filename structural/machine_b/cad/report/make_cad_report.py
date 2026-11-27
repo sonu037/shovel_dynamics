@@ -1,6 +1,6 @@
-"""make_cad_report.py - builds the WK-20 CAD report PDF (structural/machine_b/cad/report/WK20_CAD_report_v03.pdf) from the build outputs.
+"""make_cad_report.py - builds the WK-20 CAD report PDF (structural/machine_b/cad/report/WK20_CAD_full_report_v03.pdf) from the build outputs.
 
-Every number comes from the generated reports (out/v03/WK20_GA_v03_report.md, out/v03/motion_v03/WK20_motion_v03_report.md)
+Every number comes from the generated reports (models/v03_full_detail_parts/1_full_machine/WK20_full_machine_v03_checks.md, 2_motion_study/WK20_motion_study_v03_checks.md)
 and the parameter file (params/wk20_envelope_params_v03.json); pictures from report/img (render_ga_views.ps1), the motion
 key-frame sheet and the GA drawing PDF. Paths are relative to structural/machine_b/cad/.
 Run:  python report/make_cad_report.py   (needs pdflatex and pdftoppm, both in MiKTeX).
@@ -10,13 +10,13 @@ import json, os, re, subprocess, sys, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAD = os.path.dirname(HERE)
-OUT = os.path.join(CAD, 'out', 'v03')
+OUT = os.path.join(CAD, 'models', 'v03_full_detail_parts')
 IMG = os.path.join(HERE, 'img')
-GA_MD = os.path.join(OUT, 'WK20_GA_v03_report.md')
-MO_MD = os.path.join(OUT, 'motion_v03', 'WK20_motion_v03_report.md')
+GA_MD = os.path.join(OUT, '1_full_machine', 'WK20_full_machine_v03_checks.md')
+MO_MD = os.path.join(OUT, '2_motion_study', 'WK20_motion_study_v03_checks.md')
 PARAMS = os.path.join(CAD, 'params', 'wk20_envelope_params_v03.json')
 AUTHOR = 'Sonu'
-STEM = 'WK20_CAD_report_v03'
+STEM = 'WK20_CAD_full_report_v03'
 
 
 def esc(s):
@@ -90,11 +90,11 @@ def main():
         per[part_of(b)] = per.get(part_of(b), 0) + 1
 
     # GA drawing page as a picture
-    drw_pdf = os.path.join(OUT, 'WK20_GA_v03_drawing.PDF')
+    drw_pdf = os.path.join(OUT, '1_full_machine', 'WK20_full_machine_v03_drawing.PDF')
     drw_png = os.path.join(IMG, 'ga_drawing')
     if os.path.exists(drw_pdf):
         subprocess.run(['pdftoppm', '-png', '-r', '110', '-singlefile', drw_pdf, drw_png], check=False)
-    keyframes = os.path.join(OUT, 'motion_v03', 'WK20_motion_v03_keyframes.png').replace('\\', '/')
+    keyframes = os.path.join(OUT, '2_motion_study', 'WK20_motion_study_v03_keyframes.png').replace('\\', '/')
 
     def img(name):
         p = os.path.join(IMG, name)
@@ -181,7 +181,7 @@ def main():
 
     # ---------------- 2 structure ----------------
     T.append(r'\section{Model structure: components and assemblies}' + '\n')
-    T.append(r'''The machine is built the way a production CAD model is: \textbf{component part files} in a library (\texttt{out/v03/parts\_v03}), assembled into a \textbf{GA assembly} at the design pose (all checks, STEP export, drawing) and a \textbf{motion assembly} (same parts plus the ground). Each part carries a fingerprint of the parameters it reads and the code that builds it. Unchanged parts are reopened, not rebuilt.
+    T.append(r'''The machine is built the way a production CAD model is: \textbf{component part files} in a library (\texttt{models/v03\_full\_detail\_parts/3\_parts}), assembled into a \textbf{GA assembly} at the design pose (all checks, STEP export, drawing) and a \textbf{motion assembly} (same parts plus the ground). Each part carries a fingerprint of the parameters it reads and the code that builds it. Unchanged parts are reopened, not rebuilt.
 ''')
     T.append(r'\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{l X r}\toprule Component part & Contents & Bodies in GA \\\midrule' + '\n')
     contents = {
@@ -284,9 +284,9 @@ def main():
     T.append(r'''\begin{itemize}
 \item All files are in \texttt{structural/machine\_b/cad/} of the shovel-dynamics project (Machine B = TZ WK-20).
 \item Build script: \texttt{build\_wk20\_envelope.ps1}; parameters: \texttt{params/wk20\_envelope\_params\_v03.json}; notes: \texttt{notes/v03\_scope\_notes.md}.
-\item GA assembly and outputs: \texttt{out/v03/WK20\_GA\_v03.SLDASM}, \texttt{.STEP}, \texttt{\_drawing.PDF}, \texttt{\_report.md}.
-\item Component library: \texttt{out/v03/parts\_v03/}; motion assembly: \texttt{out/v03/motion\_v03/WK20\_motion\_v03.SLDASM}. Earlier versions: \texttt{out/v01/}, \texttt{out/v02/}.
-\item Rebuild (only changed parts are rebuilt), from that folder:\\ \texttt{powershell -File .\textbackslash build\_wk20\_envelope.ps1 -ParamFile wk20\_envelope\_params\_v03.json -Version v03}\\ and the same with \texttt{-Mode motion}. This report: \texttt{python report/make\_cad\_report.py}.
+\item Latest model: \texttt{models/v03\_full\_detail\_parts/}. Full machine (open this): \texttt{1\_full\_machine/WK20\_full\_machine\_v03.SLDASM}, with \texttt{.STEP}, \texttt{\_drawing.PDF}, \texttt{\_picture.png}, \texttt{\_checks.md}.
+\item Motion study: \texttt{2\_motion\_study/WK20\_motion\_study\_v03.SLDASM}; component parts: \texttt{3\_parts/} (e.g. \texttt{WK20\_lower\_works\_v03}, \texttt{WK20\_dipper\_door\_v03}). Earlier versions: \texttt{models/v01\_simple\_envelope/}, \texttt{models/v02\_shape\_details/}.
+\item Rebuild (only changed parts are rebuilt), from that folder:\\ \texttt{powershell -File .\textbackslash build\_wk20\_envelope.ps1 -ParamFile wk20\_envelope\_params\_v03.json -Version v03}\\ and the same with \texttt{-Mode motion}. This report: \texttt{python report/make\_cad\_report.py} (pictures-only version: \texttt{make\_cad\_images\_pdf.py}).
 \end{itemize}
 \end{document}
 ''')

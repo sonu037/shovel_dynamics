@@ -1,7 +1,8 @@
 # WK-20 CAD v03 - evidence, scope and what was built
 
-Written by Claude (AI) on 2026-11-25/26 for project MT-189. Build: `cad/build_wk20_envelope.ps1 -ParamFile wk20_envelope_params_v03.json -Version v03 [-Mode motion] [-Brand SONU]`.
-Results and checks are in the generated reports: `cad/out/WK20_GA_LOD200_v03_report.md` and `cad/out/motion_v03/WK20_motion_v03_report.md`.
+Written by Claude (AI) on 2026-11-25/26 for project MT-189. Build: `build_wk20_envelope.ps1 -ParamFile wk20_envelope_params_v03.json -Version v03 [-Mode motion] [-Brand SONU]` (in `structural/machine_b/cad/`).
+Results and checks are in the generated reports: `models/v03_full_detail_parts/1_full_machine/WK20_full_machine_v03_checks.md` and `models/v03_full_detail_parts/2_motion_study/WK20_motion_study_v03_checks.md`.
+File names were changed on 2026-11-26 to say what each file is (for example `WK20_lower_v03` became `WK20_lower_works_v03`, and `WK20_GA_v03` became `WK20_full_machine_v03`); see the README.
 
 ## Evidence gathered (field videos and the two WK-20 photos)
 
@@ -19,9 +20,9 @@ Results and checks are in the generated reports: `cad/out/WK20_GA_LOD200_v03_rep
 
 ## How v03 is built: component parts + assemblies
 
-- `cad/out/parts_v03/`: component library (lower works, track shoe, tumbler, idler, upper works, saddle, front = handle and dipper, door, ground). Each part file has a `.buildinfo` fingerprint of the parameters it read and the code that builds it; a part is rebuilt only when its fingerprint changes, otherwise it is opened from disk (`-Force` rebuilds all).
-- `cad/out/WK20_GA_v03.SLDASM` (static mode): the components assembled at the design pose; all checks, interference, STEP, A1 drawing/PDF and the report run on this assembly. It replaces the single 288-body part of the first v03 builds.
-- `cad/out/motion_v03/WK20_motion_v03.SLDASM` (motion mode): the same component files plus the ground; dig-swing-dump cycle, propel, belts, door.
+- `models/v03_full_detail_parts/3_parts/`: component library (lower works, track shoe, drive tumbler, front idler, upper works, saddle blocks, dipper and handle, dipper door, ground). Each part file has a `.buildinfo` fingerprint of the parameters it read and the code that builds it; a part is rebuilt only when its fingerprint changes, otherwise it is opened from disk (`-Force` rebuilds all).
+- `1_full_machine/WK20_full_machine_v03.SLDASM` (static mode): the components assembled at the design pose; all checks, interference, STEP, A1 drawing/PDF and the report run on this assembly. It replaces the single 288-body part of the first v03 builds.
+- `2_motion_study/WK20_motion_study_v03.SLDASM` (motion mode): the same component files plus the ground; dig-swing-dump cycle, propel, belts, door.
 - Every build first closes the documents earlier builds left open and closes its part windows at the end (SolidWorks had been warning about too many open documents).
 
 ## What v03 adds (G_detail = 3; v01 and v02 build exactly as before)

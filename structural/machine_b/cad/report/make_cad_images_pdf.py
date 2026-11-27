@@ -1,13 +1,13 @@
 """Picture book of the WK-20 CAD model (v03): only images and drawings, one per landscape page with a one-line label.
 Uses the pictures from render_ga_views.ps1 (report/img), the motion key-frame sheet and the GA drawing PDF.
-Run:  python report/make_cad_images_pdf.py   (needs pdflatex, MiKTeX).  Output: report/WK20_CAD_images_v03.pdf
+Run:  python report/make_cad_images_pdf.py   (needs pdflatex, MiKTeX).  Output: report/WK20_CAD_pictures_v03.pdf
 Written by Claude (AI) on 2026-11-26 for project MT-189."""
 import os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAD = os.path.dirname(HERE)
-OUT = os.path.join(CAD, 'out', 'v03')
-STEM = 'WK20_CAD_images_v03'
+OUT = os.path.join(CAD, 'models', 'v03_full_detail_parts')
+STEM = 'WK20_CAD_pictures_v03'
 
 def p(path):
     return os.path.relpath(path, HERE).replace('\\', '/')
@@ -23,8 +23,8 @@ PAGES = [  # (file, label)
     (IMG('zoom_crawler.png'), 'Crawlers: track shoes, tumbler, idler and rollers'),
     (IMG('zoom_dipper.png'), 'Dipper: teeth, lip shrouds, bail, equalizer and hoist ropes'),
     (IMG('zoom_nameplate.png'), 'Name plate on the house'),
-    (os.path.join(OUT, 'motion_v03', 'WK20_motion_v03_keyframes.png'), 'Motion study: key frames of the working cycle (dig, hoist, swing, dump, propel)'),
-    (os.path.join(OUT, 'WK20_GA_v03_drawing.PDF'), 'General-arrangement drawing'),
+    (os.path.join(OUT, '2_motion_study', 'WK20_motion_study_v03_keyframes.png'), 'Motion study: key frames of the working cycle (dig, hoist, swing, dump, propel)'),
+    (os.path.join(OUT, '1_full_machine', 'WK20_full_machine_v03_drawing.PDF'), 'General-arrangement drawing'),
 ]
 
 def main():

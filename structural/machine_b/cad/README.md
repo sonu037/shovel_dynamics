@@ -21,45 +21,65 @@ On 2026-11-26 Suhail was asked where the CAD should live. The answer, given in t
 |---|---|
 | `build_wk20_envelope.ps1` | The build script (SolidWorks API through C# compiled by PowerShell). |
 | `params/` | One JSON file per version: `wk20_envelope_params.json` (v01), `_v02.json`, `_v03.json`. Every number is tagged V / D / A / P; each file's `_about` explains the tags. |
-| `notes/` | `WK20_CAD_MEGA_PROMPT.md` (original brief), `v02_realism_findings.md`, `v03_scope_notes.md` (evidence, structure, API notes, manual chain-pattern steps). |
-| `report/` | `WK20_CAD_report_v03.pdf` (the report for the supervisor), plus the scripts that make it: `render_ga_views.ps1` (pictures into `report/img/`) and `make_cad_report.py` (LaTeX to PDF). |
-| `out/v01/`, `out/v02/` | Single-part envelope models, with STEP, drawing, iso picture and check report. `motion_<ver>/` holds the motion assembly. |
-| `out/v03/` | The component-based model (details below). |
+| `notes/` | `WK20_CAD_MEGA_PROMPT.md` (original brief), `v02_realism_findings.md`, `v03_scope_notes.md` (evidence, structure, API notes, manual chain-pattern steps), `v04_scope_notes.md` (v04 steps and evidence), `v04_electrical_system_and_audit.md` (WK-20 electrical system from the NCL spec and nameplates; dimension, material and mass audit for stress analysis). |
+| `report/` | The PDFs for the supervisor: `WK20_CAD_full_report_v03.pdf` (full write-up) and `WK20_CAD_pictures_v03.pdf` (pictures and drawings only). Also the scripts that make them: `render_ga_views.ps1` (pictures into `report/img/`), `make_cad_report.py` and `make_cad_images_pdf.py` (LaTeX to PDF). For v04 step 3: `render_drive_views.ps1` (machinery pictures with the roof and walls hidden) and `make_drive_diagrams.py` (one-line power diagram and control diagram). |
+| `models/` | All SolidWorks models, one folder per version (details below). |
 
-### What is in out/v03
+### What is in models/
 
-**`parts_v03/`** is the component library. It holds 9 parts:
-- lower works
-- track shoe
-- tumbler
-- idler
-- upper works
-- saddle
-- front (boom, handle, dipper)
-- dipper door
-- ground
+Each version folder has the same three numbered folders:
 
-Each part has a `<part>.SLDPRT.buildinfo` fingerprint: a hash of the parameters the part reads and of the code that builds it. A part whose fingerprint is unchanged is opened from disk instead of being sketched again.
+| Folder | What it holds | Open this |
+|---|---|---|
+| `1_full_machine/` | The whole machine at the design pose, plus its `.STEP`, `_drawing.SLDDRW` / `_drawing.PDF`, `_picture.png` and `_checks.md` (checks, materials, pins). | `WK20_full_machine_<ver>` |
+| `2_motion_study/` | The motion assembly with its rope parts, `_keyframes.png` and `_checks.md`. | `WK20_motion_study_<ver>.SLDASM` |
+| `3_parts/` | The separate component parts used by the assemblies. | any part |
 
-**`WK20_GA_v03.SLDASM`** is the general-arrangement assembly at the design pose. Alongside it are:
-- `.STEP`
-- `_drawing.SLDDRW` / `.PDF`
-- `_iso.png`
-- `_report.md`: checks, materials, pins, bolts
-- the hoist and trip rope parts
+The version folders are:
+- **`v04_machinery_details/` (latest, in progress).**
+  - Fixed so far: rope files keep their real length, and the rope checks are measured on the built rope bodies.
+  - Added so far:
+    - an open stair with a landing beside the cab, handrails, a gate in the roof railing and a cab door;
+    - pins and bolts at the joints (160 bolt heads, 10 keeper plates, 12 new pins);
+    - drives and electrical inside a hollow house: the hoist drum with 2 motors and brakes, 2 swing drives with pinions on the rack, the crowd motor, 2 propel motors, collector rings, drive cabinets, transformers and switchgear. Motor counts come from M1; every position is assumed;
+    - hoist ropes wrapped over spoked, grooved sheaves, with 4 back falls to the drum;
+    - the handle carried on shipper pinions, with saddle sleeves per Rasuli 2013 (CAD only; M1 not yet changed);
+    - connections for parts that floated or only rested, from `report/audit_connections.ps1`: bearing plates, roller brackets and shafts, caliper posts, a crowd motor cradle, and bolted base flanges;
+    - a dipper trip latch bar and catch, released in the motion study before the door opens;
+    - a one-way access route on the cab side: ladder, walkway, stair, landing, cab door.
+  - Next: motor-driven motion, then the real dipper. See `notes/v04_scope_notes.md`.
+- `v03_full_detail_parts/`. The full machine is an assembly (`.SLDASM`) of the parts in `3_parts/`. Its motion study adds propel with moving belts and the dipper door. Known fault: its rope files are 1 m stubs when reopened (fixed in v04).
+- `v02_shape_details/` (older). The full machine is one part (`.SLDPRT`) with shape details.
+- `v01_simple_envelope/` (oldest). The full machine is one simple envelope part.
 
-**`motion_v03/WK20_motion_v03.SLDASM`** uses the same components plus the ground. It runs the dig cycle, propel with moving belts, and the door opening. The folder also has the rope parts, a key-frame sheet and its own report.
+The v03 parts in `3_parts/`:
+
+| File | What it is |
+|---|---|
+| `WK20_lower_works_v03` | Carbody, crawler frames, rollers, swing rack, propel gearcases |
+| `WK20_track_shoe_v03` | One track shoe with its pin (used 80 times) |
+| `WK20_crawler_drive_tumbler_v03` | Rear drive tumbler (used twice) |
+| `WK20_crawler_front_idler_v03` | Front idler (used twice) |
+| `WK20_upper_works_house_boom_v03` | Deck, house, cab, counterweight, gantry, boom, sheaves, walkways, name plate |
+| `WK20_saddle_blocks_v03` | Saddle blocks on the shipper shaft |
+| `WK20_dipper_and_handle_v03` | Handle, dipper, teeth, shrouds, bail, pins |
+| `WK20_dipper_door_v03` | Dipper door and latch |
+| `WK20_ground_v03` | Ground plane (motion study only) |
+
+Each part (v03 and later) has a `<part>.SLDPRT.buildinfo` fingerprint: a hash of the parameters the part reads and of the code that builds it. A part whose fingerprint is unchanged is opened from disk instead of being sketched again. A new version first looks in the earlier version folders and copies an identical part (same fingerprint) instead of rebuilding it.
+
+The rope parts have the assembly in their name, for example `WK20_hoist_ropes_full_machine_v03` and `WK20_hoist_ropes_motion_v03`. SolidWorks cannot open two files with the same name at once, so the two copies need different names.
 
 ## How to build
 
 Run from this folder, with SolidWorks 2026 installed. The script starts SolidWorks or reuses an open session.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build_wk20_envelope.ps1 -ParamFile wk20_envelope_params_v03.json -Version v03
+powershell -ExecutionPolicy Bypass -File .\build_wk20_envelope.ps1 -ParamFile wk20_envelope_params_v04.json -Version v04
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build_wk20_envelope.ps1 -ParamFile wk20_envelope_params_v03.json -Version v03 -Mode motion
+powershell -ExecutionPolicy Bypass -File .\build_wk20_envelope.ps1 -ParamFile wk20_envelope_params_v04.json -Version v04 -Mode motion
 ```
 
 Options:
@@ -70,10 +90,11 @@ Options:
 
 v01 and v02 build the same way with their own parameter files and `-Version v01` / `v02`.
 
-To rebuild the report:
-1. Build the GA.
+To rebuild the two PDFs:
+1. Build the full machine (the first command above).
 2. Run `powershell -File report\render_ga_views.ps1`.
-3. Run `python report\make_cad_report.py`. This needs pdflatex (MiKTeX).
+3. Run `python report\make_cad_report.py` for the full report. This needs pdflatex (MiKTeX).
+4. Run `python report\make_cad_images_pdf.py` for the pictures-only PDF.
 
 ## Ground rules followed
 
