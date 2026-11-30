@@ -244,3 +244,161 @@ Boarding is now behind the swing axis, away from the dipper and boom. New walkwa
 ### Pictures
 
 `report/render_drive_views.ps1` opens the full-machine assembly read-only, hides the roof, walls and cab for the view only, and writes the house plan, an iso view, a side elevation and the lower works with the propel motors and collector rings to `report/img/`.
+
+## Joints like the real machine (user review 2026-11-28; switch `G_joints = 1`)
+
+The user's points:
+
+1. Components were stacked on each other without the joint a real machine uses.
+2. The hoist ropes only touched the hoist drum, so how would power reach them?
+3. The bucket door motion did not work.
+4. The door's trip rope was tied to the rigid boom, so what powers it?
+
+What the assemblies showed before the fix:
+
+- The latch bar had no mates and floated.
+- The door had only a hinge axis and a centre plane, so in SolidWorks it swung 360° with no stops and nothing holding it shut.
+- The saved motion study was empty. The duty cycle is scripted by the build and saved as key-frame pictures and a report; it is not a SolidWorks timeline.
+- The trip rope ended at a fixed point under the boom.
+- The hoist back falls ended on the drum surface with no turns and no anchor.
+
+### Joint audit and fixes
+
+| Load path | Real machine | CAD before | CAD now |
+|-|-|-|-|
+| Hoist motor to gearcase | coupling on the motor and gearcase input shafts | motor face touching the gearcase | `Coupling_hoist_*` and `Hoist_motor_shaft_*` into the gearcase (motors moved back 300 mm) |
+| Hoist motor to plinth | bolted feet | resting on the plinth | `Flange_motor_hoist_*` feet with bolts |
+| Gearcase to drum | enclosed gear stage, drum shaft in the gearcase bearing | shaft into the gearcase | unchanged (gears inside the case, not drawn) |
+| Drum shaft to pedestal | bearing housing bolted to the pedestal | shaft lying on the pedestal | `Bearing_drum_hoist` round the shaft, 4 bolts; pedestal lowered 100 mm |
+| Hoist rope to drum | dead wraps in the grooves, end clamped to the barrel | rope end touching the drum | 2–3 dead wraps per rope (`Drum_rope_wrap_*`, 10 turns) and a bolted clamp per rope (`Rope_clamp_drum_*`) |
+| Door release | trip motor, rope over a sheave, lever on the dipper pulls the latch | rope from the door latch to a fixed point on the boom | trip winch (motor, gearbox, drum with dead wraps and clamp) on a frame bolted under the boom; rope over a guide sheave on its pin and brackets, down to a bell crank on the door; the crank pulls the latch bar out of its catch; torsion spring returns it |
+| Door to dipper | hinge pins, door stop (snubbers) | free 360° hinge in SolidWorks | limit mate: the door opens only outwards, up to 55° |
+| Latch bar to door | slides in its guide | no mates | guide mates and a 0–200 mm travel limit |
+| Bell crank to door | pivot pin in lugs | – | pin and lugs on the door; pivot mate and a 0–30° turn limit |
+| Brake calipers | bolted to their posts | resting | `Bolt_joint_caliper_hoist_*` |
+| Crowd gearcase to boom | bolted base | resting | `Flange_crowd_gearcase_*` strips with bolts |
+| Crowd motor to cradle | bolted feet | seated in the cradle | `Flange_motor_crowd` feet with bolts |
+| Propel motor to gearcase | flange motor bolted to an adapter | motor touching the adapter | motor flange ring with 8 bolts; the adapter is now `Flange_adapter_propel_*` |
+| Crawler frame to carbody | through-bolts in the mounting pads | bolt heads only, pad held by nothing | `Bolt_joint_crawler_shank_*` through frame and pad to the carbody (12 per side) |
+| Collector lid, operator cab | bolted | resting | lid bolts; cab base flange on the roof |
+
+**The winch in the house.** The small winch beside the hoist drum (drum video VID20261009112113) stays in the model as an auxiliary winch (`*_aux_winch`), now bolted down. The video does not show where its thin rope goes, so its rope is not drawn. If it is the trip winch, the trip rope would run up through the roof slot and over the boom point; that cannot reach the door latch without passing through the dipper at high hoist (checked at q3 = 15°, crowd 7000 mm). So the trip winch is drawn under the boom, the topology of boom-mounted trip motors on other electric shovels.
+
+**Motion.** The bell crank is its own moving part (`WK20_dipper_trip_lever`). At the trip key frame it turns 30° (lower arm 400 mm), pulling the latch bar back 200 mm. The trip rope part is pose-driven like the hoist ropes: a straight run from the crank eye to its tangent point on the guide sheave, plus a wrap over the sheave to where the run to the winch starts. The crank is in the motion clash checks.
+
+### Results of the joints build (2026-11-30)
+
+- **First build stopped**, for two reasons:
+  - A missing-key error: the wrapped trip rope's merged body keeps the revolve's name (`Trip_rope_wrap`), and the check looked for `Trip_rope`. The checks now accept either name.
+  - The door's limit mate was solved on the wrong side of its reference: it put the door's lower edge 80 mm on the dipper side and swung the door about 10° into the dipper (19 litres of overlap). Every limit reference (door, latch bar, crank) now sits far enough away (2 m, 3 m, 1 m) that the other-side solution cannot be reached.
+- **Full machine:** 56/56 checks, 0 unintended overlaps; 969 body instances, all with a material. New checks:
+  - each of the 4 hoist back falls continues into its dead wraps on the drum (10 turns);
+  - one bolted clamp per hoist rope;
+  - the trip rope runs from 3 dead wraps on the winch drum, over the guide sheave, to the crank eye, with every join gap measured at 0.
+- **Fasteners:** 53 flange pieces and 185 flange bolt heads. The new joint bolts (`Bolt_joint_*`) are counted apart from the 160 original bolt heads, which still check exactly.
+- **Connection audit** (969 bodies, 2122 close pairs): every one of the 47 equipment items now has a bolt, flange, pin or shaft touching it. The propel motors show "rests on nothing" because they are flange-mounted motors held by their flange and adapter, as on the real machine. The only floating line left is the saddle part, which holds two separate saddles by design.
+- **Motion study, first run:** 142 frames, 0 collisions, and the trip and dump frames run as planned. One check failed: at key frame 8 (back at the face, door shut), SolidWorks drew the handle and dipper about 16 m from where the script had placed them. The script's own geometry check passed, so the motion itself was right. The cycle now reads every moving component back after each rebuild, puts back any that SolidWorks moved, and logs it. The new limit mates also carry a 1–10 mm margin, so the scripted poses never sit exactly on a limit.
+- **Motion study, rerun:** 11/11 checks, 142 frames, 0 collisions. The displayed pose matches the commanded pose at every key frame (0 mm), and no component had to be put back (0 frames). The trip key frame turns the crank and pulls the latch bar; the dump frame opens the door to 55°.
+
+## Shaped dipper and boom foot joint (user review 2026-11-30; switches `G_dipper5 = 1`, `G_boom_joint = 1`)
+
+The user's points:
+- The dipper was a square box.
+- The door covered only part of the back; on a real dipper the bottom (rear) opening is complete.
+- The handle and dipper were one rigid piece.
+- Added mid-task: the boom-to-revolving-frame joint should be built as on the machine, because it is a key element in the stress analysis.
+
+**Site photo IMG20261008125059** (dipper resting on the ground, seen from the front): the handle joins the top of the dipper's back; the bail is a U-yoke pinned to the side walls; the side walls are curved, not square. The door and the pitch braces cannot be seen from this side. Every size below is an assumed (A) value; only the topology follows the photo and general rope-shovel practice (Audit Rule V28: no P&H, Bucyrus or Cat dimensions).
+
+### Dipper
+
+- **Hangs below the handle.** A header (600 × 300 mm) runs across the top of the dipper's back, 70 mm under the handle legs. The handle-to-dipper lugs stand on it, either side of each leg end, and carry the handle pins. The door hinge pins and snubbers sit under its rear edge.
+- **Full rear door.** The door covers the whole rear opening, from the heel up to the header: 2280 mm high. In v03 it covered 880 mm of a 2840 mm back. The latch catch, latch bar, bell crank, return spring, trip rope and limit mates are the same mechanism, moved to the new heel and hinge line.
+- **Shape (side profile).**
+  - The floor is flat for 350 mm at the heel (the latch catch sits under it).
+  - It bends up through a 600 mm radius heel and slopes 10° up to the lip (heel clearance).
+  - The front is raked: the top-front corner is 600 mm behind the lip edge and rounded to 450 mm.
+  - The top plate rises from the header to that corner.
+  - Side plates cover the whole profile and merge the floor, top plate and header into one body.
+  - Lip, adapters, teeth, retaining pins and shrouds follow the floor slope.
+- **Separate parts and joints.** `WK20_handle`, `WK20_dipper` and `WK20_pitch_braces`, in place of the one rigid `WK20_dipper_and_handle`.
+  - The dipper turns on the two handle pins (pin mate and centre plane).
+  - Each pitch brace is pinned to lugs on a handle leg top and to lugs on the dipper top plate, so the braces close a triangle with the handle pins and fix the pitch.
+  - The brace length (2276 mm between pins) sets the pitch; each brace has an adjuster sleeve (turnbuckle) for that. The brace pins stand 300 mm above the leg top and the top plate on their lugs.
+  - The door hangs on the dipper.
+- **Pitch.** The dipper is turned 20.4° nose-up about the handle pins. That puts the tooth tip at the M1 tooth height (n = A_dip_n_bot + A_tooth_ht/2 = −1200 mm from the handle axis). The tooth line is 30.4° above the handle.
+- **Bail.** A U-yoke on two side pins on the side walls, with arms set to stand along the handle normal once the dipper is pitched, and the equalizer on its cross-bar. The keepers on the equalizer pin clear the bar.
+- **Capacity.** 20.1 m³ struck, from the inner profile (sizing sketch). The build checks the cavity as the side-plate profile area × width minus the shell volume; that measure also counts the thin strip between the side plates' front edge and the strike line.
+
+**M1 consequence (not changed; needs approval).**
+- The CAD tooth tip is now 3633 mm ahead of the handle end along the handle (v03 and M1: 2650 mm, `x_tip`); its height is unchanged.
+- The equalizer pin (rope anchor) moved from (1500, 2000) to about (1418, 2193) mm in the handle frame.
+- The CAD envelope (report only) therefore grows: reach about +1 m.
+- M1 still uses the v03 tip and bail offsets.
+
+### Boom foot joint
+
+- **Box girder.** The boom is now a hollow box: 50 mm top and bottom flanges, 40 mm webs, end plates at the foot and the point, and 30 mm internal diaphragms every 3 m (none within 800 mm of the shipper shaft). The shipper shaft bearing housings sit inside the box on each web. The outside of the boom is unchanged, so every part mounted on it stays where it was.
+- **Forked foot, double shear.**
+  - The box ends 700 mm from the foot pins. From there one eye plate per side (200 mm thick, under each web, 330 mm outer radius) runs to the pin.
+  - Each eye sits between an inner and an outer clevis lug (120 mm thick, rounded over the pin), welded 400 mm down into the revolving frame.
+  - One 300 mm pin per side passes through lug, eye and lug, with a keeper plate and 4 bolts on the outer lug.
+  - Load path: webs → eye → pin (two shear planes) → clevis lugs → revolving frame.
+- **Deck slots.** The pin centre is only 155 mm above the deck top, so the eyes reach 175 mm below it. The deck plate is slotted under each eye, between its two lugs.
+- In v03 and before, a solid boom sat on one through pin between two lugs outside the boom.
+
+### Results (2026-11-30)
+
+- **Full machine:** 57/57 checks, 0 unintended overlaps, 984 body instances from 98 components, all with a material.
+  - Rebuilt: upper works, handle, dipper, pitch braces, door, latch bar and bell crank. Reused: lower works, shoes, wheels and saddles.
+  - Measured: the tooth tip and the equalizer pin each sit where the pitch formulas put them (0 mm); the two boom foot pins share one axis (0 mm); foot pin to sheave is 15500 mm at 45°.
+  - All 30 mates were made without error, including the 5 new ones (dipper on the handle pins, braces at both ends).
+  - Cavity check: 20.45 m³ (target 20 ± 2). This is the side-plate profile area × width minus the shell; it includes the strip at the mouth, and the struck capacity is 20.1 m³.
+- **Fixed during the build:**
+  - My sizing sketch had walked the rounded top-front corner the long way round, which made the dipper about 1.4 m³ larger than planned (first build: 21.4 m³ struck, 21.8 m³ by the check). The corner was lowered to 550 mm and the rake raised to 600 mm.
+  - The STEP check counted 820 of 821 bodies. The boom box is a solid with closed cells, which STEP writes as a solid with voids; the check now counts those too.
+  - The connection audit found each brace's adjuster sleeve 21 mm into the handle leg top. The GA had not flagged it, because a blanket v02 rule treated any brace-to-handle overlap as intended. The brace pins now stand 300 mm (was 200) above their plates. With the shaped dipper, only pins in their lugs and lugs welded to their plates count as intended.
+- **Connection audit** (984 bodies, 2158 close pairs):
+  - The braces touch the handle and the dipper only through their pins in the lugs.
+  - The dipper touches the handle through its lugs and the handle pins; the door touches the dipper through its hinge pins and snubbers.
+  - The pitch braces part, like the saddle part, holds two separate pieces, so each shows as "floating" in its own part by design.
+  - The clevis lugs show as "resting" on the deck: they are welded 400 mm into the revolving frame, and the audit lists every lug with a pin through it.
+- **Envelope** (report only): reach 19749 mm vs 21020 mm spec (v04 before: 18767), tip height 12600 vs 13540 (12184), floor radius 16966 vs 13770 (15663). The pitched dipper moves the teeth about 1 m forward.
+- **Motion study:** 11/11 checks, 142 frames, 0 collisions, 463 s.
+  - The dipper and braces move with the handle; the door, latch bar and crank move with the dipper. Trip, dump (door 55°), door shut and propel all run.
+  - The displayed pose matches the commanded pose at every key frame (0 mm), and no component had to be put back.
+  - The dipper is pitched by an extra transform about the handle pins, so the collision cache treats the handle, dipper and braces as one group in the handle's frame.
+- **What the motion study did not do yet (fixed by the dig motion below):** the script commanded the handle angle q3 and the crowd d4 at each key frame, and the hoist ropes were re-lengthened to fit. On the real machine the hoist drum pays rope in or out and the crowd motor runs the rack, and q3 follows from those two. There was no bank in the model and no material in the dipper.
+
+## Rope-driven dig and dump (user, 2026-11-30; switch `G_dig = 1`)
+
+The user asked whether the bucket really moves with the hoist ropes and the handle and picks material from the bank, and how the bottom plate (door) puts the material into the trucks.
+
+- **Driven by rope and crowd.** Every frame of the motion study is given a hoist rope length and a crowd. The script solves the handle angle the rope holds, by bisection on the rope geometry: the straight run to the sheave tangent plus the wrap.
+  - In the saved assembly, a distance mate from the equalizer pin to the sheave shaft stands for the rope, so dragging the handle crowds it and the handle pitches.
+- **The pass, planned at the spec speeds** (hoist rope 1.58 m/s, crowd 0.54 m/s, both V from M1).
+  - The bank: an assumed 65° face 8 m high, with its toe 14.5 m from the swing axis.
+  - The teeth ease in from the toe to a 620 mm cut parallel to the face, then rise out of the top.
+  - The pass takes 5.7 s; the rope pays in from 14.1 m to 5.8 m.
+  - The cut layer (20.2 m³) is removed in 10 height bands as the teeth pass them, and a payload fills the dipper in 8 layers.
+- **Wear parts reshaped for cutting clearance.** The teeth, adapters and lip have flat undersides (tooth tip 30 mm below the floor line), so nothing hangs more than about 10° below the tooth line behind the tip.
+  - The pitch re-solved to 22.1° to keep the M1 tooth height. The tooth tip is now 3737 mm ahead of the handle end.
+  - Full machine still 57/57.
+- **Dump.** A generic haul truck (assumed sizes, body top 6.5 m) stands under the dipper at swing 90°.
+  - The trip rope pulls the latch bar; the door, hinged under the header, swings open 55°.
+  - The load leaves the dipper as a stream into the truck body and is shown there as a heap.
+  - The dipper and open door clear the body top by 935 mm.
+- **Propel** now goes back from the face and returns, because propelling forward would drive the dipper into the bank.
+- **Motion result:** 153 frames. Passed:
+  - rope fit (0 mm);
+  - teeth on the planned cut (0 mm);
+  - material dug 20.21 m³ (target 20.215), payload drawn 19.44 m³;
+  - dump clearance;
+  - the load in the truck after the dump.
+- **Open:** one check failed. In 2 frames (94–95) of the move "lowered to the toe", the adapters, tooth pins, lip shrouds and corner shrouds cut into the uncut bank. Lowering at a nearly fixed crowd swings the dipper in an arc about 250 mm past the dug face. The fix (next build) is to lower the dipper back along its own cut path.
+- **User review of this result (2026-11-30), next build:**
+  - the bank as a fragmented coal muck pile at its angle of repose;
+  - the bail free on its pins and always in line with the rope;
+  - each hoist rope one body from the drum;
+  - telescoping pitch braces, so the pitch can be adjusted about the handle pins.
+- **Pictures:** `report/img/v04_dipper_side.png`, `v04_dipper_iso.png`, `v04_dipper_trimetric.png`, `v04_boom_foot_side.png`, `v04_boom_foot_fork_side.png` (outer lug hidden), `v04_boom_foot_fork_iso.png`; made by `report/render_v04_dipper_boom_views.ps1`.

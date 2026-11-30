@@ -1,5 +1,5 @@
 {
-  "_about": "v04 parameters for build_wk20_envelope.ps1: the v03 values unchanged, plus the v04 additions (G_stair_landing and the A_ values below for the open stair, landing, handrails and cab door). v04 also fixes the rope files (saved at their pose length) and checks the ropes on the built bodies; that needs no parameter. Step 2 adds G_pins_bolts and the A_ values for pins, keeper plates and bolt heads at the joints. Unchanged v03 parts are carried over by fingerprint instead of being rebuilt. Layout evidence for the stair and landing: the user's review (2026-11-26: the stair reached a closed railing with no deck) and two generic rope-shovel drawings the user shared (NCL schematic from Mathur and Singh, Coal Mining and Management; a labelled motion drawing) - topology only, no dimensions taken (Audit Rule V28). Tags as in wk20_envelope_params.json: V = OEM sheet, D = derived, A = assumed, P = pose, G = build switches. Step 3 (G_drives): drives and electrical inside a hollow house; motor counts are V (M1), sizes and positions A. G_rope_wrap: grooved spoked sheaves with the ropes wrapped over them, 4 rope lines front and back. Front end and connections (2026-11-27): G_shipper_pinions, G_connections, G_trip_mech. Access route (2026-11-27): G_access_route.",
+  "_about": "v04 parameters for build_wk20_envelope.ps1: the v03 values unchanged, plus the v04 additions (G_stair_landing and the A_ values below for the open stair, landing, handrails and cab door). v04 also fixes the rope files (saved at their pose length) and checks the ropes on the built bodies; that needs no parameter. Step 2 adds G_pins_bolts and the A_ values for pins, keeper plates and bolt heads at the joints. Unchanged v03 parts are carried over by fingerprint instead of being rebuilt. Layout evidence for the stair and landing: the user's review (2026-11-26: the stair reached a closed railing with no deck) and two generic rope-shovel drawings the user shared (NCL schematic from Mathur and Singh, Coal Mining and Management; a labelled motion drawing) - topology only, no dimensions taken (Audit Rule V28). Tags as in wk20_envelope_params.json: V = OEM sheet, D = derived, A = assumed, P = pose, G = build switches. Step 3 (G_drives): drives and electrical inside a hollow house; motor counts are V (M1), sizes and positions A. G_rope_wrap: grooved spoked sheaves with the ropes wrapped over them, 4 rope lines front and back. Front end and connections (2026-11-27): G_shipper_pinions, G_connections, G_trip_mech. Access route (2026-11-27): G_access_route. Joints (2026-11-28): G_joints. Literature bounds (2026-11-30): group L, documentation only. v04 dipper redesign and boom foot joint (2026-11-30): switches G_dipper5, G_boom_joint; values A_d5_*, A_bj_* (all assumed). Dig and dump motion (2026-11-30): switch G_dig; V_hoist_speed, V_crowd_speed, V_payload, V_dump_h_max, V_dump_r_max, V_cycle_time from M1; A_bank_*, A_cut_*, A_truck_*, A_payload_layers assumed.",
   "coordinates": "origin on ground at swing axis; fwd = +X toward boom; up = +Y; lat = +Z = the machine's RIGHT side (operator facing the dipper; corrected in v03, v01/v02 said 'left'). v03 body suffixes _L/_R follow the machine's own left/right. Handle frame: s along handle from shipper-shaft centre, n perpendicular (+ up when q3 = 0).",
   "V": {
     "V_crawler_len": {
@@ -73,6 +73,30 @@
     "V_propel_motor_n": {
       "value": 2,
       "note": "propel motors, 2 x 450 kW; M1/scripts/shovel_params_wk20.m (tagged V there: OEM spec sheet and the Oct 2026 nameplate photos)"
+    },
+    "V_hoist_speed": {
+      "value": 1580,
+      "note": "maximum hoist rope speed, mm/s (M1 shovel_params_wk20.m P.v_hoist_max, V)"
+    },
+    "V_crowd_speed": {
+      "value": 540,
+      "note": "maximum crowd speed, mm/s (M1 P.d4dot_max, V; WK-20 TZ technical specification)"
+    },
+    "V_payload": {
+      "value": 36000,
+      "note": "rated payload, kg (M1 P.m_payload_nom, V)"
+    },
+    "V_dump_h_max": {
+      "value": 9070,
+      "note": "maximum dumping height, door open, mm (M1 P.H_max_dump, V)"
+    },
+    "V_dump_r_max": {
+      "value": 17500,
+      "note": "maximum dumping radius, mm (M1 P.R_max_dump, V)"
+    },
+    "V_cycle_time": {
+      "value": 30,
+      "note": "rated cycle time for a 90 deg swing, s (M1 P.T_cycle_nom, V)"
     }
   },
   "V_check_only": {
@@ -836,7 +860,7 @@
     },
     "A_trip_boom_s": {
       "value": 11500,
-      "note": "trip rope upper end: distance along the boom from the foot pin (underside)"
+      "note": "trip rope guide sheave under the boom: distance along the boom from the foot pin (v03/v04 before G_joints: the rope end on the boom underside)"
     },
     "A_hoist_line_lat": {
       "value": 200,
@@ -1513,6 +1537,390 @@
     "A_ladder_bot_route": {
       "value": 450,
       "note": "lowest rung above the ground for the v04 ladder (drawn lowered for boarding). Outboard of the walkway edge it stays outside the crawler plan at every swing angle (radius 7003 vs crawler corner 6696)"
+    },
+    "A_drum_wraps": {
+      "value": 3,
+      "note": "dead wraps of each hoist rope on the drum before its clamp (inner ropes get fewer where they would meet their neighbour)"
+    },
+    "A_rope_clamp_len": {
+      "value": 250,
+      "note": "hoist rope clamp length (fwd) at the bottom of the drum"
+    },
+    "A_rope_clamp_t": {
+      "value": 60,
+      "note": "hoist rope clamp plate thickness below the rope"
+    },
+    "A_rope_clamp_bolt_d": {
+      "value": 30,
+      "note": "rope clamp bolt size (M30)"
+    },
+    "A_hdrum_bearing_len": {
+      "value": 640,
+      "note": "hoist drum bearing housing length (fwd) on the pedestal"
+    },
+    "A_hdrum_bearing_top": {
+      "value": 150,
+      "note": "bearing housing top above the drum shaft"
+    },
+    "A_hdrum_bearing_drop": {
+      "value": 100,
+      "note": "bearing housing bottom below the drum shaft (the pedestal top is lowered by this)"
+    },
+    "A_bearing_bolt_d": {
+      "value": 36,
+      "note": "bearing housing bolt size (M36)"
+    },
+    "A_hcoupling_len": {
+      "value": 300,
+      "note": "hoist motor to gearcase coupling length (the motors move back by this)"
+    },
+    "A_hcoupling_dia": {
+      "value": 600,
+      "note": "hoist coupling diameter"
+    },
+    "A_hmotor_shaft_dia": {
+      "value": 220,
+      "note": "hoist motor drive shaft diameter (through the coupling into the gearcase)"
+    },
+    "A_motor_foot_h": {
+      "value": 150,
+      "note": "motor foot height on its plinth or cradle"
+    },
+    "A_motor_foot_bolt_d": {
+      "value": 30,
+      "note": "motor foot bolt size (M30)"
+    },
+    "A_trip_winch_s": {
+      "value": 9200,
+      "note": "boom-mounted trip winch drum axis: distance along the boom from the foot pin (under the boom)"
+    },
+    "A_trip_rope_gap": {
+      "value": 100,
+      "note": "gap from the trip rope top to the boom underside where it runs over the winch drum and the guide sheave"
+    },
+    "A_tw_drum_pitch_dia": {
+      "value": 440,
+      "note": "trip winch drum pitch diameter (rope centre)"
+    },
+    "A_tw_drum_len": {
+      "value": 300,
+      "note": "trip winch drum barrel length (lat)"
+    },
+    "A_tw_flange_h": {
+      "value": 40,
+      "note": "trip winch drum and guide sheave flange height above the rope centre"
+    },
+    "A_tw_flange_t": {
+      "value": 20,
+      "note": "trip winch drum and guide sheave flange thickness"
+    },
+    "A_tw_plate_t": {
+      "value": 30,
+      "note": "trip winch and guide sheave bracket plate thickness"
+    },
+    "A_tw_base_t": {
+      "value": 40,
+      "note": "trip winch and guide sheave base plate thickness (bolted to the boom underside)"
+    },
+    "A_tw_gear_len": {
+      "value": 150,
+      "note": "trip winch gearbox length (lat)"
+    },
+    "A_tw_gear_dia": {
+      "value": 400,
+      "note": "trip winch gearbox diameter"
+    },
+    "A_tw_motor_len": {
+      "value": 350,
+      "note": "trip winch motor length (lat); the winch stays within the boom width, clear of the handle legs"
+    },
+    "A_tw_motor_dia": {
+      "value": 350,
+      "note": "trip winch motor diameter"
+    },
+    "A_tw_shaft_dia": {
+      "value": 80,
+      "note": "trip winch drum shaft and guide sheave pin diameter"
+    },
+    "A_tw_wraps": {
+      "value": 3,
+      "note": "dead wraps of the trip rope on the winch drum before its clamp"
+    },
+    "A_trip_sheave_pitch_dia": {
+      "value": 600,
+      "note": "trip rope guide sheave pitch diameter (under the boom at A_trip_boom_s)"
+    },
+    "A_lever_l1": {
+      "value": 300,
+      "note": "door trip bell crank: upper arm (pivot to rope eye)"
+    },
+    "A_lever_l2": {
+      "value": 400,
+      "note": "door trip bell crank: lower arm (pivot to the latch bar link pin); 30 deg of lever turn pulls the bar A_latch_travel"
+    },
+    "A_lever_plate_t": {
+      "value": 30,
+      "note": "bell crank side plate thickness"
+    },
+    "A_lever_w": {
+      "value": 80,
+      "note": "bell crank arm width"
+    },
+    "A_lever_pin_dia": {
+      "value": 60,
+      "note": "bell crank pivot pin diameter"
+    },
+    "A_latch_tail": {
+      "value": 110,
+      "note": "latch bar tail behind its housing (carries the link pin)"
+    },
+    "A_d5_hdr_top": {
+      "value": -420,
+      "note": "header top (n): 70 mm under the handle legs; the handle-to-dipper lugs stand on it"
+    },
+    "A_d5_hdr_h": {
+      "value": 300,
+      "note": "header depth; its underside is the top of the rear opening (door hinge line)"
+    },
+    "A_d5_hdr_len": {
+      "value": 600,
+      "note": "header length along the dipper top from the back plane"
+    },
+    "A_d5_n_heel": {
+      "value": -3000,
+      "note": "heel: floor underside at the back plane (n, dipper part frame before pitching); the door reaches down to here"
+    },
+    "A_d5_heel_flat": {
+      "value": 350,
+      "note": "flat floor at the heel (the latch catch sits under it)"
+    },
+    "A_d5_heel_r": {
+      "value": 600,
+      "note": "rounded heel: floor bend radius (outer) between the flat heel and the sloped floor"
+    },
+    "A_d5_floor_ang": {
+      "value": 10,
+      "note": "floor slope up towards the lip, deg, relative to the door normal (heel clearance)"
+    },
+    "A_d5_len": {
+      "value": 2600,
+      "note": "lip edge distance from the back plane (along the handle before pitching)"
+    },
+    "A_d5_rake": {
+      "value": 600,
+      "note": "sloped front: the top-front corner sits this far behind the lip edge"
+    },
+    "A_d5_tf_n": {
+      "value": 550,
+      "note": "top-front corner height (n) before rounding; with A_d5_rake it sets the struck capacity (20.1 m3 by the sizing sketch)"
+    },
+    "A_d5_tf_r": {
+      "value": 450,
+      "note": "rounded top-front corner radius (outer)"
+    },
+    "A_d5_lug_front": {
+      "value": 500,
+      "note": "handle-to-dipper lug: front end of its foot on the header top (x from the back plane)"
+    },
+    "A_d5_bail_x": {
+      "value": 1300,
+      "note": "bail side pins on the side walls: x from the back plane (dipper part frame)"
+    },
+    "A_d5_bail_n": {
+      "value": -600,
+      "note": "bail side pins: n (dipper part frame)"
+    },
+    "A_d5_bail_bar_d": {
+      "value": 1850,
+      "note": "bail cross-bar centre: distance from the side pins along the arms (arms set to stand along the handle normal once pitched)"
+    },
+    "A_d5_bail_eq_d": {
+      "value": 2250,
+      "note": "equalizer pin (hoist rope anchor): distance from the side pins along the arms; the equalizer block runs down onto the cross-bar, and its keeper plates clear the bar top (about the v03 rope anchor point once pitched)"
+    },
+    "A_d5_brace_f": {
+      "value": 0.55,
+      "note": "pitch brace dipper-end lugs: fraction of the way from the header front to the top-front corner, on the top plate"
+    },
+    "A_d5_blug_h": {
+      "value": 300,
+      "note": "pitch brace end pins: height above the plate (top plate or handle leg top) they stand on; 300 keeps the brace and its adjuster clear of the leg top (200 put the adjuster 21 mm into it, found by the connection audit)"
+    },
+    "A_d5_blug_t": {
+      "value": 40,
+      "note": "pitch brace lug plate thickness (two per end, either side of the brace eye)"
+    },
+    "A_d5_blug_half": {
+      "value": 220,
+      "note": "pitch brace lug half length at its foot"
+    },
+    "A_d5_adj_len": {
+      "value": 600,
+      "note": "pitch brace adjuster (turnbuckle sleeve) length; the brace length sets the dipper pitch"
+    },
+    "A_d5_adj_dia": {
+      "value": 330,
+      "note": "pitch brace adjuster diameter"
+    },
+    "A_bj_box_s0": {
+      "value": 700,
+      "note": "boom box girder starts this far along the boom from the foot pins (end plate); the foot eyes run from there to the pins"
+    },
+    "A_bj_flange_t": {
+      "value": 50,
+      "note": "boom box top and bottom flange thickness"
+    },
+    "A_bj_web_t": {
+      "value": 40,
+      "note": "boom box web (side plate) thickness"
+    },
+    "A_bj_diaphragm_t": {
+      "value": 30,
+      "note": "boom internal diaphragm thickness"
+    },
+    "A_bj_diaphragm_pitch": {
+      "value": 3000,
+      "note": "boom internal diaphragm spacing along the boom (none within 800 mm of the shipper shaft)"
+    },
+    "A_bj_eye_t": {
+      "value": 200,
+      "note": "boom foot eye plate thickness (lateral), one per side under the web"
+    },
+    "A_bj_eye_r": {
+      "value": 330,
+      "note": "boom foot eye outer radius round the pin"
+    },
+    "A_bj_eye_len": {
+      "value": 900,
+      "note": "boom foot eye reaches this far along the boom into the box girder (welded in)"
+    },
+    "A_bj_lug_t": {
+      "value": 120,
+      "note": "revolving-frame clevis lug plate thickness (two per foot: inner and outer, double shear)"
+    },
+    "A_bj_lug_gap": {
+      "value": 10,
+      "note": "gap between a foot eye and each clevis lug"
+    },
+    "A_bj_lug_half": {
+      "value": 350,
+      "note": "clevis lug half length (fwd); the lug top is a half circle of this radius over the pin"
+    },
+    "A_bj_lug_embed": {
+      "value": 400,
+      "note": "clevis lug depth welded into the revolving frame below the deck top"
+    },
+    "A_bj_slot_margin": {
+      "value": 40,
+      "note": "clearance round the foot eye in the deck slot (fwd)"
+    },
+    "A_bj_brg_dia": {
+      "value": 900,
+      "note": "shipper shaft bearing housing diameter, inside the boom on each web"
+    },
+    "A_bj_brg_len": {
+      "value": 150,
+      "note": "shipper shaft bearing housing depth inward from the web"
+    },
+    "A_d5_tip_b": {
+      "value": -30,
+      "note": "tooth point tip height relative to the floor underside line (lip frame): flat-bottomed points, so the lip and adapters stay above the cut (v03 wedge: tip at A_tooth_ht/2 = +100)"
+    },
+    "A_d5_adapter_nose_lo": {
+      "value": -60,
+      "note": "adapter nose underside at its front (lip frame); the underside tapers from A_adapter_n_lo at the back"
+    },
+    "A_d5_lip_edge_lo": {
+      "value": -90,
+      "note": "lip casting underside at the lip edge (lip frame); it tapers to -0.5 of this at the back of the casting"
+    },
+    "A_d5_tooth_pin_b": {
+      "value": 70,
+      "note": "tooth retaining pin height (lip frame), mid-depth of the flat-bottomed point"
+    },
+    "A_bank_toe_x": {
+      "value": 14500,
+      "note": "dig bank (motion study): toe distance from the swing axis, machine at its start position"
+    },
+    "A_bank_face_deg": {
+      "value": 65,
+      "note": "dig bank face angle from horizontal (assumed bench face; a blasted muck pile is flatter)"
+    },
+    "A_bank_h": {
+      "value": 8000,
+      "note": "dig bank height above the floor"
+    },
+    "A_bank_back": {
+      "value": 9000,
+      "note": "dig bank: top runs back this far beyond the face top edge"
+    },
+    "A_bank_half_w": {
+      "value": 7000,
+      "note": "dig bank half width (lateral)"
+    },
+    "A_cut_depth": {
+      "value": 620,
+      "note": "depth of cut normal to the face for one pass; 620 fills the 20 m3 dipper (sizing sketch: 20.2 m3)"
+    },
+    "A_cut_ramp": {
+      "value": 1500,
+      "note": "the cut eases in from the toe over this height"
+    },
+    "A_cut_exit": {
+      "value": 1500,
+      "note": "the teeth rise this far above the bank top before the dipper is carried"
+    },
+    "A_cut_slot_margin": {
+      "value": 50,
+      "note": "cut slot wider than the dipper with its bail arms by this much each side"
+    },
+    "A_bank_strips": {
+      "value": 10,
+      "note": "cut layer drawn as this many height bands, removed as the teeth pass them"
+    },
+    "A_dig_rows": {
+      "value": 24,
+      "note": "frames in the dig pass (rope length and crowd at each)"
+    },
+    "A_payload_layers": {
+      "value": 8,
+      "note": "payload in the dipper drawn as this many layers on the floor"
+    },
+    "A_carry_q3": {
+      "value": 15,
+      "note": "carry and dump pose: handle angle, deg (converted to a hoist rope length)"
+    },
+    "A_carry_d4": {
+      "value": 7000,
+      "note": "carry and dump pose: crowd"
+    },
+    "A_truck_len": {
+      "value": 9500,
+      "note": "haul truck body length (generic large rigid truck; every truck value assumed)"
+    },
+    "A_truck_wid": {
+      "value": 7000,
+      "note": "haul truck body width"
+    },
+    "A_truck_top": {
+      "value": 6500,
+      "note": "haul truck body side top height above the ground"
+    },
+    "A_truck_floor": {
+      "value": 3600,
+      "note": "haul truck body floor height"
+    },
+    "A_truck_wall": {
+      "value": 150,
+      "note": "haul truck body plate thickness"
+    },
+    "A_truck_tyre_dia": {
+      "value": 3500,
+      "note": "haul truck tyre diameter"
+    },
+    "A_truck_clear": {
+      "value": 300,
+      "note": "least clearance required between the dipper (door open) and the truck body top at dump"
     }
   },
   "P": {
@@ -1571,6 +1979,53 @@
     "G_access_route": {
       "value": 1,
       "note": "v04 (user review 2026-11-27: ladder at the front, stair foot at the rear, no way through): one-way access route on the cab side. Boarding ladder on the outer edge of the right walkway just behind the stair foot -> walkway -> stair climbing forward -> landing -> cab door; walkway edge railings, open at the ladder top (0 = v03 stowed ladder under the front of the walkway)"
+    },
+    "G_joints": {
+      "value": 1,
+      "note": "v04 (user review 2026-11-28: parts stacked without joints, hoist ropes only touching the drum, door motion not working, trip rope tied to the rigid boom): hoist rope dead wraps and clamps on the drum, drum bearing and motor couplings with shafts, motor feet bolted down, a motor-driven trip winch and guide sheave under the boom, the trip rope on a bell crank on the door that pulls the latch bar, a return spring, door and latch mates with limits, bolts on the remaining resting parts"
+    },
+    "G_dipper5": {
+      "value": 1,
+      "note": "v04 (user review 2026-11-30: dipper a square box, door only half the back, handle and dipper one rigid piece): shaped dipper hanging below the handle, door over the whole rear opening, dipper a separate part pinned to the handle ends and held at its pitch by two pitch braces (own part). The pitch is set so the tooth tip stays at the M1 tooth height; the tip moves forward, so the CAD tip no longer matches M1 (M1 update needs approval). 0 = v03 box dipper"
+    },
+    "G_boom_joint": {
+      "value": 1,
+      "note": "v04 (user review 2026-11-30: the boom-to-revolving-frame joint is a key element for the stress analysis): boom as a hollow box girder (flanges, webs, end plates, diaphragms, shipper bearing housings inside), forked foot with one eye per side, each eye pinned in double shear between two clevis lugs welded into the revolving frame, a pin and keeper per side, slots in the deck plate under the eyes. 0 = solid boom on one through pin"
+    },
+    "G_dig": {
+      "value": 1,
+      "note": "v04 (user, 2026-11-30: \"does the bucket have actual motion, coupled with the hoist ropes and the handle, picking the material from the bank\"; \"the bottom plate opens and puts the material into the trucks\"): motion study driven by hoist rope length and crowd (the handle angle is solved from the rope every frame), a pass through a bank planned at the spec hoist and crowd speeds, the cut layer removed as the teeth rise while a payload fills the dipper, the door tripped open over a haul truck and the load shown in its body; a rope-length mate in the saved assembly. Kinematics only: no soil forces"
+    }
+  },
+  "L": {
+    "_about": "Literature bounds for WK-20 quantities no document gives (added 2026-11-30). Documentation only: the build reads the V, D, A, P and G groups and ignores this one. Each bound is a published value for another machine, so it brackets the WK-20 value; it is not WK-20 data. Rows and sources are also in claims.md, section \"Literature bounds for WK-20 unknowns\". Replace with NCL/TZ data (erection manual part weights, S120 drive traces) when available.",
+    "L_dipper_handle_mass": {
+      "lo": 54300,
+      "hi": 90300,
+      "unit": "kg",
+      "tag": "LIT",
+      "basis": "lo: P&H 2100BL dipper + handle mass identified from field data (Rasuli et al. 2014, Table II, dynamic case; recorded as V in claims.md). hi: P&H 4100A handle 65,800 kg + dipper 24,500 kg (Frimpong & Li, Eng. Failure Analysis 14 (2007) 702-715, Table 2, cited there to their own virtual-prototype paper [5]; the same two masses appear in Frimpong et al. 2008, Int. J. Geomech. 8(1), Table 1, \"scaled cable shovel\", bucket 30.6 m3). The relative size of the 2100BL and the WK-20 is not verified.",
+      "current_prior": "M1 shovel_params_wk20.m uses 56,500 kg (EST, scaled from Rasuli): inside the range, near its low end"
+    },
+    "L_dipper_handle_inertia": {
+      "lo": 287900,
+      "hi": 1000000.0,
+      "unit": "kg m2",
+      "tag": "LIT (upper bound: order of magnitude)",
+      "basis": "lo: P&H 2100BL Izz3 287,900 kg m2 about the dipper-handle centre of mass (Rasuli 2014, Table II). hi: NOT a published value: P&H 4100A handle 7.749e5 + dipper 6.458e4 kg m2, each about its own centre (Frimpong & Li 2007, Table 2), sum 8.39e5, rounded up to 1e6 by us for the unknown parallel-axis terms."
+    },
+    "L_boom_mass": {
+      "lo": null,
+      "hi": 164000,
+      "unit": "kg",
+      "tag": "LIT (upper bound only)",
+      "basis": "Upper bound only: P&H 4100A boom 164,000 kg, inertia 2.252e6 kg m2 (Frimpong & Li 2007, Table 2). No published lower bound was found (an earlier chat table showed ~80 t; that number had no source and is withdrawn)."
+    },
+    "L_working_weight": {
+      "value": 779000,
+      "unit": "kg",
+      "tag": "V (OEM spec)",
+      "basis": "WK-20 working weight with 1321 mm shoes (the NCL machine, V_shoe_wid = 1321): 779,000 kg; with 1778 mm shoes: 792,000 kg (M1/scripts/shovel_params_wk20.m lines 61-62, [V]). Two shoe options, not an uncertainty range. The CAD total must meet 779 t before its masses are used (v04 CAD: about 3,884 t, notes/v04_electrical_system_and_audit.md)."
     }
   }
 }

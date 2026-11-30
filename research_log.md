@@ -2459,6 +2459,48 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-11-30 — CAD v04: real joints, literature bounds, shaped dipper on pins and braces, boom foot in double shear
+
+**What was done:**
+- **Joints like the real machine** (user review: parts stacked without joints; hoist ropes only touching the drum; door motion not working; trip rope tied to the rigid boom). Switch `G_joints`:
+  - hoist rope dead wraps and a bolted clamp per rope on the drum; drum bearing, couplings and motor shafts;
+  - a motor-driven trip winch and guide sheave under the boom, with the trip rope going to a bell crank on the door that pulls the latch bar;
+  - door, latch and crank limit mates; bolts on the remaining resting parts.
+- **Literature bounds** for the WK-20 unknowns, added to `claims.md` and as group `L` in the v04 parameter file (documentation only). The sources were re-checked after the user asked where each value came from.
+- **Shaped dipper** (user: square box, door only half the back, handle and dipper one rigid piece). Switch `G_dipper5`:
+  - The dipper hangs below the handle from a header that carries the handle pins and the door hinge.
+  - The door covers the whole 2280 mm rear opening.
+  - The body has a rounded heel, a floor sloping up 10° to the lip, and a raked front with a rounded top corner; 20.1 m³ struck.
+  - Handle, dipper and pitch braces are separate parts joined by pins. The two braces (2276 mm between pins, with adjuster sleeves) hold the dipper 20.4° nose-up, which keeps the M1 tooth height.
+  - The bail is pinned to the side walls (site photo IMG20261008125059).
+- **Boom foot joint** (user: key element for the stress analysis). Switch `G_boom_joint`:
+  - the boom is now a hollow box girder (flanges, webs, end plates, diaphragms, shipper bearing housings inside);
+  - its foot forks into one eye per side, each pinned in double shear between two clevis lugs welded into the revolving frame, with a pin and keeper per side;
+  - the deck plate is slotted under the eyes.
+
+**Key result:**
+- Joints build: GA 56/56; motion 11/11, 142 frames, 0 collisions.
+- Redesign build: GA 57/57, 0 unintended overlaps, 984 body instances.
+  - The tooth tip and the equalizer pin are where the pitch formulas put them (0 mm); the foot pins are coaxial (0 mm); the cavity check reads 20.45 m³.
+  - Connection audit: the braces touch the handle and the dipper only through their pins.
+- Envelope (report only): reach 19749 mm vs 21020 spec (before: 18767); floor radius 16966 vs 13770.
+- Motion study: 11/11, 142 frames, 0 collisions, 463 s; trip, dump and propel run with the new dipper (pose-driven: q3 and d4 commanded, the ropes follow).
+- Rope-driven dig and dump (switch `G_dig`). Each frame sets a hoist rope length and a crowd, and the handle angle is solved from the rope. A 5.7 s pass at the spec speeds takes 20.2 m³ from an assumed 65° bank, the payload fills the dipper, and the door dumps into a generic truck (935 mm clearance).
+  - Wear parts now have flat undersides for cutting clearance; the pitch is 22.1°.
+  - 153 frames; 1 check open: 2 frames where the dipper, lowered back to the toe on an arc, cuts past the dug face.
+
+**Decisions & why:**
+- The pitch is set so the tooth tip stays at the M1 tooth height. M1 itself is not changed (needs approval): its tip offset `x_tip` (2650 mm) and bail offsets no longer match the CAD (tip now 3633 mm ahead of the handle end).
+- The brace pins stand 300 mm above their lugs' plates. At 200 mm the adjuster sleeve sat 21 mm into the leg top. A blanket v02 "intended overlap" rule had hidden that, so for the new dipper only pins in lugs and welded lugs count as intended.
+- Hollow boom: its outside is unchanged, so every part mounted on it stays put. In STEP the closed cells make it a solid with voids, and the STEP check now counts those.
+
+**Next step:**
+- On approval: update M1 for the handle offset and the new tip and bail offsets.
+- Fit the front-end A values to the spec envelope.
+- Commit when the user asks.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
