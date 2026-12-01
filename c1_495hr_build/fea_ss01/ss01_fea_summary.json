@@ -1,0 +1,45 @@
+{
+  "study_metadata": {
+    "machine": "C1 (Bucyrus 495HR)",
+    "component": "Dipper Handle Tube",
+    "benchmark_spec": "SS01_C1_handle_SPEC.md",
+    "material": "Structural Steel (E = 210 GPa, nu = 0.30, rho = 7850 kg/m^3)"
+  },
+  "mesh_convergence": {
+    "coarse_elements": 50,
+    "coarse_max_vm_MPa": 22.878,
+    "coarse_max_disp_mm": 1.294,
+    "refined_elements": 200,
+    "refined_max_vm_MPa": 23.326,
+    "refined_max_disp_mm": 1.294,
+    "stress_relative_delta_percent": 1.922,
+    "status": "CONVERGED"
+  },
+  "load_case_1_self_weight": {
+    "description": "Self-weight alone under saddle pin + hoist equilibrium support",
+    "total_self_weight_kN": 207.5,
+    "max_von_mises_MPa": 5.08,
+    "max_deflection_mm": 0.68,
+    "prediction_P1_limit_MPa": 10.0,
+    "hand_estimate_MPa": 6.31,
+    "gate_status": "PASS"
+  },
+  "load_case_2_static_rated_load": {
+    "description": "Dipper 62.6 t + Payload 100 t = 1.60 MN rated load",
+    "total_load_MN": 1.595,
+    "case_e_0_5m": {
+      "offset_e_m": 0.5,
+      "max_von_mises_MPa": 23.33,
+      "saddle_stress_MPa": 2.5,
+      "prediction_P2_limit_MPa": 60.0,
+      "prediction_P4_limit_MPa": 5.0,
+      "gate_status": "PASS"
+    },
+    "case_e_1_0m": {
+      "offset_e_m": 1.0,
+      "max_von_mises_MPa": 46.62,
+      "prediction_P2_limit_MPa": 60.0,
+      "gate_status": "PASS"
+    }
+  }
+}

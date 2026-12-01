@@ -1,0 +1,1968 @@
+{
+  "metadata": {
+    "schema": "urn:tyhi:wk20:master-spec:v2.0-leaf-envelope",
+    "title": "TYHI WK-20 Electric Rope Mining Shovel — Master Engineering Specification",
+    "version": "2.0.0",
+    "date": "2026-11-26",
+    "target_machine": "Taiyuan Heavy Industry (TYHI / TZ) WK-20 (NCL Amlohri 2016 build)",
+    "project_code": "IIT/SRIC/R/AEH/2026/104 (MT-189)",
+    "mine_site": "NCL Amlohri Opencast Mine, Singrauli, Madhya Pradesh, India",
+    "units_convention": {
+      "length_spec": "m",
+      "length_bom_cad_drawings": "mm",
+      "angle": "deg",
+      "mass": "kg",
+      "force": "kN",
+      "power": "kW",
+      "pressure": "kPa"
+    },
+    "quarantine_compliance": "All parameters quarantined per structural/AUDIT_unsourced_parameters_2026-11-25.md are excluded.",
+    "provenance_policy": "Every numeric leaf carries explicit {value, unit, provenance_type, provenance_detail, assumption_id}."
+  },
+  "coordinate_frames": {
+    "convention_description": "Right-handed Cartesian: +X forward (boom azimuth at slew q1=0), +Y port (left), +Z vertically upward. Origin {0} at ground plane on swing axis.",
+    "F0_ground_center": {
+      "frame_id": "{0}",
+      "parent_frame": "WORLD",
+      "description": "Lower works ground center on swing axis (Z=0 ground plane).",
+      "origin_m": {
+        "value": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "PROJECT.md canonical global frame {0} at ground swing axis",
+        "assumption_id": null
+      }
+    },
+    "F1_revolving_frame": {
+      "frame_id": "{1}",
+      "parent_frame": "{0}",
+      "description": "Upper revolving frame rotating about {0} +Z by slew angle q1.",
+      "origin_in_F0_m": {
+        "value": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Z_swing_plane=2.250 m from IMG20261008124825.jpg photogrammetry & 495HR scaling",
+        "assumption_id": "ASSUMP_101"
+      },
+      "z_swing_plane_m": {
+        "value": 2.25,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Turntable roller circle elevation above ground",
+        "assumption_id": "ASSUMP_101"
+      }
+    },
+    "F2_boom_foot": {
+      "frame_id": "{2}",
+      "parent_frame": "{1}",
+      "description": "Boom foot pin axis parallel to Y1 (forked lugs at Y=+/-1.10 m).",
+      "origin_in_F0_m": {
+        "value": [
+          3.415,
+          0.0,
+          3.955
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "X_bf = 15.46 - 1.085 - 15.50*cos(45)=3.4148 m; Z_bf = 16.00 - 1.085 - 15.50*sin(45)=3.9548 m from [WS-1]",
+        "assumption_id": null
+      },
+      "origin_in_F1_m": {
+        "value": [
+          3.415,
+          0.0,
+          1.705
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "F2_in_F0 - [0, 0, Z_swing_plane]",
+        "assumption_id": "ASSUMP_101"
+      }
+    },
+    "F3_gantry_apex": {
+      "frame_id": "{3}",
+      "parent_frame": "{1}",
+      "description": "A-frame gantry apex equalizer pin axis parallel to Y1.",
+      "origin_in_F0_m": {
+        "value": [
+          2.0,
+          0.0,
+          11.0
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Photogrammetry of IMG20261008125059.jpg (~3.7 m above 7.30 m house roof)",
+        "assumption_id": "ASSUMP_095"
+      },
+      "origin_in_F1_m": {
+        "value": [
+          2.0,
+          0.0,
+          8.75
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "F3_in_F0 - [0, 0, Z_swing_plane]",
+        "assumption_id": "ASSUMP_095"
+      }
+    },
+    "F4_shipper_shaft": {
+      "frame_id": "{4}",
+      "parent_frame": "{2}",
+      "description": "Shipper shaft / saddle block pivot axis along boom at L_b1=7.000 m (1R-1P joint: pitch q3, crowd d4).",
+      "origin_in_F0_m": {
+        "value": [
+          8.365,
+          0.0,
+          8.905
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "F2 + 7.000*[cos(45), 0, sin(45)] = [8.3646, 0, 8.9046] m",
+        "assumption_id": "ASSUMP_094"
+      },
+      "origin_in_F1_m": {
+        "value": [
+          8.365,
+          0.0,
+          6.655
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "F4_in_F0 - [0, 0, Z_swing_plane]",
+        "assumption_id": "ASSUMP_094"
+      }
+    },
+    "F5_boom_point_sheave": {
+      "frame_id": "{5}",
+      "parent_frame": "{2}",
+      "description": "Boom point twin-sheave centerline axis parallel to Y1.",
+      "origin_in_F0_m": {
+        "value": [
+          14.375,
+          0.0,
+          14.915
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Outer-rim clearances (15.46, 16.00) m minus R_sheave=1.085 m from [WS-1]",
+        "assumption_id": null
+      },
+      "origin_in_F1_m": {
+        "value": [
+          14.375,
+          0.0,
+          12.665
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "F5_in_F0 - [0, 0, Z_swing_plane]",
+        "assumption_id": "ASSUMP_101"
+      }
+    },
+    "F6_dipper_bail": {
+      "frame_id": "{6}",
+      "parent_frame": "{4}",
+      "description": "Dipper bail / padlock equalizer pin at nominal home pose (q1=0, q3=0, d4=6.500 m).",
+      "nominal_origin_in_F0_m": {
+        "value": [
+          15.765,
+          0.0,
+          10.355
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "At nominal q3=0, d4=6.500 m: [8.365+6.500+0.900, 0, 8.905+1.450] m",
+        "assumption_id": "ASSUMP_105"
+      },
+      "bail_offset_from_wrist_m": {
+        "value": [
+          0.9,
+          0.0,
+          1.45
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Dipper bail padlock offset relative to handle-to-dipper wrist pin",
+        "assumption_id": "ASSUMP_105"
+      }
+    },
+    "F7a_hoist_drum": {
+      "frame_id": "{7a}",
+      "parent_frame": "{1}",
+      "description": "Single grooved hoist winch drum rotation axis parallel to Y1 inside machinery house.",
+      "origin_in_F0_m": {
+        "value": [
+          -2.0,
+          0.0,
+          4.3
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Machinery house interior layout IMG20261009111014.jpg & 32.95 deg rope lead to {5}",
+        "assumption_id": "ASSUMP_102"
+      },
+      "origin_in_F1_m": {
+        "value": [
+          -2.0,
+          0.0,
+          2.05
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "F7a_in_F0 - [0, 0, Z_swing_plane]",
+        "assumption_id": "ASSUMP_102"
+      }
+    },
+    "F7b_swing_pinions": {
+      "frame_id": "{7b}",
+      "parent_frame": "{1}",
+      "description": "Twin vertical swing output pinion axes parallel to Z1 engaging carbody bull gear.",
+      "origin_port_in_F0_m": {
+        "value": [
+          -1.8,
+          1.8,
+          2.25
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Vertical coaxial swing pinion port axis at R=2.546 m",
+        "assumption_id": "ASSUMP_103"
+      },
+      "origin_stbd_in_F0_m": {
+        "value": [
+          -1.8,
+          -1.8,
+          2.25
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Vertical coaxial swing pinion starboard axis at R=2.546 m",
+        "assumption_id": "ASSUMP_103"
+      }
+    }
+  },
+  "machine_overview": {
+    "oem": "Taiyuan Heavy Industry Co., Ltd. (TYHI / TZ)",
+    "model": "WK-20",
+    "baseline_variant": "V1_AMLOHRI_2016",
+    "dipper_capacity_rated_m3": {
+      "value": 20.0,
+      "unit": "m3",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Amlohri WK-20 Technical Specifications.docx: 20 m3 SAE struck rated capacity",
+      "assumption_id": null
+    },
+    "dipper_capacity_min_m3": {
+      "value": 16.0,
+      "unit": "m3",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Dipper capacity range lower bound",
+      "assumption_id": null
+    },
+    "dipper_capacity_max_m3": {
+      "value": 34.0,
+      "unit": "m3",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Dipper capacity range upper bound",
+      "assumption_id": null
+    },
+    "rated_payload_kg": {
+      "value": 36000.0,
+      "unit": "kg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Nominal payload 36 t",
+      "assumption_id": null
+    },
+    "operating_mass_1321mm_kg": {
+      "value": 779000.0,
+      "unit": "kg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Working weight 779 t (1321 mm crawler shoe)",
+      "assumption_id": null
+    },
+    "operating_mass_1778mm_kg": {
+      "value": 792000.0,
+      "unit": "kg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Working weight 792 t (1778 mm crawler shoe)",
+      "assumption_id": null
+    },
+    "counterweight_mass_kg": {
+      "value": 135000.0,
+      "unit": "kg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Counterweight 135 t",
+      "assumption_id": null
+    },
+    "ground_pressure_1321mm_kpa": {
+      "value": 393.0,
+      "unit": "kPa",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Ground pressure 393 kPa (1321 mm shoe)",
+      "assumption_id": null
+    },
+    "ground_pressure_1778mm_kpa": {
+      "value": 297.0,
+      "unit": "kPa",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Ground pressure 297 kPa (1778 mm shoe)",
+      "assumption_id": null
+    },
+    "max_gradeability_deg": {
+      "value": 13.0,
+      "unit": "deg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max gradeability 13 deg",
+      "assumption_id": null
+    },
+    "rated_cycle_time_90deg_s": {
+      "value": 30.0,
+      "unit": "s",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Bucket cycle time (90 deg swing) 30 s",
+      "assumption_id": null
+    },
+    "rear_end_tail_swing_radius_m": {
+      "value": 9.34,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Rear end radius 9.34 m",
+      "assumption_id": null
+    },
+    "main_house_width_m": {
+      "value": 8.53,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Main cab/house dimensions 8.53 m wide",
+      "assumption_id": null
+    },
+    "main_house_roof_height_m": {
+      "value": 7.3,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Main cab/house height 7.30 m above ground",
+      "assumption_id": null
+    },
+    "operator_eye_height_m": {
+      "value": 8.45,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Height ground to operator eye 8.45 m",
+      "assumption_id": null
+    }
+  },
+  "working_ranges": {
+    "max_digging_radius_m": {
+      "value": 21.02,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max digging radius 21.02 m",
+      "assumption_id": null
+    },
+    "max_height_of_cut_m": {
+      "value": 13.54,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max height of cut 13.54 m",
+      "assumption_id": null
+    },
+    "floor_level_digging_radius_m": {
+      "value": 13.77,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Floor level radius 13.77 m",
+      "assumption_id": null
+    },
+    "max_dumping_radius_m": {
+      "value": 17.5,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max dumping radius 17.50 m",
+      "assumption_id": null
+    },
+    "max_dumping_height_door_open_m": {
+      "value": 9.07,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max dumping height (door open) 9.07 m",
+      "assumption_id": null
+    },
+    "dumping_radius_at_max_height_m": {
+      "value": 17.3,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Dumping radius at max height 17.30 m",
+      "assumption_id": null
+    },
+    "boom_point_sheave_clearance_height_m": {
+      "value": 16.0,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Clearance height of boom point sheave 16.00 m",
+      "assumption_id": null
+    },
+    "boom_point_sheave_clearance_radius_m": {
+      "value": 15.46,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Clearance radius of boom point sheave 15.46 m",
+      "assumption_id": null
+    },
+    "max_hoist_force_kN": {
+      "value": 1540.0,
+      "unit": "kN",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max hoist force 1540 kN",
+      "assumption_id": null
+    },
+    "max_hoist_speed_m_per_s": {
+      "value": 1.58,
+      "unit": "m/s",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max hoist speed 1.58 m/s",
+      "assumption_id": null
+    },
+    "max_crowd_force_kN": {
+      "value": 745.0,
+      "unit": "kN",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max crowding force 745 kN",
+      "assumption_id": null
+    },
+    "max_crowd_speed_m_per_s": {
+      "value": 0.54,
+      "unit": "m/s",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max crowd speed 0.54 m/s",
+      "assumption_id": null
+    },
+    "max_crawler_dragging_force_kN": {
+      "value": 3734.0,
+      "unit": "kN",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max crawler dragging force 3734 kN",
+      "assumption_id": null
+    },
+    "max_propel_speed_km_per_h": {
+      "value": 1.25,
+      "unit": "km/h",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max propel speed 1.25 km/h",
+      "assumption_id": null
+    }
+  },
+  "kinematics": {
+    "parameters": {
+      "boom_length_m": {
+        "value": 15.5,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Boom length 15.50 m",
+        "assumption_id": null
+      },
+      "boom_angle_deg": {
+        "value": 45.0,
+        "unit": "deg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Boom angle 45 deg",
+        "assumption_id": null
+      },
+      "shipper_station_L_b1_m": {
+        "value": 7.0,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Shipper shaft distance along boom from {2} (45.16% of 15.50 m)",
+        "assumption_id": "ASSUMP_094"
+      },
+      "shipper_to_sheave_L_b2_m": {
+        "value": 8.5,
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "L_boom - L_b1 = 15.500 - 7.000 = 8.500 m",
+        "assumption_id": "ASSUMP_094"
+      },
+      "boom_suspension_hitch_L_hitch_m": {
+        "value": 14.3,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Upper boom suspension hitch lug along boom from {2}",
+        "assumption_id": "ASSUMP_114"
+      },
+      "effective_handle_length_m": {
+        "value": 9.7,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Effective dipper handle length 9.70 m (9696 mm per K1606.00SM)",
+        "assumption_id": null
+      },
+      "overall_handle_length_m": {
+        "value": 11.45,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "9.70 m eff + 1.75 m rear saddle engagement (K1606.00SM 9.70 - 7.95)",
+        "assumption_id": "ASSUMP_048"
+      },
+      "dipper_tooth_offset_x_rel_m": {
+        "value": 2.903,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Tooth-tip forward offset from wrist pin datum",
+        "assumption_id": "ASSUMP_104"
+      },
+      "dipper_tooth_offset_z_rel_m": {
+        "value": -1.15,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Tooth-tip vertical offset below handle centerline",
+        "assumption_id": "ASSUMP_104"
+      },
+      "dipper_bail_offset_x_rel_m": {
+        "value": 0.9,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Bail padlock {6} forward offset from wrist pin datum",
+        "assumption_id": "ASSUMP_105"
+      },
+      "dipper_bail_offset_z_rel_m": {
+        "value": 1.45,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Bail padlock {6} vertical offset above handle centerline",
+        "assumption_id": "ASSUMP_105"
+      },
+      "dipper_dump_offset_x_rel_m": {
+        "value": 0.375,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Open-door discharge tip forward offset from wrist pin",
+        "assumption_id": "ASSUMP_108"
+      },
+      "dipper_door_drop_z_rel_m": {
+        "value": -2.679,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Open bottom-door tip drop below handle centerline",
+        "assumption_id": "ASSUMP_108"
+      },
+      "nominal_pose_d4_m": {
+        "value": 6.5,
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Nominal home-pose crowd extension used for static BOM CGs",
+        "assumption_id": null
+      },
+      "nominal_pose_q3_deg": {
+        "value": 0.0,
+        "unit": "deg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Nominal home-pose horizontal handle pitch used for static BOM CGs",
+        "assumption_id": null
+      },
+      "q3_dot_max_rad_per_s": {
+        "value": 0.45,
+        "unit": "rad/s",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Saddle angular velocity design limit",
+        "assumption_id": "ASSUMP_111"
+      },
+      "d4_ddot_max_m_per_s2": {
+        "value": 0.5,
+        "unit": "m/s2",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Crowd linear acceleration design limit",
+        "assumption_id": "ASSUMP_111"
+      }
+    },
+    "joint_definitions": {
+      "J1_swing_slew": {
+        "joint_id": "q1",
+        "type": "revolute",
+        "parent_frame": "{0}",
+        "child_frame": "{1}",
+        "axis": {
+          "value": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "unit": "-",
+          "provenance_type": "PRIMARY",
+          "provenance_detail": "Vertical slew axis +Z0",
+          "assumption_id": null
+        },
+        "limits_deg": {
+          "value": [
+            -180.0,
+            180.0
+          ],
+          "unit": "deg",
+          "provenance_type": "PRIMARY",
+          "provenance_detail": "Continuous 360 deg swing rotation",
+          "assumption_id": null
+        }
+      },
+      "J2_saddle_pitch": {
+        "joint_id": "q3",
+        "type": "revolute",
+        "parent_frame": "{2}",
+        "child_frame": "{4}",
+        "axis": {
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "unit": "-",
+          "provenance_type": "PRIMARY",
+          "provenance_detail": "Horizontal pitch axis +Y4 (CCW from +X0)",
+          "assumption_id": null
+        },
+        "limits_deg": {
+          "value": [
+            -52.4,
+            26.7
+          ],
+          "unit": "deg",
+          "provenance_type": "ASSUMED",
+          "provenance_detail": "Reconciles floor radius 13.77 m & max cut 13.54 m with 18.3 deg boom clearance",
+          "assumption_id": "ASSUMP_107"
+        }
+      },
+      "J3_crowd_extension": {
+        "joint_id": "d4",
+        "type": "prismatic",
+        "parent_frame": "{4}",
+        "child_frame": "{6}",
+        "axis": {
+          "value": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "unit": "-",
+          "provenance_type": "PRIMARY",
+          "provenance_detail": "Axial crowd extension along rotated handle +X4",
+          "assumption_id": null
+        },
+        "limits_m": {
+          "value": [
+            4.2,
+            9.7
+          ],
+          "unit": "m",
+          "provenance_type": "ASSUMED",
+          "provenance_detail": "d4_max=9.700 m [PRIMARY] OEM handle length; d4_min=4.200 m [ASSUMED]",
+          "assumption_id": "ASSUMP_106"
+        }
+      }
+    },
+    "shovel_params_wk20_m_mapping": {
+      "matlab_origin_O3_mapping": "O_3 = [0; 0] in M1/scripts/shovel_params_wk20.m maps identically to {4} Shipper Shaft at (8.365, 0.000, 8.905) m in {0}.",
+      "planar_transform_formula": "[X_0; Y_0; Z_0] = [X_4; 0; Z_4] + [x_fwd; 0; y_up] at q1=0.",
+      "migrated_corrections": "Excluded prior unverified rope diameter estimate in favor of 58 mm tender spec; excluded unverified table-II gear ratios; replaced prior L_b1=5.50 m and h_sheave_offset=1.15 m with L_b1=7.000 m and inline centerline sheave offset=0.000 m; replaced d4_max=8.80 m + x_tip=2.65 m with d4_max=9.700 m + x_tip_rel=2.903 m."
+    }
+  },
+  "subsystems": {
+    "M01_undercarriage_crawlers": {
+      "crawler_overall_length_m": {
+        "value": 10.17,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Overall length of crawlers 10.17 m",
+        "assumption_id": null
+      },
+      "crawler_overall_width_1321mm_m": {
+        "value": 8.713,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Overall width of crawlers 8.713 m (1321 mm shoe)",
+        "assumption_id": null
+      },
+      "crawler_overall_width_1778mm_m": {
+        "value": 9.17,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Overall width of crawlers 9.17 m (1778 mm shoe)",
+        "assumption_id": null
+      },
+      "shoe_width_std_mm": {
+        "value": 1321.0,
+        "unit": "mm",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Standard crawler shoe width 1321 mm",
+        "assumption_id": null
+      },
+      "shoe_width_wide_mm": {
+        "value": 1778.0,
+        "unit": "mm",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Wide crawler shoe width 1778 mm",
+        "assumption_id": null
+      },
+      "track_centerline_gauge_m": {
+        "value": 7.392,
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "8.713 - 1.321 = 9.170 - 1.778 = 7.392 m",
+        "assumption_id": null
+      },
+      "effective_ground_contact_length_m": {
+        "value": 7.36,
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "779000*9.80665/(2*1.321*393000) = 7.356 m & 792000*9.80665/(2*1.778*297000) = 7.354 m -> 7.36 m",
+        "assumption_id": null
+      },
+      "drive_ground_clearance_m": {
+        "value": 0.67,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Ground clearance (drive device) 0.67 m",
+        "assumption_id": null
+      },
+      "shoe_count_total": {
+        "value": 100.0,
+        "unit": "count",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "50 shoes per crawler side at 425 mm pitch",
+        "assumption_id": "ASSUMP_112"
+      },
+      "shoe_pitch_mm": {
+        "value": 425.0,
+        "unit": "mm",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Track shoe pitch around 21.25 m crawler loop",
+        "assumption_id": "ASSUMP_112"
+      }
+    },
+    "M02_revolving_frame_house": {
+      "deck_length_m": {
+        "value": 14.2,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Main upper revolving deck X=[-9.10, +5.10] m",
+        "assumption_id": "ASSUMP_017"
+      },
+      "deck_width_m": {
+        "value": 8.2,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Main deck structural width inside 8.53 m house cladding",
+        "assumption_id": "ASSUMP_017"
+      },
+      "swing_bull_gear_od_m": {
+        "value": 4.6,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Swing ring bull gear OD (4.57 m pitch dia)",
+        "assumption_id": "ASSUMP_113"
+      },
+      "counterweight_ballast_kg": {
+        "value": 135000.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 135 t counterweight ballast",
+        "assumption_id": null
+      }
+    },
+    "M03_gantry": {
+      "gantry_apex_height_m": {
+        "value": 11.0,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Gantry apex {3} elevation above ground",
+        "assumption_id": "ASSUMP_095"
+      },
+      "gantry_apex_x_m": {
+        "value": 2.0,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Gantry apex {3} X coordinate in {0}",
+        "assumption_id": "ASSUMP_095"
+      },
+      "front_leg_length_m": {
+        "value": 7.825,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Front compression leg pin-to-pin length",
+        "assumption_id": "ASSUMP_035"
+      },
+      "rear_backstay_length_m": {
+        "value": 11.73,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Rear tension backstay pin-to-pin length",
+        "assumption_id": "ASSUMP_036"
+      }
+    },
+    "M04_boom": {
+      "boom_type": "Single-beam box-welded structure with forked foot",
+      "boom_length_m": {
+        "value": 15.5,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 15.50 m boom at 45 deg",
+        "assumption_id": null
+      },
+      "boom_box_width_m": {
+        "value": 1.4,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Central box external width clearing 1.66 m twin handle gap",
+        "assumption_id": "ASSUMP_040"
+      },
+      "boom_box_depth_m": {
+        "value": 1.6,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Central box depth at waist",
+        "assumption_id": "ASSUMP_040"
+      },
+      "boom_foot_lug_y_offset_m": {
+        "value": 1.1,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Forked foot lug centerline lateral offset Y=+/-1.10 m",
+        "assumption_id": "ASSUMP_020"
+      }
+    },
+    "M05_dipper_handle": {
+      "handle_type": "Twin-beam variable-section external box with integral ZGMn13 rack",
+      "effective_length_m": {
+        "value": 9.7,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 9.70 m effective dipper handle length",
+        "assumption_id": null
+      },
+      "overall_length_m": {
+        "value": 11.45,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Overall beam length including 1.75 m rear saddle engagement",
+        "assumption_id": "ASSUMP_048"
+      },
+      "arm_lateral_center_y_m": {
+        "value": 1.05,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Twin handle arms centered at Y=+/-1.05 m straddling boom",
+        "assumption_id": "ASSUMP_048"
+      },
+      "arm_inner_clearance_per_side_m": {
+        "value": 0.13,
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "(2*1.05 - 0.44 - 1.40)/2 = 0.130 m radial gap per side",
+        "assumption_id": null
+      }
+    },
+    "M06_dipper_bucket": {
+      "rated_capacity_m3": {
+        "value": 20.0,
+        "unit": "m3",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 20 m3 SAE struck capacity",
+        "assumption_id": null
+      },
+      "cutting_lip_width_m": {
+        "value": 3.6,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] 3.60 m cast ZGMn13Cr2 cutting lip",
+        "assumption_id": null
+      },
+      "tooth_count": {
+        "value": 6.0,
+        "unit": "count",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] 6 dipper teeth verified in Amlohri GET photos",
+        "assumption_id": null
+      },
+      "tooth_pitch_mm": {
+        "value": 680.0,
+        "unit": "mm",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] ~680 mm tooth spacing",
+        "assumption_id": null
+      },
+      "lip_shroud_count": {
+        "value": 5.0,
+        "unit": "count",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] 5 inter-tooth lip shrouds",
+        "assumption_id": null
+      },
+      "wing_shroud_count": {
+        "value": 2.0,
+        "unit": "count",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] 2 cheek wing shrouds",
+        "assumption_id": null
+      }
+    },
+    "M07_machinery_drives": {
+      "hoist_drum_pitch_diameter_m": {
+        "value": 1.5,
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Single grooved hoist winch drum 1500 mm pitch diameter (D/d=25.9)",
+        "assumption_id": "ASSUMP_075"
+      },
+      "hoist_motor_rotor_inertia_kgm2": {
+        "value": 26.5,
+        "unit": "kg*m2",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Rotor inertia per YJ56B1 hoist motor",
+        "assumption_id": "ASSUMP_109"
+      },
+      "crowd_motor_rotor_inertia_kgm2": {
+        "value": 14.8,
+        "unit": "kg*m2",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Rotor inertia of 350 kW crowd motor",
+        "assumption_id": "ASSUMP_109"
+      },
+      "drivetrain_motoring_efficiency": {
+        "value": 0.93,
+        "unit": "-",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Forward motoring mechanical efficiency",
+        "assumption_id": "ASSUMP_109"
+      },
+      "drivetrain_regen_efficiency": {
+        "value": 0.9,
+        "unit": "-",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Regenerative lowering mechanical efficiency",
+        "assumption_id": "ASSUMP_109"
+      }
+    },
+    "M08_sheaves_ropes": {
+      "boom_point_sheave_diameter_m": {
+        "value": 2.17,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 2.17 m boom top point sheave diameter",
+        "assumption_id": null
+      },
+      "boom_point_sheave_radius_m": {
+        "value": 1.085,
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "D_sheave / 2 = 1.085 m",
+        "assumption_id": null
+      },
+      "hoist_rope_spec": "58 mm 6x36SW+IWR-1770 (GB/T 20118-2017)",
+      "hoist_rope_diameter_mm": {
+        "value": 58.0,
+        "unit": "mm",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-7] 58 mm 6x36SW+IWR-1770 tender spec",
+        "assumption_id": null
+      },
+      "hoist_rope_falls": {
+        "value": 2.0,
+        "unit": "count",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] Twin continuous hoist ropes (4 vertical drops at bail)",
+        "assumption_id": null
+      },
+      "hoist_rope_linear_mass_kg_per_m": {
+        "value": 13.75,
+        "unit": "kg/m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "6x36SW+IWR-58-1770 handbook/tender linear mass",
+        "assumption_id": null
+      },
+      "hoist_rope_effective_modulus_GPa": {
+        "value": 110.0,
+        "unit": "GPa",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Effective axial rope elastic modulus",
+        "assumption_id": "ASSUMP_110"
+      },
+      "hoist_rope_structural_damping": {
+        "value": 0.035,
+        "unit": "-",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Hoist wire rope structural damping ratio",
+        "assumption_id": "ASSUMP_110"
+      },
+      "suspension_strand_count": {
+        "value": 4.0,
+        "unit": "count",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] 4 parallel boom suspension strands in IMG20261008125059.jpg",
+        "assumption_id": null
+      },
+      "suspension_strand_diameter_mm": {
+        "value": 76.0,
+        "unit": "mm",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "76 mm ASTM A586 bridge strand scaled from 2300XPC/7295",
+        "assumption_id": "ASSUMP_090"
+      }
+    }
+  },
+  "electrical_and_drives": {
+    "supply_voltage_nominal_kV": {
+      "value": 6.6,
+      "unit": "kV",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 6.6 kV nominal (3-11 kV range), 3-phase, 50/60 Hz",
+      "assumption_id": null
+    },
+    "min_short_circuit_MVA": {
+      "value": 16.0,
+      "unit": "MVA",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Min short circuit capacity 16 MVA",
+      "assumption_id": null
+    },
+    "min_supply_transformer_kVA": {
+      "value": 2000.0,
+      "unit": "kVA",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Min supply transformer 2000 kVA",
+      "assumption_id": null
+    },
+    "vfd_architecture": "Siemens SINAMICS S120 AC Variable Frequency Drive (6SL3352-1AG35-8CA1 / 8EA1)",
+    "plc_architecture": "Siemens SIMATIC S7-300 / S7-400 CPU 319-3 PN/DP, PROFIBUS DP 12 Mbps, ET200 I/O",
+    "motor_bus_voltage_VAC": {
+      "value": 690.0,
+      "unit": "V",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 690 VAC motor bus",
+      "assumption_id": null
+    },
+    "dc_link_voltage_min_VDC": {
+      "value": 675.0,
+      "unit": "V",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-2] S120 Powerblock nameplate DC 675..1080 V",
+      "assumption_id": null
+    },
+    "dc_link_voltage_max_VDC": {
+      "value": 1080.0,
+      "unit": "V",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-2] S120 Powerblock nameplate DC 675..1080 V",
+      "assumption_id": null
+    },
+    "hoist_drive": {
+      "motor_make": "CRRC Yongji Electric Co., Ltd.",
+      "motor_model": "YJ56B1",
+      "motor_count": {
+        "value": 2.0,
+        "unit": "count",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 2 x hoist motors",
+        "assumption_id": null
+      },
+      "rated_power_each_kW": {
+        "value": 600.0,
+        "unit": "kW",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1],[WS-2] 600 kW per YJ56B1",
+        "assumption_id": null
+      },
+      "peak_power_each_kW": {
+        "value": 750.0,
+        "unit": "kW",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 750 kW peak per hoist motor",
+        "assumption_id": null
+      },
+      "rated_current_A": {
+        "value": 628.0,
+        "unit": "A",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] YJ56B1 nameplate 628 A",
+        "assumption_id": null
+      },
+      "rated_frequency_Hz": {
+        "value": 25.4,
+        "unit": "Hz",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] YJ56B1 nameplate 25.4 Hz",
+        "assumption_id": null
+      },
+      "motor_mass_each_kg": {
+        "value": 4850.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] YJ56B1 nameplate 4850 kg",
+        "assumption_id": null
+      },
+      "bearing_DE": "NU332 ECM/C4VA301",
+      "bearing_NDE": "NJ320 ECM/C4VA3091"
+    },
+    "crowd_drive": {
+      "motor_make": "CRRC Yongji Electric Co., Ltd.",
+      "motor_count": {
+        "value": 1.0,
+        "unit": "count",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 1 x crowd motor",
+        "assumption_id": null
+      },
+      "rated_power_kW": {
+        "value": 350.0,
+        "unit": "kW",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 350 kW rated",
+        "assumption_id": null
+      },
+      "peak_power_kW": {
+        "value": 437.5,
+        "unit": "kW",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 437.5 kW peak",
+        "assumption_id": null
+      }
+    },
+    "swing_drive": {
+      "motor_make": "CRRC Yongji Electric Co., Ltd.",
+      "motor_model": "YJ80A1",
+      "motor_count": {
+        "value": 2.0,
+        "unit": "count",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 2 x swing motors",
+        "assumption_id": null
+      },
+      "rated_power_each_kW": {
+        "value": 260.0,
+        "unit": "kW",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1],[WS-2] 260 kW per YJ80A1",
+        "assumption_id": null
+      },
+      "peak_power_each_kW": {
+        "value": 325.0,
+        "unit": "kW",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 325 kW peak per swing motor",
+        "assumption_id": null
+      },
+      "rated_current_A": {
+        "value": 281.0,
+        "unit": "A",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] YJ80A1 nameplate 281 A",
+        "assumption_id": null
+      },
+      "rated_frequency_Hz": {
+        "value": 53.0,
+        "unit": "Hz",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] YJ80A1 nameplate 53.0 Hz",
+        "assumption_id": null
+      },
+      "motor_mass_each_kg": {
+        "value": 1955.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] YJ80A1 nameplate 1955 kg",
+        "assumption_id": null
+      },
+      "bearing_DE": "NU324 ECM/C3 VL0241",
+      "bearing_NDE": "NU224 ECM/C3"
+    },
+    "propel_drive": {
+      "motor_make": "CRRC Yongji Electric Co., Ltd.",
+      "motor_count": {
+        "value": 2.0,
+        "unit": "count",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 2 x propel motors",
+        "assumption_id": null
+      },
+      "rated_power_each_kW": {
+        "value": 450.0,
+        "unit": "kW",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 450 kW per propel motor",
+        "assumption_id": null
+      },
+      "peak_power_each_kW": {
+        "value": 562.5,
+        "unit": "kW",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] 562.5 kW peak per propel motor",
+        "assumption_id": null
+      }
+    },
+    "aux_transformer": {
+      "model": "Hainan Jinpan ZLSC-300/6.6",
+      "rated_power_kVA": {
+        "value": 300.0,
+        "unit": "kVA",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] ZLSC-300/6.6 nameplate",
+        "assumption_id": null
+      },
+      "mass_kg": {
+        "value": 2350.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] ZLSC-300/6.6 nameplate 2350 kg",
+        "assumption_id": null
+      },
+      "primary_voltage_V": {
+        "value": 6600.0,
+        "unit": "V",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] ZLSC-300/6.6 primary 6600 V",
+        "assumption_id": null
+      },
+      "secondary_voltage_V": {
+        "value": 415.0,
+        "unit": "V",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-2] ZLSC-300/6.6 secondary 415 V",
+        "assumption_id": null
+      }
+    },
+    "trailing_cable_spec": "300 m, 6.6 kV, 3x70+2x35+1x35 mm2, 12 kV insulation",
+    "trailing_cable_length_m": {
+      "value": 300.0,
+      "unit": "m",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 300 m trailing cable",
+      "assumption_id": null
+    },
+    "field_vcb_rating_MVA": {
+      "value": 150.0,
+      "unit": "MVA",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Field VCB 6.6 kV, 150 MVA",
+      "assumption_id": null
+    },
+    "control_voltage_VAC": {
+      "value": 110.0,
+      "unit": "V",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 110 VAC control circuit",
+      "assumption_id": null
+    },
+    "dc_control_supply": "Siemens SITOP PS 307 (24 VDC / 10 A)",
+    "power_factor_min": {
+      "value": 0.9,
+      "unit": "-",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Power factor >= 0.9 lagging",
+      "assumption_id": null
+    }
+  },
+  "mass_budget_summary": {
+    "oem_target_1321mm_kg": {
+      "value": 779000.0,
+      "unit": "kg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Working weight 779 t (1321 mm shoes)",
+      "assumption_id": null
+    },
+    "oem_target_1778mm_kg": {
+      "value": 792000.0,
+      "unit": "kg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Working weight 792 t (1778 mm shoes)",
+      "assumption_id": null
+    },
+    "bom_sum_1321mm_kg": {
+      "value": 778988.39,
+      "unit": "kg",
+      "provenance_type": "DERIVED",
+      "provenance_detail": "Exact leaf sum of all 92 items in spec/wk20_bom.csv",
+      "assumption_id": null
+    },
+    "shoe_1778_mass_delta_kg": {
+      "value": 12995.69,
+      "unit": "kg",
+      "provenance_type": "DERIVED",
+      "provenance_detail": "100 ZGMn13 shoes (+457 mm x 70 mm wing) + 100 42CrMo pins (+457 mm)",
+      "assumption_id": "ASSUMP_093"
+    },
+    "bom_sum_1778mm_kg": {
+      "value": 791984.08,
+      "unit": "kg",
+      "provenance_type": "DERIVED",
+      "provenance_detail": "bom_sum_1321mm_kg + shoe_1778_mass_delta_kg",
+      "assumption_id": "ASSUMP_093"
+    },
+    "counterweight_ballast_kg": {
+      "value": 135000.0,
+      "unit": "kg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "M02-08 exact 135,000 kg OEM counterweight ballast [WS-1]",
+      "assumption_id": null
+    },
+    "overall_empty_cg_F0_mm": {
+      "value": [
+        -457.3,
+        22.7,
+        3951.3
+      ],
+      "unit": "mm",
+      "provenance_type": "DERIVED",
+      "provenance_detail": "Mass-weighted centroid of all 92 BOM items at nominal pose (q1=0, q3=0, d4=6.5 m)",
+      "assumption_id": null
+    },
+    "subsystem_masses_kg": {
+      "M01_undercarriage_crawlers": {
+        "value": 224515.91,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M01_undercarriage_crawlers leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M02_revolving_frame_house": {
+        "value": 343036.44,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M02_revolving_frame_house leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M03_gantry": {
+        "value": 21859.31,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M03_gantry leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M04_boom": {
+        "value": 44111.58,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M04_boom leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M05_dipper_handle": {
+        "value": 26443.6,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M05_dipper_handle leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M06_dipper_bucket": {
+        "value": 37633.0,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M06_dipper_bucket leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M07_machinery_drives": {
+        "value": 68391.6,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M07_machinery_drives leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M08_sheaves_ropes": {
+        "value": 12996.95,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M08_sheaves_ropes leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      }
+    }
+  },
+  "variants": {
+    "V1_AMLOHRI_2016": {
+      "description": "NCL Amlohri 2016 field build (primary baseline): 20 m3 SAE dipper, 36 t payload, CRRC Yongji 690V motors, Siemens S120 VFD.",
+      "operating_mass_1321mm_kg": {
+        "value": 779000.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Amlohri OEM specification",
+        "assumption_id": null
+      },
+      "operating_mass_1778mm_kg": {
+        "value": 792000.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WS-1] Amlohri OEM specification",
+        "assumption_id": null
+      }
+    },
+    "V2_K1606_00SM": {
+      "description": "TYHI standard Chinese domestic catalog product code K1606.00SM (731-740 t base, 2x560 kW hoist, 2.16 m sheave, 11.00x9.71 m crawlers, 9.696 m handle vs 11.45 m overall; excluded prior unverified 15.50 m handle estimate).",
+      "operating_mass_min_kg": {
+        "value": 731000.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1],[CN-2] K1606.00SM / cehome lower base mass 731 t",
+        "assumption_id": null
+      },
+      "operating_mass_max_kg": {
+        "value": 740000.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-2] cehome base operating weight upper bound 740 t",
+        "assumption_id": null
+      },
+      "ground_pressure_kpa": {
+        "value": 245.0,
+        "unit": "kPa",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 1 average ground pressure 245 kPa",
+        "assumption_id": null
+      },
+      "hoist_power_rated_kW": {
+        "value": 1120.0,
+        "unit": "kW",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1],[CN-3] 2 x 560 kW hoist motors (1,120 kW total rated)",
+        "assumption_id": null
+      },
+      "boom_point_sheave_diameter_m": {
+        "value": 2.16,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 sheave diameter 2,160 mm",
+        "assumption_id": null
+      },
+      "effective_handle_length_m": {
+        "value": 9.696,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 handle length 9,696 mm (11.45 m overall w/ 1.75 m rear engagement)",
+        "assumption_id": null
+      },
+      "crawler_overall_length_m": {
+        "value": 11.0,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 crawler length 11,000 mm",
+        "assumption_id": null
+      },
+      "crawler_overall_width_m": {
+        "value": 9.71,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 crawler width 9,710 mm",
+        "assumption_id": null
+      },
+      "tail_swing_radius_m": {
+        "value": 8.484,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 tail swing radius 8,484 mm (alt. 7.80 m)",
+        "assumption_id": null
+      },
+      "gantry_top_height_m": {
+        "value": 8.534,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 gantry top height 8,534 mm",
+        "assumption_id": null
+      },
+      "house_roof_height_m": {
+        "value": 7.36,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 machinery house roof 7,360 mm",
+        "assumption_id": null
+      },
+      "house_width_m": {
+        "value": 8.72,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 machinery house width 8,720 mm",
+        "assumption_id": null
+      },
+      "max_digging_radius_m": {
+        "value": 20.3,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 max digging radius 20.30 m (21.02 m per tyhi.com/cehome)",
+        "assumption_id": null
+      },
+      "max_height_of_cut_m": {
+        "value": 14.4,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 max cutting height 14.40 m",
+        "assumption_id": null
+      },
+      "max_dumping_height_m": {
+        "value": 9.1,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 2 max dumping height 9.10 m",
+        "assumption_id": null
+      },
+      "max_digging_depth_m": {
+        "value": 1.75,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-1] K1606.00SM Table 1 max digging depth below grade 1.75 m",
+        "assumption_id": null
+      }
+    },
+    "V3_WK20A": {
+      "description": "TYHI WK-20A reinforced variant.",
+      "operating_mass_kg": {
+        "value": 792000.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[CN-3],[WEB-OK-WK20A]",
+        "assumption_id": null
+      }
+    },
+    "V4_WK20C": {
+      "description": "TYHI WK-20C cold-climate (-40C) heavy variant.",
+      "operating_mass_kg": {
+        "value": 845000.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WEB-1],[WEB-2]",
+        "assumption_id": null
+      },
+      "counterweight_kg": {
+        "value": 145000.0,
+        "unit": "kg",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WEB-1],[WEB-2]",
+        "assumption_id": null
+      },
+      "max_digging_radius_m": {
+        "value": 21.5,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WEB-1],[WEB-2] WK-20C max digging radius",
+        "assumption_id": null
+      },
+      "max_height_of_cut_m": {
+        "value": 14.2,
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "[WEB-1],[WEB-2]",
+        "assumption_id": null
+      }
+    }
+  },
+  "machine_id": "TYHI_WK20",
+  "model_name": "WK-20",
+  "unit": "m (spec) / mm (BOM, CAD, drawings)",
+  "frames": {
+    "{0}": {
+      "frame_id": "{0}",
+      "parent_frame": "WORLD",
+      "origin_m": {
+        "value": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit": "m",
+        "provenance_type": "PRIMARY",
+        "provenance_detail": "PROJECT.md canonical global frame {0} at ground swing axis",
+        "assumption_id": null
+      }
+    },
+    "{1}": {
+      "frame_id": "{1}",
+      "parent_frame": "{0}",
+      "origin_m": {
+        "value": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Z_swing_plane=2.250 m from IMG20261008124825.jpg photogrammetry & 495HR scaling",
+        "assumption_id": "ASSUMP_101"
+      }
+    },
+    "{2}": {
+      "frame_id": "{2}",
+      "parent_frame": "{1}",
+      "origin_m": {
+        "value": [
+          3.415,
+          0.0,
+          3.955
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "X_bf = 15.46 - 1.085 - 15.50*cos(45)=3.4148 m; Z_bf = 16.00 - 1.085 - 15.50*sin(45)=3.9548 m from [WS-1]",
+        "assumption_id": null
+      }
+    },
+    "{3}": {
+      "frame_id": "{3}",
+      "parent_frame": "{1}",
+      "origin_m": {
+        "value": [
+          2.0,
+          0.0,
+          11.0
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Photogrammetry of IMG20261008125059.jpg (~3.7 m above 7.30 m house roof)",
+        "assumption_id": "ASSUMP_095"
+      }
+    },
+    "{4}": {
+      "frame_id": "{4}",
+      "parent_frame": "{2}",
+      "origin_m": {
+        "value": [
+          8.365,
+          0.0,
+          8.905
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "F2 + 7.000*[cos(45), 0, sin(45)] = [8.3646, 0, 8.9046] m",
+        "assumption_id": "ASSUMP_094"
+      }
+    },
+    "{5}": {
+      "frame_id": "{5}",
+      "parent_frame": "{2}",
+      "origin_m": {
+        "value": [
+          14.375,
+          0.0,
+          14.915
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Outer-rim clearances (15.46, 16.00) m minus R_sheave=1.085 m from [WS-1]",
+        "assumption_id": null
+      }
+    },
+    "{6}": {
+      "frame_id": "{6}",
+      "parent_frame": "{4}",
+      "origin_m": {
+        "value": [
+          15.765,
+          0.0,
+          10.355
+        ],
+        "unit": "m",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "At nominal q3=0, d4=6.500 m: [8.365+6.500+0.900, 0, 8.905+1.450] m",
+        "assumption_id": "ASSUMP_105"
+      }
+    },
+    "{7a}": {
+      "frame_id": "{7a}",
+      "parent_frame": "{1}",
+      "origin_m": {
+        "value": [
+          -2.0,
+          0.0,
+          4.3
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Machinery house interior layout IMG20261009111014.jpg & 32.95 deg rope lead to {5}",
+        "assumption_id": "ASSUMP_102"
+      }
+    },
+    "{7b}": {
+      "frame_id": "{7b}",
+      "parent_frame": "{1}",
+      "origin_m": {
+        "value": [
+          -1.8,
+          1.8,
+          2.25
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Vertical coaxial swing pinion port axis at R=2.546 m",
+        "assumption_id": "ASSUMP_103"
+      },
+      "origin_stbd_in_F0_m": {
+        "value": [
+          -1.8,
+          -1.8,
+          2.25
+        ],
+        "unit": "m",
+        "provenance_type": "ASSUMED",
+        "provenance_detail": "Vertical coaxial swing pinion starboard axis at R=2.546 m",
+        "assumption_id": "ASSUMP_103"
+      }
+    }
+  },
+  "drives": {
+    "vfd_architecture": "Siemens SINAMICS S120 AC Variable Frequency Drive (6SL3352-1AG35-8CA1 / 8EA1)",
+    "plc_architecture": "Siemens SIMATIC S7-300 / S7-400 CPU 319-3 PN/DP, PROFIBUS DP 12 Mbps, ET200 I/O",
+    "motor_make": "CRRC Yongji Electric Co., Ltd.",
+    "hoist_motor_model": "YJ56B1",
+    "swing_motor_model": "YJ80A1",
+    "aux_transformer_model": "Hainan Jinpan ZLSC-300/6.6",
+    "supply_kv": {
+      "value": 6.6,
+      "unit": "kV",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 6.6 kV nominal (3-11 kV range), 3-phase, 50/60 Hz",
+      "assumption_id": null
+    },
+    "motor_vac": {
+      "value": 690.0,
+      "unit": "V",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 690 VAC motor bus",
+      "assumption_id": null
+    },
+    "hoist_power_kw": {
+      "value": 1200.0,
+      "unit": "kW",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 2 x 600 kW YJ56B1 continuous hoist power",
+      "assumption_id": null
+    },
+    "hoist_peak_kw": {
+      "value": 1500.0,
+      "unit": "kW",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 2 x 750 kW peak hoist power",
+      "assumption_id": null
+    },
+    "hoist_force_max_kN": {
+      "value": 1540.0,
+      "unit": "kN",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max hoist force 1540 kN",
+      "assumption_id": null
+    },
+    "hoist_speed_max_ms": {
+      "value": 1.58,
+      "unit": "m/s",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max hoist speed 1.58 m/s",
+      "assumption_id": null
+    },
+    "crowd_power_kw": {
+      "value": 350.0,
+      "unit": "kW",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 350 kW rated",
+      "assumption_id": null
+    },
+    "crowd_peak_kw": {
+      "value": 437.5,
+      "unit": "kW",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 437.5 kW peak",
+      "assumption_id": null
+    },
+    "crowd_force_max_kN": {
+      "value": 745.0,
+      "unit": "kN",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max crowding force 745 kN",
+      "assumption_id": null
+    },
+    "crowd_speed_max_ms": {
+      "value": 0.54,
+      "unit": "m/s",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max crowd speed 0.54 m/s",
+      "assumption_id": null
+    },
+    "swing_power_kw": {
+      "value": 520.0,
+      "unit": "kW",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 2 x 260 kW YJ80A1 continuous swing power",
+      "assumption_id": null
+    },
+    "swing_peak_kw": {
+      "value": 650.0,
+      "unit": "kW",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 2 x 325 kW peak swing power",
+      "assumption_id": null
+    },
+    "propel_power_kw": {
+      "value": 900.0,
+      "unit": "kW",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 2 x 450 kW continuous propel power",
+      "assumption_id": null
+    },
+    "propel_peak_kw": {
+      "value": 1125.0,
+      "unit": "kW",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] 2 x 562.5 kW peak propel power",
+      "assumption_id": null
+    },
+    "drag_force_max_kN": {
+      "value": 3734.0,
+      "unit": "kN",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max crawler dragging force 3734 kN",
+      "assumption_id": null
+    },
+    "propel_speed_kmh": {
+      "value": 1.25,
+      "unit": "km/h",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Max propel speed 1.25 km/h",
+      "assumption_id": null
+    },
+    "total_rated_power_kw": {
+      "value": 2970.0,
+      "unit": "kW",
+      "provenance_type": "DERIVED",
+      "provenance_detail": "Sum of continuous drive motor ratings: 1200+350+520+900 = 2970 kW",
+      "assumption_id": null
+    },
+    "total_peak_power_kw": {
+      "value": 3712.5,
+      "unit": "kW",
+      "provenance_type": "DERIVED",
+      "provenance_detail": "Sum of peak drive motor ratings: 1500+437.5+650+1125 = 3712.5 kW",
+      "assumption_id": null
+    }
+  },
+  "mass_summary": {
+    "working_mass_1321_kg": {
+      "value": 779000.0,
+      "unit": "kg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Working weight 779 t (1321 mm shoes)",
+      "assumption_id": null
+    },
+    "working_mass_1778_kg": {
+      "value": 792000.0,
+      "unit": "kg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Working weight 792 t (1778 mm shoes)",
+      "assumption_id": null
+    },
+    "bom_sum_1321mm_kg": {
+      "value": 778988.39,
+      "unit": "kg",
+      "provenance_type": "DERIVED",
+      "provenance_detail": "Exact leaf sum of all 92 items in spec/wk20_bom.csv",
+      "assumption_id": null
+    },
+    "bom_sum_1778mm_kg": {
+      "value": 791984.08,
+      "unit": "kg",
+      "provenance_type": "DERIVED",
+      "provenance_detail": "bom_sum_1321mm_kg + shoe_1778_mass_delta_kg",
+      "assumption_id": "ASSUMP_093"
+    },
+    "shoe_1778_mass_delta_kg": {
+      "value": 12995.69,
+      "unit": "kg",
+      "provenance_type": "DERIVED",
+      "provenance_detail": "100 ZGMn13 shoes (+457 mm x 70 mm wing) + 100 42CrMo pins (+457 mm)",
+      "assumption_id": "ASSUMP_093"
+    },
+    "ground_pressure_1321_kPa": {
+      "value": 393.0,
+      "unit": "kPa",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Ground pressure 393 kPa (1321 mm shoe)",
+      "assumption_id": null
+    },
+    "ground_pressure_1778_kPa": {
+      "value": 297.0,
+      "unit": "kPa",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "[WS-1] Ground pressure 297 kPa (1778 mm shoe)",
+      "assumption_id": null
+    },
+    "counterweight_kg": {
+      "value": 135000.0,
+      "unit": "kg",
+      "provenance_type": "PRIMARY",
+      "provenance_detail": "M02-08 exact 135,000 kg OEM counterweight ballast [WS-1]",
+      "assumption_id": null
+    },
+    "overall_empty_cg_F0_mm": {
+      "value": [
+        -457.3,
+        22.7,
+        3951.3
+      ],
+      "unit": "mm",
+      "provenance_type": "DERIVED",
+      "provenance_detail": "Mass-weighted centroid of all 92 BOM items at nominal pose (q1=0, q3=0, d4=6.5 m)",
+      "assumption_id": null
+    },
+    "subsystems_kg": {
+      "M01_undercarriage_crawlers": {
+        "value": 224515.91,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M01_undercarriage_crawlers leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M02_revolving_frame_house": {
+        "value": 343036.44,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M02_revolving_frame_house leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M03_gantry": {
+        "value": 21859.31,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M03_gantry leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M04_boom": {
+        "value": 44111.58,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M04_boom leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M05_dipper_handle": {
+        "value": 26443.6,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M05_dipper_handle leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M06_dipper_bucket": {
+        "value": 37633.0,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M06_dipper_bucket leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M07_machinery_drives": {
+        "value": 68391.6,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M07_machinery_drives leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      },
+      "M08_sheaves_ropes": {
+        "value": 12996.95,
+        "unit": "kg",
+        "provenance_type": "DERIVED",
+        "provenance_detail": "Sum of M08_sheaves_ropes leaf rows in wk20_bom.csv",
+        "assumption_id": null
+      }
+    }
+  }
+}

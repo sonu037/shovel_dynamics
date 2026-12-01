@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "WK20-SW-HIERARCHY-001",
+  "unit": "mm",
+  "top_assembly": {
+    "id": "WK20_TOP_ASM",
+    "description": "TYHI WK-20 Electric Rope Shovel Full Assembly",
+    "frame": "{0}",
+    "children": [
+      {
+        "id": "M01_ASM",
+        "subsystem_group": "M01",
+        "description": "Undercarriage & Crawlers",
+        "frame": "{0}",
+        "parts": ["M01_CARBODY", "M01_SIDE_FRAME_L", "M01_SIDE_FRAME_R", "M01_SHOES_L", "M01_SHOES_R", "M01_TUMBLERS", "M01_PROPEL_DRIVE"]
+      },
+      {
+        "id": "M02_ASM",
+        "subsystem_group": "M02",
+        "description": "Revolving Frame & Machinery House",
+        "frame": "{1}",
+        "parts": ["M02_SLEW_RING", "M02_DECK", "M02_HOUSE", "M02_CAB", "M02_CWT", "M02_VFD_XFMR"]
+      },
+      {
+        "id": "M03_ASM",
+        "subsystem_group": "M03",
+        "description": "Gantry / A-Frame",
+        "frame": "{1}",
+        "parts": ["M03_FRONT_LEG_L", "M03_FRONT_LEG_R", "M03_REAR_LEG_L", "M03_REAR_LEG_R", "M03_APEX"]
+      },
+      {
+        "id": "M04_ASM",
+        "subsystem_group": "M04",
+        "description": "Single-Box Boom 15.50 m",
+        "frame": "{2}",
+        "parts": ["M04_BOOM_BOX", "M04_DIAPHRAGMS", "M04_SADDLE_MOUNT"]
+      },
+      {
+        "id": "M05_ASM",
+        "subsystem_group": "M05",
+        "description": "Twin-Beam Dipper Handle 9.70 m",
+        "frame": "{4}",
+        "parts": ["M05_BEAM_L", "M05_BEAM_R", "M05_RACK"]
+      },
+      {
+        "id": "M06_ASM",
+        "subsystem_group": "M06",
+        "description": "Dipper / Bucket 20 m³",
+        "frame": "{6}",
+        "parts": ["M06_BODY", "M06_LIP", "M06_TEETH", "M06_LIP_SHROUD", "M06_WING_SHROUD", "M06_BAIL", "M06_DOOR_SNUBBERS"]
+      },
+      {
+        "id": "M07_ASM",
+        "subsystem_group": "M07",
+        "description": "Hoist/Crowd/Swing Machinery",
+        "frame": "{7}",
+        "parts": ["M07_HOIST_MOTORS", "M07_HOIST_DRUM", "M07_CROWD_DRIVE", "M07_SWING_DRIVES", "M07_BRAKES_BUSHINGS"]
+      },
+      {
+        "id": "M08_ASM",
+        "subsystem_group": "M08",
+        "description": "Sheaves & Wire Ropes",
+        "frame": "{5}",
+        "parts": ["M08_POINT_SHEAVES", "M08_HOIST_ROPES", "M08_SUSP_STRANDS"]
+      }
+    ]
+  }
+}

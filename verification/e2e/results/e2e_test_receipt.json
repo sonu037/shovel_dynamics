@@ -1,7 +1,7 @@
 {
   "suite": "shovel-dynamics-e2e",
   "version": "1.0.0",
-  "timestamp": "2026-11-18T18:15:31.375594+00:00",
+  "timestamp": "2026-11-23T09:45:56.104448+00:00",
   "environment": {
     "python_version": "3.14.6",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -14,7 +14,7 @@
     "failed": 0,
     "errors": 0,
     "pass_rate_pct": 100.0,
-    "duration_sec": 6.4974,
+    "duration_sec": 7.7671,
     "all_passed": true,
     "tier_breakdown": {
       "tier_1": {
@@ -52,7 +52,7 @@
         1
       ],
       "status": "PASS",
-      "duration_sec": 0.003,
+      "duration_sec": 0.0085,
       "assertions": [
         {
           "name": "MASS_MATRIX_POSITIVE_DEFINITE",
@@ -110,7 +110,7 @@
         1
       ],
       "status": "PASS",
-      "duration_sec": 0.1178,
+      "duration_sec": 0.1519,
       "assertions": [
         {
           "name": "TIME_GRID_REGULARITY",
@@ -139,7 +139,7 @@
         1
       ],
       "status": "PASS",
-      "duration_sec": 0.0048,
+      "duration_sec": 0.0062,
       "assertions": [
         {
           "name": "DATASET_PROVENANCE_MD5",
@@ -168,7 +168,7 @@
         1
       ],
       "status": "PASS",
-      "duration_sec": 0.1191,
+      "duration_sec": 0.1507,
       "assertions": [
         {
           "name": "OEM_PHYSICAL_BOUNDS",
@@ -205,7 +205,7 @@
         1
       ],
       "status": "PASS",
-      "duration_sec": 0.0022,
+      "duration_sec": 0.0029,
       "assertions": [
         {
           "name": "At least 3 core audit scripts inspected in repository",
@@ -274,7 +274,7 @@
         2
       ],
       "status": "PASS",
-      "duration_sec": 0.001,
+      "duration_sec": 0.0014,
       "assertions": [
         {
           "name": "claims.md exists",
@@ -375,7 +375,7 @@
         2
       ],
       "status": "PASS",
-      "duration_sec": 0.0006,
+      "duration_sec": 0.0009,
       "assertions": [
         {
           "name": "M5 section present",
@@ -412,7 +412,7 @@
         2
       ],
       "status": "PASS",
-      "duration_sec": 0.0006,
+      "duration_sec": 0.0009,
       "assertions": [
         {
           "name": "M6 section present",
@@ -441,7 +441,7 @@
         2
       ],
       "status": "PASS",
-      "duration_sec": 0.0005,
+      "duration_sec": 0.0009,
       "assertions": [
         {
           "name": "P08B rev2 recorded",
@@ -478,7 +478,7 @@
         2
       ],
       "status": "PASS",
-      "duration_sec": 0.0006,
+      "duration_sec": 0.0009,
       "assertions": [
         {
           "name": "DIRTY rerun disclaimer preserved",
@@ -499,7 +499,7 @@
         3
       ],
       "status": "PASS",
-      "duration_sec": 0.0006,
+      "duration_sec": 0.0009,
       "assertions": [
         {
           "name": "M5 report exists",
@@ -536,7 +536,7 @@
         3
       ],
       "status": "PASS",
-      "duration_sec": 0.0008,
+      "duration_sec": 0.0011,
       "assertions": [
         {
           "name": "AUDIT ADDENDUM banner in top 10 lines of M5 report",
@@ -565,7 +565,7 @@
         3
       ],
       "status": "PASS",
-      "duration_sec": 0.0011,
+      "duration_sec": 0.001,
       "assertions": [
         {
           "name": "M6 report exists",
@@ -602,7 +602,7 @@
         3
       ],
       "status": "PASS",
-      "duration_sec": 0.0007,
+      "duration_sec": 0.001,
       "assertions": [
         {
           "name": "AUDIT ADDENDUM banner in top 10 lines of M6 report",
@@ -631,7 +631,7 @@
         3
       ],
       "status": "PASS",
-      "duration_sec": 0.0006,
+      "duration_sec": 0.0009,
       "assertions": [
         {
           "name": "M5 receipt exists",
@@ -668,7 +668,7 @@
         3
       ],
       "status": "PASS",
-      "duration_sec": 0.0006,
+      "duration_sec": 0.0009,
       "assertions": [
         {
           "name": "M6 receipt exists",
@@ -705,7 +705,7 @@
         4
       ],
       "status": "PASS",
-      "duration_sec": 0.1182,
+      "duration_sec": 0.2097,
       "assertions": [
         {
           "name": "Md relative error <= 1.0%",
@@ -750,7 +750,7 @@
         4
       ],
       "status": "PASS",
-      "duration_sec": 0.1161,
+      "duration_sec": 0.1481,
       "assertions": [
         {
           "name": "Case E1 Md relative error <= 1.0%",
@@ -779,7 +779,7 @@
         4
       ],
       "status": "PASS",
-      "duration_sec": 0.1169,
+      "duration_sec": 0.1982,
       "assertions": [
         {
           "name": "2-DOF column-scaled condition number is well-conditioned",
@@ -808,7 +808,7 @@
         4
       ],
       "status": "PASS",
-      "duration_sec": 0.121,
+      "duration_sec": 0.1494,
       "assertions": [
         {
           "name": "RMSE tau3 < 500 Nm",
@@ -837,7 +837,7 @@
         4
       ],
       "status": "PASS",
-      "duration_sec": 0.1189,
+      "duration_sec": 0.1341,
       "assertions": [
         {
           "name": "Subtracted load recovers model within 100 Nm",
@@ -858,7 +858,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1359,
+      "duration_sec": 0.1577,
       "assertions": [
         {
           "name": "Zero payload error <= 0.50 tonnes",
@@ -879,7 +879,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1356,
+      "duration_sec": 0.1558,
       "assertions": [
         {
           "name": "5 t payload error <= 0.50 tonnes",
@@ -900,7 +900,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1384,
+      "duration_sec": 0.1588,
       "assertions": [
         {
           "name": "10 t payload error <= 0.50 tonnes",
@@ -921,7 +921,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1362,
+      "duration_sec": 0.1668,
       "assertions": [
         {
           "name": "15 t payload error <= 0.50 tonnes",
@@ -942,7 +942,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1936,
+      "duration_sec": 0.2389,
       "assertions": [
         {
           "name": "Branch B payload error <= 0.50 t",
@@ -971,7 +971,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.3926,
+      "duration_sec": 0.492,
       "assertions": [
         {
           "name": "Envelope E0 mass error <= 0.50 t for 5.0 t",
@@ -1050,7 +1050,7 @@
         6
       ],
       "status": "PASS",
-      "duration_sec": 0.2343,
+      "duration_sec": 0.3089,
       "assertions": [
         {
           "name": "Case 1B relative dynamic noise floor <= 0.10%",
@@ -1071,7 +1071,7 @@
         6
       ],
       "status": "PASS",
-      "duration_sec": 0.2374,
+      "duration_sec": 0.2655,
       "assertions": [
         {
           "name": "KF-GMO noise attenuation >= 15.0 dB over raw finite difference",
@@ -1129,7 +1129,7 @@
         7
       ],
       "status": "PASS",
-      "duration_sec": 0.1219,
+      "duration_sec": 0.1448,
       "assertions": [
         {
           "name": "IDIM-IV mass error <= 2.0% under realistic industrial noise",
@@ -1158,7 +1158,7 @@
         7
       ],
       "status": "PASS",
-      "duration_sec": 0.1209,
+      "duration_sec": 0.1435,
       "assertions": [
         {
           "name": "OLS exhibits measurable attenuation bias under measurement noise",
@@ -1179,7 +1179,7 @@
         7
       ],
       "status": "PASS",
-      "duration_sec": 0.1215,
+      "duration_sec": 0.1428,
       "assertions": [
         {
           "name": "Digital twin instrument matrix is well-conditioned",
@@ -1200,7 +1200,7 @@
         7
       ],
       "status": "PASS",
-      "duration_sec": 0.0002,
+      "duration_sec": 0.0001,
       "assertions": [
         {
           "name": "Instrument Z is asymptotically orthogonal to noise e",
@@ -1221,7 +1221,7 @@
         7
       ],
       "status": "PASS",
-      "duration_sec": 0.0002,
+      "duration_sec": 0.0001,
       "assertions": [
         {
           "name": "Legacy AWGN over-estimated position noise by > 2000x",
@@ -1271,7 +1271,7 @@
         8
       ],
       "status": "PASS",
-      "duration_sec": 0.0184,
+      "duration_sec": 0.0221,
       "assertions": [
         {
           "name": "Adaptive innovation gate tracks 50 kN impact with NRMSE <= 10.0%",
@@ -1292,7 +1292,7 @@
         8
       ],
       "status": "PASS",
-      "duration_sec": 0.1839,
+      "duration_sec": 0.2187,
       "assertions": [
         {
           "name": "Impact detection delay <= 33.3 ms (1 sample)",
@@ -1313,7 +1313,7 @@
         8
       ],
       "status": "PASS",
-      "duration_sec": 0.0016,
+      "duration_sec": 0.0032,
       "assertions": [
         {
           "name": "MS04P06_heldout_results.mat exists",
@@ -1395,7 +1395,7 @@
         9
       ],
       "status": "PASS",
-      "duration_sec": 0.0,
+      "duration_sec": 0.0001,
       "assertions": [
         {
           "name": "61 frequency points evaluated",
@@ -1596,7 +1596,7 @@
         10
       ],
       "status": "PASS",
-      "duration_sec": 0.0011,
+      "duration_sec": 0.0019,
       "assertions": [
         {
           "name": "Physical lag equals +10 samples",
@@ -1728,7 +1728,7 @@
         10
       ],
       "status": "PASS",
-      "duration_sec": 0.0004,
+      "duration_sec": 0.0005,
       "assertions": [
         {
           "name": "Physical delay is strictly causal (> 0)",
@@ -1765,7 +1765,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.0007,
+      "duration_sec": 0.0008,
       "assertions": [
         {
           "name": "Condition number at s_bar=0.1 matches theory ~450",
@@ -1831,7 +1831,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.0003,
+      "duration_sec": 0.0004,
       "assertions": [
         {
           "name": "Single-channel saddle condition number approx 496",
@@ -1897,7 +1897,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.0002,
+      "duration_sec": 0.0003,
       "assertions": [
         {
           "name": "Gauss-Markov GLS estimator is strictly scale-invariant (< 1e-6)",
@@ -1947,7 +1947,7 @@
         12
       ],
       "status": "PASS",
-      "duration_sec": 0.1552,
+      "duration_sec": 0.1913,
       "assertions": [
         {
           "name": "Branch B has 100% mathematical immunity to eps_obs",
@@ -1968,7 +1968,7 @@
         12
       ],
       "status": "PASS",
-      "duration_sec": 0.0004,
+      "duration_sec": 0.0008,
       "assertions": [
         {
           "name": "Branch A zero-crossing torque leakage exceeds 140 Nm",
@@ -1997,7 +1997,7 @@
         12
       ],
       "status": "PASS",
-      "duration_sec": 0.0115,
+      "duration_sec": 0.0091,
       "assertions": [
         {
           "name": "Raw Coulomb mismatch spike exceeds 150 Nm",
@@ -2034,7 +2034,7 @@
         12
       ],
       "status": "PASS",
-      "duration_sec": 0.0163,
+      "duration_sec": 0.0195,
       "assertions": [
         {
           "name": "Integrated payload mass bias <= 0.05 tonnes under Coulomb mismatch",
@@ -2055,7 +2055,7 @@
         13
       ],
       "status": "PASS",
-      "duration_sec": 0.0001,
+      "duration_sec": 0.0,
       "assertions": [
         {
           "name": "Max rope stiffness = 33.88 MN/m",
@@ -2134,7 +2134,7 @@
         13
       ],
       "status": "PASS",
-      "duration_sec": 0.0025,
+      "duration_sec": 0.0028,
       "assertions": [
         {
           "name": "Gear tooth contact engagement occurred dynamically",
@@ -2179,7 +2179,7 @@
         13
       ],
       "status": "PASS",
-      "duration_sec": 0.0005,
+      "duration_sec": 0.0006,
       "assertions": [
         {
           "name": "Bounce resonance frequency approx 3.88 Hz",
@@ -2216,7 +2216,7 @@
         1
       ],
       "status": "PASS",
-      "duration_sec": 0.0034,
+      "duration_sec": 0.0029,
       "assertions": [
         {
           "name": "Invariant gate correctly fails on negative mass matrix",
@@ -2303,7 +2303,7 @@
         1
       ],
       "status": "PASS",
-      "duration_sec": 0.0058,
+      "duration_sec": 0.0056,
       "assertions": [
         {
           "name": "Hash mismatch correctly flagged",
@@ -2324,7 +2324,7 @@
         1
       ],
       "status": "PASS",
-      "duration_sec": 0.0001,
+      "duration_sec": 0.0,
       "assertions": [
         {
           "name": "755 kN overload correctly marked FAIL",
@@ -2411,7 +2411,7 @@
         2
       ],
       "status": "PASS",
-      "duration_sec": 0.0011,
+      "duration_sec": 0.001,
       "assertions": [
         {
           "name": "Mandatory milestone M1 present in actual claims.md roadmap",
@@ -2557,7 +2557,7 @@
         2
       ],
       "status": "PASS",
-      "duration_sec": 0.0009,
+      "duration_sec": 0.0008,
       "assertions": [
         {
           "name": "Mandatory withdrawal caveats present in claims registry",
@@ -2620,7 +2620,7 @@
         2
       ],
       "status": "PASS",
-      "duration_sec": 0.0009,
+      "duration_sec": 0.0008,
       "assertions": [
         {
           "name": "claims.md timestamp completely unaltered by inspection",
@@ -2641,7 +2641,7 @@
         3
       ],
       "status": "PASS",
-      "duration_sec": 0.001,
+      "duration_sec": 0.0012,
       "assertions": [
         {
           "name": "Actual M5 report contains STATUS NOTICE banner",
@@ -2678,7 +2678,7 @@
         3
       ],
       "status": "PASS",
-      "duration_sec": 0.0008,
+      "duration_sec": 0.0009,
       "assertions": [
         {
           "name": "M5 contains exact unverified language",
@@ -2731,7 +2731,7 @@
         3
       ],
       "status": "PASS",
-      "duration_sec": 0.0009,
+      "duration_sec": 0.0011,
       "assertions": [
         {
           "name": "Banner in M5/reports/M5_ELECTROMECHANICAL_VERIFICATION_REPORT.md is prominently positioned at line 3",
@@ -2768,7 +2768,7 @@
         3
       ],
       "status": "PASS",
-      "duration_sec": 0.0007,
+      "duration_sec": 0.0008,
       "assertions": [
         {
           "name": "M5 forensic receipt leads with audit notice",
@@ -2926,7 +2926,7 @@
         4
       ],
       "status": "PASS",
-      "duration_sec": 0.0001,
+      "duration_sec": 0.0002,
       "assertions": [
         {
           "name": "Ill-conditioned trajectory condition number > 1e6",
@@ -2947,7 +2947,7 @@
         4
       ],
       "status": "PASS",
-      "duration_sec": 0.1247,
+      "duration_sec": 0.131,
       "assertions": [
         {
           "name": "Untrimmed mass error remains bounded <= 2.0%",
@@ -2968,7 +2968,7 @@
         4
       ],
       "status": "PASS",
-      "duration_sec": 0.1213,
+      "duration_sec": 0.1371,
       "assertions": [
         {
           "name": "OLS mass error under realistic N1 noise <= 10.0%",
@@ -3026,7 +3026,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1386,
+      "duration_sec": 0.174,
       "assertions": [
         {
           "name": "Observer dynamically reconstructs -2.0 t negative payload",
@@ -3055,7 +3055,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1386,
+      "duration_sec": 0.1713,
       "assertions": [
         {
           "name": "Observer remains stable and finite under 10x noise stress",
@@ -3076,7 +3076,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1421,
+      "duration_sec": 0.1754,
       "assertions": [
         {
           "name": "Observer dynamically reconstructs +45.0 t overload",
@@ -3105,7 +3105,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1382,
+      "duration_sec": 0.1518,
       "assertions": [
         {
           "name": "Empirical tooth wear sensitivity 2.71% matches theoretical ~3.0% lever arm shift",
@@ -3163,7 +3163,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1236,
+      "duration_sec": 0.1531,
       "assertions": [
         {
           "name": "Joint-side 12-bit differencing noise explodes (> 0.03 rad/s, 10x baseline)",
@@ -3313,7 +3313,7 @@
         7
       ],
       "status": "PASS",
-      "duration_sec": 0.1216,
+      "duration_sec": 0.1358,
       "assertions": [
         {
           "name": "IDIM-IV identifies Md within 2% error despite noisy regressors",
@@ -3342,7 +3342,7 @@
         7
       ],
       "status": "PASS",
-      "duration_sec": 0.0002,
+      "duration_sec": 0.0001,
       "assertions": [
         {
           "name": "Rank deficiency correctly detected (rank < 7)",
@@ -3363,7 +3363,7 @@
         7
       ],
       "status": "PASS",
-      "duration_sec": 0.1202,
+      "duration_sec": 0.1583,
       "assertions": [
         {
           "name": "Dynamic-to-friction power ratio <= -35 dB across operational trajectory",
@@ -3384,7 +3384,7 @@
         7
       ],
       "status": "PASS",
-      "duration_sec": 0.0055,
+      "duration_sec": 0.0118,
       "assertions": [
         {
           "name": "Observer states remain completely finite under impulsive spikes",
@@ -3442,7 +3442,7 @@
         8
       ],
       "status": "PASS",
-      "duration_sec": 0.0278,
+      "duration_sec": 0.0344,
       "assertions": [
         {
           "name": "First 100 kN boulder shock tracked dynamically",
@@ -3479,7 +3479,7 @@
         8
       ],
       "status": "PASS",
-      "duration_sec": 0.1206,
+      "duration_sec": 0.1807,
       "assertions": [
         {
           "name": "Mismatched bail station introduces > 5% mean lever arm artifact across trajectory",
@@ -3508,7 +3508,7 @@
         8
       ],
       "status": "PASS",
-      "duration_sec": 0.0421,
+      "duration_sec": 0.0423,
       "assertions": [
         {
           "name": "Nominal chi_th=3.0 triggers > 2x innovation covariance boost during shock",
@@ -3537,7 +3537,7 @@
         8
       ],
       "status": "PASS",
-      "duration_sec": 0.0388,
+      "duration_sec": 0.0431,
       "assertions": [
         {
           "name": "Larger gamma boost produces monotonically higher estimation covariance",
@@ -3566,7 +3566,7 @@
         8
       ],
       "status": "PASS",
-      "duration_sec": 0.0193,
+      "duration_sec": 0.0222,
       "assertions": [
         {
           "name": "Pre-drop reaction force holds at 100 kN",
@@ -3624,7 +3624,7 @@
         9
       ],
       "status": "PASS",
-      "duration_sec": 0.0054,
+      "duration_sec": 0.0061,
       "assertions": [
         {
           "name": "Quasi-DC stator harmonic (< 0.3 Hz) tracked with < 5% attenuation",
@@ -3666,7 +3666,7 @@
         9
       ],
       "status": "PASS",
-      "duration_sec": 0.0108,
+      "duration_sec": 0.0199,
       "assertions": [
         {
           "name": "Observer momentum filter attenuates 72 Hz ripple by > 15 dB",
@@ -3687,7 +3687,7 @@
         9
       ],
       "status": "PASS",
-      "duration_sec": 0.0002,
+      "duration_sec": 0.0003,
       "assertions": [
         {
           "name": "2nd-order Butterworth analog pre-filter group delay = 22.51 ms",
@@ -3708,7 +3708,7 @@
         10
       ],
       "status": "PASS",
-      "duration_sec": 0.0001,
+      "duration_sec": 0.0003,
       "assertions": [
         {
           "name": "DC group delay limit matches 724.64 ms",
@@ -3729,7 +3729,7 @@
         10
       ],
       "status": "PASS",
-      "duration_sec": 0.0,
+      "duration_sec": 0.0001,
       "assertions": [
         {
           "name": "High-frequency phase lag asymptotically approaches -180 deg",
@@ -3758,7 +3758,7 @@
         10
       ],
       "status": "PASS",
-      "duration_sec": 0.0003,
+      "duration_sec": 0.0006,
       "assertions": [
         {
           "name": "Proper correlation yields positive causal lag (+333.3 ms)",
@@ -3795,7 +3795,7 @@
         10
       ],
       "status": "PASS",
-      "duration_sec": 0.0006,
+      "duration_sec": 0.0018,
       "assertions": [
         {
           "name": "Long window (T >= 2*T_period) correctly converges to 10 samples (333.3 ms)",
@@ -3824,7 +3824,7 @@
         10
       ],
       "status": "PASS",
-      "duration_sec": 0.0001,
+      "duration_sec": 0.0003,
       "assertions": [
         {
           "name": "Uncorrelated noise peak cross-correlation <= 0.15",
@@ -3845,7 +3845,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.0002,
+      "duration_sec": 0.0003,
       "assertions": [
         {
           "name": "SVD rank strictly drops when crowd weight Ln = 0",
@@ -3874,7 +3874,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.1233,
+      "duration_sec": 0.1439,
       "assertions": [
         {
           "name": "Condition number degrades significantly under extreme crowd channel weighting",
@@ -3932,7 +3932,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.0016,
+      "duration_sec": 0.0017,
       "assertions": [
         {
           "name": "Gauss-Markov WLS reduces parameter error by > 3x under 1000:1 noise anisotropy",
@@ -3953,7 +3953,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.1277,
+      "duration_sec": 0.1411,
       "assertions": [
         {
           "name": "Optimal Ln falls within [2.8, 3.5] m basin (found 3.5 m)",
@@ -4265,7 +4265,7 @@
         5
       ],
       "status": "PASS",
-      "duration_sec": 0.1422,
+      "duration_sec": 0.1537,
       "assertions": [
         {
           "name": "Identified Md within 500 kg",
@@ -4303,7 +4303,7 @@
         4
       ],
       "status": "PASS",
-      "duration_sec": 0.1373,
+      "duration_sec": 0.1702,
       "assertions": [
         {
           "name": "MASS_MATRIX_POSITIVE_DEFINITE",
@@ -4341,7 +4341,7 @@
         6
       ],
       "status": "PASS",
-      "duration_sec": 0.1652,
+      "duration_sec": 0.1824,
       "assertions": [
         {
           "name": "Case 1B dynamic payload error <= 0.50 t",
@@ -4371,7 +4371,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.1336,
+      "duration_sec": 0.1534,
       "assertions": [
         {
           "name": "Noise-weighted condition number <= 50.0",
@@ -4401,7 +4401,7 @@
         9
       ],
       "status": "PASS",
-      "duration_sec": 0.1554,
+      "duration_sec": 0.1651,
       "assertions": [
         {
           "name": "Pre-filtered VFD harmonics payload error <= 0.50 t",
@@ -4423,7 +4423,7 @@
         10
       ],
       "status": "PASS",
-      "duration_sec": 0.0202,
+      "duration_sec": 0.0215,
       "assertions": [
         {
           "name": "Cross-correlation peak demonstrates causal physical phase lag (lag >= 0)",
@@ -4477,7 +4477,7 @@
         12
       ],
       "status": "PASS",
-      "duration_sec": 0.1554,
+      "duration_sec": 0.1584,
       "assertions": [
         {
           "name": "Branch B payload error <= 0.50 t under Coulomb mismatch",
@@ -4499,7 +4499,7 @@
         13
       ],
       "status": "PASS",
-      "duration_sec": 0.1483,
+      "duration_sec": 0.1612,
       "assertions": [
         {
           "name": "Time-averaged payload error <= 0.50 t under 3.8 Hz rope bounce",
@@ -4521,7 +4521,7 @@
         13
       ],
       "status": "PASS",
-      "duration_sec": 0.0001,
+      "duration_sec": 0.0,
       "assertions": [
         {
           "name": "UNILATERAL_CABLE_TENSION",
@@ -4551,7 +4551,7 @@
         9
       ],
       "status": "PASS",
-      "duration_sec": 0.1843,
+      "duration_sec": 0.1873,
       "assertions": [
         {
           "name": "Combined dynamic noise floor <= 0.25%",
@@ -4611,7 +4611,7 @@
         8
       ],
       "status": "PASS",
-      "duration_sec": 0.1499,
+      "duration_sec": 0.1462,
       "assertions": [
         {
           "name": "Machine A regressor well-conditioned",
@@ -4641,7 +4641,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.1403,
+      "duration_sec": 0.1426,
       "assertions": [
         {
           "name": "Noise-weighted 2-DOF column-scaled condition number <= 50.0",
@@ -4674,7 +4674,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.0113,
+      "duration_sec": 0.0114,
       "assertions": [
         {
           "name": "Dynamic swing payload error <= 0.50 t",
@@ -4714,7 +4714,7 @@
         12
       ],
       "status": "PASS",
-      "duration_sec": 0.0201,
+      "duration_sec": 0.0239,
       "assertions": [
         {
           "name": "Adaptive innovation gate tracks shock with NRMSE <= 8.5%",
@@ -4746,7 +4746,7 @@
         13
       ],
       "status": "PASS",
-      "duration_sec": 0.0,
+      "duration_sec": 0.0001,
       "assertions": [
         {
           "name": "UNILATERAL_CABLE_TENSION",
@@ -4778,7 +4778,7 @@
         11
       ],
       "status": "PASS",
-      "duration_sec": 0.0044,
+      "duration_sec": 0.0046,
       "assertions": [
         {
           "name": "Dynamic swing payload error <= 0.50 t despite centrifugal force",

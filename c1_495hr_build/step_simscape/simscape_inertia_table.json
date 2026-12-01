@@ -1,0 +1,285 @@
+{
+  "metadata": {
+    "machine_id": "C1",
+    "machine_name": "Bucyrus 495HR Electric Cable Shovel",
+    "coordinate_system": "Global Right-Handed: Origin at Swing Center on Z=0 Ground, +X Forward along Boom plane, +Z Upward, +Y Lateral Left",
+    "units": {
+      "length": "m",
+      "mass": "kg",
+      "inertia": "kg*m^2",
+      "angle": "rad"
+    }
+  },
+  "joints": {
+    "swing_axis": {
+      "description": "Revolute joint between crawler and revolving frame",
+      "type": "revolute",
+      "axis_global": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_global_m": [
+        0.0,
+        0.0,
+        3.3
+      ]
+    },
+    "boom_foot_pin": {
+      "description": "Revolute joint (boom luffing) between revolving frame and boom",
+      "type": "revolute",
+      "axis_global": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "pivot_global_m": [
+        3.38,
+        0.0,
+        5.26
+      ]
+    },
+    "shipper_shaft_pivot": {
+      "description": "Revolute joint (handle pitch q3) between boom and saddle block",
+      "type": "revolute",
+      "axis_global": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "pivot_global_m": [
+        10.5925,
+        0.0,
+        12.4725
+      ]
+    },
+    "handle_prismatic_axis": {
+      "description": "Prismatic joint (crowd extension d4) between saddle and handle",
+      "type": "prismatic",
+      "axis_global": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_global_m": [
+        10.5925,
+        0.0,
+        12.4725
+      ]
+    },
+    "dipper_pin": {
+      "description": "Hinged connection between handle front lugs and dipper",
+      "type": "revolute_or_fixed",
+      "axis_global": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "pivot_global_m": [
+        18.0925,
+        0.0,
+        12.4725
+      ]
+    },
+    "boom_point_sheave_axis": {
+      "description": "Revolute joint for boom point sheaves",
+      "type": "revolute",
+      "axis_global": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "pivot_global_m": [
+        17.805,
+        0.0,
+        19.685
+      ]
+    },
+    "bail_attachment_point": {
+      "description": "Bail padlock pin attachment on dipper (hoist rope connection)",
+      "type": "attachment",
+      "pivot_global_m": [
+        18.0925,
+        0.0,
+        12.9725
+      ]
+    }
+  },
+  "rigid_bodies": {
+    "crawler": {
+      "step_file": "c1_crawler_undercarriage.step",
+      "mass_kg": 370000.0,
+      "target_mass_kg": 370000.0,
+      "delta_percent": 0.0,
+      "volume_m3": 216.8604,
+      "center_of_mass_body_frame_m": [
+        -0.0,
+        0.0,
+        1.3366
+      ],
+      "center_of_mass_global_frame_m": [
+        -0.0,
+        0.0,
+        1.3366
+      ],
+      "inertia_tensor_about_cg_kg_m2": {
+        "Ixx": 2723508.3,
+        "Iyy": 6122883.3,
+        "Izz": 8174841.7,
+        "Ixy": 0.0,
+        "Ixz": 0.0,
+        "Iyz": 0.0
+      }
+    },
+    "revolving_frame": {
+      "step_file": "c1_revolving_frame_and_aframe.step",
+      "mass_kg": 738200.0,
+      "target_mass_kg": 738200.0,
+      "delta_percent": 0.0,
+      "volume_m3": 600.0853,
+      "center_of_mass_body_frame_m": [
+        -2.2012,
+        -0.0924,
+        5.929
+      ],
+      "center_of_mass_global_frame_m": [
+        -2.2012,
+        -0.0924,
+        5.929
+      ],
+      "inertia_tensor_about_cg_kg_m2": {
+        "Ixx": 12812943.6,
+        "Iyy": 19382333.0,
+        "Izz": 19369777.4,
+        "Ixy": 0.0,
+        "Ixz": 0.0,
+        "Iyz": 0.0
+      }
+    },
+    "boom": {
+      "step_file": "c1_boom.step",
+      "mass_kg": 63195.5,
+      "target_mass_kg": 62823.0,
+      "delta_percent": 0.59,
+      "volume_m3": 8.0504,
+      "center_of_mass_body_frame_m": [
+        9.9544,
+        0.0,
+        -0.0134
+      ],
+      "center_of_mass_global_frame_m": [
+        10.4093,
+        0.0,
+        12.3083
+      ],
+      "inertia_tensor_about_cg_kg_m2": {
+        "Ixx": 72204.2,
+        "Iyy": 2213215.4,
+        "Izz": 2242229.4,
+        "Ixy": 0.0,
+        "Ixz": 0.0,
+        "Iyz": 0.0
+      }
+    },
+    "saddle": {
+      "step_file": "c1_sheaves_and_saddle.step",
+      "mass_kg": 4489.1,
+      "target_mass_kg": 4527.0,
+      "delta_percent": -0.84,
+      "volume_m3": 0.5719,
+      "center_of_mass_body_frame_m": [
+        0.0,
+        -0.0,
+        0.4396
+      ],
+      "center_of_mass_global_frame_m": [
+        10.5925,
+        -0.0,
+        12.9121
+      ],
+      "inertia_tensor_about_cg_kg_m2": {
+        "Ixx": 5230.5,
+        "Iyy": 2650.9,
+        "Izz": 5081.8,
+        "Ixy": 0.0,
+        "Ixz": 0.0,
+        "Iyz": 0.0
+      }
+    },
+    "boom_point_sheaves": {
+      "step_file": "c1_boom_point_sheaves.step",
+      "mass_kg": 4048.6,
+      "target_mass_kg": 3130.0,
+      "delta_percent": 29.35,
+      "volume_m3": 0.5157,
+      "center_of_mass_body_frame_m": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "center_of_mass_global_frame_m": [
+        17.805,
+        -0.0,
+        19.685
+      ],
+      "inertia_tensor_about_cg_kg_m2": {
+        "Ixx": 5248.3,
+        "Iyy": 4012.0,
+        "Izz": 5248.3,
+        "Ixy": 0.0,
+        "Ixz": 0.0,
+        "Iyz": 0.0
+      }
+    },
+    "handle": {
+      "step_file": "c1_handle.step",
+      "mass_kg": 23236.8,
+      "target_mass_kg": 21160.0,
+      "delta_percent": 9.81,
+      "volume_m3": 2.9601,
+      "center_of_mass_body_frame_m": [
+        6.7531,
+        -0.0,
+        -0.0
+      ],
+      "center_of_mass_global_frame_m": [
+        10.5456,
+        -0.0,
+        12.4725
+      ],
+      "inertia_tensor_about_cg_kg_m2": {
+        "Ixx": 3635.4,
+        "Iyy": 397792.3,
+        "Izz": 397792.3,
+        "Ixy": 0.0,
+        "Ixz": 0.0,
+        "Iyz": 0.0
+      }
+    },
+    "dipper": {
+      "step_file": "c1_dipper_and_bail.step",
+      "mass_kg": 61745.8,
+      "target_mass_kg": 62600.0,
+      "delta_percent": -1.36,
+      "volume_m3": 7.8657,
+      "center_of_mass_body_frame_m": [
+        0.9851,
+        0.0,
+        -1.7113
+      ],
+      "center_of_mass_global_frame_m": [
+        19.0776,
+        0.0,
+        10.7612
+      ],
+      "inertia_tensor_about_cg_kg_m2": {
+        "Ixx": 202024.5,
+        "Iyy": 184583.4,
+        "Izz": 205075.3,
+        "Ixy": 0.0,
+        "Ixz": 0.0,
+        "Iyz": 0.0
+      }
+    }
+  }
+}

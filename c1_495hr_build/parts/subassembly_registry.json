@@ -1,0 +1,47 @@
+{
+  "c1_boom": {
+    "mass_cad_kg": 63195.5,
+    "mass_target_kg": 62823.0,
+    "delta_percent": 0.59,
+    "cg_m": [
+      9.9544,
+      0.0,
+      -0.0134
+    ],
+    "volume_m3": 8.0504
+  },
+  "c1_sheaves_and_saddle": {
+    "mass_cad_kg": 4489.1,
+    "mass_target_kg": 4527.0,
+    "volume_m3": 0.5719
+  },
+  "c1_boom_point_sheaves": {
+    "mass_cad_kg": 4048.6,
+    "mass_target_kg": 3130.0,
+    "volume_m3": 0.5157
+  },
+  "c1_dipper_and_bail": {
+    "mass_cad_kg": 61745.8,
+    "mass_target_kg": 62600.0,
+    "delta_percent": -1.36,
+    "cg_m": [
+      0.9851,
+      0.0,
+      -1.7113
+    ],
+    "volume_m3": 7.8657
+  },
+  "c1_revolving_frame_and_aframe": {
+    "mass_cad_kg": 738200.0,
+    "volume_m3": 600.09,
+    "a_frame_apex_z_mm": 13510.0,
+    "tail_radius_mm": 9020.0,
+    "ground_clearance_mm": 3300.0
+  },
+  "c1_crawler_undercarriage": {
+    "mass_cad_kg": 370000.0,
+    "volume_m3": 216.86,
+    "track_length_mm": 11500.0,
+    "overall_width_mm": 8800.0
+  }
+}

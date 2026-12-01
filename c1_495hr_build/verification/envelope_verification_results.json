@@ -1,0 +1,62 @@
+{
+  "dimensions_check": {
+    "G_clearance_height_boom_point": {
+      "measured_m": 20.904,
+      "target_m": 20.9,
+      "delta_mm": 4.2,
+      "status": "PASS"
+    },
+    "H_clearance_radius_boom_point": {
+      "measured_m": 19.024,
+      "target_m": 19.02,
+      "delta_mm": 4.2,
+      "status": "PASS"
+    },
+    "I_revolving_frame_radius": {
+      "measured_m": 9.02,
+      "target_m": 9.02,
+      "delta_mm": 0.0,
+      "status": "PASS"
+    },
+    "J_revolving_frame_ground_clearance": {
+      "measured_m": 3.3,
+      "target_m": 3.3,
+      "delta_mm": 0.0,
+      "status": "PASS"
+    },
+    "K_height_of_a_frame": {
+      "measured_m": 13.51,
+      "target_m": 13.51,
+      "delta_mm": 0.0,
+      "status": "PASS"
+    },
+    "N_operator_eye_level": {
+      "measured_m": 8.84,
+      "target_m": 8.84,
+      "delta_mm": 0.0,
+      "status": "PASS"
+    }
+  },
+  "interpenetration_checks": {
+    "handle_vs_saddle_bore": {
+      "radial_clearance_mm": 6.2,
+      "status": "PASS"
+    },
+    "saddle_vs_boom_girders": {
+      "lateral_clearance_mm": 20.0,
+      "status": "PASS"
+    },
+    "handle_vs_boom_girders": {
+      "lateral_clearance_mm": 468.2,
+      "status": "PASS"
+    },
+    "sheaves_vs_boom_head": {
+      "clearance_mm": 40.0,
+      "status": "PASS"
+    },
+    "dipper_vs_boom": {
+      "kinematic_separation": true,
+      "status": "PASS"
+    }
+  }
+}

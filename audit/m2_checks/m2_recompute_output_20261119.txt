@@ -1,0 +1,36 @@
+A. P01-P03 and station runs (recomputed from saved signals)
+  M2_null.mat                        5b3861b DIRTY zero force  max|residual| 2.000e-06 N m
+  M2_100kN_0p1111Hz_sp1p50.mat       5b3861b DIRTY Fy   100.0 kN  station +1.50  slope q3 -1.000000  d4 -1.000000  1-R2 7.674e-24  max|err| 2.000e-06 N m
+  M2_100kN_0p1111Hz_s-1p32.mat       5b3861b DIRTY Fy   100.0 kN  station -1.32  slope q3 -1.378454  d4 -1.000000  1-R2 2.692e-03  max|err| 2.000e-06 N m
+  M2_03_1000kN.mat                   074fac6 DIRTY Fy  1000.0 kN  station +1.50  slope q3 -1.000000  d4 -1.000000  1-R2 7.674e-26  max|err| 2.001e-06 N m
+  M2_03_100kN.mat                    074fac6 DIRTY Fy   100.0 kN  station +1.50  slope q3 -1.000000  d4 -1.000000  1-R2 7.674e-24  max|err| 2.000e-06 N m
+  M2_03_10kN.mat                     074fac6 DIRTY Fy    10.0 kN  station +1.50  slope q3 -1.000000  d4 -1.000000  1-R2 7.673e-22  max|err| 1.999e-06 N m
+  M2_03_200kN.mat                    074fac6 DIRTY Fy   200.0 kN  station +1.50  slope q3 -1.000000  d4 -1.000000  1-R2 1.918e-24  max|err| 1.999e-06 N m
+  M2_03_500kN.mat                    074fac6 DIRTY Fy   500.0 kN  station +1.50  slope q3 -1.000000  d4 -1.000000  1-R2 3.070e-25  max|err| 2.000e-06 N m
+  M2_03_50kN.mat                     074fac6 DIRTY Fy    50.0 kN  station +1.50  slope q3 -1.000000  d4 -1.000000  1-R2 3.069e-23  max|err| 1.999e-06 N m
+  M2_wrongstation_narrowband.mat     5b3861b DIRTY Fy   100.0 kN  station -1.32  slope q3 -1.380943  d4 -1.000000  1-R2 4.695e-05  max|err| 1.999e-06 N m
+  M2_wrongstation_bi_band.mat        01c2a44 DIRTY Fy   100.0 kN  station -1.32  slope q3 -1.334832  d4 -1.000000  1-R2 2.999e-05  max|err| 2.000e-06 N m
+
+B. P04 load-vs-mass correlation (mean-removed Pearson)
+  wide   M2_04_w0.314.mat   1 - r(load, mass) = 1.7778e-01
+  wide   M2_04_w0.500.mat   1 - r(load, mass) = 6.8095e-02
+  wide   M2_04_w0.700.mat   1 - r(load, mass) = 1.8862e-02
+  wide   M2_04_w1.000.mat   1 - r(load, mass) = 3.4710e-03
+  wide   M2_04_w1.360.mat   1 - r(load, mass) = 7.6851e-04
+  narrow M2_04n_w0.314.mat  1 - r(load, mass) = 8.0739e-06
+  narrow M2_04n_w0.500.mat  1 - r(load, mass) = 4.4921e-07
+  narrow M2_04n_w0.700.mat  1 - r(load, mass) = 9.6191e-06
+  narrow M2_04n_w1.000.mat  1 - r(load, mass) = 4.4343e-05
+  narrow M2_04n_w1.360.mat  1 - r(load, mass) = 8.4642e-05
+
+C. P06: as stored (load, Md; s_bar = 10 m) and with the lever-arm column c added
+D. Static equivalence: angle between the load column and span{Md, c}, both channels
+  Wide 0.314    saddle-only cond(load,Md)     3.20 | joint cond(load,Md)  10.74 | angle(load, Md)  10.642 deg | angle(load, span{Md,c})   3.699 deg | static terms only 9.0e-14 deg
+  Wide 1.36     saddle-only cond(load,Md)    51.00 | joint cond(load,Md)   1.26 | angle(load, Md)  76.924 deg | angle(load, span{Md,c})  32.295 deg | static terms only 9.1e-14 deg
+  Narrow 0.314  saddle-only cond(load,Md)   497.71 | joint cond(load,Md)  22.45 | angle(load, Md)   5.100 deg | angle(load, span{Md,c})   0.714 deg | static terms only 1.3e-13 deg
+  Narrow 1.36   saddle-only cond(load,Md)   153.71 | joint cond(load,Md)   3.77 | angle(load, Md)  29.698 deg | angle(load, span{Md,c})   8.996 deg | static terms only 7.3e-14 deg
+
+E. P07, c = +0.10 m, trajectory of M2_100kN_0p1111Hz_sp1p50
+  P07 basis [Md, Izz, fv3, fc3] (no c column): dMd 756.6 kg, dIzz 415995 kg m^2, dfv3 7294, dfc3 -368
+  M1 grouped regressor on the same data: Md 54300.0 kg, c -1.2200 m, Izz 287900.0 kg m^2, fv3 3800.0
+  stored in M2_p07_perturbation_results.mat: array([ 7.56573627e+02,  4.15994862e+05,  7.29407403e+03, -3.67849968e+02])

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mstns:materials xmlns:mstns="http://www.solidworks.com/sldmaterials" version="2024.1.0">
+  <classification name="WK20_Mining_Shovel_Materials">
+    <material name="WK20_Q345E" description="GB/T 1591-2018 Q345E structural steel — carbody, deck, house, cab, counterweight">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="808080" />
+      <physicalproperties>
+        <EX value="206000" units="N/mm^2" />
+        <NUXY value="0.30" />
+        <DENS value="7850" units="kg/m^3" />
+        <SIGYLD value="345" units="N/mm^2" />
+        <SIGXT value="490" units="N/mm^2" />
+      </physicalproperties>
+    </material>
+    <material name="WK20_Q460D" description="GB/T 1591-2018 Q460D HSLA — boom box, gantry legs">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="6080A0" />
+      <physicalproperties>
+        <EX value="206000" units="N/mm^2" />
+        <NUXY value="0.30" />
+        <DENS value="7850" units="kg/m^3" />
+        <SIGYLD value="460" units="N/mm^2" />
+        <SIGXT value="550" units="N/mm^2" />
+      </physicalproperties>
+    </material>
+    <material name="WK20_Q690D" description="GB/T 16270-2009 Q690D — dipper handle twin beams">
+      <shading ambient="0.3" diffuse="0.5" specular="0.5" shininess="0.4" transparency="0.0" />
+      <swatchcolor RGB="405070" />
+      <physicalproperties>
+        <EX value="206000" units="N/mm^2" />
+        <NUXY value="0.30" />
+        <DENS value="7850" units="kg/m^3" />
+        <SIGYLD value="690" units="N/mm^2" />
+        <SIGXT value="770" units="N/mm^2" />
+      </physicalproperties>
+    </material>
+    <material name="WK20_NM400" description="GB/T 24186-2022 NM400 wear plate — dipper body, door">
+      <shading ambient="0.3" diffuse="0.5" specular="0.5" shininess="0.4" transparency="0.0" />
+      <swatchcolor RGB="905030" />
+      <physicalproperties>
+        <EX value="206000" units="N/mm^2" />
+        <NUXY value="0.30" />
+        <DENS value="7850" units="kg/m^3" />
+        <SIGYLD value="1000" units="N/mm^2" />
+        <SIGXT value="1250" units="N/mm^2" />
+      </physicalproperties>
+    </material>
+    <material name="WK20_ZGMn13" description="GB/T 5680-2010 ZGMn13-4 Hadfield manganese steel — crawler shoes, lip, teeth, shrouds, crowd rack">
+      <shading ambient="0.3" diffuse="0.5" specular="0.3" shininess="0.2" transparency="0.0" />
+      <swatchcolor RGB="B09060" />
+      <physicalproperties>
+        <EX value="195000" units="N/mm^2" />
+        <NUXY value="0.30" />
+        <DENS value="7880" units="kg/m^3" />
+        <SIGYLD value="390" units="N/mm^2" />
+        <SIGXT value="735" units="N/mm^2" />
+      </physicalproperties>
+    </material>
+    <material name="WK20_42CrMo" description="GB/T 3077-2015 42CrMo alloy steel — shafts, motor housings, hoist/propel drive">
+      <shading ambient="0.3" diffuse="0.5" specular="0.5" shininess="0.4" transparency="0.0" />
+      <swatchcolor RGB="606060" />
+      <physicalproperties>
+        <EX value="210000" units="N/mm^2" />
+        <NUXY value="0.29" />
+        <DENS value="7850" units="kg/m^3" />
+        <SIGYLD value="930" units="N/mm^2" />
+        <SIGXT value="1080" units="N/mm^2" />
+      </physicalproperties>
+    </material>
+    <material name="WK20_20CrMnTi" description="GB/T 3077-2015 20CrMnTi case-hardening steel — gears, roller circle">
+      <shading ambient="0.3" diffuse="0.5" specular="0.5" shininess="0.4" transparency="0.0" />
+      <swatchcolor RGB="707070" />
+      <physicalproperties>
+        <EX value="207000" units="N/mm^2" />
+        <NUXY value="0.29" />
+        <DENS value="7850" units="kg/m^3" />
+        <SIGYLD value="835" units="N/mm^2" />
+        <SIGXT value="1080" units="N/mm^2" />
+      </physicalproperties>
+    </material>
+    <material name="WK20_ZG35CrMo" description="JB/T 6402-2018 ZG35CrMo cast alloy steel — sheaves, drum, bail, saddle mount">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="808090" />
+      <physicalproperties>
+        <EX value="206000" units="N/mm^2" />
+        <NUXY value="0.30" />
+        <DENS value="7850" units="kg/m^3" />
+        <SIGYLD value="540" units="N/mm^2" />
+        <SIGXT value="735" units="N/mm^2" />
+      </physicalproperties>
+    </material>
+    <material name="WK20_ZCuSn10P1" description="GB/T 1176-2013 ZCuSn10P1 phosphor bronze — bushings, thrust washers">
+      <shading ambient="0.4" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="C09040" />
+      <physicalproperties>
+        <EX value="110000" units="N/mm^2" />
+        <NUXY value="0.34" />
+        <DENS value="8800" units="kg/m^3" />
+        <SIGYLD value="180" units="N/mm^2" />
+        <SIGXT value="330" units="N/mm^2" />
+      </physicalproperties>
+    </material>
+    <material name="WK20_ROPE_1770" description="GB/T 20118-2017 6x36SW+IWR-58-1770 wire rope — hoist ropes, suspension strands">
+      <shading ambient="0.3" diffuse="0.4" specular="0.6" shininess="0.5" transparency="0.0" />
+      <swatchcolor RGB="A0A0A0" />
+      <physicalproperties>
+        <EX value="110000" units="N/mm^2" />
+        <NUXY value="0.30" />
+        <DENS value="7850" units="kg/m^3" />
+        <SIGYLD value="1350" units="N/mm^2" />
+        <SIGXT value="1770" units="N/mm^2" />
+      </physicalproperties>
+    </material>
+  </classification>
+</mstns:materials>

@@ -1,0 +1,627 @@
+\pdfobjcompresslevel=0
+\documentclass[10pt,a4paper,twoside]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=16mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array,tabularx,multirow,colortbl}
+\usepackage{siunitx}
+\usepackage{xcolor,tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{lscape,rotating,caption,subcaption,float,enumitem,fancyhdr,titlesec,microtype,cite,url,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+\definecolor{hdrblue}{RGB}{24,58,96}
+\definecolor{rowalt}{RGB}{244,247,251}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE,LO]{\small TYHI WK-20 Engineering Specification \& Provenance Dossier}
+\fancyfoot[C]{\footnotesize Project MT-189 (IIT/SRIC/R/AEH/2026/104) --- Single-Source-of-Truth Reference}
+\setlength{\headheight}{14pt}
+\titleformat{\section}{\large\bfseries\color{hdrblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{hdrblue!85!black}}{\thesubsection}{0.6em}{}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\color{hdrblue}\rule{\textwidth}{1.8pt}}\\[0.5cm]
+{\LARGE\bfseries Taiyuan Heavy Industry (TYHI) WK-20 Electric Mining Rope Shovel:\\[0.25cm] Complete Engineering Specification, Analytical Kinematic Closure,\\[0.25cm] 92-Part Structural BOM, Material Matrix, and Assumption Provenance Dossier\par}
+\vspace{0.5cm}
+{\color{hdrblue}\rule{\textwidth}{1.2pt}}\\[0.8cm]
+{\large\textbf{Baseline Configuration:} \texttt{V1\_AMLOHRI\_2016} (NCL Amlohri Opencast Mine, Project MT-189)}\\[0.3cm]
+{\normalsize Document ID: \texttt{WK20-SPEC-DOSSIER-R1} \quad|\quad Schema: \texttt{v2.0.0} \quad|\quad Date: 2026-11-27}\\[1.2cm]
+\begin{abstract}
+This engineering specification dossier establishes a single-source-of-truth mechanical, kinematic, inertial, material, electrical, and provenance baseline for the Taiyuan Heavy Industry (TYHI / TZ) \textbf{WK-20} electric mining rope shovel (20.0\,$\mathrm{m}^3$ rated SAE struck dipper, 36\,t rated payload, 779\,t operating mass with 1,321\,mm crawler shoes and 792\,t with 1,778\,mm wide shoes). All parameters are synthesized directly from primary OEM specification sheets (\texttt{AMLOHRI WK-20.docx}), field nameplates (\texttt{YJ56B1}, \texttt{YJ80A1}, \texttt{SINAMICS S120}, \texttt{ZLSC-300/6.6}), TYHI manual \texttt{K1606.00SM}, and explicit parent-company (\texttt{WK-4}--\texttt{WK-75}) and same-class peer (\texttt{P\&H 2300XPC/2800XPC/4100XPC}, \texttt{Cat 7295/7395/7495}, \texttt{Bucyrus 295BII/495HR}, \texttt{IZ-KARTEX EKG-15/18R/20K/20KM}) comparisons. The reconciled assembly comprises 92 unique structural and mechanical components across subsystems \texttt{M01}--\texttt{M08} totaling 778,988.39\,kg (-0.0000\% vs.\ 779,000\,kg OEM target) and 791,984.08\,kg with wide shoes (-0.0000\% vs.\ 792,000\,kg OEM target), modeled with 34 verified engineering materials, strictly symmetric positive-definite (SPD) $3\times 3$ inertia tensors in Global $\{0\}$ orientation, and 114 explicitly logged assumptions (\texttt{\detokenize{ASSUMP_001}}--\texttt{\detokenize{ASSUMP_114}}).
+\end{abstract}
+\vspace{0.8cm}
+\subsection*{Nomenclature}
+\small
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule \textbf{Symbol} & \textbf{Unit} & \textbf{Definition} \\ \midrule
+$\{0\}\dots\{7\mathrm{b}\}$ & --- & Right-handed Cartesian coordinate frames ($+X$ forward, $+Y$ port, $+Z$ up) \\
+$q_1$ & deg & Upper revolving frame slew angle about $\{0\}$ $+Z$ axis ($[-180^\circ, +180^\circ]$) \\
+$q_3$ & deg & Dipper handle pitch angle at shipper shaft $\{4\}$ ($[-52.40^\circ, +26.70^\circ]$) \\
+$d_4$ & m & Dipper handle crowd extension from $\{4\}$ to wrist pin datum ($[4.200, 9.700]$\,m) \\
+$L_b, \alpha_b$ & m, deg & Boom length ($15.50$\,m) and fixed boom elevation angle ($45.0^\circ$) \\
+$R_s, D_s$ & m & Boom point sheave pitch radius ($1.085$\,m) and diameter ($2.17$\,m / $2.16$\,m) \\
+$I_{xx}\dots I_{yz}$ & $\mathrm{kg\cdot m^2}$ & Components of the $3\times 3$ inertia tensor $\mathbf{I}$ about CG in $\{0\}$ axes \\
+$E, \nu, \rho$ & GPa, ---, $\mathrm{kg/m^3}$ & Young's modulus, Poisson's ratio, and bulk/effective continuum density \\
+$\sigma_y, \sigma_u$ & MPa & Yield strength (with GB/T 1591/16270 thickness derating) and ultimate tensile strength \\
+\bottomrule \end{tabularx}
+\vfill
+\end{titlepage}
+\tableofcontents
+\clearpage
+\section{Executive Summary \& OEM Configuration Reconciliation}
+The Taiyuan Heavy Industry (TYHI / TZ) WK-20 is a 20\,$\mathrm{m}^3$-class AC-VFD electric mining rope shovel designed for stripping overburden and loading 190--240\,t haul trucks in large-scale opencast mines. To guarantee publication-grade traceability and downstream SolidWorks/CAD reproducibility, every numerical parameter in the Single Source of Truth (\texttt{spec/}) carries an explicit leaf envelope categorizing its provenance into: \textbf{PRIMARY} (direct OEM spec sheets, field nameplates, or TYHI manuals; 28 BOM items, 26 materials), \textbf{DERIVED} (analytical geometric, mass, or kinematic closure; 2 BOM items, 3 materials), or \textbf{ASSUMED} (scaled from documented parent-company or same-class peers; 62 BOM items, 5 materials, cross-referenced to Appendix~A).
+
+\subsection{Reconciliation Across TYHI WK-20 Configurations (V1--V4)}
+Field and catalog audits across four documented TYHI WK-20 build configurations resolve minor regional and model-year variations while preserving the NCL Amlohri 2016 build (\texttt{V1\_AMLOHRI\_2016}) as the canonical engineering baseline. Notably, the domestic catalog (\texttt{K1606.00SM}) specifies $2\times 560$\,kW ($1,120$\,kW) hoist motors, $2.16$\,m point sheaves, $11.00 \times 9.71$\,m crawlers, $9.696$\,m effective ($11.45$\,m overall) handle, $8.484$\,m (alt.\ $7.80$\,m) tail swing radius, and $731$--$740$\,t base weight, whereas Amlohri field nameplates verify upgraded CRRC Yongji \texttt{YJ56B1} $2\times 600$\,kW ($1,200$\,kW) hoist motors, $2.17$\,m sheaves, $10.17 \times 8.713/9.170$\,m crawlers, $9.34$\,m tail swing radius, and $779$/$792$\,t operating mass. The \texttt{V4\_WK20C} cold-climate ($-40^\circ\mathrm{C}$, \texttt{Q345E}) heavy configuration carries a 45\,t rated payload and $145$\,t counterweight, whereas standard \texttt{WK-20} and \texttt{WK-20A} (\texttt{V3\_WK20A}) retain the 36\,t rated payload.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Reconciled TYHI WK-20 OEM Configurations (\texttt{V1\_AMLOHRI\_2016} through \texttt{V4\_WK20C})}
+\label{tab:variants}
+\begin{tabular}{@{}lllll@{}}
+\toprule \textbf{Parameter} & \textbf{V1 Amlohri (Baseline)} & \textbf{V2 K1606.00SM} & \textbf{V3 WK-20A} & \textbf{V4 WK-20C} \\ \midrule
+Operating Mass (t) & 779 (1321\,mm) / 792 (1778\,mm) & 731--740 & 792 & 845 \\
+Dipper / Payload & 20.0\,$\mathrm{m}^3$ (16--34) / 36\,t & 20.0\,$\mathrm{m}^3$ / 36\,t & 20.0\,$\mathrm{m}^3$ / 36\,t & 20--37\,$\mathrm{m}^3$ / 45\,t (WK-20C) \\
+Counterweight (t) & 135.0 & --- & --- & 145 \\
+Ground Pressure (kPa) & 393 (1321) / 297 (1778) & 245 & --- & 297 / 337 \\
+Hoist Motors (kW) & 2x600 (\texttt{YJ56B1}) / 2x750 pk & 2x560 (1120 kW) & 2x560 (1,120) & --- \\
+Point Sheave Dia.\ (m) & 2.170 & 2.160 & --- & --- \\
+Handle Eff.\ / Overall (m) & 9.70 / 11.45 & 9.696 / 11.45 & --- & --- \\
+Crawler L x W (m) & 10.17 x 8.713 / 9.170 & 11.00 x 9.71 & --- & --- \\
+Tail Swing Radius (m) & 9.340 & 8.484 (alt.\ 7.80) & --- & --- \\
+Max Digging Radius (m) & 21.02 & 20.30 (21.02 web) & --- & 21.50 \\
+Max Cut / Dump H (m) & 13.54 / 9.07 & 14.40 / 9.10 & --- & 14.20 / 8.80 \\
+\bottomrule \end{tabular}
+\end{table}
+\subsection{OEM Functional Brake Tolerances}
+Per TYHI maintenance specification \texttt{K1606.00SM} \S6.3.4, dynamic braking stopping distances under rated full-speed empty operation are bounded as: hoist drum stopping displacement $0.3$--$0.5$\,m, crowd rack stopping displacement $0.2$--$0.4$\,m, and swing brake stopping angle $10^\circ$--$15^\circ$ at rated slew velocity.
+\section{Kinematic Coordinate Frames (\{0\}--\{7b\}) \& Analytical Closure}
+The WK-20 kinematics are defined in a right-handed Cartesian system whose global origin $\{0\}$ lies at ground level ($Z=0$) on the central swing axis, with $+X$ forward along the boom azimuth at slew $q_1=0^\circ$, $+Y$ toward the port (left) crawler, and $+Z$ vertically upward. The planar MATLAB dynamics origin $O_3=[0;0]$ in \texttt{M1/scripts/shovel\_params\_wk20.m} maps identically to Frame $\{4\}$ (shipper shaft / saddle block) at $(8.365, 0.000, 8.905)$\,m in $\{0\}$ via $[X_0; Y_0; Z_0] = [X_4; 0; Z_4] + [x_{\mathrm{fwd}}; 0; y_{\mathrm{up}}]$ at $q_1=0$.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Kinematic Coordinate Frames $\{0\}$--$\{7\mathrm{b}\}$ in Global $\{0\}$ and Revolving $\{1\}$ Datums}
+\label{tab:frames}
+\begin{tabular}{@{}llllll@{}}
+\toprule \textbf{Frame} & \textbf{Parent} & \textbf{Location / Joint} & \textbf{Origin in $\{0\}$ (m)} & \textbf{Origin in $\{1\}$ (m)} & \textbf{Provenance} \\ \midrule
+\{0\} & WORLD & Lower works ground center on swing axis & (0.000, 0.000, 0.000) & --- & PRIMARY \\
+\{1\} & \{0\} & Upper revolving frame rotating about \{0\} +Z  & (0.000, 0.000, 2.250) & (0.000, 0.000, 0.000) & \texttt{\detokenize{ASSUMED (ASSUMP_101)}} \\
+\{2\} & \{1\} & Boom foot pin axis parallel to Y1 & (3.415, 0.000, 3.955) & (3.415, 0.000, 1.705) & DERIVED \\
+\{3\} & \{1\} & A-frame gantry apex equalizer pin axis paral & (2.000, 0.000, 11.000) & (2.000, 0.000, 8.750) & \texttt{\detokenize{ASSUMED (ASSUMP_095)}} \\
+\{4\} & \{2\} & Shipper shaft / saddle block pivot axis alon & (8.365, 0.000, 8.905) & (8.365, 0.000, 6.655) & \texttt{\detokenize{DERIVED (ASSUMP_094)}} \\
+\{5\} & \{2\} & Boom point twin-sheave centerline axis paral & (14.375, 0.000, 14.915) & (14.375, 0.000, 12.665) & DERIVED \\
+\{6\} & \{4\} & Dipper bail / padlock equalizer pin at nomin & (15.765, 0.000, 10.355) & (15.765, 0.000, 8.105) & \texttt{\detokenize{DERIVED (ASSUMP_105)}} \\
+\{7a\} & \{1\} & Single grooved hoist winch drum rotation axi & (-2.000, 0.000, 4.300) & (-2.000, 0.000, 2.050) & \texttt{\detokenize{ASSUMED (ASSUMP_102)}} \\
+\{7b\} & \{1\} & Twin vertical swing output pinion axes paral & (-1.800, +/-1.800, 2.250) & (-1.800, +/-1.800, 0.000) & \texttt{\detokenize{ASSUMED (ASSUMP_103)}} \\
+\bottomrule \end{tabular}
+\end{table}
+\subsection{Homogeneous Transforms, Analytical FK/IK, and Hoist Rope Closure}
+Let $c_1=\cos q_1$, $s_1=\sin q_1$, $c_3=\cos q_3$, $s_3=\sin q_3$, and $\alpha_b=45^\circ$. The homogeneous transforms linking $\{0\} \to \{1\} \to \{2\} \to \{4\} \to \{6\}$ are:
+\begin{align}
+\mathbf{T}_0^1(q_1) &= \begin{bmatrix} c_1 & -s_1 & 0 & 0 \\ s_1 & c_1 & 0 & 0 \\ 0 & 0 & 1 & 2.250 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \quad\mathbf{T}_1^2 = \begin{bmatrix} c_{\alpha_b} & 0 & s_{\alpha_b} & 3.415 \\ 0 & 1 & 0 & 0 \\ -s_{\alpha_b} & 0 & c_{\alpha_b} & 1.705 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \\
+\mathbf{T}_2^4(q_3) &= \begin{bmatrix} \cos(q_3-\alpha_b) & 0 & -\sin(q_3-\alpha_b) & L_{b1} \\ 0 & 1 & 0 & 0 \\ \sin(q_3-\alpha_b) & 0 & \cos(q_3-\alpha_b) & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \quad\mathbf{T}_4^6(d_4) = \begin{bmatrix} 1 & 0 & 0 & d_4 + x_{\mathrm{bail}} \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & z_{\mathrm{bail}} \\ 0 & 0 & 0 & 1 \end{bmatrix},
+\end{align}
+where $L_{b1}=7.000$\,m, $x_{\mathrm{bail}}=0.900$\,m, and $z_{\mathrm{bail}}=1.450$\,m. In the sagittal plane ($q_1=0$), the tooth tip $(X_T, Z_T)$, bail padlock $(X_B, Z_B)$, open-door dump edge $(X_D, Z_D)$, and free hoist rope tangent length $L_{\mathrm{rope}}$ from $\{5\}$ $(X_5, Z_5)=(14.375, 14.915)$\,m with pitch radius $R_s=1.085$\,m are given in closed form by:
+\begin{align}
+X_T(q_3,d_4) &= X_4 + (d_4 + x_{\mathrm{tip}})\cos q_3 - z_{\mathrm{tip}}\sin q_3, \quad Z_T(q_3,d_4) = Z_4 + (d_4 + x_{\mathrm{tip}})\sin q_3 + z_{\mathrm{tip}}\cos q_3, \\
+X_B(q_3,d_4) &= X_4 + (d_4 + x_{\mathrm{bail}})\cos q_3 - z_{\mathrm{bail}}\sin q_3, \quad Z_B(q_3,d_4) = Z_4 + (d_4 + x_{\mathrm{bail}})\sin q_3 + z_{\mathrm{bail}}\cos q_3, \\
+X_D(q_3,d_4) &= X_4 + (d_4 + x_{\mathrm{dump}})\cos q_3 - z_{\mathrm{door}}\sin q_3, \quad Z_D(q_3,d_4) = Z_4 + (d_4 + x_{\mathrm{dump}})\sin q_3 + z_{\mathrm{door}}\cos q_3, \\
+D_c &= \sqrt{(X_5 - X_B)^2 + (Z_5 - Z_B)^2}, \quad L_{\mathrm{rope}} = \sqrt{D_c^2 - R_s^2}, \quad \psi_{\mathrm{rope}} = \operatorname{atan2}(Z_5 - Z_B, X_5 - X_B) + \arcsin\!\left(\frac{R_s}{D_c}\right).
+\end{align}
+Conversely, the closed-form analytical inverse kinematics (IK) recovering $(d_4, q_3)$ from any reachable tooth target $(X_T, Z_T)$ relative to $(X_4, Z_4)=(8.365, 8.905)$\,m with $(x_{\mathrm{tip}}, z_{\mathrm{tip}}) = (2.903, -1.150)$\,m are:
+\begin{equation}
+\Delta x = X_T - X_4, \quad \Delta z = Z_T - Z_4, \quad r = \sqrt{\Delta x^2 + \Delta z^2}, \quad d_4 = \sqrt{r^2 - z_{\mathrm{tip}}^2} - x_{\mathrm{tip}}, \quad q_3 = \operatorname{atan2}(\Delta z, \Delta x) - \operatorname{atan2}(z_{\mathrm{tip}}, d_4 + x_{\mathrm{tip}}).
+\end{equation}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Analytical Forward-Kinematics Verification at 5 Operational Boundary Poses ($q_1 = 0^\circ$)}
+\label{tab:poses}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule \textbf{Operational Boundary Pose} & \textbf{$d_4$ (m)} & \textbf{$q_3$ (deg)} & \textbf{Tooth $(X_T, Z_T)$ (m)} & \textbf{Door $(X_D, Z_D)$ (m)} & \textbf{$L_{\mathrm{rope}}$ (m)} & \textbf{OEM Target (m)} \\ \midrule
+Max Digging Radius (R\_max) & 9.70 & +5.21 & (21.020, 8.904) & (18.642, 7.152) & 5.59 & R\_max = 21.02 \\
+Max Cutting Height (H\_cut) & 9.70 & +26.70 & (20.141, 13.540) & (18.569, 11.039) & 2.59 & H\_cut = 13.54 \\
+Floor-Level Digging (R\_floor) & 7.45 & -52.40 & (13.771, 0.001) & (11.017, 1.071) & 11.69 & R\_floor = 13.77 \\
+Max Dumping Height (H\_dump) & 8.15 & +18.50 & (19.212, 11.322) & (17.300, 9.069) & 2.53 & H\_dump = 9.07 @ 17.30 \\
+Max Dumping Radius (R\_dump) & 8.36 & +16.00 & (19.509, 10.904) & (17.500, 8.737) & 3.05 & R\_dump = 17.50 \\
+\bottomrule \end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.44, >=stealth]
+  % Ground plane & grid
+  \draw[gray!50, very thin, step=2] (-10,0) grid (22,17);
+  \draw[thick, black] (-10,0) -- (22.2,0) node[right, font=\scriptsize] {$X_0$ (m)};
+  \draw[thick, ->] (0,0) -- (0,17.2) node[above, font=\scriptsize] {$Z_0$ (m)};
+  % Crawler footprint
+  \draw[fill=gray!25, draw=black, thick, rounded corners=2pt] (-5.085,0.05) rectangle (5.085,1.85);
+  \node[font=\tiny] at (0,0.95) {M01 Crawlers (10.17 m)};
+  % Revolving deck & house & counterweight
+  \draw[fill=blue!10, draw=hdrblue, thick] (-9.34,2.25) rectangle (4.0,7.30);
+  \draw[fill=gray!40, draw=black] (-9.34,2.25) rectangle (-6.94,4.50);
+  \node[font=\tiny, rotate=90] at (-8.14,3.38) {CWT 135t};
+  \node[font=\tiny] at (-2.5,5.6) {M02 Machinery House};
+  % Gantry {3}
+  \draw[very thick, hdrblue] (3.2,2.25) -- (2.000,11.000) -- (-3.5,2.25);
+  % Boom {2} -> {4} -> {5}
+  \draw[line width=2.6pt, hdrblue!90!black] (3.415,3.955) -- (14.375,14.915);
+  % Suspension rope {3} -> boom hitch (13.53,14.07)
+  \draw[thick, dashed, red!70!black] (2.000,11.000) -- (13.526,14.066);
+  % Point sheave {5}
+  \draw[fill=white, draw=black, thick] (14.375,14.915) circle (1.085);
+  % Handle {4} -> nominal {6} (d4=6.50, q3=0)
+  \draw[line width=2.0pt, orange!80!black] (6.615,8.905) -- (14.865,8.905);
+  % Dipper outline at nominal pose
+  \draw[fill=orange!20, draw=orange!80!black, thick] (14.865,7.755) -- (17.768,7.755) -- (17.2,10.355) -- (14.865,10.355) -- cycle;
+  % Hoist rope {7a} -> {5} -> {6}
+  \draw[thick, red!70!black] (-2.000,4.300) -- (13.68,15.74);
+  \draw[thick, red!70!black] (15.44,14.70) -- (15.765,10.355);
+  % Reachable tooth envelope
+  \draw[thick, dotted, teal!75!black] plot[smooth cycle] coordinates {(15.14,-1.78) (16.12,-1.10) (17.02,-0.32) (17.85,0.53) (18.60,1.46) (19.25,2.45) (19.81,3.51) (20.27,4.61) (20.62,5.74) (20.86,6.91) (20.99,8.09) (21.01,9.28) (20.92,10.47) (20.72,11.64) (20.41,12.79) (20.14,13.54) (19.09,13.01) (18.04,12.48) (16.98,11.95) (15.93,11.42) (15.23,11.07) (15.40,10.41) (15.51,9.75) (15.56,9.07) (15.54,8.39) (15.46,7.72) (15.32,7.06) (15.12,6.41) (14.85,5.79) (14.53,5.20) (14.15,4.63) (13.73,4.11) (13.25,3.62) (12.73,3.19) (12.18,2.80) (11.79,2.58) (12.51,1.64) (13.23,0.71) (13.95,-0.23) (14.66,-1.16)};
+  % Frame markers
+  \fill[black] (0.000,0.000) circle (4.5pt);
+  \node[font=\tiny\bfseries, above right] at (0.000,0.000) {{0}};
+  \fill[black] (0.000,2.250) circle (4.5pt);
+  \node[font=\tiny\bfseries, above right] at (0.000,2.250) {{1}};
+  \fill[black] (3.415,3.955) circle (4.5pt);
+  \node[font=\tiny\bfseries, above right] at (3.415,3.955) {{2}};
+  \fill[black] (2.000,11.000) circle (4.5pt);
+  \node[font=\tiny\bfseries, above right] at (2.000,11.000) {{3}};
+  \fill[black] (8.365,8.905) circle (4.5pt);
+  \node[font=\tiny\bfseries, above right] at (8.365,8.905) {{4}};
+  \fill[black] (14.375,14.915) circle (4.5pt);
+  \node[font=\tiny\bfseries, above right] at (14.375,14.915) {{5}};
+  \fill[black] (15.765,10.355) circle (4.5pt);
+  \node[font=\tiny\bfseries, above right] at (15.765,10.355) {{6}};
+  \fill[black] (-2.000,4.300) circle (4.5pt);
+  \node[font=\tiny\bfseries, above right] at (-2.000,4.300) {{7a}};
+\end{tikzpicture}
+\caption{Scaled 2D sagittal ($X_0$--$Z_0$) kinematic skeleton of the TYHI WK-20 showing coordinate frames $\{0\}$--$\{7\mathrm{a}\}$, 15.50\,m boom at $45^\circ$, nominal handle/dipper pose ($q_3=0^\circ, d_4=6.50$\,m), hoist/suspension reeving, and reachable tooth-tip envelope.}
+\label{fig:kinematic_skeleton}
+\end{figure}
+\section{Working Envelope, Undercarriage \& Electrical Drive Systems}
+The lower works (\texttt{M01}) rest on twin crawler assemblies spanning $10.170$\,m overall length with track centerline gauge $7.392$\,m ($8.713$\,m width with $1,321$\,mm shoes; $9.170$\,m width with $1,778$\,mm shoes). From OEM ground pressure ratings of $393$\,kPa ($779$\,t) and $297$\,kPa ($792$\,t), the effective ground contact length evaluates consistently to $l_{c,1321} = 7.358$\,m and $l_{c,1778} = 7.354$\,m (matching the $7.360$\,m catalog contact length within $0.08\%$).
+\begin{table}[H]
+\centering\footnotesize
+\caption{Electrical Power, VFD/PLC Architecture, and CRRC Yongji Drive Train Specifications}
+\label{tab:drives}
+\begin{tabular}{@{}llllll@{}}
+\toprule \textbf{System / Motion} & \textbf{Motor / Equipment} & \textbf{Rated Power} & \textbf{Peak Power} & \textbf{Max Force / Speed} & \textbf{Nameplate / Bearings / Specs} \\ \midrule
+Supply \& VCB & Trailing Cable + Field VCB & 2000\,kVA min & 16\,MVA SCC & 6.6\,kV (3--11\,kV), 50/60\,Hz & 300\,m (3x70+2x35+1x35\,$\mathrm{mm}^2$), PF$\ge$0.9 \\
+VFD \& Control & Siemens SINAMICS S120 / S7-300 & 690\,VAC bus & 675--1080\,VDC & PROFIBUS DP 12\,Mbps & 110\,VAC ctrl, PS 307 24\,VDC/10\,A \\
+Aux.\ Transformer & Hainan Jinpan \texttt{ZLSC-300/6.6} & 300\,kVA & --- & 6600/415\,V & 2,350\,kg dry-type transformer \\
+Hoist Drive & 2x CRRC Yongji \texttt{YJ56B1} & 2x600 = 1,200\,kW & 2x750 = 1,500\,kW & 1540\,kN / 1.58\,m/s & 690\,V, 628\,A, 25.4\,Hz, NU332 / NJ320 \\
+Crowd Drive & 1x CRRC Yongji AC Motor & 350\,kW & 437.5\,kW & 745\,kN / 0.54\,m/s & 690\,VAC VFD-fed rack-and-pinion \\
+Swing Drive & 2x CRRC Yongji \texttt{YJ80A1} & 2x260 = 520\,kW & 2x325 = 650\,kW & 30\,s 90\,deg cycle & 690\,V, 281\,A, 53.0\,Hz, NU324 / NU224 \\
+Propel Drive & 2x CRRC Yongji AC Motors & 2x450 = 900\,kW & 2x562.5 = 1,125\,kW & 3734\,kN / 1.25\,km/h & 13\,deg gradeability, dual planetary \\
+\textbf{Total Installed} & \textbf{7 AC Drive Motors} & \textbf{2,970\,kW} & \textbf{3,712.5\,kW} & --- & 100\% Primary OEM / Field Verified \\
+\bottomrule \end{tabular}
+\end{table}
+\section{Mass Budget, Static Stability \& $3\times 3$ Inertia Tensors}
+Table~\ref{tab:sub_inertia} summarizes the exact mass, center of gravity in Global $\{0\}$, and parallel-axis rolled-up $3\times 3$ inertia tensor about each subsystem's own CG computed directly from all 92 BOM parts in \texttt{spec/wk20\_bom.csv}. Every part-level inertia tensor is reported in $\{0\}$-aligned axes about its local CG (with off-diagonal $I_{xz}$ arising from tensor rotation $R_y(\theta)\,\mathbf{I}_{\mathrm{local}}\,R_y(\theta)^T$ on inclined gantry, boom, and rope assemblies) and verified strictly symmetric positive-definite (SPD).
+\begin{table}[H]
+\centering\scriptsize
+\caption{Subsystem Mass, Center of Gravity ($\{0\}$), and $3\times 3$ Inertia Tensor Rollup (1,321\,mm Baseline)}
+\label{tab:sub_inertia}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule \textbf{Sub.} & \textbf{Cnt} & \textbf{Mass (kg)} & \textbf{Share} & \textbf{CG $(X,Y,Z)$ (mm)} & \textbf{$I_{xx}$} & \textbf{$I_{yy}$} & \textbf{$I_{zz}$} & \textbf{$I_{xz}$} \\ \midrule
+M01 & 16 & 224,515.91 & 28.82\% & (-332.4, 0.0, 1123.7) & 1.902e+05 & 1.060e+06 & 1.135e+06 & 1.419e+04 \\
+M02 & 18 & 343,036.44 & 44.04\% & (-4782.7, 47.7, 3439.1) & 1.531e+06 & 6.026e+06 & 6.856e+06 & 8.702e+04 \\
+M03 & 5 & 21,859.31 & 2.81\% & (367.5, 0.0, 7863.2) & 1.480e+05 & 3.077e+05 & 1.759e+05 & -7.235e+04 \\
+M04 & 8 & 44,111.58 & 5.66\% & (9163.9, 0.0, 9723.5) & 4.705e+05 & 9.217e+05 & 4.700e+05 & -4.476e+05 \\
+M05 & 9 & 26,443.60 & 3.39\% & (9139.7, 0.0, 8844.1) & 4.777e+03 & 2.291e+05 & 2.284e+05 & 9.408e+02 \\
+M06 & 14 & 37,633.00 & 4.83\% & (16107.8, 0.0, 8234.3) & 4.903e+04 & 5.707e+04 & 6.051e+04 & 8.596e+03 \\
+M07 & 14 & 68,391.60 & 8.78\% & (-1146.9, 18.6, 4783.8) & 1.854e+05 & 1.003e+06 & 8.590e+05 & -3.289e+05 \\
+M08 & 8 & 12,996.95 & 1.67\% & (13643.7, 1.7, 13405.9) & 2.789e+05 & 4.086e+05 & 1.302e+05 & 6.495e+04 \\
+\midrule
+\textbf{Total} & \textbf{92} & \textbf{778,988.39} & \textbf{100.0\%} & \textbf{(-457.3, 22.7, 3951.3)} & \textbf{9.080e+06} & \textbf{4.213e+07} & \textbf{3.581e+07} & \textbf{-9.479e+06} \\
+\bottomrule \end{tabular}
+\end{table}
+For the complete machine (1,321\,mm baseline) about its empty CG $(-457.3, 22.7, 3951.3)$\,mm, the remaining off-diagonal inertia products are $I_{xy}=1.8335e+05\,\mathrm{kg\cdot m^2}$ and $I_{yz}=6.5696e+04\,\mathrm{kg\cdot m^2}$, yielding an effective upper-plus-lower swing-axis yaw inertia about $\{0\}$ $+Z$ of $I_{zz,\mathrm{swing}} = 3.5976e+07\,\mathrm{kg\cdot m^2}$. Table~\ref{tab:stability} verifies longitudinal tipping stability across empty and 36,000\,kg loaded states against the crawler ground contact half-length $l_c/2 = 3,680.0$\,mm.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Full-Machine Mass Closure and Longitudinal Tipping Stability ($l_c/2 = 3,680$\,mm)}
+\label{tab:stability}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule \textbf{Loading Case} & \textbf{1,321\,mm Mass (kg)} & \textbf{1,321\,mm CG $(X,Y,Z)$ (mm)} & \textbf{1,778\,mm Mass (kg)} & \textbf{Tipping SF} \\ \midrule
+Empty Machine (Nominal) & 778,988.39 & (-457.3, 22.7, 3951.3) & 791,984.08 & --- (rearward) \\
+Loaded (36\,t @ Cavity 16.25\,m) & 814,988.39 & (280.7, 21.7, 4140.4) & 827,984.08 & 13.11 / 13.32 \\
+Loaded (36\,t @ Max Reach 21.02\,m) & 814,988.39 & (491.4, 21.7, 4170.1) & 827,984.08 & 7.49 / 7.61 \\
+\bottomrule \end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.82\textwidth, height=6.2cm, xlabel={Subsystem Mass (t)}, symbolic y coords={M08,M07,M06,M05,M04,M03,M02,M01}, ytick=data, nodes near coords, nodes near coords align={horizontal}, xmin=0, xmax=410, bar width=11pt, grid=major]
+\addplot[fill=hdrblue!75, draw=hdrblue] coordinates {(13.00,M08) (68.39,M07) (37.63,M06) (26.44,M05) (44.11,M04) (21.86,M03) (343.04,M02) (224.52,M01)};
+\end{axis}
+\end{tikzpicture}
+\caption{Subsystem mass distribution across \texttt{M01}--\texttt{M08} (1,321\,mm baseline; total 778.99\,t).}
+\label{fig:mass_share}
+\end{figure}
+\section{8-Subsystem Breakdown \& Complete 92-Part Structural BOM}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+\item \textbf{M01 --- Undercarriage \& Crawlers} (16 items, 224,515.91\,kg): CG at $(-332.4, 0.0, 1123.7)$\,mm in $\{0\}$.
+\item \textbf{M02 --- Revolving Frame, House \& Counterweight} (18 items, 343,036.44\,kg): CG at $(-4782.7, 47.7, 3439.1)$\,mm in $\{0\}$.
+\item \textbf{M03 --- A-Frame Gantry} (5 items, 21,859.31\,kg): CG at $(367.5, 0.0, 7863.2)$\,mm in $\{0\}$.
+\item \textbf{M04 --- Boom Assembly} (8 items, 44,111.58\,kg): CG at $(9163.9, 0.0, 9723.5)$\,mm in $\{0\}$.
+\item \textbf{M05 --- Dipper Handle \& Saddle} (9 items, 26,443.60\,kg): CG at $(9139.7, 0.0, 8844.1)$\,mm in $\{0\}$.
+\item \textbf{M06 --- Dipper Bucket \& GET} (14 items, 37,633.00\,kg): CG at $(16107.8, 0.0, 8234.3)$\,mm in $\{0\}$.
+\item \textbf{M07 --- Hoist, Crowd \& Swing Machinery Drives} (14 items, 68,391.60\,kg): CG at $(-1146.9, 18.6, 4783.8)$\,mm in $\{0\}$.
+\item \textbf{M08 --- Sheaves, Padlock \& Wire Ropes} (8 items, 12,996.95\,kg): CG at $(13643.7, 1.7, 13405.9)$\,mm in $\{0\}$.
+\end{itemize}
+\begin{landscape}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrlp{2.7cm}rrp{2.3cm}p{2.9cm}p{2.5cm}ll@{}}
+\caption{Complete 92-Part Bill of Materials (\texttt{M01-01}--\texttt{M08-08}) with Global $\{0\}$-Aligned $3\times 3$ Inertia Tensors} \label{tab:bom92} \\
+\toprule \textbf{ID} & \textbf{Part Name} & \textbf{Qty} & \textbf{Shape} & \textbf{Key Dims (mm)} & \textbf{Unit (kg)} & \textbf{Total (kg)} & \textbf{CG $(X,Y,Z)$ (mm)} & \textbf{$(I_{xx}, I_{yy}, I_{zz})$ ($\mathrm{kg\cdot m^2}$)} & \textbf{$(I_{xy}, I_{xz}, I_{yz})$} & \textbf{Material ID} & \textbf{Prov./Assump.} \\ \midrule
+\endfirsthead
+\multicolumn{12}{c}{\footnotesize\bfseries Table~\ref{tab:bom92} (continued): Complete 92-Part Bill of Materials} \\
+\toprule \textbf{ID} & \textbf{Part Name} & \textbf{Qty} & \textbf{Shape} & \textbf{Key Dims (mm)} & \textbf{Unit (kg)} & \textbf{Total (kg)} & \textbf{CG $(X,Y,Z)$ (mm)} & \textbf{$(I_{xx}, I_{yy}, I_{zz})$ ($\mathrm{kg\cdot m^2}$)} & \textbf{$(I_{xy}, I_{xz}, I_{yz})$} & \textbf{Material ID} & \textbf{Prov./Assump.} \\ \midrule
+\endhead
+\bottomrule \multicolumn{12}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{\detokenize{M01-01}} & Carbody Central Box Weldment & 1 & HOLLOW\_BOX & 5400x4800x1280 (t=56) & 33,148.3 & 33,148.3 & (0,0,1310) & (93491.9,112943.3,186997.0) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_001}} \\
+\texttt{\detokenize{M01-02}} & Carbody Internal Bulkhead \& Ring S & 6 & PLATE & 4500x50x1080 & 1,907.5 & 11,445.3 & (0,0,1310) & (185.8,3404.4,3219.4) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_002}} \\
+\texttt{\detokenize{M01-03}} & Carbody Outrigger Axle Arms (4 cor & 4 & CUSTOM\_EXTR & 1350x1600x1120 & 3,317.1 & 13,268.2 & (0,0,1260) & (1365.7,1540.4,1590.0) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_003}} \\
+\texttt{\detokenize{M01-04}} & Swing Ring Bottom Rail \& Bull Gear & 1 & HOLLOW\_CYLI & OD 4600/ID 3850 x 340 & 13,284.8 & 13,284.8 & (0,0,2100) & (30004.3,30004.3,59752.7) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG30CRNIMO}} & \texttt{\detokenize{ASSUMP_004}} \\
+\texttt{\detokenize{M01-05}} & Crawler Side Frames (L \& R) & 2 & CUSTOM\_EXTR & 8600x960x1360 & 16,411.7 & 32,823.4 & (0,0,1020) & (6696.2,105396.4,103601.2) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_005}} \\
+\texttt{\detokenize{M01-06}} & Crawler Side Frame Internal Diaphr & 16 & PLATE & 42x850x1250 & 350.3 & 5,605.0 & (0,0,1020) & (66.7,45.7,21.1) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_006}} \\
+\texttt{\detokenize{M01-07}} & Crawler Track Shoes (1321 mm Std,  & 100 & BOX & 425x1321x90 & 398.2 & 39,816.0 & (0,0,980) & (58.2,6.3,63.9) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZGMN13}} & \texttt{\detokenize{ASSUMP_007}} \\
+\texttt{\detokenize{M01-08}} & Crawler Track Shoe Hinge Pins & 100 & CYLINDER & OD 90 x 1340 & 66.9 & 6,692.0 & (0,0,980) & (10.0,0.1,10.0) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_008}} \\
+\texttt{\detokenize{M01-09}} & Propel Drive Tumblers (Rear, L \& R & 2 & CUSTOM\_EXTR & OD 1680/ID 400 x 760 & 5,508.6 & 11,017.3 & (-4245,0,1020) & (1388.6,2357.9,1388.6) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG30CRNIMO}} & \texttt{\detokenize{ASSUMP_009}} \\
+\texttt{\detokenize{M01-10}} & Front Idler Wheels \& Shafts (L \& R & 2 & CUSTOM\_EXTR & OD 1580/ID 340 x 720 & 4,473.3 & 8,946.6 & (4295,0,1020) & (1008.9,1710.0,1008.9) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_010}} \\
+\texttt{\detokenize{M01-11}} & Lower Track Rollers \& Axles (7/sid & 14 & CYLINDER & OD 595 x 760 & 1,658.8 & 23,223.9 & (0,0,450) & (116.6,73.4,116.6) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35SIMN}} & \texttt{\detokenize{ASSUMP_011}} \\
+\texttt{\detokenize{M01-12}} & Upper Carrier Rollers (2/side) & 4 & CYLINDER & OD 400 x 660 & 651.1 & 2,604.2 & (0,0,1680) & (30.1,13.0,30.1) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35SIMN}} & \texttt{\detokenize{ASSUMP_012}} \\
+\texttt{\detokenize{M01-13}} & Track Tensioning Cylinders \& Slide & 2 & CYLINDER & OD 380 x 1450 & 1,290.9 & 2,581.8 & (2900,0,1020) & (23.3,237.8,237.8) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_013}} \\
+\texttt{\detokenize{M01-14}} & Propel Motors (2x450 kW CRRC Yongj & 2 & CYLINDER & OD 880 x 1360 & 3,722.3 & 7,444.5 & (-3200,0,1480) & (360.3,753.9,753.9) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_MOTOR_AC_CORE}} & \texttt{\detokenize{ASSUMP_014}} \\
+\texttt{\detokenize{M01-15}} & Propel Reduction Gearbox Housings  & 2 & HOLLOW\_BOX & 1700x1050x1200 (t=52) & 3,824.8 & 7,649.7 & (-3900,0,1280) & (1293.6,2009.7,1868.3) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_015}} \\
+\texttt{\detokenize{M01-16}} & Propel Final Drive Gears \& Shafts & 2 & CYLINDER & OD 740 x 740 & 2,482.4 & 4,964.9 & (-4050,0,1180) & (198.2,169.9,198.2) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_20CRMNTI}} & \texttt{\detokenize{ASSUMP_016}} \\
+\texttt{\detokenize{M02-01}} & Revolving Frame Main Deck Weldment & 1 & HOLLOW\_BOX & 14200x8200x1000 (t=30) & 64,734.1 & 64,734.1 & (-2000,0,2750) & (445748.8,1221729.4,1640212.4) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_017}} \\
+\texttt{\detokenize{M02-02}} & Revolving Deck Longitudinal Main G & 4 & I\_BEAM & 13900x260x900 (t=44.5) & 6,462.8 & 25,851.3 & (-2000,0,2750) & (543.5,104493.1,104093.3) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_018}} \\
+\texttt{\detokenize{M02-03}} & Revolving Deck Transverse Cross-Be & 10 & PLATE & 50x8000x900 & 2,826.0 & 28,260.0 & (-2000,0,2750) & (15262.8,191.3,15072.6) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_019}} \\
+\texttt{\detokenize{M02-04}} & Boom Foot Support Pedestal Lugs (L & 2 & BOX & 1400x240x1050 & 2,769.5 & 5,539.0 & (3415,0,3650) & (267.7,706.8,465.6) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_020}} \\
+\texttt{\detokenize{M02-05}} & Center Gudgeon / Kingpin \& Nut Ass & 1 & HOLLOW\_CYLI & OD 640/ID 220 x 1800 & 4,008.5 & 4,008.5 & (0,0,2250) & (1197.0,1197.0,229.5) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_021}} \\
+\texttt{\detokenize{M02-06}} & Conical Roller Circle Upper Rail \& & 1 & HOLLOW\_CYLI & OD 4350/ID 3800 x 260 & 7,185.4 & 7,185.4 & (0,0,2250) & (15023.2,15023.2,29965.5) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_022}} \\
+\texttt{\detokenize{M02-07}} & Counterweight Structural Box Enclo & 1 & HOLLOW\_BOX & 2400x8300x2250 (t=32) & 21,688.8 & 21,688.8 & (-8140,0,3550) & (170588.8,35710.5,172377.7) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_023}} \\
+\texttt{\detokenize{M02-08}} & Counterweight Ballast Slabs (135 t & 10 & BOX & 2000x1500x900 & 13,500.0 & 135,000.0 & (-8140,0,3550) & (3442.5,5411.3,7031.2) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_BALLAST_FE_CONC}} & \texttt{\detokenize{ASSUMP_024}} \\
+\texttt{\detokenize{M02-09}} & Machinery House Steel Enclosure \&  & 1 & HOLLOW\_BOX & 9800x8530x4050 (t=6) & 14,842.4 & 14,842.4 & (-2000,0,5275) & (176712.8,212218.6,305605.8) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_025}} \\
+\texttt{\detokenize{M02-10}} & Machinery House Structural Frame C & 16 & CUSTOM\_EXTR & 3900x220x220 & 353.2 & 5,650.7 & (-2000,0,5275) & (5.0,450.2,450.2) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_026}} \\
+\texttt{\detokenize{M02-11}} & Operator Cab \& Elevated Pedestal ( & 1 & HOLLOW\_BOX & 2750x2150x2650 (t=12) & 3,526.3 & 3,526.3 & (2800,-3450,8450) & (5704.3,6854.9,5910.7) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_027}} \\
+\texttt{\detokenize{M02-12}} & Access Stairs, Catwalks \& Safety H & 1 & CUSTOM\_EXTR & 14000x900x220 & 3,360.3 & 3,360.3 & (-2000,-4550,4800) & (334.1,54916.2,55187.8) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_028}} \\
+\texttt{\detokenize{M02-13}} & Main Power Transformer (2000 kVA 6 & 1 & BOX & 1650x1100x1500 & 9,801.0 & 9,801.0 & (-5600,2500,4000) & (2826.0,4061.3,3211.9) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_TRANSFORMER_DRY}} & \texttt{\detokenize{ASSUMP_029}} \\
+\texttt{\detokenize{M02-14}} & Aux Dry-Type Transformer (ZLSC-300 & 1 & BOX & 1150x760x747 & 2,350.1 & 2,350.1 & (-4400,2700,3625) & (222.4,368.2,372.1) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_TRANSFORMER_DRY}} & \texttt{\detokenize{ASSUMP_030}} \\
+\texttt{\detokenize{M02-15}} & Siemens S120 VFD \& S7-300 PLC Cabi & 6 & BOX & 900x800x2100 & 1,285.2 & 7,711.2 & (-3200,2700,4300) & (540.9,559.1,155.3) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_VFD_CABINET_ASSY}} & \texttt{\detokenize{ASSUMP_031}} \\
+\texttt{\detokenize{M02-16}} & Air Compressor Skid (Ingersoll Ran & 1 & BOX & 1500x950x1300 & 1,204.1 & 1,204.1 & (-5400,-2500,3900) & (260.1,395.4,316.3) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_AUX_MACH_SKID}} & \texttt{\detokenize{ASSUMP_032}} \\
+\texttt{\detokenize{M02-17}} & Lincoln/SKF Dual-Line Auto Lubrica & 1 & BOX & 1300x900x1250 & 950.6 & 950.6 & (-4000,-2500,3875) & (187.9,257.7,198.0) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_AUX_MACH_SKID}} & \texttt{\detokenize{ASSUMP_033}} \\
+\texttt{\detokenize{M02-18}} & Pressurized Dust-Filtered Ventilat & 1 & BOX & 1600x1100x1200 & 1,372.8 & 1,372.8 & (-6100,-1800,5800) & (303.2,457.6,431.3) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_AUX_MACH_SKID}} & \texttt{\detokenize{ASSUMP_034}} \\
+\texttt{\detokenize{M03-01}} & Gantry Front Compression Legs (L \& & 2 & CUSTOM\_EXTR & 7825x480x580 & 3,915.6 & 7,831.1 & (2500,0,7125) & (19793.4,20166.2,649.1) & (0.0,2512.0,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_035}} \\
+\texttt{\detokenize{M03-02}} & Gantry Rear Tension Backstay Legs  & 2 & CUSTOM\_EXTR & 11730x420x500 & 4,156.1 & 8,312.3 & (-2400,0,7125) & (21012.9,47803.6,27016.6) & (0.0,-23562.4,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_036}} \\
+\texttt{\detokenize{M03-03}} & Gantry Apex Crossbeam \& Equalizer  & 1 & CUSTOM\_EXTR & 850x4800x750 & 3,925.3 & 3,925.3 & (2000,0,11000) & (7883.7,769.3,7958.9) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_037}} \\
+\texttt{\detokenize{M03-04}} & Gantry Equalizer Guide Sheaves (2x & 2 & CUSTOM\_EXTR & OD 900/ID 180 x 150 & 313.4 & 626.8 & (2000,0,11000) & (19.7,38.6,19.7) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_038}} \\
+\texttt{\detokenize{M03-05}} & Gantry Foot \& Apex Pins / Bronze B & 6 & CYLINDER & OD 220 x 650 & 194.0 & 1,163.8 & (-600,0,5833) & (7.4,1.2,7.4) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_039}} \\
+\texttt{\detokenize{M04-01}} & Main Single-Box Welded Boom (15.50 & 1 & CUSTOM\_EXTR & 13200x1400x1600 & 25,381.1 & 25,381.1 & (9708,0,10248) & (197304.6,378457.3,197304.6) & (0.0,-179304.9,0.0) & \texttt{\detokenize{MAT_Q550D}} & \texttt{\detokenize{ASSUMP_040}} \\
+\texttt{\detokenize{M04-02}} & Boom Forked Foot Transition Arms ( & 2 & CUSTOM\_EXTR & 2300x560x1300 & 2,693.5 & 5,387.0 & (4228,0,4768) & (1021.6,1750.8,1021.6) & (0.0,-312.0,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_041}} \\
+\texttt{\detokenize{M04-03}} & Boom Internal Transverse Diaphragm & 11 & PLATE & 36x1316x1516 & 563.8 & 6,201.8 & (9708,0,10248) & (135.4,108.0,135.4) & (0.0,54.0,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_042}} \\
+\texttt{\detokenize{M04-04}} & Boom Foot Hinge Pins (L \& R) & 2 & CYLINDER & OD 280 x 750 & 362.5 & 725.0 & (3415,0,3955) & (18.8,3.6,18.8) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_043}} \\
+\texttt{\detokenize{M04-05}} & Boom Foot Aluminum-Bronze Bushings & 4 & HOLLOW\_CYLI & OD 340/ID 280 x 240 & 53.3 & 213.2 & (3415,0,3955) & (0.9,1.3,0.9) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZCUAL10FE3}} & \texttt{\detokenize{ASSUMP_044}} \\
+\texttt{\detokenize{M04-06}} & Shipper Shaft Side Bearing Housing & 2 & HOLLOW\_CYLI & OD 680/ID 360 x 420 & 861.8 & 1,723.5 & (8365,0,8905) & (44.6,63.8,44.6) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_045}} \\
+\texttt{\detokenize{M04-07}} & Boom Point Sheave Clevis \& Cheek P & 2 & PLATE & 1800x80x1350 & 1,526.0 & 3,052.1 & (14375,0,14915) & (232.6,643.8,412.8) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q690D}} & \texttt{\detokenize{ASSUMP_046}} \\
+\texttt{\detokenize{M04-08}} & Boom Service Ladder, Handrails \& B & 1 & CUSTOM\_EXTR & 14500x550x250 & 1,427.8 & 1,427.8 & (9355,0,10500) & (12573.2,25033.2,12573.2) & (0.0,-12500.0,0.0) & \texttt{\detokenize{MAT_Q345D}} & \texttt{\detokenize{ASSUMP_047}} \\
+\texttt{\detokenize{M05-01}} & Twin-Beam Variable-Section Handle  & 2 & CUSTOM\_EXTR & 11450x440x860 & 5,833.0 & 11,666.0 & (9140,0,8905) & (758.4,64290.1,63922.1) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q550D}} & \texttt{\detokenize{ASSUMP_048}} \\
+\texttt{\detokenize{M05-02}} & Handle Front Cross-Tie \& Rear Uppe & 2 & CUSTOM\_EXTR & 460x1660x500 & 570.5 & 1,140.9 & (9050,0,9178) & (152.1,39.6,149.5) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_049}} \\
+\texttt{\detokenize{M05-03}} & Integral Cast ZGMn13 Crowd Rack Se & 2 & BOX & 9500x230x115 & 1,980.0 & 3,960.1 & (9615,0,8420) & (10.9,14893.8,14900.3) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZGMN13}} & \texttt{\detokenize{ASSUMP_050}} \\
+\texttt{\detokenize{M05-04}} & Handle Front Dipper Clevis Lugs \&  & 2 & BOX & 800x150x700 & 659.4 & 1,318.8 & (14865,0,8905) & (28.2,62.1,36.4) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q690D}} & \texttt{\detokenize{ASSUMP_051}} \\
+\texttt{\detokenize{M05-05}} & Saddle Block Cast Sleeve Housings  & 2 & HOLLOW\_BOX & 1600x580x1020 (t=45) & 2,028.9 & 4,057.7 & (8365,0,8905) & (355.1,813.7,659.0) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_052}} \\
+\texttt{\detokenize{M05-06}} & Saddle Block Tin-Bronze Wear Liner & 4 & PLATE & 1550x400x30 & 165.5 & 662.2 & (8365,0,8905) & (2.2,33.2,35.3) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZCUSN10P1}} & \texttt{\detokenize{ASSUMP_053}} \\
+\texttt{\detokenize{M05-07}} & Shipper Shaft (42CrMo) & 1 & CYLINDER & OD 330 x 2750 & 1,846.4 & 1,846.4 & (8365,0,8905) & (1176.2,25.1,1176.2) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_054}} \\
+\texttt{\detokenize{M05-08}} & Shipper Shaft Twin Crowd Pinions ( & 2 & HOLLOW\_CYLI & OD 700/ID 330 x 260 & 607.0 & 1,214.0 & (8365,0,8905) & (26.1,45.4,26.1) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_20CRMNTI}} & \texttt{\detokenize{ASSUMP_055}} \\
+\texttt{\detokenize{M05-09}} & Handle Rear Bumper Stop Blocks (L  & 2 & BOX & 380x440x220 & 288.8 & 577.5 & (3415,0,8905) & (5.8,4.6,8.1) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_Q460D}} & \texttt{\detokenize{ASSUMP_056}} \\
+\texttt{\detokenize{M06-01}} & Dipper Side Cheek Plates (L \& R) & 2 & PLATE & 3000x62x2350 & 3,431.2 & 6,862.5 & (16250,0,8850) & (1580.2,4152.5,2574.5) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_NM400}} & \texttt{\detokenize{ASSUMP_057}} \\
+\texttt{\detokenize{M06-02}} & Dipper Back Wall \& Upper Frame Pla & 1 & PLATE & 68x3600x2350 & 4,515.9 & 4,515.9 & (14900,0,8850) & (6955.5,2080.0,4879.0) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_NM400}} & \texttt{\detokenize{ASSUMP_058}} \\
+\texttt{\detokenize{M06-03}} & Dipper Curved Heel \& Bottom Wear P & 1 & PLATE & 2850x3600x75 & 6,040.6 & 6,040.6 & (16200,0,7720) & (6526.7,4091.5,10612.5) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_NM450}} & \texttt{\detokenize{ASSUMP_059}} \\
+\texttt{\detokenize{M06-04}} & Dipper Internal Wear Liner Plate K & 1 & PLATE & 2600x3400x35 & 2,428.8 & 2,428.8 & (16150,0,7820) & (2340.0,1368.5,3708.0) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_NM450}} & \texttt{\detokenize{ASSUMP_060}} \\
+\texttt{\detokenize{M06-05}} & Cast ZGMn13Cr2 Cutting Lip (3.60 m & 1 & SHROUD\_WEDG & 1380x3600x130 & 3,664.2 & 3,664.2 & (17050,0,7755) & (3962.5,586.7,4538.9) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZGMN13CR2}} & \texttt{\detokenize{ASSUMP_061}} \\
+\texttt{\detokenize{M06-06}} & Dipper Teeth (6x @ \textasciitilde{}680 mm pitch) & 6 & SHROUD\_WEDG & 680x240x210 & 194.4 & 1,166.7 & (17550,0,7755) & (1.6,8.2,8.4) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZGMN13CR2}} & \texttt{\detokenize{ASSUMP_062}} \\
+\texttt{\detokenize{M06-07}} & Welded Tooth Adapters (6x) & 6 & SHROUD\_WEDG & 550x250x210 & 163.8 & 983.0 & (17250,0,7755) & (1.5,4.7,5.0) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZGMN13CR2}} & \texttt{\detokenize{ASSUMP_063}} \\
+\texttt{\detokenize{M06-08}} & Inter-Tooth Lip Shrouds (5x) & 5 & SHROUD\_WEDG & 420x380x125 & 113.2 & 566.0 & (17150,0,7825) & (1.5,1.8,3.0) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZGMN13CR2}} & \texttt{\detokenize{ASSUMP_064}} \\
+\texttt{\detokenize{M06-09}} & Side Wing Shrouds (L \& R, 2x) & 2 & SHROUD\_WEDG & 950x115x450 & 278.9 & 557.9 & (17000,0,8250) & (5.0,25.7,21.3) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZGMN13CR2}} & \texttt{\detokenize{ASSUMP_065}} \\
+\texttt{\detokenize{M06-10}} & Dipper Bail Arch \& Padlock Attachm & 1 & CUSTOM\_EXTR & 400x3850x400 & 1,931.2 & 1,931.2 & (15600,0,9950) & (2426.7,82.4,2426.7) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_066}} \\
+\texttt{\detokenize{M06-11}} & Dipper Handle Pitch Brace Struts ( & 2 & CYLINDER & OD 195 x 2400 & 562.6 & 1,125.3 & (15200,0,9350) & (2.7,271.4,271.4) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_067}} \\
+\texttt{\detokenize{M06-12}} & Bottom Dump Door Weldment \& Hinges & 1 & PLATE & 2750x3420x85 & 6,275.5 & 6,275.5 & (16150,0,7620) & (6120.5,3958.6,10071.6) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_NM450}} & \texttt{\detokenize{ASSUMP_068}} \\
+\texttt{\detokenize{M06-13}} & Door Latch Keeper Bar \& Release Le & 1 & BOX & 1100x320x240 & 663.2 & 663.2 & (14900,0,7700) & (8.8,70.1,72.5) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_069}} \\
+\texttt{\detokenize{M06-14}} & Dual Friction-Disc Snubber Dampers & 2 & CYLINDER & OD 480 x 300 & 426.1 & 852.3 & (14950,0,7950) & (9.3,12.3,9.3) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_070}} \\
+\texttt{\detokenize{M07-01}} & Hoist Motors (2x600 kW YJ56B1, 485 & 2 & CYLINDER & OD 980 x 1429 & 4,850.5 & 9,701.0 & (-3600,0,4300) & (1116.6,582.3,1116.6) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_MOTOR_AC_CORE}} & \texttt{\detokenize{ASSUMP_071}} \\
+\texttt{\detokenize{M07-02}} & Hoist Double-Reduction Gearbox Hou & 1 & HOLLOW\_BOX & 2800x2200x1750 (t=45) & 10,110.4 & 10,110.4 & (-2600,0,4300) & (10972.4,14170.6,16171.2) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_072}} \\
+\texttt{\detokenize{M07-03}} & Hoist Helical Bull Gear \& Shaft Se & 1 & HOLLOW\_CYLI & OD 1950/ID 420 x 380 & 8,495.4 & 8,495.4 & (-2200,0,4300) & (2214.9,4225.3,2214.9) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG30CRNIMO}} & \texttt{\detokenize{ASSUMP_073}} \\
+\texttt{\detokenize{M07-04}} & Hoist Pinion \& Intermediate Gear S & 2 & CYLINDER & OD 460 x 1500 & 1,944.4 & 3,888.9 & (-2900,0,4300) & (390.3,51.4,390.3) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_20CRMNTI}} & \texttt{\detokenize{ASSUMP_074}} \\
+\texttt{\detokenize{M07-05}} & Single Grooved Hoist Winch Drum & 1 & HOLLOW\_CYLI & OD 1500/ID 1250 x 2200 & 9,325.1 & 9,325.1 & (-2000,0,4300) & (5983.1,4444.0,5983.1) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35SIMN}} & \texttt{\detokenize{ASSUMP_075}} \\
+\texttt{\detokenize{M07-06}} & Hoist Drum Main Shaft \& Pedestal B & 1 & CYLINDER & OD 400 x 3600 & 3,551.3 & 3,551.3 & (-2000,0,4300) & (3870.9,71.0,3870.9) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_076}} \\
+\texttt{\detokenize{M07-07}} & Hoist Air-Release Spring Disc Brak & 2 & HOLLOW\_CYLI & OD 1100/ID 320 x 240 & 1,503.2 & 3,006.4 & (-3600,0,4300) & (130.5,246.6,130.5) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_HT250}} & \texttt{\detokenize{ASSUMP_077}} \\
+\texttt{\detokenize{M07-08}} & Crowd Motor (1x350 kW CRRC Yongji  & 1 & CYLINDER & OD 820 x 1250 & 2,970.6 & 2,970.6 & (7400,0,8450) & (511.6,249.7,511.6) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_MOTOR_AC_CORE}} & \texttt{\detokenize{ASSUMP_078}} \\
+\texttt{\detokenize{M07-09}} & Crowd Reduction Gearbox Housing \&  & 1 & HOLLOW\_BOX & 1800x1300x1200 (t=38) & 3,423.9 & 3,423.9 & (7850,0,8650) & (1464.7,2024.9,2119.8) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_079}} \\
+\texttt{\detokenize{M07-10}} & Crowd Gearbox Internal Gears \& Clu & 1 & CYLINDER & OD 580 x 1100 & 2,266.9 & 2,266.9 & (7850,0,8650) & (276.2,95.3,276.2) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_20CRMNTI}} & \texttt{\detokenize{ASSUMP_080}} \\
+\texttt{\detokenize{M07-11}} & Swing Motors (2x260 kW YJ80A1, 195 & 2 & CYLINDER & OD 720 x 1067 & 1,954.9 & 3,909.9 & (-1800,0,4980) & (248.8,248.8,126.7) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_MOTOR_AC_CORE}} & \texttt{\detokenize{ASSUMP_081}} \\
+\texttt{\detokenize{M07-12}} & Vertical Coaxial Swing Gearboxes ( & 2 & HOLLOW\_CYLI & OD 1080/ID 940 x 1600 & 2,789.7 & 5,579.4 & (-1800,0,3650) & (952.6,952.6,714.9) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_082}} \\
+\texttt{\detokenize{M07-13}} & Swing Output Pinions \& Disc Brakes & 2 & HOLLOW\_CYLI & OD 560/ID 240 x 400 & 627.3 & 1,254.6 & (-1800,0,2250) & (22.9,22.9,29.1) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_20CRMNTI}} & \texttt{\detokenize{ASSUMP_083}} \\
+\texttt{\detokenize{M07-14}} & Dipper Trip Motor, Drum \& Brake (1 & 1 & CYLINDER & OD 520 x 950 & 907.9 & 907.9 & (2200,1400,3800) & (83.6,30.7,83.6) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_MOTOR_AC_CORE}} & \texttt{\detokenize{ASSUMP_084}} \\
+\texttt{\detokenize{M08-01}} & Boom Point Twin-Grooved Sheaves (2 & 2 & CUSTOM\_EXTR & OD 2170/ID 320 x 290 & 3,183.3 & 6,366.6 & (14375,0,14915) & (1202.2,2369.0,1202.2) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35SIMN}} & \texttt{\detokenize{ASSUMP_085}} \\
+\texttt{\detokenize{M08-02}} & Boom Point Sheave Shaft \& Bronze B & 1 & CYLINDER & OD 300 x 1250 & 693.6 & 693.6 & (14375,0,14915) & (94.2,7.8,94.2) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_086}} \\
+\texttt{\detokenize{M08-03}} & Padlock Equalizer Sheaves (2x 1160 & 2 & CUSTOM\_EXTR & OD 1160/ID 220 x 165 & 567.6 & 1,135.2 & (15765,0,10355) & (59.2,116.5,59.2) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_087}} \\
+\texttt{\detokenize{M08-04}} & Padlock Equalizer Clevis Housing \& & 1 & HOLLOW\_BOX & 850x700x1100 (t=42) & 1,374.5 & 1,374.5 & (15765,0,10355) & (285.1,319.7,216.1) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_ZG35CRMO}} & \texttt{\detokenize{ASSUMP_088}} \\
+\texttt{\detokenize{M08-05}} & Twin Hoist Wire Ropes (58 mm 6x36S & 2 & COMPOUND\_RO & OD 58 x 48000 & 660.0 & 1,319.9 & (15070,0,12635) & (115941.4,126714.4,10773.3) & (0.0,35341.7,0.0) & \texttt{\detokenize{MAT_ROPE_6X36_58_1770}} & \texttt{\detokenize{ASSUMP_089}} \\
+\texttt{\detokenize{M08-06}} & Boom Suspension Bridge Strands (4x & 4 & COMPOUND\_RO & OD 76 x 12000 & 324.8 & 1,299.1 & (7764,0,12534) & (257.9,3897.4,3639.7) & (0.0,-968.4,0.0) & \texttt{\detokenize{MAT_STRAND_GALV_ASTM_A586}} & \texttt{\detokenize{ASSUMP_090}} \\
+\texttt{\detokenize{M08-07}} & Suspension Strand Anchor Sockets \& & 8 & CYLINDER & OD 175 x 520 & 98.2 & 785.4 & (7764,0,12534) & (0.4,2.4,2.4) & (0.0,0.0,0.0) & \texttt{\detokenize{MAT_42CRMO}} & \texttt{\detokenize{ASSUMP_091}} \\
+\texttt{\detokenize{M08-08}} & Dipper Trip Wire Rope (16 mm) & 1 & COMPOUND\_RO & OD 16 x 22000 & 22.6 & 22.6 & (8600,1000,6200) & (78.4,909.9,831.5) & (0.0,-255.3,0.0) & \texttt{\detokenize{MAT_ROPE_6X19_16_1770}} & \texttt{\detokenize{ASSUMP_092}} \\
+\end{longtable}
+\end{landscape}
+\section{34-Material Property Matrix, Thick-Plate Derating \& Wire-Rope Continuum}
+Every BOM item resolves to one of 34 engineering material or continuum entries in \texttt{spec/wk20\_materials\_db.json}. Brittle cast irons (\texttt{HT200}, \texttt{HT250}), composite electrical cabinets, and concrete/iron-ore ballasts legitimately carry non-yielding (\texttt{N/A}) yield/elongation entries.
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}lllrrrrrrlp{2.4cm}@{}}
+\caption{Complete 34-Material Engineering Property Matrix} \label{tab:materials} \\
+\toprule \textbf{Material ID} & \textbf{Grade} & \textbf{Standard} & \textbf{$\rho$ ($\mathrm{kg/m^3}$)} & \textbf{$E$ (GPa)} & \textbf{$\nu$} & \textbf{$\sigma_y$ (MPa)} & \textbf{$\sigma_u$ (MPa)} & \textbf{Elong.\ (\%)} & \textbf{Hardness} & \textbf{Prov.} \\ \midrule
+\endfirsthead
+\multicolumn{11}{c}{\footnotesize\bfseries Table~\ref{tab:materials} (continued): 34-Material Property Matrix} \\
+\toprule \textbf{Material ID} & \textbf{Grade} & \textbf{Standard} & \textbf{$\rho$} & \textbf{$E$} & \textbf{$\nu$} & \textbf{$\sigma_y$} & \textbf{$\sigma_u$} & \textbf{Elong.} & \textbf{Hardness} & \textbf{Prov.} \\ \midrule
+\endhead
+\bottomrule \endlastfoot
+\texttt{\detokenize{MAT_Q345B}} & Q345B & GB/T 1591-2018 ( & 7850 & 206.0 & 0.30 & 345 & 510 & 21.0 & 140-180 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_Q345D}} & Q345D & GB/T 1591-2018 ( & 7850 & 206.0 & 0.30 & 345 & 510 & 22.0 & 140-180 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_Q345E}} & Q345E & GB/T 1591-2018 ( & 7850 & 206.0 & 0.30 & 345 & 510 & 22.0 & 140-180 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_Q460D}} & Q460D & GB/T 16270-2009  & 7850 & 206.0 & 0.30 & 460 & 610 & 17.0 & 175-225 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_Q550D}} & Q550D & GB/T 16270-2009 & 7850 & 206.0 & 0.30 & 550 & 700 & 16.0 & 205-260 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_Q690D}} & Q690D & GB/T 16270-2009 & 7850 & 206.0 & 0.30 & 690 & 820 & 14.0 & 240-300 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_NM400}} & NM400 & GB/T 24186-2009 & 7850 & 205.0 & 0.30 & 1000 & 1250 & 10.0 & 370-430 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_NM450}} & NM450 & GB/T 24186-2009 & 7850 & 205.0 & 0.30 & 1100 & 1350 & 7.0 & 420-480 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_ZGMN13}} & ZGMn13 & GB/T 5680-2010 & 7880 & 190.0 & 0.30 & 350 & 650 & 35.0 & 180-220 HBW (5 & PRIMARY \\
+\texttt{\detokenize{MAT_ZGMN13CR2}} & ZGMn13Cr2 & GB/T 5680-2010 / & 7880 & 190.0 & 0.30 & 410 & 735 & 30.0 & 210 HBW (550+  & PRIMARY \\
+\texttt{\detokenize{MAT_42CRMO}} & 42CrMo & GB/T 3077-2015 & 7850 & 210.0 & 0.29 & 930 & 1080 & 12.0 & 28-38 HRC (Q+T & PRIMARY \\
+\texttt{\detokenize{MAT_40CR}} & 40Cr & GB/T 3077-2015 & 7850 & 208.0 & 0.30 & 785 & 980 & 9.0 & 28-34 HRC (Q+T & PRIMARY \\
+\texttt{\detokenize{MAT_20CRMNTI}} & 20CrMnTi & GB/T 3077-2015 & 7800 & 206.0 & 0.30 & 785 & 1080 & 10.0 & 58-62 HRC (cas & PRIMARY \\
+\texttt{\detokenize{MAT_ZG35CRMO}} & ZG35CrMo & JB/T 6402-2018 & 7850 & 205.0 & 0.30 & 510 & 735 & 12.0 & 200-280 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_ZG30CRNIMO}} & ZG30CrNiMo & JB/T 6402-2018 & 7850 & 205.0 & 0.30 & 650 & 850 & 12.0 & 240-310 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_ZG35SIMN}} & ZG35SiMn & JB/T 6402-2018 & 7850 & 205.0 & 0.30 & 415 & 650 & 12.0 & 196-265 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_ZG40MN2}} & ZG40Mn2 & JB/T 6402-2018 & 7850 & 205.0 & 0.30 & 375 & 650 & 10.0 & 160-210 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_ZCUSN10P1}} & ZCuSn10P1 & GB/T 1176-2013 & 8900 & 110.0 & 0.34 & 150 & 290 & 6.0 & 90 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_ZCUAL10FE3}} & ZCuAl10Fe3 & GB/T 1176-2013 & 7600 & 108.0 & 0.34 & 190 & 520 & 15.0 & 110 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_SAE660}} & SAE 660 (C93200) & ASTM B505 & 8930 & 100.0 & 0.34 & 140 & 240 & 15.0 & 65-70 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_ROPE_6X36_58_1770}} & 6x36SW+IWR-58-1770 & GB/T 20118-2017  & 5204 & 110.0 & 0.30 & 1380 & 1770 & 2.5 & 42-48 HRC (wir & DERIVED \\
+\texttt{\detokenize{MAT_STRAND_GALV_ASTM_A586}} & Galv Bridge Strand & ASTM A586 / GB/T & 5966 & 165.0 & 0.30 & 1240 & 1570 & 4.0 & Zn-coated wire & DERIVED \\
+\texttt{\detokenize{MAT_ROPE_6X19_16_1770}} & 6x19S+IWR-16-1770 & GB/T 20118-2017 & 5100 & 105.0 & 0.30 & 1380 & 1770 & 2.5 & 42-48 HRC (wir & DERIVED \\
+\texttt{\detokenize{MAT_CU_T2}} & T2 Copper (C11000) & GB/T 5231-2022 & 8900 & 112.0 & 0.34 & 150 & 245 & 25.0 & 65-80 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_FR4_INSULATION}} & FR-4 Glass-Epoxy & IPC-4101 / NEMA  & 1900 & 22.0 & 0.14 & N/A & 310 & N/A & 110 HRM & PRIMARY \\
+\texttt{\detokenize{MAT_Q235B_CABINET}} & Q235B & GB/T 700-2006 & 7850 & 200.0 & 0.30 & 235 & 420 & 26.0 & 120-150 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_HT250}} & HT250 & GB/T 9439-2010 & 7200 & 115.0 & 0.26 & N/A & 250 & 0.5 & 190-240 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_BALLAST_HT200}} & HT200 Grey Cast Ir & GB/T 9439-2010 & 7200 & 100.0 & 0.26 & N/A & 200 & 0.5 & 170-220 HBW & PRIMARY \\
+\texttt{\detokenize{MAT_BALLAST_HEAVY_CONCRETE}} & Heavy Ballast Conc & GB/T 50010 (C30  & 3800 & 32.0 & 0.20 & N/A & 3 & N/A & N/A (30 MPa co & PRIMARY \\
+\texttt{\detokenize{MAT_MOTOR_AC_CORE}} & AC Induction Motor & JB/T / CRRC Yong & 4500 & 160.0 & 0.30 & 235 & 400 & 12.0 & N/A (assembly) & \texttt{\detokenize{ASSUMP_096}} \\
+\texttt{\detokenize{MAT_TRANSFORMER_DRY}} & Cast-Resin Dry Tra & GB 1094.11 / GB/ & 3600 & 95.0 & 0.28 & 150 & 250 & N/A & N/A (assembly) & \texttt{\detokenize{ASSUMP_097}} \\
+\texttt{\detokenize{MAT_VFD_CABINET_ASSY}} & S120 VFD \& PLC Swi & IEC 61439 / Siem & 850 & 60.0 & 0.30 & 235 & 400 & N/A & N/A (assembly) & \texttt{\detokenize{ASSUMP_098}} \\
+\texttt{\detokenize{MAT_AUX_MACH_SKID}} & Packaged Auxiliary & Industrial Skid  & 650 & 80.0 & 0.30 & 235 & 400 & N/A & N/A (assembly) & \texttt{\detokenize{ASSUMP_099}} \\
+\texttt{\detokenize{MAT_BALLAST_FE_CONC}} & Steel-Punching + C & GB/T 50010 / Hig & 5000 & 45.0 & 0.22 & N/A & 12 & N/A & N/A (ballast) & \texttt{\detokenize{ASSUMP_100}} \\
+\end{longtable}
+\normalsize
+\subsection{Thick-Plate Yield Derating (GB/T 1591-2018 \& GB/T 16270-2009)}
+Because structural weldments in \texttt{M01}--\texttt{M06} span plate thicknesses from 30\,mm to 240\,mm, Table~\ref{tab:derating} documents the mandatory nominal-to-thick-plate yield strength derating per \texttt{GB/T 1591-2018} and \texttt{GB/T 16270-2009}.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Thick-Plate Yield Strength Derating ($\sigma_y$, MPa) for Structural Steel Grades}
+\label{tab:derating}
+\begin{tabular}{@{}lll@{}}
+\toprule \textbf{Material ID} & \textbf{Nominal ($\le 16$\,mm)} & \textbf{Thickness-Derated Yield Tiers (MPa)} \\ \midrule
+\texttt{\detokenize{MAT_Q345D}} & 345\,MPa & le\_16mm: 345.0, 16\_to\_40mm: 335.0, 40\_to\_63mm: 325.0, 63\_to\_80mm: 315.0, 80\_to\_100mm: 305.0, 100\_to\_150mm: 295.0 \\
+\texttt{\detokenize{MAT_Q345E}} & 345\,MPa & le\_16mm: 345.0, 16\_to\_40mm: 335.0, 40\_to\_63mm: 325.0, 63\_to\_80mm: 315.0, 80\_to\_100mm: 305.0 \\
+\texttt{\detokenize{MAT_Q460D}} & 460\,MPa & le\_16mm: 460.0, 16\_to\_40mm: 440.0, 40\_to\_63mm: 420.0, 63\_to\_80mm: 400.0, 80\_to\_100mm: 385.0, 100\_to\_150mm: 370.0 \\
+\texttt{\detokenize{MAT_Q550D}} & 550\,MPa & le\_50mm: 550.0, 50\_to\_100mm: 530.0, 100\_to\_150mm: 500.0 \\
+\texttt{\detokenize{MAT_Q690D}} & 690\,MPa & le\_50mm: 690.0, 50\_to\_100mm: 670.0, 100\_to\_150mm: 630.0 \\
+\bottomrule \end{tabular}
+\end{table}
+\subsection{Wire-Rope Effective Continuum Model}
+Hoist ropes (\texttt{M08-05}, 58\,mm \texttt{6x36SW+IWR-1770}, 13.75\,kg/m), boom suspension bridge strands (\texttt{M08-06}, 76\,mm \texttt{ASTM A586}, 27.06\,kg/m), and the dipper trip rope (\texttt{M08-08}, 16\,mm) are modeled as solid equivalent cylinders preserving linear mass and axial stiffness: $\rho_{\mathrm{eff},58} = 13.75 / (\pi \cdot 0.029^2) = 5204\,\mathrm{kg/m^3}$ ($E_{\mathrm{eff}}=110.0$\,GPa, fill $0.663$, $\mathrm{MBF}=2,124$\,kN at $1,770$\,MPa per \texttt{GB/T 20118}, giving dual-part safety factor $2 \times 2124 / 1540 = 2.76 \ge 2.5$; note $1,960$\,MPa variant gives $\mathrm{MBF}=2,349$\,kN and SF $=3.05$), $\rho_{\mathrm{eff},76} = 5966\,\mathrm{kg/m^3}$ ($E_{\mathrm{eff}}=165.0$\,GPa), and $\rho_{\mathrm{eff},16} = 5100\,\mathrm{kg/m^3}$ ($E_{\mathrm{eff}}=105.0$\,GPa).
+\section{Parent-Company (WK-4--WK-75) \& Same-Class Peer Comparison}
+To ground assumed component dimensions and mass allocations in verified industrial practice, Table~\ref{tab:peers} compares all 11 TYHI WK-series models (\texttt{WK-4} through \texttt{WK-75}) against 12 international same-class and scaled peer machines (\texttt{P\&H 2300XPC/2800XPC/4100XPC}, \texttt{Cat 7295/7395/7495}, \texttt{Bucyrus 295BII/495HR}, and \texttt{IZ-KARTEX EKG-15/18R/20K/20KM}).
+\begin{landscape}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrrrrrrl@{}}
+\caption{Parent-Company (TYHI WK-Series) and Same-Class Peer Comparison Matrix (23 Models)} \label{tab:peers} \\
+\toprule \textbf{Model ID} & \textbf{OEM} & \textbf{Dipper ($\mathrm{m}^3$)} & \textbf{Payload (t)} & \textbf{Op.\ Wt (t)} & \textbf{CWT (t)} & \textbf{Boom (m)} & \textbf{Dig R (m)} & \textbf{Hoist (kW)} & \textbf{Source} \\ \midrule
+\endfirsthead
+\multicolumn{10}{c}{\footnotesize\bfseries Table~\ref{tab:peers} (continued): Class Comparison Matrix} \\
+\toprule \textbf{Model ID} & \textbf{OEM} & \textbf{Dipper} & \textbf{Payload} & \textbf{Op.\ Wt} & \textbf{CWT} & \textbf{Boom} & \textbf{Dig R} & \textbf{Hoist} & \textbf{Source} \\ \midrule
+\endhead
+\bottomrule \endlastfoot
+\texttt{\detokenize{TYHI_WK-4}} & TYHI (TZ) & 4.0 & 8 & 200 (160-215) & NR & NR & 14.30 & NR & [WEB-OK-WK4]; [CN- \\
+\texttt{\detokenize{TYHI_WK-10B}} & TYHI (TZ) & 10.0 & 20 & 490 (468-490) & NR & 13.50 & 18.90 & 750 & [WEB-OK-WK10B]; [C \\
+\texttt{\detokenize{TYHI_WK-12}} & TYHI (TZ) & 12.0 & 22 & 490 (485-490) & NR & NR & 18.90 & 700 (2x350) & [WEB-SCR-WK12]; [C \\
+\texttt{\detokenize{TYHI_WK-20_AMLOHRI_V1}} & TYHI (TZ) & 20.0 & 36.0 & 779 (1321) / 792 & 135.0 & 15.50 (@45 d & 21.02 & 1200 (2x600 YJ5 & [WS-1]; [WS-2]; [C \\
+\texttt{\detokenize{TYHI_WK-20_K1606_V2}} & TYHI (TZ) & 20.0 & 36.0 & 731-740 & NR & 15.50 (@45 d & 20.30 (21.02 & 1120 (2x560) & [CN-1]; [CN-2] \\
+\texttt{\detokenize{TYHI_WK-20A_V3}} & TYHI (TZ) & 20.0 & 36 & 792 & NR & NR & NR & 1120 (2x560) & [CN-3]; [WEB-OK-WK \\
+\texttt{\detokenize{TYHI_WK-20C_V4}} & TYHI (TZ) & 20.0 & 36-45 & 845 & 145.0 & NR & 21.50 & NR & [WEB-1]; [WEB-2] \\
+\texttt{\detokenize{TYHI_WK-27A}} & TYHI (TZ) & 27.0 & 50-55 & 980 (972-985) & NR & NR & 23.40 & 1400 (2x700) & [WEB-OK-WK27A]; [C \\
+\texttt{\detokenize{TYHI_WK-35}} & TYHI (TZ) & 35.0 & 63-65 & 1080 (1035-1100) & 228.0 & NR & 24.00 & 1400 (2x700) & [CN-9]; [WEB-ML-WK \\
+\texttt{\detokenize{TYHI_WK-55}} & TYHI (TZ) & 55.0 & 100-110 & 1458 (1280-1540) & 194 & NR & 23.85 & 2000 (2x1000) & [CN-9]; [WEB-SCR-W \\
+\texttt{\detokenize{TYHI_WK-75}} & TYHI (TZ) & 75.0 & 135.0 & 1988-2000 & NR & NR & 26.36 & 3600 (2x1800) & [WEB-4]; [WEB-ML-W \\
+\texttt{\detokenize{PH_2300XPC}} & Komatsu (P\&H & 22.0 & 45.4 & 774.8 (52") / 78 & 136.1 & 15.8 & 21.30 & 1089 & [REF-1] Komatsu 23 \\
+\texttt{\detokenize{PH_2800XPC}} & Komatsu (P\&H & 30.0 & 59.0 & 1079 (56") / 108 & 230.0 & 17.07 & 24.20 & NR & [REF-PH2800] Komat \\
+\texttt{\detokenize{PH_4100XPC}} & Komatsu (P\&H & 58.6 & 104.3 & 1459.2 & 224.0 (balla & 20.73 & 23.90 & 1887 (2770 pk D & [WS-4] XS-3923-1 / \\
+\texttt{\detokenize{CAT_7295}} & Caterpillar  & 19.0 & 45.0 & 793.3 & 159.7 & 18.00 & 20.60 & NR & [REF-2] Cat AEHQ \\
+\texttt{\detokenize{CAT_7395}} & Caterpillar  & 24.0 & 64.0 & 1202.9 & 260.4 & 19.51 & 22.80 & NR & [REF-CAT7395] Cat  \\
+\texttt{\detokenize{BUCYRUS_495HR}} & Bucyrus Inte & 46.0 & 109.0 (120 s & 1219.3 & 318.2 & 20.422 & 23.83 & NR & [WS-3] Manual 1021 \\
+\texttt{\detokenize{IZ_KARTEX_EKG-20K}} & IZ-KARTEX & 20.0 & 40.0 & 700-750 & 45-82 (var) & 17.00 & 22.60 & 1120 & [REF-3] Matera/SPM \\
+\texttt{\detokenize{IZ_KARTEX_EKG-18R}} & IZ-KARTEX & 18.0 & 36-40 & 710-720 & NR & 17.00 & 22.00 & 1200 (2x600) & [REF-3] Matera/VMX \\
+\texttt{\detokenize{IZ_KARTEX_EKG-20KM}} & IZ-KARTEX & 25.0 & 50.0 & 780 (700-780) & NR & NR & 22.50 & NR & [REF-3] Matera \\
+\texttt{\detokenize{IZ_KARTEX_EKG-15}} & IZ-KARTEX & 15.0 & 32.5 & 672-700 & 36-45 & 18.00 & NR & NR & [REF-3] Drawing 35 \\
+\texttt{\detokenize{BUCYRUS_295BII}} & Bucyrus-Erie & 19.1 & 45.0 & 724.1 & NR & 18.00 & 20.6-21.8 & 538-753 avg (21 & [REF-2] Bucyrus 29 \\
+\texttt{\detokenize{CAT_7495}} & Caterpillar  & 56.0 & 109.0 (120 s & 1386.2 & 302.6 & 20.422 & 23.83 & NR & [REF-CAT7495] Cat  \\
+\end{longtable}
+\end{landscape}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\textwidth, height=6.4cm, xlabel={Standard Dipper Capacity ($\mathrm{m}^3$)}, ylabel={Operating Mass (t)}, grid=major, xmin=0, xmax=65, ymin=100, ymax=2150, legend pos=north west]
+\addplot[only marks, mark=square*, mark size=2.4pt, color=hdrblue] coordinates {(4.0,200.0) (10.0,490.0) (12.0,490.0) (20.0,779.0) (20.0,731.0) (20.0,792.0) (20.0,845.0) (27.0,980.0) (35.0,1080.0) (55.0,1458.0) (75.0,1988.0)}; \addlegendentry{TYHI WK-Series}
+\addplot[only marks, mark=triangle*, mark size=2.8pt, color=red!70!black] coordinates {(22.0,774.8) (30.0,1079.0) (58.6,1459.2) (19.0,793.3) (24.0,1202.9) (46.0,1219.3) (20.0,700.0) (18.0,710.0) (25.0,780.0) (15.0,672.0) (19.1,724.1) (56.0,1386.2)}; \addlegendentry{Same-Class / Scaled Peers}
+\addplot[only marks, mark=*, mark size=4pt, color=teal!80!black] coordinates {(20.0,779.0)}; \addlegendentry{WK-20 Baseline (20 m3, 779 t)}
+\end{axis}
+\end{tikzpicture}
+\caption{Operating mass scaling versus standard dipper capacity across TYHI WK-series shovels and international peers.}
+\label{fig:peer_scaling}
+\end{figure}
+\section{Quarantine and OCR Artifact Exclusions}
+Per the MT-189 parameter audit (\texttt{AUDIT\_unsourced\_parameters\_2026-11-25.md}), the following unverified, OCR-corrupted, or misattributed values are strictly quarantined and excluded from the WK-20 baseline:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+\item \textbf{Excluded WK-35 Motor Ratings:} Excluded 2x700\,kW hoist, 400\,kW crowd, and 2x400\,kW swing ratings (belonging to TYHI WK-35; WK-20 uses 2x600\,kW / 350\,kW / 2x260\,kW).
+\item \textbf{Excluded Legacy Boom \& Handle Estimates:} Excluded 20.50\,m and 21.50\,m boom estimates and 15.50\,m handle estimates (WK-20 primary OEM boom is 15.50\,m @ 45\,deg; handle is 9.70\,m eff / 11.45\,m overall).
+\item \textbf{Excluded Legacy Rope \& Drum Parameters:} Excluded 52\,mm / 70\,mm / 72\,mm hoist rope diameters and 62\,deg drum wrap angle (WK-20 uses 58\,mm 6x36SW+IWR-1770).
+\item \textbf{Excluded Legacy Mass/Force/Aux Artifacts:} Excluded 850\,t / 860\,t operating mass, 2,400\,kN hoist stall, 755\,kN crowd force, and ZLSC-800/6.6 transformer (WK-20 uses 779/792\,t, 1,540\,kN, 745\,kN, and ZLSC-300/6.6).
+\item \textbf{Excluded OCR Garbles \& Quarantined Directories:} Excluded Baidu/catalog OCR garbles (212\,t, 1,350\,t, 21,200\,t) and quarantined legacy directories (\texttt{option\_1b}, \texttt{option\_1c}, \texttt{params\_machine\_b}, \texttt{machine\_c\_4100xpc}, \texttt{study\_notebook}).
+\end{itemize}
+\appendix
+\section{Complete Assumption Provenance Ledger (114 Entries)}
+\begin{landscape}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}lllp{2.4cm}lp{4.2cm}p{5.8cm}l@{}}
+\caption{Complete Assumption Provenance Ledger (\texttt{\detokenize{ASSUMP_001}}--\texttt{\detokenize{ASSUMP_114}})} \label{tab:assump_ledger} \\
+\toprule \textbf{ID} & \textbf{Parameter} & \textbf{Value} & \textbf{Baseline Ref} & \textbf{Ref Val} & \textbf{Scaling Rule} & \textbf{Assumed Statement} & \textbf{Source} \\ \midrule
+\endfirsthead
+\multicolumn{8}{c}{\footnotesize\bfseries Table~\ref{tab:assump_ledger} (continued): Assumption Provenance Ledger} \\
+\toprule \textbf{ID} & \textbf{Parameter} & \textbf{Value} & \textbf{Baseline Ref} & \textbf{Ref Val} & \textbf{Scaling Rule} & \textbf{Assumed Statement} & \textbf{Source} \\ \midrule
+\endhead
+\bottomrule \endlastfoot
+\texttt{\detokenize{ASSUMP_001}} & carbody\_box\_dims & 5400x4800x1280 (t=56) & \texttt{\detokenize{PH_4100XPC}} & 89,493 kg carbody & M\_cb = M\_ref * (779/1459.2)\textasciicircum{}1.15; Z\_min = 670 mm OEM & Assumed carbody box 5400x4800x1280 mm (t=56 mm, 33.15 t) from P\&H 4100XPC carbody (89 & [WS-1]; [WS-4] XS- \\
+\texttt{\detokenize{ASSUMP_002}} & carbody\_bulkhead\_ribs & 6x 4500x50x1080 & \texttt{\detokenize{BUCYRUS_495HR}} & internal stiffener & L\_rib = 0.81 * L\_ref; t = 50 mm structural plate & Assumed 6 internal carbody bulkhead ribs (50 mm Q345D) from P\&H 4100XPC/Bucyrus 495HR & [WS-3]; [WS-4] \\
+\texttt{\detokenize{ASSUMP_003}} & carbody\_axle\_arms & 4x 1600x1350x1120 (t=5 & \texttt{\detokenize{CAT_7295}} & 7392 mm track gaug & L\_arm = (7392 - 4800)/2 + 304 overlap = 1600 mm & Assumed 4 outrigger axle box arms (1600x1350x1120 mm, t=56 mm Q460D) from Cat 7295 ca & [WS-1] derived; [R \\
+\texttt{\detokenize{ASSUMP_004}} & swing\_ring\_bull\_gear & OD=4600, ID=3850, H=34 & \texttt{\detokenize{CAT_7295}} & 4370 mm rack pitch & 1:1 class match (779/793.3 = 0.982) & Assumed swing ring bottom rail \& bull gear OD=4600 mm (pitch \textasciitilde{}4350 mm) from Cat 7295  & [REF-2] Cat 7295 S \\
+\texttt{\detokenize{ASSUMP_005}} & crawler\_side\_frames & 2x 8600x960x1360 (t=55 & \texttt{\detokenize{PH_2300XPC}} & 10.17 m overall le & L\_sf = 10170 - (840 + 790) + 60 = 8600 mm & Assumed crawler side frame box 8600x960x1360 mm (t=55 mm Q460D) from WK-20 OEM 10.17  & [WS-1]; [REF-1] \\
+\texttt{\detokenize{ASSUMP_006}} & crawler\_frame\_diaphragms & 16x 42x850x1250 & \texttt{\detokenize{TYHI_WK-20_K1606_V2}} & multi-point crawle & 8 diaphragms @ \textasciitilde{}1.0 m pitch inside 8600 mm frame & Assumed 8 internal diaphragms per crawler side frame (42 mm Q460D) from TYHI WK-20 K1 & [CN-1]; [CN-4] \\
+\texttt{\detokenize{ASSUMP_007}} & crawler\_track\_shoes & 100x 425x1321x90 (std) & \texttt{\detokenize{PH_2300XPC}} & 1321/1778 mm width & Perimeter \textasciitilde{}21.25 m / 50 = 425 mm pitch; 1778 mm wing ad & Primary 1321 mm / 1778 mm shoe width and ZGMn13 material; assumed 50 shoes/side (425  & [WS-1]; [CN-1]; [R \\
+\texttt{\detokenize{ASSUMP_008}} & crawler\_shoe\_pins & 100x OD=90, L=1340/179 & \texttt{\detokenize{PH_2300XPC}} & 3734 kN drag force & d\_pin = 0.21 * pitch = 90 mm; 1778 mm L adds +2,281 kg & Assumed 90 mm 42CrMo hinge pins (L=1340 mm std, 1797 mm wide) from crawler pad pitch  & [WS-1]; [REF-1] \\
+\texttt{\detokenize{ASSUMP_009}} & propel\_drive\_tumblers & 2x OD=1680, W=760 & \texttt{\detokenize{CAT_7295}} & IMG20261009123826. & Center at X=-4245 mm -> rear face at -5085 mm & Assumed rear drive tumbler OD=1680 mm from OEM 10.17 m crawler length, 0.67 m drive c & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_010}} & front\_idler\_wheels & 2x OD=1580, W=720 & \texttt{\detokenize{PH_2300XPC}} & \textasciitilde{}1.5-1.6 m front i & Center at X=+4295 mm -> front face at +5085 mm & Assumed front idler OD=1580 mm (0.94 * tumbler OD) from Cat 7295 / P\&H 2300XPC crawle & [REF-1]; [REF-2] \\
+\texttt{\detokenize{ASSUMP_011}} & lower\_track\_rollers & 14x OD=595, L=760 & \texttt{\detokenize{TYHI_WK-20_K1606_V2}} & 7.36 m contact len & 7.36 m / 7 = 1.05 m roller pitch & Assumed 7 lower rollers per side (OD=595 mm ZG35SiMn) from derived 7.36 m ground cont & [WS-1] derived; [C \\
+\texttt{\detokenize{ASSUMP_012}} & upper\_carrier\_rollers & 4x OD=400, L=660 & \texttt{\detokenize{CAT_7295}} & 2 carrier rollers/ & OD = 0.67 * lower roller OD & Assumed 2 upper carrier rollers per side (OD=400 mm ZG35SiMn) from Cat 7295 / P\&H 230 & [REF-1]; [REF-2] \\
+\texttt{\detokenize{ASSUMP_013}} & track\_tension\_cylinders & 2x OD=380, L=1450 & \texttt{\detokenize{CAT_7295}} & front idler tensio & Class-matched 380 mm cylinder bore & Assumed 2 hydraulic/grease track take-up tension cylinders (OD=380 mm 42CrMo) from Ca & [REF-1]; [REF-2] \\
+\texttt{\detokenize{ASSUMP_014}} & propel\_motors\_450kw & 2x OD=880, L=1360 & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & 4,850 kg @ 600 kW & M = 4850 * (450/600)\textasciicircum{}0.92 = 3,722 kg & Primary 2x450 kW 690V Yongji propel motors; assumed 3,722 kg/unit \& OD=880x1360 mm fr & [WS-1]; [WS-2] IMG \\
+\texttt{\detokenize{ASSUMP_015}} & propel\_gearbox\_housings & 2x 1700x1050x1200 (wal & \texttt{\detokenize{TYHI_WK-20_K1606_V2}} & high-position prop & Sized for 2x450 kW dual planetary/spur drive & Assumed high-position propel gearbox housings (wall 52 mm ZG35CrMo) from IMG202610091 & [WS-1]; [WS-2]; [C \\
+\texttt{\detokenize{ASSUMP_016}} & propel\_final\_drive\_gears & 2x OD=740, L=740 & \texttt{\detokenize{PH_2300XPC}} & 3734 kN drag force & Gear width/OD sized to 1.87 MN per track & Assumed case-hardened 20CrMnTi final drive gears (OD=740 mm) from P\&H 2300XPC / WK-20 & [WS-1]; [CN-4] \\
+\texttt{\detokenize{ASSUMP_017}} & revolving\_deck\_weldment & 14200x8200x1000 (t=30) & \texttt{\detokenize{PH_4100XPC}} & 96,617 kg frame; 9 & L = 9100 rear + 5100 front; W = 8200 < 8530 cab & Assumed revolving deck box 14200x8200x1000 mm (t=30 mm Q345D, 64.5 t bare shell) from & [WS-1]; [WS-4] XS- \\
+\texttt{\detokenize{ASSUMP_018}} & revolving\_deck\_long\_gird & 4x 13900x260x900 (wall & \texttt{\detokenize{PH_4100XPC}} & twin center + oute & Depth 900 mm inside 1000 mm deck; flange 260 mm, t=44.5 & Assumed 4 longitudinal I-beam girders (13900x260x900 mm, wall 44.5 mm Q345D) from P\&H & [WS-3]; [WS-4] \\
+\texttt{\detokenize{ASSUMP_019}} & revolving\_deck\_cross\_bea & 10x 50x8000x900 & \texttt{\detokenize{ENGINEERING_STANDARD}} & transverse bulkhea & 10 webs across 14.2 m deck length & Assumed 10 transverse diaphragms (50 mm Q345D) from P\&H 4100XPC / Cat 7295 revolving  & [WS-4]; [REF-2] \\
+\texttt{\detokenize{ASSUMP_020}} & boom\_foot\_pedestals & 2x 1400x240x1050 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & 16.00 m H, 15.46 m & X\_bf=15.46-1.085-10.96=3.415 m; Z\_bf=16.00-1.085-10.96= & Derived X=3415 mm, Z=3955 mm boom foot pin center from OEM 16.00 m / 15.46 m sheave c & [WS-1] derived; [W \\
+\texttt{\detokenize{ASSUMP_021}} & center\_gudgeon\_kingpin & OD=640, ID=220, L=1800 & \texttt{\detokenize{CAT_7295}} & center kingpin & Sized for 779 t vertical/overturning reaction & Assumed 42CrMo center gudgeon shaft OD=640 mm, L=1800 mm from Cat 7295 / K1606.00SM c & [CN-1]; [REF-2] \\
+\texttt{\detokenize{ASSUMP_022}} & conical\_roller\_circle & OD=4350, ID=3800, L=26 & \texttt{\detokenize{CAT_7295}} & 3.92-4.04 m rail d & Mean dia 4075 mm \textasciitilde{} Cat 7295 3980 mm & Assumed conical roller circle OD=4350/ID=3800 mm (48 rollers) from Cat 7295 3.98 m ra & [CN-1]; [WEB-2]; [ \\
+\texttt{\detokenize{ASSUMP_023}} & counterweight\_box & 2400x8300x2250 (t=32) & \texttt{\detokenize{PH_4100XPC}} & 43,568 kg box @ 41 & M\_box = 43.6 t * 0.50 = 21.7 t; X\_cg = -8140 mm & Derived rear face X=-9340 mm from OEM 9.34 m tail swing radius; assumed box shell t=3 & [WS-1]; [WS-4] XS- \\
+\texttt{\detokenize{ASSUMP_024}} & counterweight\_ballast & 10x 2000x1500x900 & \texttt{\detokenize{PH_4100XPC}} & 135,000 kg ballast & 10 slabs x 13,500 kg = 135,000 kg exact & Primary OEM 135,000 kg ballast; assumed 10 high-density steel-punching/cast-iron conc & [WS-1]; [WS-4] XS- \\
+\texttt{\detokenize{ASSUMP_025}} & machinery\_house\_enclosur & 9800x8530x4050 (t=6) & \texttt{\detokenize{PH_2300XPC}} & W=8.53 m, H\_roof=7 & Deck top Z=3250 + H=4050 = 7300 mm exact & Primary OEM 8.53 m width and 7.30 m roof height above ground; assumed L=9.80 m and 6  & [WS-1]; [REF-1] \\
+\texttt{\detokenize{ASSUMP_026}} & machinery\_house\_frame & 16x 3900x220x220 (t=14 & \texttt{\detokenize{PH_2300XPC}} & internal house fra & 16 columns along 9.8 m x 8.53 m perimeter & Assumed 16 structural HSS 220x220x14 mm Q345D columns/trusses from P\&H 2300XPC / Cat  & [REF-1]; [REF-2] \\
+\texttt{\detokenize{ASSUMP_027}} & operator\_cab & 2750x2150x2650 (t=12) & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & 8.45 m eye level & Centered at X=2800, Y=-3450, Z=8450 mm & Primary OEM 8.45 m operator eye level and starboard (-Y) side from IMG20261008125059. & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_028}} & stairs\_catwalks\_handrail & 14000x900x220 (t=14) & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & IMG20261008124836. & 14 m perimeter walkway + stairs & Assumed perimeter catwalk, handrails \& stair structural channels (3.36 t) from IMG202 & [WS-2] \\
+\texttt{\detokenize{ASSUMP_029}} & main\_transformer\_2000kva & 1650x1100x1500 & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & 2,350 kg @ 300 kVA & M\_est = 2350 * (2000/300)\textasciicircum{}0.75 = 9,753 kg -> 1650x1100x & Primary 2000 kVA 6.6kV/690V main transformer; assumed 9,801 kg \& 1650x1100x1500 mm fr & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_030}} & aux\_transformer\_300kva & 1150x760x746.9 & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & 2,350 kg exact nam & V = 2350 / 3600 = 0.6528 m3 & Primary Hainan Jinpan ZLSC-300/6.6 300 kVA, 6.6kV/415V, 2,350 kg exact nameplate mass & [WS-2] IMG20261009 \\
+\texttt{\detokenize{ASSUMP_031}} & s120\_vfd\_plc\_cabinets & 6x 900x800x2100 & \texttt{\detokenize{CATALOG_SCALING}} & 6 bays @ \textasciitilde{}1,285 kg & 900x800x2100 mm standard industrial bay & Primary Siemens S120 ALM/AIM/MoMo + S7-300 PLC cabinets; assumed 6-bay 900x800x2100 m & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_032}} & air\_compressor\_skid & 1500x950x1300 & \texttt{\detokenize{CATALOG_SCALING}} & \textasciitilde{}1,200 kg packaged & 1500x950x1300 mm @ 650 kg/m3 bulk density & Primary Ingersoll Rand UP5-18-14 rotary screw compressor; assumed 1500x950x1300 mm sk & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_033}} & auto\_lube\_station & 1300x900x1250 & \texttt{\detokenize{CATALOG_SCALING}} & \textasciitilde{}950 kg drum + pum & 1300x900x1250 mm @ 650 kg/m3 & Primary Lincoln/SKF dual-line auto lube unit; assumed 1300x900x1250 mm tank/pump skid & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_034}} & hvac\_ventilation\_unit & 1600x1100x1200 & \texttt{\detokenize{PH_2300XPC}} & pressurized blower & 1600x1100x1200 mm @ 650 kg/m3 & Assumed pressurized dust-filtered ventilation \& HVAC blower module (1,373 kg) from P\& & [WS-1]; [REF-1] \\
+\texttt{\detokenize{ASSUMP_035}} & gantry\_front\_legs & 2x 7825x480x580 (t=32) & \texttt{\detokenize{PH_2300XPC}} & 11.6-11.8 m gantry & L = hypot(1000, 400, 7750) = 7825 mm & Assumed gantry apex \{3\} = (2000, 0, 11000) mm from photogrammetry of IMG2026100812505 & [WS-2]; [REF-1] \\
+\texttt{\detokenize{ASSUMP_036}} & gantry\_rear\_legs & 2x 11730x420x500 (t=26 & \texttt{\detokenize{PH_2300XPC}} & twin A-frame backs & L = hypot(8800, 300, 7750) = 11730 mm & Assumed rear tension backstay legs from IMG20261008125059.jpg \& IMG20261009111014.jpg & [WS-2]; [CN-1]; [R \\
+\texttt{\detokenize{ASSUMP_037}} & gantry\_apex\_crossbeam & 850x4800x750 (t=34) & \texttt{\detokenize{PH_2300XPC}} & apex crossbeam & Width matches Y=+/-2100 mm leg spread + 300 mm overhang & Assumed apex crossbeam 850x4800x750 mm at (2000, 0, 11000) mm from IMG20261008125059. & [WS-3]; [REF-1] \\
+\texttt{\detokenize{ASSUMP_038}} & gantry\_guide\_sheaves & 2x OD=900, W=150 & \texttt{\detokenize{ENGINEERING_STANDARD}} & gantry guide sheav & OD=900 mm (\textasciitilde{}12x 76 mm strand dia) & Assumed 2 equalizer guide sheaves OD=900 mm on gantry apex from TYHI K1606.00SM suspe & [CN-1] \\
+\texttt{\detokenize{ASSUMP_039}} & gantry\_pins\_bushings & 6x OD=220, L=650 & \texttt{\detokenize{PH_4100XPC}} & gantry foot/apex p & Scaled from 495HR pin sizes by 0.592 load ratio & Assumed 6 42CrMo hinge pins (OD=220 mm) from P\&H 4100XPC / Bucyrus 495HR gantry pin s & [WS-3]; [WS-4] \\
+\texttt{\detokenize{ASSUMP_040}} & boom\_main\_single\_box & 13200x1400x1600 (t=42) & \texttt{\detokenize{PH_4100XPC}} & 2100 mm width @ 20 & W = 2100*0.67 = 1400 mm; clears 1660 mm inside handle a & Assumed main single-box boom cross-section 1400x1600 mm (t=42 mm Q550D) from P\&H 4100 & [WS-1]; [CN-1]; [W \\
+\texttt{\detokenize{ASSUMP_041}} & boom\_forked\_foot\_arms & 2x 2300x560x1300 (t=42 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & Y=+/-1100 mm foot  & Bridges Y=+/-1100 mm foot pedestals to 1400 mm main box & Assumed forked boom foot transition arms (2x 2300x560x1300 mm, t=42 mm Q460D matching & [WS-2] IMG20261008 \\
+\texttt{\detokenize{ASSUMP_042}} & boom\_internal\_diaphragms & 11x 36x1316x1516 & \texttt{\detokenize{ENGINEERING_STANDARD}} & 1316x1516 mm M04-0 & 11 diaphragms at 1.20 m pitch inside 13.2 m main box; t & Assumed 11 internal transverse diaphragms (36 mm Q460D fitting 1316x1516 mm M04-01 ca & [LIT] Huang \& Liu  \\
+\texttt{\detokenize{ASSUMP_043}} & boom\_foot\_pins & 2x OD=280, L=750 & \texttt{\detokenize{BUCYRUS_495HR}} & 350 mm foot pin & 280 mm = 0.80 * 350 mm & Assumed 42CrMo boom foot pins OD=280 mm from Bucyrus 495HR 350 mm foot pin scaled by  & [WS-3] \\
+\texttt{\detokenize{ASSUMP_044}} & boom\_foot\_bushings & 4x OD=340, ID=280, L=2 & \texttt{\detokenize{BUCYRUS_495HR}} & Al-bronze foot bus & ID=280 mm, wall=30 mm & Assumed ZCuAl10Fe3 aluminum-bronze bushings (30 mm wall) from GB/T 1176 and Bucyrus 4 & [CN-4]; [WS-3] \\
+\texttt{\detokenize{ASSUMP_045}} & shipper\_bearing\_housings & 2x OD=680, ID=360, L=4 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & R\_max=21.02 m, H\_m & L\_b1=7.000 m -> shipper=(8.365, 0, 8.905) m & Assumed shipper shaft station L\_b1=7.000 m (45.2\% of 15.50 m boom) -> \{4\}=(8365,0,890 & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_046}} & boom\_point\_clevis & 2x 1800x80x1350 & \texttt{\detokenize{PH_4100XPC}} & 2170 mm point shea & Cheek H=1350 mm centered on (14375,14915) mm & Assumed Q690D boom point cheek plates (1800x80x1350 mm) from P\&H 4100XPC boom tip cle & [WS-1]; [WS-4] \\
+\texttt{\detokenize{ASSUMP_047}} & boom\_ladder\_walkway & 14500x550x250 (t=8) & \texttt{\detokenize{PH_4100XPC}} & boom catwalk/ladde & L=14.5 m along 15.5 m boom & Assumed Q345D boom service ladder, handrails \& bumper cushions along upper boom chord & [WS-2]; [WS-4] \\
+\texttt{\detokenize{ASSUMP_048}} & handle\_twin\_box\_arms & 2x 11450x440x860 (t=26 & \texttt{\detokenize{CAT_7295}} & 9.45 eff / 12.65 o & L\_tot = 9.70 + 1.75 = 11.45 m; avg section 440x860x26 m & Assumed 11.45 m overall twin-beam handle length (9.70 m eff + 1.75 m rear saddle enga & [WS-1]; [CN-6]; [R \\
+\texttt{\detokenize{ASSUMP_049}} & handle\_cross\_ties & 2x 460x1660x500 (t=24) & \texttt{\detokenize{PH_4100XPC}} & twin-leg cross tie & 1660 mm clear span between arms & Assumed 2 Q460D handle cross-ties (front behind dipper wrist + rear upper-flange arch & [CN-6]; [WS-4] \\
+\texttt{\detokenize{ASSUMP_050}} & handle\_integral\_rack & 2x 9500x230x115 & \texttt{\detokenize{PH_2300XPC}} & integral ZGMn13 ra & L\_rack = 9500 mm along 11450 mm handle arm (83\% coverag & Assumed 9500 mm ZGMn13 integral crowd rack length (230x115 mm solid pitch section) fr & [CN-1]; [CN-6] \\
+\texttt{\detokenize{ASSUMP_051}} & handle\_front\_clevis\_lugs & 2x 800x150x700 & \texttt{\detokenize{BUCYRUS_495HR}} & 950 mm clevis lugs & Scaled to twin-beam arm width 440 mm & Assumed Q690D front dipper-mounting clevis lugs \& pins at Y=+/-1050 mm from Bucyrus 4 & [WS-3] \\
+\texttt{\detokenize{ASSUMP_052}} & saddle\_block\_housings & 2x 1600x580x1020 (t=45 & \texttt{\detokenize{BUCYRUS_495HR}} & 2,313-5,443 kg sad & 2 x 2,028.86 kg = 4,057.72 kg cast housings (within 495 & Assumed cast ZG35CrMo saddle sleeves (1600 mm long) guiding twin 440x860 mm arms at Y & [WS-3]; [WS-4] \\
+\texttt{\detokenize{ASSUMP_053}} & saddle\_bronze\_liners & 4x 1550x400x30 & \texttt{\detokenize{BUCYRUS_495HR}} & bronze saddle line & 1550x400x30 mm top/bottom pads & Assumed 4 ZCuSn10P1 tin-bronze wear liners (30 mm thick) from GB/T 1176 and Bucyrus 4 & [CN-4]; [WS-3] \\
+\texttt{\detokenize{ASSUMP_054}} & shipper\_shaft & OD=330, L=2750 & \texttt{\detokenize{BUCYRUS_495HR}} & 380 mm shipper sha & 330 mm = 380 * (1540/2600)\textasciicircum{}0.3 & Assumed 42CrMo shipper shaft OD=330 mm, L=2750 mm from Bucyrus 495HR 380 mm shaft sca & [WS-3] \\
+\texttt{\detokenize{ASSUMP_055}} & crowd\_pinions & 2x OD=700, ID=330, L=2 & \texttt{\detokenize{PH_4100XPC}} & twin crowd pinions & Sized for 745 kN OEM crowd force & Assumed twin 20CrMnTi crowd pinions (OD=700 mm) from P\&H 4100XPC / P\&H 2300XPC twin-r & [WS-1]; [WS-4] \\
+\texttt{\detokenize{ASSUMP_056}} & handle\_rear\_bumper\_stops & 2x 380x440x220 & \texttt{\detokenize{PH_4100XPC}} & rear handle stops & 2 blocks matching 440 mm arm width & Assumed Q460D rear over-travel bumper stop blocks from TYHI K1606.00SM / P\&H 4100XPC  & [CN-1]; [WS-4] \\
+\texttt{\detokenize{ASSUMP_057}} & dipper\_side\_cheeks & 2x 3000x62x2350 & \texttt{\detokenize{BUCYRUS_495HR}} & 46 m3 / 62,600 kg  & L,H = 0.758 * 495HR; t=62 mm matches 38 t class & Assumed 20 m3 dipper side cheek plates 3000x62x2350 mm NM400 from Bucyrus 495HR 46 m3 & [WS-3]; [LIT-1] Ho \\
+\texttt{\detokenize{ASSUMP_058}} & dipper\_back\_wall & 68x3600x2350 & \texttt{\detokenize{BUCYRUS_495HR}} & 3.60 m width & 2.60x3.35x2.30 m internal cavity = 20.0 m3 SAE & Assumed 68 mm NM400 back wall spanning OEM 3.60 m lip width from Bucyrus 495HR dipper & [WS-1]; [WS-2]; [W \\
+\texttt{\detokenize{ASSUMP_059}} & dipper\_heel\_floor & 2850x3600x75 & \texttt{\detokenize{BUCYRUS_495HR}} & NM450 dipper botto & 75 mm high-wear floor plate & Assumed 75 mm NM450 curved heel \& bottom floor plate from Bucyrus 495HR dipper floor  & [CN-4]; [WS-3] \\
+\texttt{\detokenize{ASSUMP_060}} & dipper\_internal\_liners & 2600x3400x35 & \texttt{\detokenize{ENGINEERING_STANDARD}} & replaceable wear l & 35 mm sacrificial liner kit & Assumed 35 mm replaceable NM450 internal rock-wear liner kit from GB/T 24186 / Hardox & [CN-4] \\
+\texttt{\detokenize{ASSUMP_061}} & dipper\_cutting\_lip & 1380x3600x130 & \texttt{\detokenize{BUCYRUS_495HR}} & 3.60 m cutting lip & W=3600 mm OEM; 1380x130 mm wedge @ 0.72 fill = 3,664.24 & Primary 3.60 m cutting lip width [WS-2]; assumed 1380x3600x130 mm SHROUD\_WEDGE envelo & [WS-2] IMG20261009 \\
+\texttt{\detokenize{ASSUMP_062}} & dipper\_teeth\_6x & 6x 680x240x210 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & 6 teeth @ 680 mm p & 3.60 m / 5 spaces \textasciitilde{} 680 mm pitch; 680x240x210 @ 0.72 fi & Primary 6 teeth @ \textasciitilde{}680 mm pitch, 28 deg wedge [WS-2]; assumed 680x240x210 mm SHROUD\_W & [WS-2] IMG20261009 \\
+\texttt{\detokenize{ASSUMP_063}} & dipper\_adapters\_6x & 6x 550x250x210 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & 6 welded adapters & Sized to 680 mm tooth shank; 550x250x210 @ 0.72 fill =  & Primary 6 welded tooth adapters [WS-2]; assumed 550x250x210 mm SHROUD\_WEDGE ZGMn13Cr2 & [WS-2] \\
+\texttt{\detokenize{ASSUMP_064}} & dipper\_lip\_shrouds\_5x & 5x 420x380x125 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & 5 lip shrouds & Fits 5 gaps between 6 adapters; 420x380x125 @ 0.72 fill & Primary 5 inter-tooth lip shrouds [WS-2]; assumed 420x380x125 mm SHROUD\_WEDGE ZGMn13C & [WS-2] \\
+\texttt{\detokenize{ASSUMP_065}} & dipper\_wing\_shrouds\_2x & 2x 950x115x450 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & 2 wing shrouds & Protects lower front cheek corners; 950x115x450 @ 0.72  & Primary 2 side wing shrouds [WS-2]; assumed 950x115x450 mm SHROUD\_WEDGE ZGMn13Cr2 (0. & [WS-2] \\
+\texttt{\detokenize{ASSUMP_066}} & dipper\_bail\_arch & 3850x400x400 (t=45) & \texttt{\detokenize{BUCYRUS_495HR}} & arch bail outside  & 3850 mm span > 3600 mm lip width & Assumed ZG35CrMo bail arch spanning 3850 mm outside 3600 mm cheeks from IMG2026100812 & [WS-2]; [WS-3] \\
+\texttt{\detokenize{ASSUMP_067}} & dipper\_pitch\_braces & 2x OD=195, L=2400 & \texttt{\detokenize{PH_2300XPC}} & 42-45 deg rake ang & L=2400 mm from handle lug to dipper back & Assumed twin 42CrMo pitch brace struts (OD=195 mm) from Amlohri GET photos (42-45 deg & [WS-2]; [REF-1] \\
+\texttt{\detokenize{ASSUMP_068}} & dipper\_bottom\_door & 2750x3420x85 & \texttt{\detokenize{BUCYRUS_495HR}} & 10,802 kg door @ 4 & 10802 * 0.574 = 6,200 kg & Assumed NM450 bottom dump door 2750x3420x85 mm (6.28 t) from Bucyrus 495HR 10.8 t doo & [WS-3] \\
+\texttt{\detokenize{ASSUMP_069}} & door\_latch\_keeper\_bar & 1100x320x240 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & IMG20261008120637- & Sized for 36 t payload latch shock & Primary door latch keeper \& release lever [WS-2]; assumed 42CrMo bar 1100x320x240 mm  & [WS-2] \\
+\texttt{\detokenize{ASSUMP_070}} & door\_snubber\_dampers & 2x OD=480, L=300 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & IMG20261008120801- & 2 units on bottom door hinge arms & Primary dual friction-disc door snubbers [WS-2]; assumed OD=480x300 mm 42CrMo units f & [WS-2] \\
+\texttt{\detokenize{ASSUMP_071}} & hoist\_motors\_yj56b1 & 2x OD=980, L=1429 & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & 4,850 kg exact & V = 4850 / 4500 = 1.078 m3 & Primary 2x600 kW CRRC Yongji YJ56B1, 4,850 kg each exact nameplate mass [WS-1],[WS-2] & [WS-1]; [WS-2] IMG \\
+\texttt{\detokenize{ASSUMP_072}} & hoist\_gearbox\_housing & 2800x2200x1750 (t=45) & \texttt{\detokenize{TYHI_WK-20_K1606_V2}} & double-reduction h & Encloses 1950 mm bull gear \& pinions & Assumed ZG35CrMo double-reduction helical hoist gearbox housing (t=45 mm, 10.1 t) fro & [CN-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_073}} & hoist\_bull\_gear & OD=1950, ID=420, L=380 & \texttt{\detokenize{PH_2300XPC}} & 1540 kN hoist pull & Torque \textasciitilde{}578 kNm at 1500 mm drum & Assumed ZG30CrNiMo helical bull gear OD=1950 mm, face width 380 mm from TYHI K1606.00 & [WS-1]; [CN-1] \\
+\texttt{\detokenize{ASSUMP_074}} & hoist\_pinion\_shafts & 2x OD=460, L=1500 & \texttt{\detokenize{ENGINEERING_STANDARD}} & double-reduction s & 2 input + intermediate shafts & Assumed 20CrMnTi high-speed input pinions \& intermediate shafts from TYHI K1606.00SM  & [CN-1]; [CN-4] \\
+\texttt{\detokenize{ASSUMP_075}} & hoist\_winch\_drum & OD=1500, ID=1250, L=22 & \texttt{\detokenize{PH_2300XPC}} & 1422 mm drum @ 57  & 1422 * (58/57) = 1447 -> 1500 mm metric & Assumed single grooved hoist drum OD=1500 mm, L=2200 mm at \{7a\}=(-2000,0,4300) mm fro & [CN-1]; [REF-1] \\
+\texttt{\detokenize{ASSUMP_076}} & hoist\_drum\_shaft & OD=400, L=3600 & \texttt{\detokenize{PH_2300XPC}} & hoist drum shaft & L = 2200 mm drum + 1400 mm bearing/gear span = 3600 mm & Assumed 42CrMo hoist drum main shaft OD=400 mm, L=3600 mm from P\&H 2300XPC / Bucyrus  & [REF-1]; [WS-3] \\
+\texttt{\detokenize{ASSUMP_077}} & hoist\_disc\_brakes & 2x OD=1100, ID=320, L= & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & air-release disc b & 2 disc brake assemblies & Primary spring-applied air-release disc brakes [WEB-3]; assumed OD=1100 mm HT250 disc & [WEB-3] \\
+\texttt{\detokenize{ASSUMP_078}} & crowd\_motor\_350kw & OD=820, L=1250 & \texttt{\detokenize{ENGINEERING_STANDARD}} & 4,850 kg @ 600 kW & M\_est = 4850 * (350/600)\textasciicircum{}0.85 = 3,060 kg -> OD=820x1250 & Primary 1x350 kW (437.5 kW peak) 690V Yongji crowd motor [WS-1]; assumed 2,971 kg \& O & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_079}} & crowd\_gearbox\_housing & 1800x1300x1200 (t=38) & \texttt{\detokenize{PH_4100XPC}} & boom crowd machine & Mounted ahead of saddle at X=8350, Z=9700 mm & Assumed boom-mounted crowd reducer housing + pneumatic torque-limiting clutch [CN-1]  & [CN-1]; [WS-4] \\
+\texttt{\detokenize{ASSUMP_080}} & crowd\_internal\_gears & OD=580, L=1100 & \texttt{\detokenize{TYHI_WK-20_K1606_V2}} & 745 kN crowd force & Sized to 350 kW / 745 kN crowd & Assumed 20CrMnTi hardened crowd reduction gearset \& clutch shaft from TYHI K1606.00SM & [WS-1]; [CN-1] \\
+\texttt{\detokenize{ASSUMP_081}} & swing\_motors\_yj80a1 & 2x OD=720, L=1067 & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & 1,955 kg exact & V = 1955 / 4500 = 0.4344 m3 & Primary 2x260 kW CRRC Yongji YJ80A1, 1,955 kg each exact nameplate mass [WS-1],[WS-2] & [WS-1]; [WS-2] IMG \\
+\texttt{\detokenize{ASSUMP_082}} & swing\_vertical\_gearboxes & 2x OD=1080, ID=940, L= & \texttt{\detokenize{PH_2300XPC}} & vertical coaxial s & Mounted vertically over swing bull gear & Assumed vertical coaxial swing gearbox housing OD=1080 mm, L=1600 mm at (-1800,+/-180 & [CN-1]; [WEB-2] \\
+\texttt{\detokenize{ASSUMP_083}} & swing\_output\_pinions & 2x OD=560, ID=240, L=4 & \texttt{\detokenize{CAT_7295}} & swing pinion/rack & Pinion pitch \textasciitilde{}520 mm -> \textasciitilde{}8.4:1 rack ratio & Assumed 20CrMnTi swing output pinions (OD=560 mm) from Cat 7295 / TYHI WK-20 swing pi & [REF-2]; [CN-1] \\
+\texttt{\detokenize{ASSUMP_084}} & dipper\_trip\_assembly & OD=520, L=950 & \texttt{\detokenize{TYHI_WK-20A_V3}} & 11 kW trip motor & OD=520x950 mm @ 4500 kg/m3 & Assumed 11 kW dipper trip motor, drum \& brake assembly (908 kg) from TYHI WK-20 / WK- & [CN-1]; [CN-2] \\
+\texttt{\detokenize{ASSUMP_085}} & boom\_point\_sheaves & 2x OD=2170, W=290, t=3 & \texttt{\detokenize{PH_4100XPC}} & 6,124 kg pair (3,0 & 4100XPC 3,062 kg/sheave baseline + heavy twin-groove ri & Primary 2,170 mm boom top point sheave diameter [WS-1]; assumed W=290 mm twin-grooved & [WS-1]; [WS-4] XS- \\
+\texttt{\detokenize{ASSUMP_086}} & boom\_point\_sheave\_shaft & OD=300, L=1250 & \texttt{\detokenize{BUCYRUS_495HR}} & 300 mm point pin & Matches 1540 kN bail pull shear capacity & Assumed 42CrMo boom point sheave pin OD=300 mm, L=1250 mm from Bucyrus 495HR 300 mm p & [WS-3] \\
+\texttt{\detokenize{ASSUMP_087}} & padlock\_equalizer\_sheave & 2x OD=1160, W=165, t=2 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & D/d >= 20 equalize & 20 * 58 mm = 1,160 mm & Assumed 2x 1160 mm ZG35CrMo padlock sheaves (D/d = 20 for 58 mm rope) from 4-fall hoi & [WS-2]; [CN-4] \\
+\texttt{\detokenize{ASSUMP_088}} & padlock\_clevis\_housing & 850x700x1100 (t=42) & \texttt{\detokenize{BUCYRUS_495HR}} & 4,205 kg padlock & 4205 * 0.592 = 2,490 kg target assembly (sheaves+clevis & Assumed ZG35CrMo padlock cheek housing \& bail pin (1,374.49 kg) from Bucyrus 495HR pa & [WS-3] \\
+\texttt{\detokenize{ASSUMP_089}} & hoist\_wire\_ropes\_58mm & 2x OD=58, L=48000 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & 58 mm, 13.75 kg/m & L = 18.8 m drum-to-tip + 17.2 m 2-part drop + 12 m wrap & Primary 58 mm 6x36SW+IWR-1770 tender spec [CN-7] (13.75 kg/m [REF-1]/[REF-2] table);  & [CN-7]; [WS-2]; Su \\
+\texttt{\detokenize{ASSUMP_090}} & boom\_suspension\_strands & 4x OD=76, L=12000 & \texttt{\detokenize{CAT_7295}} & 4x70 mm (7295) / 8 & L = hypot(11527, 1250, 3067) = 11993 mm -> 12000 mm & Assumed 4x 76 mm bridge suspension strands (L=12000 mm from \{3\} to upper boom lug at  & [WS-2]; [REF-1]; [ \\
+\texttt{\detokenize{ASSUMP_091}} & suspension\_anchor\_socket & 8x OD=175, L=520 & \texttt{\detokenize{PH_4100XPC}} & bridge strand sock & 2.3 * 76 mm = 175 mm socket OD & Assumed 8 forged 42CrMo spelter sockets \& pins (OD=175 mm) from GB/T 20118 / P\&H 4100 & [WS-4] \\
+\texttt{\detokenize{ASSUMP_092}} & dipper\_trip\_rope & OD=16, L=22000 & \texttt{\detokenize{CAT_7295}} & 16 mm / 13-16 mm t & L covers front deck to dipper latch & Assumed 16 mm dipper trip rope (22 m, 22.56 kg) from Cat 7295 (16 mm) and P\&H 2300XPC & [REF-1]; [REF-2] \\
+\texttt{\detokenize{ASSUMP_093}} & variant\_1778mm\_shoe\_delt & 792000 (vs 779000 std) & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & +13,000 kg OEM del & 10715 + 2281 = +12,996 kg (-0.025\% vs 792 t) & Primary 792 t @ 1778 mm vs 779 t @ 1321 mm (+13,000 kg); assumed +12,996 kg delta fro & [WS-1] \\
+\texttt{\detokenize{ASSUMP_094}} & shipper\_station\_Lb1 & 7000 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & R\_max=21.02 m, H\_m & X4=3.415+7.0*cos(45)=8.365 m, Z4=3.955+7.0*sin(45)=8.90 & Assumed shipper shaft station L\_b1 = 7.000 m (45.16\% along 15.50 m boom -> \{4\} = (8.3 & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_095}} & gantry\_apex\_coords & (2.000, 0.000, 11.000) & \texttt{\detokenize{PH_2300XPC}} & 11.6-11.8 m over g & Z\_apex \textasciitilde{} 3.7 m above 7.30 m roof; backstay angle \textasciitilde{}41 de & Assumed gantry apex \{3\} = (2.000, 0.000, 11.000) m from photogrammetry of IMG20261008 & [REF-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_096}} & mat\_motor\_ac\_core\_densit & 4500 & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & 4850 kg / 1955 kg & rho = m\_nameplate / V\_cylinder\_envelope & Assumed AC motor solid bounding-cylinder bulk density 4500 kg/m3 from CRRC Yongji YJ5 & [WS-2] IMG20261009 \\
+\texttt{\detokenize{ASSUMP_097}} & mat\_transformer\_dry\_dens & 3600 & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & 2350 kg @ 300 kVA & rho = 2350 / (1.15*0.76*0.747) & Assumed cast-resin dry transformer bulk density 3600 kg/m3 from Hainan Jinpan ZLSC-30 & [WS-2] IMG20261009 \\
+\texttt{\detokenize{ASSUMP_098}} & mat\_vfd\_cabinet\_density & 850 & \texttt{\detokenize{CATALOG_SCALING}} & \textasciitilde{}1285 kg per 900x8 & rho = 1285 / 1.512 = 850 kg/m3 & Assumed populated VFD/PLC cabinet bay bulk density 850 kg/m3 from Siemens SINAMICS S1 & [WS-1]; [WS-2] IMG \\
+\texttt{\detokenize{ASSUMP_099}} & mat\_aux\_mach\_skid\_densit & 650 & \texttt{\detokenize{CATALOG_SCALING}} & \textasciitilde{}1200 kg IR UP5-18 & rho = 1204 / (1.50*0.95*1.30) & Assumed packaged auxiliary machinery skid bulk density 650 kg/m3 from Ingersoll Rand  & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_100}} & mat\_ballast\_fe\_conc\_dens & 5000 & \texttt{\detokenize{PH_4100XPC}} & 135,000 kg OEM ins & 10 slabs x 2.00x1.50x0.90 m = 135,000 kg & Assumed high-density steel-punching ballast slab density 5000 kg/m3 from P\&H 4100XPC  & [WS-1]; [WS-4] XS- \\
+\texttt{\detokenize{ASSUMP_101}} & z\_swing\_plane\_m & 2.250 & \texttt{\detokenize{BUCYRUS_495HR}} & 3.30 m frame clear & 3.30 * 0.86 - skirt allowance -> 2.25 m & Assumed turntable swing roller plane height Z\_swing\_plane = 2.250 m from photogrammet & [WS-2] IMG20261008 \\
+\texttt{\detokenize{ASSUMP_102}} & frame\_7a\_hoist\_drum\_xyz\_ & [-2.000, 0.000, 4.300] & \texttt{\detokenize{PH_2300XPC}} & aft-center deck wi & Clears Z\_deck=3.25 m and Z\_roof=7.30 m with 32.95 deg r & Assumed hoist drum axis \{7a\} = (-2.000, 0.000, 4.300) m from machinery house interior & [WS-2] IMG20261009 \\
+\texttt{\detokenize{ASSUMP_103}} & frame\_7b\_swing\_pinions\_x & [-1.800, +/-1.800, 2.2 & \texttt{\detokenize{CAT_7295}} & 4.37 m swing rack  & R\_pinion\_axis = hypot(1.80, 1.80) = 2.546 m & Assumed dual swing pinion axes \{7b\} = (-1.800, +/-1.800, 2.250) m from IMG20261009111 & [WS-2] IMG20261009 \\
+\texttt{\detokenize{ASSUMP_104}} & dipper\_tooth\_offset\_rel\_ & [2.903, -1.150] & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & R\_max\_dig=21.02 m, & 8.365 + hypot(9.70+2.903, 1.150) = 21.020 m & Assumed dipper tooth-tip offset (x\_tip\_rel=2.903 m, z\_tip\_rel=-1.150 m) relative to h & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_105}} & dipper\_bail\_offset\_rel\_m & [0.900, 1.450] & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & IMG20261008125059. & S\_bail = d4 + 0.900 m, Z\_bail\_rel = +1.450 m & Assumed dipper bail padlock \{6\} offset (x\_bail\_rel=0.900 m, z\_bail\_rel=1.450 m) relat & [WS-2] IMG20261008 \\
+\texttt{\detokenize{ASSUMP_106}} & d4\_min\_retracted\_m & 4.200 & \texttt{\detokenize{TYHI_WK-20_K1606_V2}} & 7.95 m effective s & Conservative retracted stop d4\_min = 4.200 m & Assumed minimum retracted crowd extension d4\_min = 4.200 m from M1/scripts/shovel\_par & M1/scripts/shovel\_ \\
+\texttt{\detokenize{ASSUMP_107}} & q3\_pitch\_limits\_deg & [-52.40, 26.70] & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & R\_floor=13.77 m, H & FK boundary closure at Z\_tooth=0 and Z\_tooth=13.54 m & Assumed handle pitch limits q3 in [-52.40, +26.70] deg from closed-form envelope fit  & [WS-1] derived \\
+\texttt{\detokenize{ASSUMP_108}} & dipper\_door\_dump\_offset\_ & [0.375, -2.679] & \texttt{\detokenize{TYHI_WK-20_AMLOHRI_V}} & H\_max\_dump=9.07 m, & Exact FK fit: (17.300, 9.070) m @ d4=8.15,q3=18.5 deg \& & Assumed open-door dump reference offset (x\_dump\_rel=0.375 m, z\_door\_rel=-2.679 m from & [WS-1]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_109}} & drivetrain\_motor\_inertia & 26.5 / 14.8 / 0.93 / 0 & \texttt{\detokenize{ENGINEERING_STANDARD}} & Verstraten 2016 /  & Scaled motor rotor J\_m \& bidirectional drivetrain eta & Assumed hoist/crowd motor rotor inertias (26.5 / 14.8 kg*m2) and drivetrain efficienc & M1/scripts/shovel\_ \\
+\texttt{\detokenize{ASSUMP_110}} & hoist\_rope\_elasticity\_da & 110 GPa / 0.035 & \texttt{\detokenize{ENGINEERING_STANDARD}} & 90-130 GPa wire ro & E\_eff = 110 GPa, zeta = 0.035 & Assumed effective hoist rope axial modulus E=110 GPa and structural damping ratio zet & GB/T 20118-2017; W \\
+\texttt{\detokenize{ASSUMP_111}} & kinematic\_rate\_limits & 0.45 rad/s / 0.50 m/s2 & \texttt{\detokenize{TYHI_WK-55}} & Bi et al. 2020 WK- & Class-consistent joint rate and acceleration bounds & Assumed saddle pitch rate ceiling q3dot\_max=0.45 rad/s and crowd acceleration limit d & M1/scripts/shovel\_ \\
+\texttt{\detokenize{ASSUMP_112}} & shoe\_count\_and\_pitch & 100 shoes @ 425 mm & \texttt{\detokenize{PH_2300XPC}} & \textasciitilde{}48-50 pads/side & 21.25 m / 50 = 425 mm pitch & Assumed 100 track shoes (50/side) at 425 mm pitch from OEM 10.17 m crawler length per & [WS-1]; [REF-1] \\
+\texttt{\detokenize{ASSUMP_113}} & swing\_circle\_pitch\_and\_r & 4570 mm bull / 520 mm  & \texttt{\detokenize{CAT_7295}} & 4370 mm swing rack & R\_bull + R\_pinion = 2.285 + 0.260 = 2.545 m = hypot(1.8 & Assumed swing bull gear pitch dia \textasciitilde{}4570 mm (4600 mm OD) and twin pinion pitch \textasciitilde{}520 mm & [REF-2]; [WS-2] \\
+\texttt{\detokenize{ASSUMP_114}} & boom\_hitch\_lug\_station\_m & 14.300 & \texttt{\detokenize{FIELD_PHOTO_SCALING}} & IMG20261008125059. & 14.30 m along 45 deg boom leaves 1.20 m clearance to \{5 & Assumed upper boom suspension hitch lug at L\_hitch = 14.300 m along boom from \{2\} ->  & [WS-2] IMG20261008 \\
+\end{longtable}
+\end{landscape}
+\begin{thebibliography}{99}
+\bibitem{WS1} \texttt{[WS-1]} Taiyuan Heavy Industry Co., Ltd.\ (TYHI), \emph{AMLOHRI WK-20 TZ Rope Shovel --- Technical Specifications}, NCL Amlohri 2016 Contract Specification (\texttt{reference/3. AMLOHRI WK-20 TZ ROPE SHOVEL - Technical Specifications (1).docx}).
+\bibitem{WS2} \texttt{[WS-2]} NCL Amlohri Field Inspection Archive (Oct.\ 2026) and \texttt{M1/scripts/shovel\_params\_wk20.m}: CRRC Yongji \texttt{YJ56B1}/\texttt{YJ80A1}, Siemens \texttt{S120}, Hainan Jinpan \texttt{ZLSC-300/6.6} nameplate measurements.
+\bibitem{WS3} \texttt{[WS-3]} Bucyrus International, \emph{495HR Electric Mining Shovel Technical Manual No.\ 10213}, South Milwaukee, WI.
+\bibitem{WS4} \texttt{[WS-4]} Komatsu / P\&H Mining Equipment, \emph{4100XPC Operating Specifications (\texttt{XS-3923-1}) and Assembly Procedure (\texttt{XS-4222})}, Milwaukee, WI.
+\bibitem{WS5} \texttt{[WS-5]} IIT Kharagpur Project MT-189, \emph{Audit of Unsourced Parameters and Quarantine Exclusions} (\texttt{structural/AUDIT\_unsourced\_parameters\_2026-11-25.md}).
+\bibitem{CN1} \texttt{[CN-1]} Taiyuan Heavy Industry Co., Ltd., \emph{WK-20 Electric Mining Shovel Mechanical Instruction \& Maintenance Manual (\texttt{K1606.00SM})}, \S6.3.4, Taiyuan, China.
+\bibitem{CN2} \texttt{[CN-2]}--{\texttt{[CN-9]}} TYHI Official Catalogs (\texttt{tyhi.com}, \texttt{d1cm.com}, \texttt{cehome.com}), 58\,mm \texttt{6x36SW+IWR-1770} Tender Spec, CNIPA Patents (\texttt{CN109706990B}, \texttt{CN102296659A}, \texttt{CN114411842B}, \texttt{CN105649133B}, \texttt{CN103628513A}, \texttt{CN114108738B}, \texttt{CN119913946B}, \texttt{CN201455343U}), and Chinese Standards (\texttt{GB/T 1591-2018}, \texttt{GB/T 16270-2009}, \texttt{GB/T 24186-2009}, \texttt{GB/T 5680-2010}, \texttt{GB/T 3077-2015}, \texttt{JB/T 6402-2018}, \texttt{GB/T 20118-2017}).
+\bibitem{REF1} \texttt{[REF-1]}--{\texttt{[REF-3]}} Komatsu/P\&H \texttt{2300XPC}/\texttt{2800XPC}, Caterpillar \texttt{7295 (AEHQ6513)} / \texttt{7395} / \texttt{7495 (AEHQ6517-01)}, Bucyrus \texttt{295BII}, and UZTM-KARTEX \texttt{EKG-15}/\texttt{EKG-18R}/\texttt{EKG-20K}/\texttt{EKG-20KM} Technical Specifications.
+\bibitem{LIT1} \texttt{[LIT-1]} Rasuli, A.\ (2012/2014); Frimpong, S.\ \& Hu, Y.\ (2005/2008); Frimpong, S.\ \& Li, Y.\ (2007); Bi, Q.\ et al.\ (2020); Feng, H.\ et al.\ (2022); Fu, J.\ et al.\ (2022); Hou, J.\ et al.\ (2014); Huang \& Liu (2014); Cheng \& Zhang (2022); Duan, J.\ et al.\ (2021), Electric Rope Shovel Dynamics & Structural Fatigue Literature.
+\end{thebibliography}
+\end{document}

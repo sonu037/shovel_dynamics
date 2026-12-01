@@ -1,0 +1,49 @@
+{
+  "project": "MT-189",
+  "subsystem": "structural_option_1b",
+  "timestamp": "2026-11-25T10:57:16Z",
+  "total_suites": 5,
+  "total_tests": 57,
+  "passed_tests": 57,
+  "failed_tests": 0,
+  "all_passed": true,
+  "elapsed_seconds": 3.497,
+  "acceptance_criteria": {
+    "ac1_modal_orthogonality": true,
+    "ac2_static_parity": true,
+    "ac3_realtime_shock": true,
+    "ac4_multi_machine": true
+  },
+  "suites": [
+    {
+      "suite_name": "test_option_1b_fea_100elem",
+      "total_tests": 14,
+      "passed_tests": 14,
+      "all_passed": true
+    },
+    {
+      "suite_name": "test_option_1b_cb_reduction",
+      "total_tests": 12,
+      "passed_tests": 12,
+      "all_passed": true
+    },
+    {
+      "suite_name": "test_option_1b_static_parity",
+      "total_tests": 10,
+      "passed_tests": 10,
+      "all_passed": true
+    },
+    {
+      "suite_name": "test_option_1b_stress_recovery",
+      "total_tests": 11,
+      "passed_tests": 11,
+      "all_passed": true
+    },
+    {
+      "suite_name": "test_option_1b_multi_machine",
+      "total_tests": 10,
+      "passed_tests": 10,
+      "all_passed": true
+    }
+  ]
+}

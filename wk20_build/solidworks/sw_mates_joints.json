@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "WK20-SW-MATES-001",
+  "unit": "mm_deg",
+  "coordinate_convention": "{0} Ground Center, +X forward, +Y port/left, +Z up",
+  "mates": [
+    {
+      "mate_id": "J_SLEW",
+      "description": "Swing bearing revolute – lower works to upper works",
+      "frame": "{1}",
+      "parent_part_id": "M01_CARBODY",
+      "child_part_id": "M02_SLEW_RING",
+      "type": "concentric_coincident_revolute",
+      "axis": "Z",
+      "origin_mm": [0.0, 0.0, 2200.0],
+      "limits_deg": [0.0, 360.0],
+      "source": "[V] Amlohri WK-20 Spec"
+    },
+    {
+      "mate_id": "J_GANTRY_BASE_L",
+      "description": "Gantry front left leg base to revolving deck",
+      "frame": "{1}",
+      "parent_part_id": "M02_DECK",
+      "child_part_id": "M03_FRONT_LEG_L",
+      "type": "concentric_coincident",
+      "origin_mm": [-800.0, 1200.0, 7800.0],
+      "source": "[ASSUMED] assumed gantry base from P&H 2300XPC geometry"
+    },
+    {
+      "mate_id": "J_GANTRY_BASE_R",
+      "description": "Gantry front right leg base to revolving deck",
+      "frame": "{1}",
+      "parent_part_id": "M02_DECK",
+      "child_part_id": "M03_FRONT_LEG_R",
+      "type": "concentric_coincident",
+      "origin_mm": [-800.0, -1200.0, 7800.0],
+      "source": "[ASSUMED] assumed gantry base from P&H 2300XPC geometry"
+    },
+    {
+      "mate_id": "J_BOOM_FOOT",
+      "description": "Boom foot pin – revolving frame to boom",
+      "frame": "{2}",
+      "parent_part_id": "M02_DECK",
+      "child_part_id": "M04_BOOM_BOX",
+      "type": "revolute_fixed",
+      "axis": "Y",
+      "origin_mm": [3415.0, 0.0, 3955.0],
+      "fixed_angle_deg": 45.0,
+      "source": "[V] Amlohri WK-20 boom angle 45 deg"
+    },
+    {
+      "mate_id": "J_SADDLE",
+      "description": "Shipper shaft / saddle block – boom to dipper handle",
+      "frame": "{4}",
+      "parent_part_id": "M04_BOOM_BOX",
+      "child_part_id": "M05_BEAM_L",
+      "type": "revolute",
+      "axis": "Y",
+      "origin_mm": [7304.0, 0.0, 7844.0],
+      "limits_deg": [-50.5, 25.0],
+      "source": "[V] Amlohri WK-20 Spec + K1606.00SM"
+    },
+    {
+      "mate_id": "J_CROWD",
+      "description": "Crowd prismatic – dipper handle to dipper body",
+      "frame": "{4}",
+      "parent_part_id": "M05_BEAM_L",
+      "child_part_id": "M06_BODY",
+      "type": "prismatic",
+      "axis": "handle_axis",
+      "limits_mm": [2000.0, 7600.0],
+      "source": "[V] Amlohri WK-20 crowd stroke"
+    },
+    {
+      "mate_id": "J_HOIST_DRUM",
+      "description": "Hoist drum revolute on revolving frame",
+      "frame": "{7}",
+      "parent_part_id": "M02_DECK",
+      "child_part_id": "M07_HOIST_DRUM",
+      "type": "revolute",
+      "axis": "Y",
+      "origin_mm": [-2500.0, 0.0, 3800.0],
+      "limits_deg": [0.0, 36000.0],
+      "source": "[V] Amlohri WK-20 drum axis"
+    },
+    {
+      "mate_id": "J_SWING_PINION",
+      "description": "Swing gear mesh – swing motors to roller circle",
+      "frame": "{1}",
+      "parent_part_id": "M02_SLEW_RING",
+      "child_part_id": "M07_SWING_DRIVES",
+      "type": "gear_mesh",
+      "origin_mm": [0.0, 1800.0, 2300.0],
+      "source": "[V] Amlohri WK-20 swing drive"
+    },
+    {
+      "mate_id": "J_BOOM_SHEAVE",
+      "description": "Boom point sheave revolute at boom tip",
+      "frame": "{5}",
+      "parent_part_id": "M04_BOOM_BOX",
+      "child_part_id": "M08_POINT_SHEAVES",
+      "type": "revolute",
+      "axis": "Y",
+      "origin_mm": [14375.0, 0.0, 14915.0],
+      "source": "[V] Amlohri WK-20 sheave axis"
+    },
+    {
+      "mate_id": "J_BAIL",
+      "description": "Hoist rope attachment – bail to dipper body",
+      "frame": "{6}",
+      "parent_part_id": "M06_BODY",
+      "child_part_id": "M06_BAIL",
+      "type": "revolute",
+      "axis": "Y",
+      "origin_mm": [14900.0, 0.0, 8400.0],
+      "source": "[ASSUMED] assumed bail geometry from P&H 2300XPC"
+    }
+  ]
+}
