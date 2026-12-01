@@ -953,7 +953,9 @@ public static class WK20
         Plan("Operator_cab", new List<List<Seg>> { PlanRect(V("A_cab_fwd_min"), V("A_cab_fwd_max"), V("A_cab_lat_min"), V("A_cab_lat_max")) }, V("V_house_top"), V("A_cab_top")); Show("Operator_cab");
         EYE = new double[] { V("A_cab_fwd_max") - V("A_eye_back"), V("V_eye_up"), (V("A_cab_lat_min") + V("A_cab_lat_max")) / 2 };
         doc.ClearSelection2(true); doc.SketchManager.Insert3DSketch(true); doc.SketchManager.CreatePoint(EYE[0] * MM, EYE[1] * MM, EYE[2] * MM); doc.SketchManager.Insert3DSketch(true);
-        ((Feature)doc.FeatureByPositionReverse(0)).Name = "Eye_point"; Show("Eye_point (operator eye, V_eye_up)");
+        var eyf = (Feature)doc.FeatureByPositionReverse(0); eyf.Name = "Eye_point";
+        doc.ClearSelection2(true); eyf.Select2(false, 0); doc.BlankSketch(); doc.ClearSelection2(true);   // reference point only: hidden so it does not show in the assemblies
+        Show("Eye_point (operator eye, V_eye_up)");
         // gantry: two A-frames plus an apex cross-member that overlaps both so the three merge
         double Ht = V("V_house_top"), hw = V("A_gantry_leg") / 2;
         double[] F = P2(V("A_gantry_ffoot"), Ht), Rf = P2(V("A_gantry_rfoot"), Ht), Ap = P2(V("A_gantry_apex_fwd"), V("A_gantry_apex_up"));
@@ -3153,7 +3155,10 @@ public static class WK20
         foreach (var tp in new[] { "Track_plane_right", "Track_plane_left" })
         {   // closed belt pitch path on each crawler: the chain pattern of the saved assembly runs along it (method from the user's tank-track video)
             Draw(tp, new List<List<Seg>> { Stadium(xr, xf, r, rp) }); doc.SketchManager.InsertSketch(true);
-            ((Feature)doc.FeatureByPositionReverse(0)).Name = tp == "Track_plane_right" ? "Belt_path_right" : "Belt_path_left";
+            var bpf = (Feature)doc.FeatureByPositionReverse(0); bpf.Name = tp == "Track_plane_right" ? "Belt_path_right" : "Belt_path_left";
+            // hidden here in the part: no feature uses it, so SolidWorks would show it in every assembly that holds this part (hiding it from
+            // the assembly did not stay); the API can still select it as the chain pattern path
+            doc.ClearSelection2(true); bpf.Select2(false, 0); doc.BlankSketch(); doc.ClearSelection2(true);
         }
     }
     static void ShoePart()
@@ -3350,11 +3355,7 @@ public static class WK20
         Xf Rp = XI();
         if (cDip != null) { var hpw = Hnd(dRef - V("A_hpin_s"), 0); Rp = XRotZ(DipPitch(), hpw[0], hpw[1]); foreach (var cc in new[] { cDip, cDoor, cLatch, cLever }) if (cc != null) cc.Transform2 = ToSw(Rp); }
         if (cBail != null) cBail.Transform2 = ToSw(Mul(Rp, bailTurn(Rp)));
-        foreach (var skn in new[] { "Belt_path_right", "Belt_path_left" })
-        {   // the belt pitch paths are reference sketches for the chain pattern: keep them hidden in the assembly views
-            try { adoc.ClearSelection2(true); CF(cLower, skn).Select2(false, 0); adoc.BlankSketch(); } catch (Exception ex) { Log("could not hide " + skn + ": " + ex.Message); }
-        }
-        adoc.ClearSelection2(true);
+        // the belt pitch paths (Belt_path_right/left) are hidden in the lower works part itself (LowerPart); hiding them from here did not stay
         var cWheels = new List<Component2>(); var wheelDefs = new List<double[]>();   // {x centre, side (+1 right = +Z), 0 tumbler / 1 idler}
         foreach (int side in new[] { 1, -1 }) { cWheels.Add(insert(pTumbler)); wheelDefs.Add(new double[] { xr, side, 0 }); }
         foreach (int side in new[] { 1, -1 }) { cWheels.Add(insert(pIdler)); wheelDefs.Add(new double[] { xf, side, 1 }); }

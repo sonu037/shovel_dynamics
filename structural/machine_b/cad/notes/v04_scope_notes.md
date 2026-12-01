@@ -447,3 +447,8 @@ The user asked whether the bucket really moves with the hoist ropes and the hand
   - The belts stay as 40 scripted shoes per crawler: the chain pattern still cannot be made through the API (see the v03 notes).
 - **Pictures:** `report/img/v04_dipper_side.png`, `v04_dipper_iso.png`, `v04_dipper_trimetric.png` (with the bail and the brace rods and tubes), `v04_bail_iso.png`, `v04_hoist_rope_side.png`, `v04_coal_pile_side.png`, `v04_coal_pile_face.png` (the slope seen from the machine, with the slot one pass cuts; no lumps in the slot), `v04_boom_foot_side.png`, `v04_boom_foot_fork_side.png` (outer lug hidden), `v04_boom_foot_fork_iso.png`; made by `report/render_v04_dipper_boom_views.ps1`. Key frames: `models/v04_machinery_details/2_motion_study/WK20_motion_study_v04_keyframes.png`.
 - The one-piece braces part `WK20_pitch_braces_v04.SLDPRT` is no longer used (replaced by the rods and tubes) and was removed from `3_parts`; the build makes it again only with `G_brace_adjust = 0`.
+- **Reference sketches hidden (2026-12-01, user report: belt path lines showing when the assembly opens).**
+  - `Belt_path_right` and `Belt_path_left` (lower works) and `Eye_point` (upper works) are sketches that no feature uses, so SolidWorks showed them in both assemblies.
+  - The motion build had tried to hide the belt paths from the assembly; that did not stay.
+  - The build now hides each one in its part when it makes it. They were also hidden in the saved part files (a display change only; geometry, features and mates unchanged), so both assemblies now open with no sketches showing.
+  - Because the part code changed, the next build rebuilds the lower works and upper works parts once.

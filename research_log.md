@@ -2533,7 +2533,6 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - On approval: update M1 for the handle offset and the new tip and bail offsets; the free bail changes where the rope force acts on the dipper.
 - Fit the front-end A values to the spec envelope.
-- Commit when the user asks.
 
 ---
 
