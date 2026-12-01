@@ -650,11 +650,15 @@ literature. These eleven close that gap.*
   </details>
 
 - **Structural Analysis and Optimization of Mechanical Excavator WK-20 Bucket Based on Discrete Element Method**
-   Authors not yet read
-   Applied Mechanics and Materials 563 (2014) 284
+   Ya Juan Hou, Ai Feng Li, Su He Gao, Guo Qiang Wang (Jilin University; Northern Heavy-Industries Group, Shenyang)
+   Applied Mechanics and Materials 563 (2014) 284-287, doi 10.4028/www.scientific.net/AMM.563.284
    [record](https://www.scientific.net/AMM.563.284)
    <details>
      <summary> Why it matters here </summary>
-     The only paper found on the WK-20 itself (its dipper). The publisher page refused automated reading (HTTP 403) on
-     2026-12-01, so nothing in it has been read; it may give the WK-20 dipper's dimensions. Needs a library copy.
+     The only paper found on the WK-20 itself (its dipper). Page 1 read on 2026-12-01 from a ProQuest preview the user
+     obtained (kept outside the repository: the user's papers_library/wk20_paper.pdf in the main folder). Page 1 gives: designed
+     capacity 20 m3; in-service fill coefficient about 0.6 (below 0.7) from statistics and calculation; the WK-20 "researched and
+     developed by the P&H company"; field use at ZhunGeEr; and the dipper parameters it defines (lip, front-wall and back-wall
+     heights h1-h3, length a, width b, angles theta1-3, arc radii r, r1, r2). Their values are on pages 2-4, not in the preview.
+     Note: the co-authors are from Northern Heavy Industries, so their WK-20 may differ from the Taiyuan (TZ) WK-20 at NCL.
   </details>

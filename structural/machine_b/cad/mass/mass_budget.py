@@ -121,8 +121,8 @@ def group_of(part, body):
     return None
 
 
-def load():
-    rows = list(csv.DictReader(open(os.path.join(HERE, "wk20_v04_bodies.csv"), encoding="utf-8")))
+def load(path=None):
+    rows = list(csv.DictReader(open(path or os.path.join(HERE, "wk20_v04_bodies.csv"), encoding="utf-8")))
     acc = {g: {"V": 0.0, "A": 0.0, "wsum": 0.0, "c": np.zeros(3), "n": 0} for g in GNAMES}
     unmatched, payload = [], None
     kind = {g[0]: g[1] for g in GROUPS}
@@ -154,14 +154,15 @@ def rot_q(v, q):   # rotate (fwd, up) by the handle angle q (rad)
     return np.array([v[0] * math.cos(q) - v[1] * math.sin(q), v[0] * math.sin(q) + v[1] * math.cos(q)])
 
 
-def positions(acc, payload, q_deg, d4, swing_deg, shipper):
-    """machine-frame centre of each group (and the payload) at a pose; shipper = shaft position (fwd, up) for this geometry"""
-    dO = shipper - SHIPPER_V04
+def positions(acc, payload, q_deg, d4, swing_deg, shipper, ga_shipper=SHIPPER_V04):
+    """machine-frame centre of each group (and the payload) at a pose; shipper = shaft position (fwd, up) for this geometry,
+    ga_shipper = the shaft position in the assembly the bodies were exported from (v04 by default)"""
+    dO = shipper - ga_shipper
     q = math.radians(q_deg); P = {}
     for g in GNAMES + ["payload"]:
         c = (payload["c"] if g == "payload" else acc[g]["c"]).copy()
         if g in ("handle", "dipper", "payload", "saddle"):
-            l = c[:2] - SHIPPER_V04                      # handle frame at the assembly pose (q = 0)
+            l = c[:2] - ga_shipper                       # handle frame at the assembly pose (q = 0)
             if g != "saddle": l = l + np.array([d4 - D4_GA, 0.0])
             xy = shipper + rot_q(l, q - math.radians(Q_GA))
             c = np.array([xy[0], xy[1], c[2]])
@@ -174,7 +175,7 @@ def positions(acc, payload, q_deg, d4, swing_deg, shipper):
     return P
 
 
-def run(variant, acc, payload, rng):
+def run(variant, acc, payload, rng, return_draws=False):
     M = draw_masses(acc, rng, N_DRAWS, variant.get("overrides")); tot = M.sum(1)
     keep = np.abs(tot - W_TOTAL) <= TOL_T
     margin_min = np.full(N_DRAWS, np.inf); worst_pose = [None] * 1
@@ -182,7 +183,7 @@ def run(variant, acc, payload, rng):
     for q in qs:
         for d4 in ds:
             for sw in (0, 45, 90, 135, 180):
-                Pp = positions(acc, payload, q, d4, sw, variant["shipper"])
+                Pp = positions(acc, payload, q, d4, sw, variant["shipper"], variant.get("ga_shipper", SHIPPER_V04))
                 R = np.array([Pp[g] for g in GNAMES])                       # G x 3
                 for load in (0.0, PAYLOAD):
                     num = M @ R + load * Pp["payload"]; den = tot + load
@@ -195,12 +196,12 @@ def run(variant, acc, payload, rng):
     mu = M[:, idx]; tu = mu.sum(1); ux_min = np.full(N_DRAWS, np.inf); ux_max = np.full(N_DRAWS, -np.inf)
     for q in qs:
         for d4 in ds:
-            Pp = positions(acc, payload, q, d4, 0, variant["shipper"]); Ru = np.array([Pp[g][0] for g in up])
+            Pp = positions(acc, payload, q, d4, 0, variant["shipper"], variant.get("ga_shipper", SHIPPER_V04)); Ru = np.array([Pp[g][0] for g in up])
             for load in (0.0, PAYLOAD):
                 ux = (mu @ Ru + load * Pp["payload"][0]) / (tu + load); ux_min = np.minimum(ux_min, ux); ux_max = np.maximum(ux_max, ux)
     if variant.get("centre_tol") is not None: keep2 = keep2 & (np.abs((ux_min + ux_max) / 2) <= variant["centre_tol"])
     # C3: travel pose on the maximum gradient (fore-aft, up or down hill)
-    Pt = positions(acc, payload, variant["travel"][0], variant["travel"][1], 0, variant["shipper"])
+    Pt = positions(acc, payload, variant["travel"][0], variant["travel"][1], 0, variant["shipper"], variant.get("ga_shipper", SHIPPER_V04))
     R = np.array([Pt[g] for g in GNAMES]); num = M @ R; x, y = num[:, 0] / tot, num[:, 1] / tot
     grade_margin = X_TIP - (np.abs(x) + y * math.tan(math.radians(GRADE)))
     keep3 = keep2 & (grade_margin > 0)
@@ -217,7 +218,7 @@ def run(variant, acc, payload, rng):
     out["prior_kept_fraction_by_constraint"] = {"C1 weight": float(keep.mean()), "C2 no tipping, of C1": float(keep2.sum() / max(keep.sum(), 1)), "C3 gradient, of C1+C2": float(keep3.sum() / max(keep2.sum(), 1))}
     # upper-works centre (swing 0, front end at the assembly pose, empty) and its excursion over the working range, for the roller circle
     out["upper_works_com_fwd_mm"] = {"most rearward (5/50/95 %)": pct(ux_min[keep3]), "most forward (5/50/95 %)": pct(ux_max[keep3]), "midpoint (5/50/95 %)": pct(((ux_min + ux_max) / 2)[keep3])}
-    return out
+    return (out, K) if return_draws else out
 
 
 def main():

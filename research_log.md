@@ -2554,12 +2554,12 @@ not deleted, with the supersession recorded in place.
 - The fitted values are tagged FIT in claims.md, not data.
 
 **Photo check (same day, user: measure the dipper first):**
-- Only IMG20261008125059 shows the dipper, from the front; its side profile cannot be measured. The media plan's "dipper close-up" captions are nameplates and cabinets. The 20 videos are MATLAB Drive placeholders (not downloaded).
+- Only IMG20261008125059 shows the dipper, from the front; its side profile cannot be measured. The media plan's "dipper close-up" captions are nameplates and cabinets. The 20 videos were reported as MATLAB Drive placeholders; **corrected the same day**: they are on this computer (3.9-375 MB, valid MP4), the placeholder claim came from misreading a file-listing column. Then examined (`fit/video_check_dipper.py`): no side-on view of the dipper in any clip; only VID20261008125835 shows a front end, from the front (probably a second shovel of the type, marked "23"). The front view agrees with the CAD: 7 teeth and 6 lip shrouds, full-width bail with one equalizer, tooth-span / bail-pin ratio 0.868 +/- 0.070 vs CAD 0.825.
 - `fit/photo_check_shipper.py`: the saddle sits about 7.0-7.6 m along the boom (rough, +/- 1 m), between v04 (5.5 m) and the fit (8.7 m). Holding the shaft at 7.3 m (variant P2) the ranges miss by RMS 835 mm.
 - No public WK-20 working-range drawing found (web searches in English and Chinese).
 
 **Next step:**
-- Get side views of the dipper: the site videos made available offline in MATLAB Drive, or the OEM GA drawing (B2), or side-on photos with a scale at the next visit. Then refit and rebuild the CAD once as v05.
+- Get side views of the dipper: the OEM GA drawing (B2), the WK-20 dipper paper (AMM 563:284), or side-on photos with a scale at the next visit (the site videos have none). Then refit and rebuild the CAD once as v05.
 - Meanwhile: the mass budget (item 2 of the no-data plan) does not depend on the dipper's profile.
 
 ---
@@ -2604,6 +2604,30 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - Rebuild the CAD as v05 with the N1/N2 front end (shaft about 6.1-6.5 m, crowd 8.9 m, handle -52..+21 deg) and the L0 masses as equivalent densities; then the load-path study with the mass ranges.
 - Get a library copy of the WK-20 dipper paper; it may fix the dipper geometry.
+
+---
+
+## 2026-12-01 — CAD v05: front end fitted; v05 mass properties
+
+**What was done** (user: start the v05 rebuild):
+- `params/wk20_envelope_params_v05.json`: v04 plus the N1 front end (shaft 6502 mm along the boom, handle -51.2..+22.9 deg, crowd 4200..8900 mm, crowd gearcase moved with the shaft). Version folder `models/v05_front_end_fit/`.
+- Pre-build check of the dig pass against the new limits (all 25 poses inside); full-machine build, connection audit, motion study.
+- `mass/export_bodies.ps1` now exports body inertias and the payload of any version; `mass/mass_properties_v05.py` gives the v05 masses, centres and inertias (literature-scaled priors).
+- Read page 1 of the WK-20 dipper paper (Hou et al. 2014, AMM 563:284-287): capacity 20 m3, in-service fill about 0.6; the dimension pages are still to get (the institute has Trans Tech access).
+
+**Key result:**
+- v05: full machine 59/59 checks, 0 unintended overlaps; motion study 173 frames, 0 collisions, all checks passed; dump clearance 1643 mm (v04 935 mm).
+- Handle + empty dipper 53 t, centre 2.0 m behind and 0.34 m below the bail pins, Izz about 660,000 kg m2: about twice M1's 305,000 kg m2 estimate. Boom 24 t.
+
+**Decisions & why:**
+- CAD materials stay geometry-only; the dynamics and stress work take masses from the v05 table (the v04 audit's decision).
+- The shaft position comes from the agreement of the fit without the floor radius, the 35 m3 proportion and the photo, not from the fit alone.
+- M1's mass and inertia are not changed: that needs the user's approval.
+
+**Next step:**
+- On approval: update M1 with the v05 geometry and mass properties.
+- When pages 2-4 of the dipper paper arrive: compare the dipper and refit.
+- Then the load-path study (stress step 1) on v05 with the mass ranges.
 
 ---
 

@@ -32,7 +32,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$verFolder = @{ v01 = 'v01_simple_envelope'; v02 = 'v02_shape_details'; v03 = 'v03_full_detail_parts'; v04 = 'v04_machinery_details' }[$Version]
+$verFolder = @{ v01 = 'v01_simple_envelope'; v02 = 'v02_shape_details'; v03 = 'v03_full_detail_parts'; v04 = 'v04_machinery_details'; v05 = 'v05_front_end_fit' }[$Version]
 if (-not $verFolder) { $verFolder = $Version }
 $outDir = if ($OutDir) { $OutDir } else { Join-Path (Join-Path $here 'models') $verFolder }   # models/<version folder>/
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
@@ -790,6 +790,8 @@ public static class WK20
     }
     public static bool RangesOnly = false;   // the fit's inner loop skips the rope check (it is run once on the fitted values)
     // for the front-end fit (fit/fit_front_end.ps1): the working ranges for a parameter set, no SolidWorks needed
+    // the dig pass rows {tip x, tip y, handle angle deg, crowd d4, hoist rope, time s} for a parameter set (pre-build check of v05)
+    public static List<double[]> DigPlanRows(Dictionary<string, double> prm) { P = prm; Geometry(0); return DigPlan(); }
     public static double[] FrontEndRanges(Dictionary<string, double> prm)
     {
         P = prm; Geometry(0); var r = WorkingRanges();

@@ -24,8 +24,8 @@ On 2026-11-26 Suhail was asked where the CAD should live. The answer, given in t
 | `notes/` | `WK20_CAD_MEGA_PROMPT.md` (original brief), `v02_realism_findings.md`, `v03_scope_notes.md` (evidence, structure, API notes, manual chain-pattern steps), `v04_scope_notes.md` (v04 steps and evidence), `v04_electrical_system_and_audit.md` (WK-20 electrical system from the NCL spec and nameplates; dimension, material and mass audit for stress analysis). |
 | `report/` | The PDFs for the supervisor: `WK20_CAD_full_report_v03.pdf` (full write-up) and `WK20_CAD_pictures_v03.pdf` (pictures and drawings only). Also the scripts that make them: `render_ga_views.ps1` (pictures into `report/img/`), `make_cad_report.py` and `make_cad_images_pdf.py` (LaTeX to PDF). For v04 step 3: `render_drive_views.ps1` (machinery pictures with the roof and walls hidden) and `make_drive_diagrams.py` (one-line power diagram and control diagram). For the v04 dipper, bail, hoist ropes, coal pile and boom foot: `render_v04_dipper_boom_views.ps1` (close-ups into `report/img/v04_*`). `audit_connections.ps1` checks which bodies touch, rest or float. |
 | `models/` | All SolidWorks models, one folder per version (details below). |
-| `mass/` | Mass budget without NCL data: `export_bodies.ps1` (volume, area and centre of every body of the full-machine assembly, read-only, into `wk20_v04_bodies.csv`), `mass_budget.py` (priors per group, Monte Carlo constrained by the 779 t working weight, no tipping and the 13 deg gradient; writes `mass_budget.md` and `.json`). Findings in `notes/mass_budget_notes.md`. |
-| `fit/` | `fit_front_end.ps1`: least-squares fit of the front-end A values (shipper shaft position, handle and crowd limits, dipper pitch) to the six OEM working ranges, using the build script's own geometry; it writes `front_end_fit.md` and `.json`. `photo_check_shipper.py`: rough check of the shipper shaft position from site photo IMG20261008125059. Findings in `notes/front_end_fit_notes.md`; literature behind the later variants in `notes/literature_wk_series.md`. |
+| `mass/` | Mass budget without NCL data: `export_bodies.ps1` (volume, area and centre of every body of the full-machine assembly, read-only, into `wk20_v04_bodies.csv`), `mass_budget.py` (priors per group, Monte Carlo constrained by the 779 t working weight, no tipping and the 13 deg gradient; writes `mass_budget.md` and `.json`). `mass_properties_v05.py`: the v05 masses, centres and inertias to use (handle + dipper, payload, boom). Findings in `notes/mass_budget_notes.md`. |
+| `fit/` | `fit_front_end.ps1`: least-squares fit of the front-end A values (shipper shaft position, handle and crowd limits, dipper pitch) to the six OEM working ranges, using the build script's own geometry; it writes `front_end_fit.md` and `.json`. `photo_check_shipper.py`: rough check of the shipper shaft position from site photo IMG20261008125059; `video_check_dipper.py`: what the site videos show of the dipper. Findings in `notes/front_end_fit_notes.md`; literature behind the later variants in `notes/literature_wk_series.md`. |
 
 ### What is in models/
 
@@ -38,7 +38,15 @@ Each version folder has the same three numbered folders:
 | `3_parts/` | The separate component parts used by the assemblies. | any part |
 
 The version folders are:
-- **`v04_machinery_details/` (latest, in progress).**
+- **`v05_front_end_fit/` (latest).** v04 with the front end fitted to the OEM working ranges (`notes/front_end_fit_notes.md`, variant N1):
+  - the shipper shaft sits 6502 mm along the boom (v04: 5500 mm);
+  - the handle limits are -51.2..+22.9 deg and the crowd 4200..8900 mm (now parameters `A_q3_min/max`, `A_d4_min/max`);
+  - the crowd gearcase moved with the shaft.
+  - Results: full machine 59/59 checks, 0 unintended overlaps; motion study 173 frames, 0 collisions, all checks passed.
+  - Working ranges against the spec: digging radius -0.36 m, cut height -0.58 m, dump radius +0.16 m, dump height +0.83 m, dig depth met; the floor-level radius is reported, not fitted.
+  - The CAD materials are still for geometry only. The masses to use are in `mass/mass_properties_v05.md`.
+  - Build: `-ParamFile wk20_envelope_params_v05.json -Version v05` (add `-Mode motion` for the motion study).
+- `v04_machinery_details/`.
   - Fixed so far: rope files keep their real length, and the rope checks are measured on the built rope bodies.
   - Added so far:
     - an open stair with a landing beside the cab, handrails, a gate in the roof railing and a cab door;
@@ -55,7 +63,7 @@ The version folders are:
     - the bail as its own part, free on its side pins, so it hangs in line with the hoist rope;
     - the boom as a hollow box girder with a forked foot: each eye is pinned in double shear between two clevis lugs welded into the revolving frame;
     - a rope-driven dig and dump in the motion study: each frame is set by hoist rope length and crowd, and the handle angle is solved from the rope. One pass through an assumed coal muck pile (40°, with loose lumps) digs about 17 m³, and the door dumps it into a generic haul truck.
-  - Next: motor-driven motion; fit the front end to the spec envelope. See `notes/v04_scope_notes.md`.
+  - See `notes/v04_scope_notes.md`. Its front end is fitted in v05.
 - `v03_full_detail_parts/`. The full machine is an assembly (`.SLDASM`) of the parts in `3_parts/`. Its motion study adds propel with moving belts and the dipper door. Known fault: its rope files are 1 m stubs when reopened (fixed in v04).
 - `v02_shape_details/` (older). The full machine is one part (`.SLDPRT`) with shape details.
 - `v01_simple_envelope/` (oldest). The full machine is one simple envelope part.

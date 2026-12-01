@@ -92,7 +92,19 @@ A1 residuals (model minus spec), against v04 in brackets:
     resting on the ground, seen from the front.
   - The photos that `reference/media_asset_utilization_plan.md` captions as dipper, tooth or door close-ups are motor
     nameplates and drive cabinets. This is the same caption error found in the v04 audit.
-  - The 20 site videos are MATLAB Drive placeholders (197 KB each). Their files are not on this computer.
+  - The 20 site videos are on this computer (3.9 to 375 MB each, valid MP4). **Correction (2026-12-01):** an earlier version
+    of this note called them 197 KB placeholders; that came from misreading a column of a file listing.
+  - **Video check** (same day, `fit/video_check_dipper.py`): every video was sampled.
+    - None shows the dipper side-on.
+    - Only VID20261008125835 shows a shovel front end. That shovel, marked "23" and probably another of the same type at the
+      mine, faces the camera with the dipper raised.
+    - The front view agrees with the CAD:
+      - 7 teeth with 6 lip shrouds between them;
+      - a full-width bail with one equalizer, pinned on the side walls;
+      - the span of the tooth centres over the bail-pin spacing is 0.868 +/- 0.070 in the video against 0.825 in the CAD,
+        the same within the picking error.
+    - So the dipper's width and front layout are supported. Its side profile, which is where the fit's remaining misfit lies,
+      is still unmeasured.
 - **What cannot be measured.** The dipper's side profile cannot be measured from what is here: tooth position relative to the
   handle, dipper height and length, door length.
 - **What the photo does show.**
@@ -111,7 +123,7 @@ A1 residuals (model minus spec), against v04 in brackets:
 - **No public drawing.** No public WK-20 working-range drawing was found (two web searches, English and Chinese). The only TYHI
   sheet found online is for the WK-75.
 - **What would settle it.**
-  - The site videos, made available offline in MATLAB Drive: the dig and dump clips should show the dipper side-on.
+  - Side-on photos of the dipper with a scale (the site videos have none; checked 2026-12-01).
   - Or the OEM general arrangement drawing (B2), or side-on photos with a scale on the next site visit.
 
 ## Literature check (2026-12-01): the floor-level radius is the odd one out
@@ -140,6 +152,31 @@ Sources and extracted values: `notes/literature_wk_series.md`. Variants in `fit/
   - full crowd at its bound, 8.9 m (the handle's saddle limit);
   - handle limits about -52 to +21 deg.
   - Floor-level radius reported, not fitted, until its definition is known.
+
+## v05 built (2026-12-01)
+
+The CAD was rebuilt as `models/v05_front_end_fit/` with variant N1 (`params/wk20_envelope_params_v05.json`).
+
+- **Changes from v04:**
+  - shipper shaft 6502 mm along the boom (v04 5500);
+  - handle limits -51.2..+22.9 deg and crowd 4200..8900 mm, now parameters;
+  - the crowd gearcase moved 1002 mm with the shaft.
+  - Why 6502 mm: fit N1 alone pins it down poorly (+/- 3.6 m). It is chosen because it agrees with the 35 m3 proportion
+    (6153 mm) and the rough photo check (about 7.3 m).
+- **Pre-build check:** all 25 dig-pass poses lie inside the new limits. The first pose, teeth at the toe, needs -49.9 deg
+  against the -51.2 deg limit.
+- **Full machine:** 59/59 checks passed, 0 unintended overlaps. Working ranges as predicted by the fit (`WK20_full_machine_v05_checks.md`).
+- **Connection audit:** same structure as v04.
+  - 3 floating groups: the two brace parts and a saddle block, by design.
+  - 49 items resting on surfaces.
+  - 2 items resting on nothing: the flange-mounted propel motors, as in v04.
+- **Motion study:** 173 frames, 0 collisions, all checks passed.
+  - The pass digs 17.33 m3 as before.
+  - The dipper and open door clear the truck body by 1643 mm (v04: 935 mm): the higher shaft lifts the dump.
+  - The cycle took 3780 s.
+- **Masses:** the CAD keeps its materials for geometry only. `mass/mass_properties_v05.md` gives the masses, centres and
+  inertias to use.
+  - The real v05 payload part's centre (16203.4 / 8280.6 mm) matched the shift-based estimate within 0.1 mm.
 
 ## Code changes (build script)
 

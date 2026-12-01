@@ -14,7 +14,7 @@ values. The scaled numbers below are computed in `mass/mass_budget.py` (`LIT`, `
 | Wu, Zhao, Wang, Lin, *Machines* 12 (2024) 520, doi 10.3390/machines12080520 (Taiyuan University of Technology) | unnamed shovel of 35 m3 rated capacity (fill constraint 31.5-38.5 m3 at 90-110 %) | article page in the browser: Tables 1, 3, 4 and Eqs. (8), (10)-(11) read as text; metadata checked | **read** |
 | Long et al., *J. Mech. Sci. Technol.* 39 (2025), doi 10.1007/s12206-025-0502-0 | WK-35 (dynamic model only); 1:7 scale WK-55 test rig | PDF in `papers_library/` (Table 6) | **read** |
 | *Machinery Design & Manufacture* 2019 no. 4, pp. 1-4 (DLUT record) | WK-55 boom | record page, abstract only | abstract only: 3.5 % mass reduction, no numbers |
-| *Applied Mechanics and Materials* 563 (2014) 284 | **WK-20 dipper** (DEM structural optimisation) | publisher refused automated reading (403) | **not read** |
+| Hou, Li, Gao, Wang, *Applied Mechanics and Materials* 563 (2014) 284-287, doi 10.4028/www.scientific.net/AMM.563.284 (Jilin University; Northern Heavy Industries, Shenyang) | **WK-20 dipper** (DEM structural optimisation) | page 1 only, from a ProQuest preview the user obtained (2026-12-01) | **page 1 read**: capacity 20 m3 as designed; in-service fill coefficient about 0.6; the dipper's side-profile parameters are defined (h1-h3, a, b, theta1-3, r, r1, r2) but their values are on pages 2-4. The WK-20 is said to be "researched and developed by the P&H company"; the authors' WK-20 may be Northern Heavy Industries' version, not Taiyuan's. |
 | Battelle structural-stress fatigue study of an electric shovel handle weld, *J. Mech. Strength* (2020) | not known | both record hosts unreachable | **not read** (search snippet only: 44.9 % lower weld stress with a transition plate, about 4 years 5 months life) |
 | Joy/P&H patents on boom strain-gauge stress and accumulated-damage monitoring (US 9315970, 9558599, 9803342, 10119251) and boom joint loads from strain transducers (US 9328483) | P&H shovels | search results only | **not read**. Prior art for any stress-monitoring paper: they use strain gauges on the boom. |
 
@@ -74,6 +74,8 @@ These are ranges (LIT-scaled), not WK-20 values. Each range is widened by 15 % e
 
 ## Still to get
 
-- The WK-20 dipper paper (AMM 563:284, 2014): a library copy (IIT KGP library or Scientific.net access).
+- Pages 2-4 of the WK-20 dipper paper (AMM 563:284-287, 2014). They hold the values of the side-profile parameters (lip,
+  front-wall and back-wall heights, length, width, wall angles, radii), which are what the front-end fit still lacks. Routes:
+  the library's document delivery, or the corresponding author's address printed on page 1.
 - The full text of the 2019 WK-55 boom paper (plate thicknesses) and the 2020 handle-fatigue paper.
 - These are ordinary literature requests, not NCL data.
