@@ -219,6 +219,49 @@ No OEM publishes component masses, inertias or gearing for any of the machines i
 | Hoist system design table (rated power 1115 kW, drum inertia 9428 kg m2) | not read | Sun et al. 2018, Shock and Vibration, doi 10.1155/2018/5017564 (search snippet only) | **U - not read** | Machine model not confirmed; do not use until the paper is read. |
 | WK-55 1:7 scale prototype with geometry and measured forces | not read in detail | Fu et al. 2022 (HPINN), papers_library/03_Native_HPINN_Tao Fu_2022.pdf, Table 4 | **LIT** | Dalian University of Technology test bed; possible collaboration for measured WK-family data. |
 
+## CAD front end fitted to the OEM working ranges (2026-12-01)
+
+Fitted A values, not data. Source for every number: `structural/machine_b/cad/fit/front_end_fit.md` (made by `fit/fit_front_end.ps1` from `params/wk20_envelope_params_v04.json`); interpretation in `structural/machine_b/cad/notes/front_end_fit_notes.md`. The CAD has not been rebuilt with them.
+
+| Claim | Value | Source | Status | Note |
+|---|---|---|---|---|
+| Six OEM working ranges | digging radius 21.02 m, height of cut 13.54 m, floor-level radius 13.77 m, dumping radius 17.50 m, dumping height (door open) 9.07 m, dumping radius at maximum height 17.30 m | NCL spec sheet, `reference/3. AMLOHRI WK-20 TZ ROPE SHOVEL - Technical Specifications (1).docx` | **V** | The measuring points (tooth tip, door edge, opening centre) are not stated on the sheet; the fit assumes them (A). |
+| Shipper shaft distance along the boom | 8675 +/- 508 mm (variant A1); 8.6 to 8.8 m in every variant | fit A1 | **FIT (model-based)** | v04 used 5500 mm (M1 estimate). Needed jointly by the reach and the floor-level radius. |
+| Full crowd extension (dipper back plane from the shaft) | 7231 +/- 267 mm (A1) | fit A1 | **FIT (model-based)** | v04 and M1 used 8800 mm (estimate). |
+| Handle angle at which the teeth reach the floor at full crowd | about -64 deg (A1) | fit A1 | **FIT (model-based)** | v04 lower limit -45 deg (M1 estimate) cannot reach the floor once the shaft is placed to match the reach. |
+| Remaining misfit of the six ranges | RMS 574 mm (A1); 357 mm with 7 parameters (A4) | fit report | **FIT** | Located in the dipper geometry: spec cut height minus dump height 4.47 m, model about 2.6 m. |
+| Dig depth below the floor | 1640 mm | TYHI list (as cited in the v01-v04 check reports) | **Secondary source** | Used with a light weight; not met by any variant (-0.8 to -1.2 m). |
+| Shipper shaft along the boom, from the site photo | about 7.0 to 7.6 m (rough, about +/- 1 m) | IMG20261008125059; `structural/machine_b/cad/fit/photo_check_shipper.py` | **PHOTO (rough, one oblique view)** | Between v04 (5.5 m) and fit A1 (8.7 m). With the shaft held at 7.3 m the fit misses the ranges by RMS 835 mm (variant P2). |
+| Dipper side profile from site photos | not measurable | the only photo showing the dipper (IMG20261008125059) sees it from the front; the videos are not downloaded | **NOT AVAILABLE** | The media plan's dipper close-up captions are wrong (nameplates and cabinets). |
+
+## WK-20 mass budget without NCL data (2026-12-01)
+
+Source for every number: `structural/machine_b/cad/mass/mass_budget.md` (made by `mass/mass_budget.py` from the v04 CAD bodies); interpretation in `structural/machine_b/cad/notes/mass_budget_notes.md`. Ranges are 5-95 % of the draws kept by the constraints, with assumed (A) priors; they are not measurements.
+
+| Claim | Value | Source | Status | Note |
+|---|---|---|---|---|
+| Working weight, 1778 mm shoes; ground pressure | 792 t; 393 kPa (1321 mm) / 297 kPa (1778 mm) | NCL spec sheet | **V** | Both pressures give the same 7.36 m bearing length. |
+| Track shoes, 1321 mm, all | at least about 38 t | 13 t between the two shoe options (V), scaled by shoe width | **D** | Lower bound: only the width-dependent part. |
+| Handle + empty dipper | 64 t (43-89) | mass budget B0 | **BUDGET (prior-driven)** | M1 estimate 56.5 t inside the range; literature 54.3-90.3 t (other machines). |
+| Boom girder | 45 t (27-87); 41 t (27-65) with the centring assumption | mass budget B0 / C0 | **BUDGET (prior-driven)** | Literature upper bound 164 t (P&H 4100A). |
+| Lower works; upper works without the front end | 204 t (167-252); 437 t (390-484) | mass budget B0 | **BUDGET (prior-driven)** | |
+| Stability margin | centre of mass at least about 2.5 m inside the tipping lines at every pose (2.0 m on the 13 deg gradient) | mass budget B0 | **BUDGET** | Stability does not narrow the mass split. |
+
+## WK-series / 35 m3-class literature for the WK-20 front end (2026-12-01)
+
+Other machines (Rule V28): bounds and proportions only. Read on 2026-12-01; details in `structural/machine_b/cad/notes/literature_wk_series.md`.
+
+| Claim | Value | Source | Status | Note |
+|---|---|---|---|---|
+| WK-55 handle and dipper masses | 42,514 kg and 84,421 kg (58 m3 dipper) | Bi et al., Energies 13 (2020) 3118, Table 4 (PDF in papers_library) | **LIT (read)** | Taiyuan Heavy Industry co-author. Handle cross-checked by Long et al. 2025 Table 6 (1:7 model, 129.38 kg x 343 = 44.4 t). |
+| WK-55 shipper shaft height; handle axis offset | 10.14 m; 1.37 m | Bi et al. 2020, Table 3 and Fig. 11b | **LIT (read)** | |
+| 35 m3 shovel: boom length, shaft position along it, foot pivot | 17,678 mm; 7,010 mm (0.397); 3,505 mm forward, 4,764 mm high | Wu et al., Machines 12 (2024) 520, Table 1 | **LIT (read)** | Machine not named; 35 m3 from the fill constraint (Eq. 10, 31.5-38.5). |
+| 35 m3 shovel boom mass and plates | 34,505.6 (kg by context) before optimisation; skins 18-22 mm, ribs 20 mm, lug 60 mm | Wu et al. 2024, Sec. 4.2.7 Eq. (8), g46; Table 1 | **LIT (read)** | Unit not printed. |
+| 35 m3 boom peak stress | 190.32 MPa at 2,126 kN hoist, 863 kN crowd | Wu et al. 2024, Table 4 | **LIT (read)** | Material not given. |
+| WK-20 front-end masses scaled from these | boom 18.6-30.5 t; handle 12.4-23.9 t; dipper 24.7-47.7 t | `structural/machine_b/cad/mass/mass_budget.py` (`lit_ranges`) | **LIT-scaled** | Budget L0: boom 24 t, handle 18 t, dipper 35 t (medians). |
+| WK-20 shipper shaft along the boom | about 6.1-6.5 m (fit without the floor radius, N1/N2); 6.15 m (35 m3 proportion); 7.0-7.6 m (photo, rough) | `fit/front_end_fit.md`; Wu 2024; `fit/photo_check_shipper.py` | **FIT + LIT + PHOTO** | Fit A1's 8.7 m is driven only by the floor-level radius, whose definition is in doubt. |
+| WK-20 dipper (DEM structural optimisation) | not read | Applied Mechanics and Materials 563 (2014) 284 | **U - not read** (publisher refused automated access) | The only WK-20-specific paper found. |
+
 ## Official M1–M9 Project Roadmap (Frozen 2026-11-18)
 
 | Milestone | Authoritative Title & Scope | Status | Notes / Dependency |

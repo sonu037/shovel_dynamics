@@ -638,3 +638,23 @@ literature. These eleven close that gap.*
      An alternative route to the same goal as M3. Volume and pages need verifying
      before citation.
   </details>
+- **基于代理模型的机械式挖掘机动臂轻量化设计 (Lightweight design of a mechanical excavator boom based on a surrogate model)**
+   Authors not listed on the record read
+   机械设计与制造 (Machinery Design & Manufacture) 2019, no. 4, pp. 1-4
+   [record](https://faculty.dlut.edu.cn/2014011179/en/lwcg/828152/content/241390.htm)
+   <details>
+     <summary> Why it matters here </summary>
+     Taiyuan Heavy Industry WK-55 boom, SolidWorks parametric model and ANSYS static analysis, upper flange, web and lower
+     flange plate thicknesses as variables; 3.5 % mass reduction. Abstract only (read 2026-12-01): no thicknesses, masses or
+     material given. Full text would give WK-55 boom plate thicknesses (structural/machine_b/cad/notes/literature_wk_series.md).
+  </details>
+
+- **Structural Analysis and Optimization of Mechanical Excavator WK-20 Bucket Based on Discrete Element Method**
+   Authors not yet read
+   Applied Mechanics and Materials 563 (2014) 284
+   [record](https://www.scientific.net/AMM.563.284)
+   <details>
+     <summary> Why it matters here </summary>
+     The only paper found on the WK-20 itself (its dipper). The publisher page refused automated reading (HTTP 403) on
+     2026-12-01, so nothing in it has been read; it may give the WK-20 dipper's dimensions. Needs a library copy.
+  </details>

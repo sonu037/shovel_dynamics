@@ -708,6 +708,95 @@ public static class WK20
         return f;
     }
 
+    // ================= front-end working ranges (user request 2026-12-01: fit the front end to the six OEM spec ranges) =================
+    // Same formulas as the model. The handle angle q3 and the crowd d4 run between their limits; before v05 these were fixed at
+    // -45..+25 deg and 4200..8800 mm (M1 estimates), and those stay the defaults.
+    static double QLo() { return Vd("A_q3_min", -45); }
+    static double QHi() { return Vd("A_q3_max", 25); }
+    static double DLo() { return Vd("A_d4_min", 4200); }
+    static double DHi() { return Vd("A_d4_max", 8800); }
+    static double[] TipAt(double qdeg, double d4) { return AtPose(qdeg * Math.PI / 180, d4, TipLocal()); }
+    // the point the dumping radius is measured to (the spec sheet does not say): A_dump_r_point = 0 (default) the centre of the dipper's
+    // rear opening, where the load leaves it; 1 the lower edge of the open door
+    static double[] OpeningAt(double qdeg, double d4)
+    {
+        if (Vd("A_dump_r_point", 0) == 1) return DoorEdgeAt(qdeg, d4);
+        return AtPose(qdeg * Math.PI / 180, d4, PitchLoc(P2(0, (DipBot() + DoorTop()) / 2)));
+    }
+    static double[] DoorEdgeAt(double qdeg, double d4)
+    {   // lower edge of the door opened A_door_open (its hinge under the header): the dumping height is measured to it
+        double ao = -V("A_door_open") * Math.PI / 180, hx = -20, hy = DoorTop(), ex = -V("A_door_t") - hx, ey = DipBot() - hy;
+        return AtPose(qdeg * Math.PI / 180, d4, PitchLoc(P2(hx + ex * Math.Cos(ao) - ey * Math.Sin(ao), hy + ex * Math.Sin(ao) + ey * Math.Cos(ao))));
+    }
+    static double RopeRun(double qdeg, double d4)
+    {   // straight hoist rope run from the equalizer pin to its sheave tangent point (negative: the equalizer would be inside the sheave)
+        double q = qdeg * Math.PI / 180; double[] E, T;
+        if (BailFree()) { var P = AtPose(q, d4, PitchLoc(D5Bail(0, 0))); if (Math.Sqrt(Math.Pow(P[0] - SHV[0], 2) + Math.Pow(P[1] - SHV[1], 2)) <= RopeR() + 1) return -1; var bl = BailLine(P); T = bl[0]; E = bl[1]; }
+        else { E = AtPose(q, d4, BailLocal()); double dE = Math.Sqrt(Math.Pow(E[0] - SHV[0], 2) + Math.Pow(E[1] - SHV[1], 2)); if (dE <= RopeR() + 1) return dE - RopeR() - 1; T = Tangent(E); }
+        return Math.Sqrt(Math.Pow(T[0] - E[0], 2) + Math.Pow(T[1] - E[1], 2));
+    }
+    static double GoldenMax(Func<double, double> f, double a, double b, out double fBest)
+    {   // largest value of a function with one peak on [a, b] (the peak may be at an end): golden-section search, then the ends compared
+        double a0 = a, b0 = b, g = (Math.Sqrt(5) - 1) / 2, c = b - g * (b - a), d = a + g * (b - a), fc = f(c), fd = f(d);
+        for (int i = 0; i < 45; i++)   // the bracket shrinks to 4e-10 of its width
+        {
+            if (fc > fd) { b = d; d = c; fd = fc; c = b - g * (b - a); fc = f(c); }
+            else { a = c; c = d; fc = fd; d = a + g * (b - a); fd = f(d); }
+        }
+        double xb = (a + b) / 2; fBest = f(xb);
+        double fa0 = f(a0), fb0 = f(b0);
+        if (fa0 > fBest) { xb = a0; fBest = fa0; }
+        if (fb0 > fBest) { xb = b0; fBest = fb0; }
+        return xb;
+    }
+    public class Ranges
+    {   // mm and deg; the six OEM ranges, the dig depth, the poses they occur at, and two physical checks
+        public double Rdig, Hcut, Rfloor, Rdump, Hdump, RdumpAtH, Depth;
+        public double qRdig, qHcut, dHcut, qRfloor, qRdump, qHdump, dHdump, qDepth;
+        public double RopeRunMin, dRopeRunMin, HandleInSaddle, FloorShort;
+    }
+    static Ranges WorkingRanges()
+    {
+        var r = new Ranges(); double lo = QLo(), hi = QHi(), d0 = DLo(), d1 = DHi(), f;
+        // maximum digging radius: farthest tooth tip (full crowd: the tip moves out as the handle extends)
+        r.qRdig = GoldenMax(q => TipAt(q, d1)[0], lo, hi, out f); r.Rdig = f;
+        // maximum height of cut: highest tooth tip, at either crowd end
+        double fa, fb, qa = GoldenMax(q => TipAt(q, d1)[1], lo, hi, out fa), qb = GoldenMax(q => TipAt(q, d0)[1], lo, hi, out fb);
+        if (fa >= fb) { r.Hcut = fa; r.qHcut = qa; r.dHcut = d1; } else { r.Hcut = fb; r.qHcut = qb; r.dHcut = d0; }
+        // floor-level radius: the tooth tip on the floor (up = 0) at full crowd, within the handle's lower limit. If the tip cannot reach
+        // the floor there, FloorShort is how far above the floor it stays (the fit penalises it) and the radius is taken at the limit
+        r.FloorShort = Math.Max(0, TipAt(lo, d1)[1]);
+        double a = lo, b = Math.Min(hi, 0); for (int k = 0; k < 80; k++) { double m = (a + b) / 2; if (TipAt(m, d1)[1] > 0) b = m; else a = m; }
+        r.qRfloor = a; r.Rfloor = TipAt(a, d1)[0];
+        // dig depth below the floor: lowest tooth tip
+        r.qDepth = GoldenMax(q => -TipAt(q, d1)[1], lo, hi, out f); r.Depth = f;
+        r.Hdump = r.Rdump = r.RdumpAtH = r.RopeRunMin = r.HandleInSaddle = double.NaN;
+        if (Has("A_door_open") && Has("A_door_t"))
+        {   // maximum dumping height (door open): highest lower edge of the open door over the range (crowd outside, handle angle inside)
+            r.dHdump = GoldenMax(dd => { double fq; GoldenMax(q => DoorEdgeAt(q, dd)[1], lo, hi, out fq); return fq; }, d0, d1, out f);
+            r.qHdump = GoldenMax(q => DoorEdgeAt(q, r.dHdump)[1], lo, hi, out f); r.Hdump = f;
+            r.RdumpAtH = OpeningAt(r.qHdump, r.dHdump)[0];
+            // maximum dumping radius: farthest centre of the rear opening (full crowd)
+            r.qRdump = GoldenMax(q => OpeningAt(q, d1)[0], lo, hi, out f); r.Rdump = f;
+        }
+        if (!RangesOnly) try
+        {   // checks: the rope run left at the highest handle angle (two-blocking), and the handle legs' rear end behind the saddle at full crowd
+            r.RopeRunMin = double.MaxValue;
+            for (int i = 0; i <= 46; i++) { double dd = d0 + (d1 - d0) * i / 46, run = RopeRun(hi, dd); if (run < r.RopeRunMin) { r.RopeRunMin = run; r.dRopeRunMin = dd; } }
+        }
+        catch (Exception) { r.RopeRunMin = double.NaN; }   // older parameter sets without the bail values
+        if (Has("A_saddle_len")) r.HandleInSaddle = V("V_handle_len") - d1 - V("A_saddle_len") / 2;
+        return r;
+    }
+    public static bool RangesOnly = false;   // the fit's inner loop skips the rope check (it is run once on the fitted values)
+    // for the front-end fit (fit/fit_front_end.ps1): the working ranges for a parameter set, no SolidWorks needed
+    public static double[] FrontEndRanges(Dictionary<string, double> prm)
+    {
+        P = prm; Geometry(0); var r = WorkingRanges();
+        return new[] { r.Rdig, r.Hcut, r.Rfloor, r.Rdump, r.Hdump, r.RdumpAtH, r.Depth, r.qRdig, r.qHcut, r.dHcut, r.qRfloor, r.qRdump, r.qHdump, r.dHdump, r.qDepth,
+            r.RopeRunMin, r.dRopeRunMin, r.HandleInSaddle, O3[0], O3[1], HOFF, DETAIL >= 2 ? BoomH(V("A_shipper_along")) : double.NaN, DipPitch() * 180 / Math.PI, r.FloorShort };
+    }
+
     // tooth-tip position for a pose (same formulas as the model)
     static double[] Tip(double qdeg, double d4)
     {
@@ -729,7 +818,7 @@ public static class WK20
         UB = P2(Math.Cos(ang), Math.Sin(ang)); NB = P2(-Math.Sin(ang), Math.Cos(ang));
         SHV = P2(V("V_sheave_clear_fwd") - RS, V("V_sheave_clear_up") - RS);
         FOOT = P2(SHV[0] - V("V_boom_len") * UB[0], SHV[1] - V("V_boom_len") * UB[1]);
-        O3 = Boom(V("A_shipper_along"), 0);
+        O3 = Boom(V("A_shipper_along"), Vd("A_shipper_n", 0));   // shipper shaft: along the boom, and off its centre line (+ = up from it; 0 before v05)
         double q = q3deg * Math.PI / 180;
         U = P2(Math.Cos(q), Math.Sin(q)); NV = P2(-Math.Sin(q), Math.Cos(q));
         D4 = V("P_d4");
@@ -1380,7 +1469,8 @@ public static class WK20
     static double DipPitch()
     {   // rad, nose-up turn of the dipper about the handle pins that puts the tooth tip at the M1 tooth height (A_dip_n_bot + A_tooth_ht/2)
         if (!Dipper5()) return 0;
-        var t = LipL(V("A_tooth_len"), D5TipB()); double px = t[0] + V("A_hpin_s"), py = t[1], target = V("A_dip_n_bot") + V("A_tooth_ht") / 2;
+        // v05: A_tip_n sets the tooth tip height in the handle frame directly (the braces' length sets the pitch); default the M1 height
+        var t = LipL(V("A_tooth_len"), D5TipB()); double px = t[0] + V("A_hpin_s"), py = t[1], target = Has("A_tip_n") ? V("A_tip_n") : V("A_dip_n_bot") + V("A_tooth_ht") / 2;
         return Math.Asin(target / Math.Sqrt(px * px + py * py)) - Math.Atan2(py, px);
     }
     static double[] PitchLoc(double[] l)   // a local point once the dipper is pitched (turned about the handle pins)
@@ -2989,7 +3079,7 @@ public static class WK20
         var cLower = insert(pLower); var cUpper = insert(pUpper); var cSaddle = insert(pSaddle); var cFront = insert(pFront);
         var ropeLats = HoistLats(); var cRopes = new List<Component2>(); foreach (var rl0 in ropeLats) cRopes.Add(insert(pRope));
         adoc.ClearSelection2(true); cLower.Select4(false, null, false); ad.FixComponent(); adoc.ClearSelection2(true);
-        double O3y = O3[1], qLo = -45, qHi = 25, dLo = 4200, dHi = 8800;
+        double O3y = O3[1], qLo = QLo(), qHi = QHi(), dLo = DLo(), dHi = DHi();
         AddMate(ad, "Swing: vertical axis", swMateType_e.swMateCOINCIDENT, CF(cLower, "Swing_axis"), CF(cUpper, "Swing_axis"), 0, 0, 0);
         AddMate(ad, "Swing: deck on carbody", swMateType_e.swMateCOINCIDENT, CF(cLower, "Top Plane"), CF(cUpper, "Top Plane"), 0, 0, 0);
         AddMate(ad, "Pitch: shipper shaft axis", swMateType_e.swMateCOINCIDENT, CF(cUpper, "Shipper_axis"), CF(cSaddle, "Shipper_axis"), 0, 0, 0);
@@ -3374,7 +3464,7 @@ public static class WK20
             adoc.ClearSelection2(true);
         }
         adoc.ClearSelection2(true); (ga ? cLower : cGround).Select4(false, null, false); ad.FixComponent(); adoc.ClearSelection2(true);   // GA: lower works fixed
-        double O3y = O3[1], qLo = -45, qHi = 25, dLo = 4200, dHi = 8800;
+        double O3y = O3[1], qLo = QLo(), qHi = QHi(), dLo = DLo(), dHi = DHi();
         if (!ga) AddMate(ad, "Propel: crawlers on the ground (planar)", swMateType_e.swMateCOINCIDENT, CF(cGround, "Top Plane"), CF(cLower, "Top Plane"), 0, 0, 0);
         AddMate(ad, "Swing: vertical axis", swMateType_e.swMateCOINCIDENT, CF(cLower, "Swing_axis"), CF(cUpper, "Swing_axis"), 0, 0, 0);
         AddMate(ad, "Swing: deck on carbody", swMateType_e.swMateCOINCIDENT, CF(cLower, "Top Plane"), CF(cUpper, "Top Plane"), 0, 0, 0);
@@ -4037,13 +4127,8 @@ public static class WK20
             }
             sb.AppendLine(); sb.AppendLine(string.Format("Pass: {0:0.0} s at the spec drive speeds (hoist rope {1:0} mm paid in, crowd {2:0} to {3:0} mm). Material dug: {4:0.00} m3 (cut layer removed band by band as the teeth pass), {5:0.0} t at {6:0.00} t/m3 (rated {7:0} t in {8:0} m3). Payload drawn in the dipper at the end of the pass: {9:0.00} m3. Cutting clearance: the tooth path is at least {10:0.0} deg steeper than the tooth line inside the bank. In the pass the tooth points touched the bank beyond the cut {11} times (allowed: they lead the cut) and the dipper was inside the cut layer still standing {12} times (allowed: it is digging it); anything else touching the bank counts as a collision above.",
                 tPass, plan[0][4] - plan[plan.Count - 1][4], plan[0][3], plan[plan.Count - 1][3], dugVol, dugVol * rho, rho, V("V_payload") / 1000, cap, payVolEnd, clr, toothBank, digCut));
-            var dop = DumpOpening(); double maxDumpH = double.MinValue, atQ = 0, atD = 0;
-            for (double qq = -45; qq <= 25.0001; qq += 1) for (double dd = 4200; dd <= 8800.0001; dd += 100)
-                {   // open door's lower edge (the lowest point of the dipper when dumping) over the working range
-                    double q = qq * Math.PI / 180, ao = -V("A_door_open") * Math.PI / 180, hx = -20, hy = DoorTop(), ex = -V("A_door_t") - hx, ey = DipBot() - hy;
-                    var e = AtPose(q, dd, PitchLoc(P2(hx + ex * Math.Cos(ao) - ey * Math.Sin(ao), hy + ex * Math.Sin(ao) + ey * Math.Cos(ao))));
-                    if (e[1] > maxDumpH) { maxDumpH = e[1]; atQ = qq; atD = dd; }
-                }
+            // open door's lower edge (the lowest point of the dipper when dumping): its highest point over the working range (WorkingRanges)
+            var dop = DumpOpening(); var wr = WorkingRanges(); double maxDumpH = wr.Hdump, atQ = Math.Round(wr.qHdump, 1), atD = wr.dHdump;
             sb.AppendLine(); sb.AppendLine("## Dump into the truck"); sb.AppendLine();
             sb.AppendLine(string.Format("Dump pose: swing 90 deg, handle {0} deg, crowd {1:0} mm (hoist rope {2:0} mm). The trip rope pulls the latch bar out of its catch; the door, hinged under the header, swings open {3} deg under its own weight and the load's, and the load falls into the truck. The opening is {4:0} mm from the swing axis (spec maximum dumping radius {5:0} mm, V); the open door's lower edge is {6:0} mm up, and over the whole working range it reaches {7:0} mm at handle {8:0} deg, crowd {9:0} mm (spec maximum dumping height, door open, {10:0} mm, V). The truck (generic, assumed sizes: body top {11:0} mm) stands under the opening; the least gap from the dipper and open door to the body top is {12:0} mm. The dipper floor slopes about {13:0} deg down towards the open door at this pose, so the load slides out.",
                 cq, cd, RopeLen(cq * Math.PI / 180, cd), dOpen, dop[0], V("V_dump_r_max"), dop[2], maxDumpH, atQ, atD, V("V_dump_h_max"), V("A_truck_top"), dumpClear, cq + (DipPitch() + D5Ang()) * 180 / Math.PI));
@@ -4233,7 +4318,7 @@ public static class WK20
         return nFail;
     }
 
-    public class GAResult { public List<string> names, expected, clashes; public double maxF, maxU, atF, atU, minU, floorR; }
+    public class GAResult { public List<string> names, expected, clashes; public double maxF, maxU, atF, atU, minU, floorR; public Ranges rng; }
     // checks measured on the built solids: one multibody part (v01/v02) or the assembled component bodies (v03 GA)
     static GAResult RunChecks(Dictionary<string, Body2> bd, double d4, double[] eye, double[] B, double[] T, int nT, double W, double nb, double nt, double R)
     {
@@ -4394,13 +4479,9 @@ public static class WK20
         Check("Unintended body overlaps", 0, clashes.Count, 0, "pairs");
         foreach (var cRow in clashes) Log("  CLASH " + cRow);
 
-        // envelope, report only (same formulas as the model; nothing is tuned)
-        double maxF = double.MinValue, maxU = double.MinValue, atF = 0, atU = 0, minU = double.MaxValue;
-        for (double qq = -45; qq <= 25.0001; qq += 0.5) for (double dd = 4200; dd <= 8800.0001; dd += 50)
-            { var e = Tip(qq, dd); if (e[0] > maxF) { maxF = e[0]; atF = qq; } if (e[1] > maxU) { maxU = e[1]; atU = qq; } minU = Math.Min(minU, e[1]); }
-        double lo = -89, hi = 0; for (int k = 0; k < 80; k++) { double mid = (lo + hi) / 2; if (Tip(mid, 8800)[1] > 0) hi = mid; else lo = mid; }
-        double floorR = Tip(lo, 8800)[0];
-        return new GAResult { names = names, expected = expected, clashes = clashes, maxF = maxF, maxU = maxU, atF = atF, atU = atU, minU = minU, floorR = floorR };
+        // working ranges, report only (same formulas as the model; WorkingRanges, also used by fit/fit_front_end.ps1)
+        var rg = WorkingRanges();
+        return new GAResult { names = names, expected = expected, clashes = clashes, maxF = rg.Rdig, maxU = rg.Hcut, atF = rg.qRdig, atU = rg.qHcut, minU = -rg.Depth, floorR = rg.Rfloor, rng = rg };
     }
 
     static void WriteReport(string reportPath, string heading, string ver, double d4, GAResult res, Dictionary<string, Body2> bd, string[] files, string drwNote, string extraHead)
@@ -4423,14 +4504,20 @@ public static class WK20
         sb.AppendLine(); sb.AppendLine("| Body | Body | Overlap |"); sb.AppendLine("|-|-|-|"); foreach (var row in expected) sb.AppendLine(row);
         sb.AppendLine(); sb.AppendLine("Unintended: " + (clashes.Count == 0 ? "none." : ""));
         if (clashes.Count > 0) { sb.AppendLine(); sb.AppendLine("| Body | Body | Overlap |"); sb.AppendLine("|-|-|-|"); foreach (var row in clashes) sb.AppendLine(row); }
-        sb.AppendLine(); sb.AppendLine("## Working-range envelope (report only, nothing tuned)");
-        sb.AppendLine(); sb.AppendLine("Tooth tip swept over P_q3 -45..+25 deg and P_d4 4200..8800 mm with the current A values.");
-        sb.AppendLine(); sb.AppendLine("| Quantity | Model | OEM spec sheet | Difference |"); sb.AppendLine("|-|-|-|-|");
-        sb.AppendLine(string.Format("| Maximum reach (fwd) | {0:0} mm at q3 = {1} deg | 21020 mm | {2:+0;-0} mm |", maxF, atF, maxF - 21020));
-        sb.AppendLine(string.Format("| Maximum tip height | {0:0} mm at q3 = {1} deg | 13540 mm (max height of cut) | {2:+0;-0} mm |", maxU, atU, maxU - 13540));
-        sb.AppendLine(string.Format("| Floor-level radius (d4 = 8800) | {0:0} mm | 13770 mm | {1:+0;-0} mm |", floorR, floorR - 13770));
-        if (DETAIL >= 2) sb.AppendLine(string.Format("| Dig depth below floor | {0:0} mm | 1640 mm (TYHI list, secondary source) | {1:+0;-0} mm |", -minU, -minU - 1640));
-        sb.AppendLine(); sb.AppendLine("The differences point at the front-end A values (A_shipper_along, crowd stroke, dipper and tooth offsets); they need the OEM GA drawing (B2).");
+        var rg = res.rng;
+        sb.AppendLine(); sb.AppendLine("## Working ranges (report only)");
+        sb.AppendLine(); sb.AppendLine(string.Format("Handle angle q3 {0}..{1} deg, crowd d4 {2:0}..{3:0} mm (A_q3_min/max, A_d4_min/max); shipper shaft {4:0} mm along the boom, {5:0} mm off its centre line. Dumping radius to the centre of the rear opening, dumping height to the lower edge of the door opened {6} deg.",
+            QLo(), QHi(), DLo(), DHi(), V("A_shipper_along"), Vd("A_shipper_n", 0), Has("A_door_open") ? V("A_door_open") : double.NaN));
+        sb.AppendLine(); sb.AppendLine("| Quantity | Model | OEM spec sheet (V) | Difference |"); sb.AppendLine("|-|-|-|-|");
+        Action<string, double, string, double> rrow = (nm, m, at, spec) => sb.AppendLine(string.Format("| {0} | {1:0} mm{2} | {3:0} mm | {4} |", nm, m, at, spec, double.IsNaN(m) ? "-" : (m - spec).ToString("+0;-0") + " mm"));
+        rrow("Maximum digging radius", rg.Rdig, string.Format(" at q3 = {0:0.0} deg, full crowd", rg.qRdig), 21020);
+        rrow("Maximum height of cut", rg.Hcut, string.Format(" at q3 = {0:0.0} deg, d4 = {1:0}", rg.qHcut, rg.dHcut), 13540);
+        rrow("Floor-level radius", rg.Rfloor, rg.FloorShort > 0 ? string.Format(" (the tip stays {0:0} mm above the floor at the handle's lower limit)", rg.FloorShort) : string.Format(" (tip on the floor at full crowd, q3 = {0:0.0} deg)", rg.qRfloor), 13770);
+        rrow("Maximum dumping radius", rg.Rdump, string.Format(" at q3 = {0:0.0} deg, full crowd", rg.qRdump), 17500);
+        rrow("Maximum dumping height (door open)", rg.Hdump, string.Format(" at q3 = {0:0.0} deg, d4 = {1:0}", rg.qHdump, rg.dHdump), 9070);
+        rrow("Dumping radius at maximum height", rg.RdumpAtH, "", 17300);
+        if (DETAIL >= 2) sb.AppendLine(string.Format("| Dig depth below floor | {0:0} mm | 1640 mm (TYHI list, secondary source) | {1:+0;-0} mm |", rg.Depth, rg.Depth - 1640));
+        sb.AppendLine(); sb.AppendLine(string.Format("Checks: least straight hoist rope run at the highest handle angle {0:0} mm (at d4 = {1:0}; below 0 the equalizer would reach the sheave); handle legs' rear end {2:0} mm behind the saddle at full crowd.", rg.RopeRunMin, rg.dRopeRunMin, rg.HandleInSaddle));
         if (DETAIL >= 3) ReportV3(sb, names, bd);
         sb.AppendLine(); sb.AppendLine("## Bodies"); sb.AppendLine(); sb.AppendLine("| Body | Volume (m3) |"); sb.AppendLine("|-|-|");
         foreach (var n in names) sb.AppendLine(string.Format("| {0} | {1:0.000} |", n, ((double[])bd[n].GetMassProperties(1.0))[3]));

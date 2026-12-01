@@ -2536,6 +2536,77 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-12-01 — CAD front end fitted to the six OEM working ranges
+
+**What was done** (user: audit and improve without NCL data before stress analysis; first item, fit the front end):
+- `WorkingRanges` in the build script computes all six spec ranges (and the dig depth) with the model's own formulas; the GA and motion reports use it.
+- Handle and crowd limits, the shipper shaft offset, the tooth tip height (dipper pitch) and the dumping-radius definition became optional parameters; their defaults keep v04 unchanged.
+- `structural/machine_b/cad/fit/fit_front_end.ps1`: bounded least squares on these A values against the six ranges, with the dig depth (secondary source) at low weight, two physical constraints (teeth reach the floor within the handle limit; rope run at least 300 mm at the top angle), several starts, standard errors and singular values. Seven variants.
+
+**Key result** (all from `fit/front_end_fit.md`):
+- RMS misfit of the six ranges: 1567 mm (v04) to 574 mm (A1: shaft position, handle limits, full crowd) and 357 mm (A4, 7 parameters).
+- Robust in every variant: the shipper shaft sits 8.6-8.8 m along the boom (A1 8675 +/- 508 mm), not 5.5 m; full crowd about 7.0-7.2 m, not 8.8 m; the handle must go down to about -64 deg to reach the floor.
+- What is left is the dipper: the spec's cut height minus dump height is 4.47 m, our dipper gives about 2.6 m, and the dig depth is short by 0.8-1.2 m.
+- Shaft offset, bail length and the dumping-radius definition are not identifiable from the ranges (singular values 7-11 mm per 100 mm; definition variants 351 vs 358 mm).
+
+**Decisions & why:**
+- The CAD is not rebuilt yet: a rebuild (about 3 h with the motion study) with the present dipper would be redone after the dipper is corrected.
+- The fitted values are tagged FIT in claims.md, not data.
+
+**Photo check (same day, user: measure the dipper first):**
+- Only IMG20261008125059 shows the dipper, from the front; its side profile cannot be measured. The media plan's "dipper close-up" captions are nameplates and cabinets. The 20 videos are MATLAB Drive placeholders (not downloaded).
+- `fit/photo_check_shipper.py`: the saddle sits about 7.0-7.6 m along the boom (rough, +/- 1 m), between v04 (5.5 m) and the fit (8.7 m). Holding the shaft at 7.3 m (variant P2) the ranges miss by RMS 835 mm.
+- No public WK-20 working-range drawing found (web searches in English and Chinese).
+
+**Next step:**
+- Get side views of the dipper: the site videos made available offline in MATLAB Drive, or the OEM GA drawing (B2), or side-on photos with a scale at the next visit. Then refit and rebuild the CAD once as v05.
+- Meanwhile: the mass budget (item 2 of the no-data plan) does not depend on the dipper's profile.
+
+---
+
+## 2026-12-01 — WK-20 mass budget without NCL data
+
+**What was done** (user: start the mass budget while side views of the dipper are obtained):
+- `structural/machine_b/cad/mass/export_bodies.ps1` exports volume, surface area and centre of all 982 bodies of the v04 full machine (read-only), plus the payload's centre.
+- `mass/mass_budget.py`: 23 groups with assumed prior ranges (plate thickness x CAD area for structures, fill fraction x CAD volume for machinery, V values where known); Monte Carlo with 400,000 draws per variant, kept if the total is 779 +/- 5 t, the machine does not tip at any pose and swing angle with 0 or 36 t, and it stands on the 13 deg gradient. Five variants (front-end geometry of v04 / photo / fit; with and without a counterweight-centring design assumption).
+- New V/D facts from the spec sheet: 792 t with 1778 mm shoes (so the 1321 mm shoes weigh at least about 38 t); ground pressures give the same 7.36 m bearing length.
+
+**Key result:**
+- Handle + dipper 64 t (43-89), boom girder 45 t (27-87), lower works 204 t (167-252), upper works without the front end 437 t (390-484).
+- Only the total weight narrows the split; the stability conditions are met by every draw (margin at least about 2.5 m). The centring assumption trims the boom and dipper upper tails.
+- Equivalent densities per group (median mass / CAD volume) are tabulated for making the CAD's mass properties realistic.
+
+**Decisions & why:**
+- Priors are wide and labelled A; the result is a consistent budget with honest ranges, not a measurement.
+- The counterweight-centring rule is reported as a separate variant because it is a design assumption without a source.
+
+**Next step:**
+- Carry these mass ranges into the load-path study (step 1 of the stress plan) instead of single values.
+- Narrow them with drive data (hoist current with the empty dipper, M2/M3 method) or WK-series literature when available.
+
+---
+
+## 2026-12-01 — WK-series literature for the WK-20 front end
+
+**What was done** (user: search the literature for geometry and masses):
+- Web searches in English and Chinese; read Bi et al. 2020 (WK-55, PDF already in papers_library), Wu et al. 2024 (35 m3 shovel, article page read in the browser, tables as text, metadata checked) and Long et al. 2025 (1:7 WK-55 model). The WK-20 dipper paper (AMM 563:284, 2014) and a 2020 handle-fatigue paper could not be read (access refused / hosts down). The Scholar Sidekick verifier was unavailable; DOIs were checked from the PDFs and the article metadata instead.
+- Fit variants L2 (shaft held at the 35 m3 proportion) and N1/N2 (floor-level radius left out); mass budget variant L0 with literature-scaled priors for boom, handle and dipper.
+
+**Key result:**
+- 35 m3 shovel: shipper shaft at 0.397 of the boom (6.15 m on the WK-20's boom); boom 34.5 t, skins 18-22 mm. WK-55: handle 42.5 t, dipper 84.4 t, shaft 10.14 m up.
+- Without the floor-level radius, the fit puts the WK-20 shaft at 6.1-6.5 m, matching the literature proportion and (roughly) the photo; only the floor-level radius drove it to 8.7 m. The spec's floor-level radius is very likely not "tooth tip on the floor at full crowd".
+- Literature-scaled masses (L0): boom 24 t, handle 18 t, dipper 35 t; handle + dipper 53 t (42-66), close to M1's 56.5 t.
+
+**Decisions & why:**
+- Literature values are other machines (V28): used only as bounds, proportions and scaled ranges, tagged LIT / LIT-scaled.
+- The floor-level radius is reported but not fitted until its definition is known.
+
+**Next step:**
+- Rebuild the CAD as v05 with the N1/N2 front end (shaft about 6.1-6.5 m, crowd 8.9 m, handle -52..+21 deg) and the L0 masses as equivalent densities; then the load-path study with the mass ranges.
+- Get a library copy of the WK-20 dipper paper; it may fix the dipper geometry.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
