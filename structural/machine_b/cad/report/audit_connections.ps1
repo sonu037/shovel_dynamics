@@ -50,7 +50,8 @@ public static class ConnAudit {
       if (L[i].Comp == L[j].Comp) Join(i, j);
     }
     var sb = new StringBuilder();
-    sb.AppendLine("# WK-20 v04 full machine: connection audit"); sb.AppendLine();
+    string stem = Path.GetFileNameWithoutExtension(asm), ver = stem.Substring(stem.LastIndexOf("_v") + 1);   // "v04", "v05", ...
+    sb.AppendLine("# WK-20 " + ver + " full machine: connection audit"); sb.AppendLine();
     sb.AppendLine("Generated " + DateTime.Now.ToString("yyyy-MM-dd HH:mm") + " by `report/audit_connections.ps1` from `" + Path.GetFileName(asm) + "` (read-only).");
     sb.AppendLine(string.Format("{0} body instances, {1} close pairs tested with SolidWorks' interference check (touching faces count as contact).", n, tested));
     // 1. floating groups inside each component instance

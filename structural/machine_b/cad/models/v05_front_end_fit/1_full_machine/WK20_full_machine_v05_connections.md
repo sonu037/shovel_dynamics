@@ -1,4 +1,4 @@
-# WK-20 v04 full machine: connection audit
+# WK-20 v05 full machine: connection audit
 
 Generated 2026-12-01 13:45 by `report/audit_connections.ps1` from `WK20_full_machine_v05.SLDASM` (read-only).
 982 body instances, 2164 close pairs tested with SolidWorks' interference check (touching faces count as contact).
