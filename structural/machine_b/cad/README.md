@@ -22,7 +22,7 @@ On 2026-11-26 Suhail was asked where the CAD should live. The answer, given in t
 | `build_wk20_envelope.ps1` | The build script (SolidWorks API through C# compiled by PowerShell). |
 | `params/` | One JSON file per version: `wk20_envelope_params.json` (v01), `_v02.json`, `_v03.json`. Every number is tagged V / D / A / P; each file's `_about` explains the tags. |
 | `notes/` | `WK20_CAD_MEGA_PROMPT.md` (original brief), `v02_realism_findings.md`, `v03_scope_notes.md` (evidence, structure, API notes, manual chain-pattern steps), `v04_scope_notes.md` (v04 steps and evidence), `v04_electrical_system_and_audit.md` (WK-20 electrical system from the NCL spec and nameplates; dimension, material and mass audit for stress analysis). |
-| `report/` | The PDFs for the supervisor: `WK20_CAD_full_report_v03.pdf` (full write-up) and `WK20_CAD_pictures_v03.pdf` (pictures and drawings only). Also the scripts that make them: `render_ga_views.ps1` (pictures into `report/img/`), `make_cad_report.py` and `make_cad_images_pdf.py` (LaTeX to PDF). For v04 step 3: `render_drive_views.ps1` (machinery pictures with the roof and walls hidden) and `make_drive_diagrams.py` (one-line power diagram and control diagram). For the v04 dipper and boom foot: `render_v04_dipper_boom_views.ps1` (close-ups into `report/img/v04_*`). `audit_connections.ps1` checks which bodies touch, rest or float. |
+| `report/` | The PDFs for the supervisor: `WK20_CAD_full_report_v03.pdf` (full write-up) and `WK20_CAD_pictures_v03.pdf` (pictures and drawings only). Also the scripts that make them: `render_ga_views.ps1` (pictures into `report/img/`), `make_cad_report.py` and `make_cad_images_pdf.py` (LaTeX to PDF). For v04 step 3: `render_drive_views.ps1` (machinery pictures with the roof and walls hidden) and `make_drive_diagrams.py` (one-line power diagram and control diagram). For the v04 dipper, bail, hoist ropes, coal pile and boom foot: `render_v04_dipper_boom_views.ps1` (close-ups into `report/img/v04_*`). `audit_connections.ps1` checks which bodies touch, rest or float. |
 | `models/` | All SolidWorks models, one folder per version (details below). |
 
 ### What is in models/
@@ -42,14 +42,17 @@ The version folders are:
     - an open stair with a landing beside the cab, handrails, a gate in the roof railing and a cab door;
     - pins and bolts at the joints (160 bolt heads, 10 keeper plates, 12 new pins);
     - drives and electrical inside a hollow house: the hoist drum with 2 motors and brakes, 2 swing drives with pinions on the rack, the crowd motor, 2 propel motors, collector rings, drive cabinets, transformers and switchgear. Motor counts come from M1; every position is assumed;
-    - hoist ropes wrapped over spoked, grooved sheaves, with 4 back falls to the drum;
+    - hoist ropes wrapped over spoked, grooved sheaves; each rope is one body from the drum, over the sheave, to the bail equalizer;
     - the handle carried on shipper pinions, with saddle sleeves per Rasuli 2013 (CAD only; M1 not yet changed);
     - connections for parts that floated or only rested, from `report/audit_connections.ps1`: bearing plates, roller brackets and shafts, caliper posts, a crowd motor cradle, and bolted base flanges;
     - a dipper trip latch bar and catch, released in the motion study before the door opens;
     - a one-way access route on the cab side: ladder, walkway, stair, landing, cab door;
     - joints as on the real machine: hoist rope dead wraps and clamps on the drum, a motor-driven trip winch and guide sheave under the boom, a bell crank on the door that pulls the latch bar, door and latch limit mates, bolts on resting parts;
-    - a shaped dipper hanging below the handle, with a door over the whole rear opening. The handle, dipper and pitch braces are separate parts joined by pins; the braces hold the dipper 20.4° nose-up (CAD only; M1 not yet changed);
-    - the boom as a hollow box girder with a forked foot: each eye is pinned in double shear between two clevis lugs welded into the revolving frame.
+    - a shaped dipper hanging below the handle, with a door over the whole rear opening. The handle, dipper and pitch braces are separate parts joined by pins; the braces hold the dipper 22.1° nose-up (CAD only; M1 not yet changed);
+    - adjustable pitch braces (a rod sliding in a tube with an adjuster sleeve): changing the brace length turns the dipper about the handle pins;
+    - the bail as its own part, free on its side pins, so it hangs in line with the hoist rope;
+    - the boom as a hollow box girder with a forked foot: each eye is pinned in double shear between two clevis lugs welded into the revolving frame;
+    - a rope-driven dig and dump in the motion study: each frame is set by hoist rope length and crowd, and the handle angle is solved from the rope. One pass through an assumed coal muck pile (40°, with loose lumps) digs about 17 m³, and the door dumps it into a generic haul truck.
   - Next: motor-driven motion; fit the front end to the spec envelope. See `notes/v04_scope_notes.md`.
 - `v03_full_detail_parts/`. The full machine is an assembly (`.SLDASM`) of the parts in `3_parts/`. Its motion study adds propel with moving belts and the dipper door. Known fault: its rope files are 1 m stubs when reopened (fixed in v04).
 - `v02_shape_details/` (older). The full machine is one part (`.SLDPRT`) with shape details.

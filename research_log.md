@@ -2501,6 +2501,42 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-12-01 — CAD v04: free bail, one-piece hoist ropes, adjustable pitch braces, coal muck pile
+
+**What was done** (user review of the dig result: the bank should be fragmented coal; the hoist rope always in line with the bail arm; each rope one piece from the drum; the handle pin joint should allow pitch motion):
+- **Free bail** (switch `G_bail_free`). The bail, equalizer and equalizer pin are their own part, hinged on the bail pins.
+  - Each frame sets it along the tangent from the bail pins to the sheave.
+  - The rope length is solved with that geometry, so rope, equalizer pin and bail pins stay in one line.
+- **One-piece hoist ropes** (switch `G_rope_single`). The back fall is extruded from the end of the wrap over the sheave, so each rope is one body from the drum to the equalizer. The separate back falls on the upper works are gone.
+- **Adjustable pitch braces** (switch `G_brace_adjust`). Each brace is a rod (on the handle lug) sliding in a tube with the adjuster sleeve (on the dipper lug).
+  - Mates: concentric, plus a brace-length distance mate; changing the length turns the dipper about the handle pins.
+  - The handle pin keepers stay bolted, as on the machine.
+- **Coal muck pile** (switch `G_coal_pile`; all values assumed). A 40° slope (angle of repose), 9 m crest, 200 coal lumps of 300–900 mm half buried in it from toe to crest. The pass cuts 1.4 m along the slope, then turns up at 65° and leaves the pile.
+- Fixed the open check from the last run: the dipper now goes back to the toe along its own cut. Fixed the payload density units in the dig report.
+
+**Key result:**
+- Full machine: 59/59 checks, 0 unintended overlaps.
+  - Rope one body each, from the drum pitch circle to the equalizer (0 mm).
+  - Bail pins, equalizer pin and rope in line (0.0°).
+  - Pitch re-set ±5° clears the handle, with a 52 mm brace change.
+- Motion study: 173 frames, 0 with collisions, all checks passed.
+  - Rope fit 0 mm; teeth on the planned cut 0 mm.
+  - Dug 17.33 m³ in one pass, payload 16.88 m³; dump clearance 935 mm; the load ends in the truck.
+- The bail swings up to about 36° back at the toe of the pass.
+
+**Decisions & why:**
+- One pass takes about 17 m³, not 20. On a 40° pile the face at the exit height is already at the dipper's furthest crowd reach; a 45° pile would allow about 23 m³. This is reported as it is, and the cut was not deepened to force a full dipper.
+- Loose coal is assumed at 0.85 t/m³, so a full pass is about 15 t, well below the 36 t rated payload (rated for overburden).
+- The pitch braces are adjusted in the workshop, not while digging. The motion study therefore keeps the pitch fixed and only checks that ±5° of adjustment is clear.
+- The unused one-piece braces part was removed from `3_parts` (git keeps it).
+
+**Next step:**
+- On approval: update M1 for the handle offset and the new tip and bail offsets; the free bail changes where the rope force acts on the dipper.
+- Fit the front-end A values to the spec envelope.
+- Commit when the user asks.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

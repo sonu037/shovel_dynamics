@@ -223,7 +223,37 @@ public static class WK20
             doc.EditRebuild3();
         }
         double e1 = endErr(); if (e1 > 1) throw new Exception(string.Format("rope wrap ends {0:0.0} mm from the expected point", e1));
-        foreach (var bd in FeatBodies(wf)) { try { bd.Name = "Hoist_rope"; } catch { } }
+        if (RopeSingle())
+        {   // v04 single rope (user review 2026-11-30): the back fall to the drum is extruded from the wrap's far end face, so each rope line is one body
+            // from the drum to the equalizer. The back fall is fixed (drum tangent to sheave tangent) and follows the wrap's end at every pose
+            var bfl = BackfallLine(); double Lbf = Math.Sqrt(Math.Pow(bfl[0][0] - bfl[1][0], 2) + Math.Pow(bfl[0][1] - bfl[1][1], 2));
+            double ddx = bfl[0][0] - T0[0], ddy = bfl[0][1] - T0[1]; double[] dWant = { ddx * Math.Cos(th0) + ddy * Math.Sin(th0), -ddx * Math.Sin(th0) + ddy * Math.Cos(th0) };
+            Face2 endFace = null;
+            foreach (var bd in FeatBodies(wf)) foreach (var o in (object[])bd.GetFaces())
+                {
+                    var fc = (Face2)o; if (!((Surface)fc.GetSurface()).IsPlane()) continue; var x = (double[])fc.GetBox();
+                    if (Math.Abs((x[0] + x[3]) / 2 / MM - want[0]) < 2 && Math.Abs((x[1] + x[4]) / 2 / MM - want[1]) < 2) endFace = fc;
+                }
+            if (endFace == null) throw new Exception("rope wrap end face not found");
+            Feature bfe = null; double bfErr = 1e9;
+            foreach (bool rev in new[] { false, true })
+            {
+                doc.ClearSelection2(true); ((Entity)endFace).Select4(false, null);
+                doc.SketchManager.InsertSketch(true); var xs = (MathTransform)((Sketch)doc.SketchManager.ActiveSketch).ModelToSketchTransform;
+                var cc = ToSk(xs, new[] { want[0] * MM, want[1] * MM, 0.0 }); doc.SketchManager.CreateCircleByRadius(cc[0], cc[1], 0, r * MM);
+                bfe = doc.FeatureManager.FeatureExtrusion2(true, false, rev, (int)swEndConditions_e.swEndCondBlind, 0, Lbf * MM, 0, false, false, false, false, 0, 0,
+                    false, false, false, false, true, true, true, (int)swStartConditions_e.swStartSketchPlane, 0, false);
+                if (bfe == null) continue;
+                bfErr = 1e9; foreach (var bd in FeatBodies(bfe)) foreach (var c in CapCentres(bd)) bfErr = Math.Min(bfErr, Math.Sqrt(Math.Pow(c[0] - dWant[0], 2) + Math.Pow(c[1] - dWant[1], 2) + c[2] * c[2]));
+                if (bfErr < 2) break;
+                doc.ClearSelection2(true); bfe.Select2(false, 0); doc.Extension.DeleteSelection2((int)swDeleteSelectionOptions_e.swDelete_Absorbed); bfe = null;   // went back into the rope
+            }
+            if (bfe == null || bfErr >= 2) throw new Exception(string.Format("rope back fall ends {0:0.0} mm from the drum", bfErr));
+            // SolidWorks names a body after the last feature that changed it (setting Body2.Name here does not stick), so the back fall, the
+            // rope's last feature, carries the rope's name and the first run is renamed; the reports then list the whole rope as Hoist_rope_<n>
+            rf.Name = "Hoist_rope_run"; bfe.Name = "Hoist_rope";
+            Log(string.Format("hoist rope part: one body from the drum (back fall {0:0} mm) over the sheave to the equalizer", Lbf));
+        }
         wrapDim = null;
         for (var dd = (DisplayDimension)wf.GetFirstDisplayDimension(); dd != null && wrapDim == null; dd = (DisplayDimension)wf.GetNextDisplayDimension(dd))
         { var dm = (Dimension)dd.GetDimension2(0); if (dm != null && Math.Abs(((double[])dm.GetSystemValue3((int)swInConfigurationOpts_e.swThisConfiguration, null))[0] - alpha0) < 1e-6) wrapDim = dm; }
@@ -290,7 +320,7 @@ public static class WK20
                 var bodies = (object[])((PartDoc)d).GetBodies2((int)swBodyType_e.swSolidBody, false);
                 if (bodies != null && bodies.Length > 0)
                 {
-                    if (wrapped) { foreach (var c in CapCentres((Body2)bodies[0])) L = Math.Max(L, -c[0]); }
+                    if (wrapped) { foreach (var c in CapCentres((Body2)bodies[0])) if (Math.Abs(c[1]) < 2 && Math.Abs(c[2]) < 2) L = Math.Max(L, -c[0]); }   // the bail end lies on the part's x axis
                     else { var bx = (double[])((Body2)bodies[0]).GetBodyBox(); L = (bx[3] - bx[0]) / MM; }
                 }
                 sw.CloseDoc(d.GetTitle());
@@ -313,8 +343,10 @@ public static class WK20
     }
     static void RopeChecks(Dictionary<string, Body2> bd, double[] latchW, double[] tripW)
     {
-        double worstLen = 0, worstLow = 0, worstTop = 0, worstTan = 0, worstJoin = 0; int n = 0; bool wrapped = RopeWrap();
+        double worstLen = 0, worstLow = 0, worstTop = 0, worstTan = 0, worstJoin = 0, worstAlign = 0; int n = 0, nOne = 0; bool wrapped = RopeWrap(), single = RopeSingle();
         var pin = Centroid(bd["Equalizer_pin"]);
+        double[] bpc = null;   // free bail: centre of the bail side pins (side view)
+        if (BailFree()) { var b1 = Centroid(bd[SideName("Bail_pin_L")]); var b2 = Centroid(bd[SideName("Bail_pin_R")]); bpc = new[] { (b1[0] + b2[0]) / 2, (b1[1] + b2[1]) / 2 }; }
         var fallTops = new List<double[]>();   // upper ends of the back falls (at the sheave)
         foreach (var kv in bd) if (kv.Key.StartsWith("Hoist_backfall")) { var cf = CapCentres(kv.Value); if (cf.Count == 2) fallTops.Add(cf[0][1] > cf[1][1] ? cf[0] : cf[1]); }
         foreach (var kv in bd)
@@ -322,9 +354,15 @@ public static class WK20
             if (!kv.Key.StartsWith("Hoist_rope")) continue;
             var caps = CapCentres(kv.Value); if (caps.Count != 2) { worstLen = 1e9; worstJoin = 1e9; continue; }
             var lo = caps[0][1] < caps[1][1] ? caps[0] : caps[1]; var up = caps[0][1] < caps[1][1] ? caps[1] : caps[0];
-            var shv = Centroid(bd[up[2] > 0 ? SideName("Sheave_L") : SideName("Sheave_R")]);   // the sheave on the rope's side
+            if (single)
+            {   // one body from the drum to the equalizer: lo = the end at the equalizer pin, up = the end on the drum
+                double d0 = Math.Pow(caps[0][0] - pin[0], 2) + Math.Pow(caps[0][1] - pin[1], 2), d1 = Math.Pow(caps[1][0] - pin[0], 2) + Math.Pow(caps[1][1] - pin[1], 2);
+                lo = d0 < d1 ? caps[0] : caps[1]; up = d0 < d1 ? caps[1] : caps[0]; nOne++;
+            }
+            var shv = Centroid(bd[lo[2] > 0 ? SideName("Sheave_L") : SideName("Sheave_R")]);   // the sheave on the rope's side
             worstLow = Math.Max(worstLow, Math.Sqrt(Math.Pow(lo[0] - pin[0], 2) + Math.Pow(lo[1] - pin[1], 2)));
-            worstTop = Math.Max(worstTop, Math.Abs(Math.Sqrt(Math.Pow(up[0] - shv[0], 2) + Math.Pow(up[1] - shv[1], 2)) - RopeR()));
+            if (single) { var dc = DrumC(); worstTop = Math.Max(worstTop, Math.Abs(Math.Sqrt(Math.Pow(up[0] - dc[0], 2) + Math.Pow(up[1] - dc[1], 2)) - V("A_hdrum_pitch_dia") / 2)); }
+            else worstTop = Math.Max(worstTop, Math.Abs(Math.Sqrt(Math.Pow(up[0] - shv[0], 2) + Math.Pow(up[1] - shv[1], 2)) - RopeR()));
             if (!wrapped)
             {
                 double dP = Math.Sqrt(Math.Pow(pin[0] - shv[0], 2) + Math.Pow(pin[1] - shv[1], 2)), need = Math.Sqrt(Math.Max(0, dP * dP - RS * RS));
@@ -342,18 +380,27 @@ public static class WK20
                     if (Math.Abs((x[1] + x[4]) / 2 / MM - lo[1]) < 1) nrm = (double[])f.Normal;
                 }
                 if (nrm == null) { worstTan = 1e9; }
-                else { double ux = -nrm[0], uy = -nrm[1], ul = Math.Sqrt(ux * ux + uy * uy); worstTan = Math.Max(worstTan, Math.Abs(Math.Abs((shv[0] - lo[0]) * uy - (shv[1] - lo[1]) * ux) / ul - RopeR())); }
-                double gap = 1e9; foreach (var ft in fallTops) gap = Math.Min(gap, Math.Sqrt(Math.Pow(ft[0] - up[0], 2) + Math.Pow(ft[1] - up[1], 2) + Math.Pow(ft[2] - up[2], 2)));
-                worstJoin = Math.Max(worstJoin, gap);
+                else
+                {
+                    double ux = -nrm[0], uy = -nrm[1], ul = Math.Sqrt(ux * ux + uy * uy); worstTan = Math.Max(worstTan, Math.Abs(Math.Abs((shv[0] - lo[0]) * uy - (shv[1] - lo[1]) * ux) / ul - RopeR()));
+                    if (bpc != null)
+                    {   // free bail: the bail pins, the equalizer pin and the rope's straight run lie on one line
+                        double ax = pin[0] - bpc[0], ay = pin[1] - bpc[1], al2 = Math.Sqrt(ax * ax + ay * ay);
+                        worstAlign = Math.Max(worstAlign, Math.Acos(Math.Max(-1, Math.Min(1, (ax * ux + ay * uy) / (al2 * ul)))) * 180 / Math.PI);
+                    }
+                }
+                if (!single) { double gap = 1e9; foreach (var ft in fallTops) gap = Math.Min(gap, Math.Sqrt(Math.Pow(ft[0] - up[0], 2) + Math.Pow(ft[1] - up[1], 2) + Math.Pow(ft[2] - up[2], 2))); worstJoin = Math.Max(worstJoin, gap); }
             }
             n++;
         }
         Check("Hoist ropes found in the assembly (measured)", HoistLats().Length, n, 0, "ropes");
         if (!wrapped) Check("Hoist ropes reach the sheave: length vs tangent length (worst, measured)", 0, worstLen, 2, "mm");
         Check("Hoist ropes: lower end at the equalizer pin (worst, measured)", 0, worstLow, 2, "mm");
-        Check(wrapped ? "Hoist ropes: wrap over the sheave ends on the pitch circle (worst, measured)" : "Hoist ropes: upper end on the sheave pitch circle (worst, measured)", 0, worstTop, 2, "mm");
+        Check(single ? "Hoist ropes: one body each from the drum end on the drum pitch circle (worst, measured)" : wrapped ? "Hoist ropes: wrap over the sheave ends on the pitch circle (worst, measured)" : "Hoist ropes: upper end on the sheave pitch circle (worst, measured)", 0, worstTop, 2, "mm");
         Check(wrapped ? "Hoist ropes: straight run tangent to the sheave (worst, measured from the bail end face)" : "Hoist ropes: tangent to the sheave (worst, measured)", 0, worstTan, 2, "mm");
-        if (wrapped) Check("Hoist ropes: wrap meets its back fall to the drum (worst gap, measured)", 0, worstJoin, 2, "mm");
+        if (wrapped && !single) Check("Hoist ropes: wrap meets its back fall to the drum (worst gap, measured)", 0, worstJoin, 2, "mm");
+        if (single) { int nbf = 0; foreach (var k in bd.Keys) if (k.StartsWith("Hoist_backfall")) nbf++; Check("Hoist ropes: one continuous body per line from the drum to the equalizer, no separate back falls", HoistLats().Length, nOne - nbf, 0, "ropes"); }
+        if (bpc != null) Check("Hoist rope in line with the bail: bail pins, equalizer pin and rope (worst angle, measured)", 0, worstAlign, 0.1, "deg");
         var tc = CapCentres(bd[bd.ContainsKey("Trip_rope") ? "Trip_rope" : "Trip_rope_wrap"]); double worstTrip = 1e9;   // a wrapped rope's merged body keeps the revolve's name
         if (tc.Count == 2)
         {
@@ -1120,6 +1167,7 @@ public static class WK20
         }
         // v04 rope wrap: one back fall per front line, in the same groove (4 lines); before: 2 back falls at +/- A_backfall_lat
         double[] bl = RopeWrap() ? HoistLats() : new[] { V("A_backfall_lat"), -V("A_backfall_lat") };
+        if (RopeSingle()) bl = new double[0];   // v04 single rope: the back falls are part of each rope body (rope part)
         for (int i = 0; i < bl.Length; i++)
             Cyl(bl.Length == 2 ? (bl[i] > 0 ? "Hoist_backfall_L" : "Hoist_backfall_R") : "Hoist_backfall_" + (i + 1),
                 new double[] { Tt[0], Tt[1], bl[i] }, new double[] { D[0], D[1], bl[i] }, V("A_hoist_rope_dia"));
@@ -1359,6 +1407,7 @@ public static class WK20
     static double[] BailRef()   // equalizer pin (hoist rope anchor) at the reference pose, machine coordinates (pitched dipper)
     {
         if (!Dipper5()) return Hnd(D4 + V("A_bail_s_off"), V("A_bail_n"));
+        if (BailFree()) return BailLine(D5(PitchLoc(D5Bail(0, 0))))[1];   // free bail at the reference pose: in line with the rope
         return D5(PitchLoc(D5Bail(0, V("A_d5_bail_eq_d"))));
     }
     static double D5OuterArea()
@@ -1449,18 +1498,36 @@ public static class WK20
         }
         Show("Pitch brace lugs on the dipper top plate");
         // bail: U-yoke on two side pins on the side walls, arms set along the handle normal once pitched; equalizer on the cross-bar
-        double aw2 = V("A_bail_arm_w") / 2, at = V("A_bail_arm_t"), g = V("A_bail_gap"), bd = V("A_d5_bail_bar_d"), bhh = V("A_bail_bar_h") / 2, eqd = V("A_d5_bail_eq_d");
-        var arm = new List<List<Seg>> { D5Poly(D5Bail(-aw2, -200), D5Bail(aw2, -200), D5Bail(aw2, bd + bhh), D5Bail(-aw2, bd + bhh)) };
-        Side("Bail_arm_L", arm, W + g, W + g + at, false); Side("Bail_arm_R", arm, -W - g - at, -W - g, false);
-        Side("Bail", new List<List<Seg>> { D5Poly(D5Bail(-aw2, bd - bhh), D5Bail(aw2, bd - bhh), D5Bail(aw2, bd + bhh), D5Bail(-aw2, bd + bhh)) }, -W - g - at, W + g + at, true);
+        double at = V("A_bail_arm_t"), g = V("A_bail_gap");
+        if (!BailFree()) StageBail5(); else BAIL = BailRef();   // v04 free bail: its own part, turning on the side pins
         var bp = D5(D5Bail(0, 0));
         Cyl("Bail_pin_L", new double[] { bp[0], bp[1], W - dw - 20 }, new double[] { bp[0], bp[1], W + g + at + 30 }, V("A_bailpin_dia"));
         Cyl("Bail_pin_R", new double[] { bp[0], bp[1], -W - g - at - 30 }, new double[] { bp[0], bp[1], -W + dw + 20 }, V("A_bailpin_dia"));
+        Show(string.Format("Bail side pins on the side walls; the dipper is pitched {0:0.0} deg nose-up in the assembly", DipPitch() * 180 / Math.PI));
+    }
+    static void StageBail5()
+    {   // bail: U-yoke (arms and cross-bar, one body) on the side pins, equalizer on the bar with its pin (hoist rope anchor). Built in the dipper
+        // part frame before pitching, with the arms along the handle normal once pitched; a free bail is turned about the pins by the assembly
+        double W = V("A_dip_wid") / 2, aw2 = V("A_bail_arm_w") / 2, at = V("A_bail_arm_t"), g = V("A_bail_gap"), bd = V("A_d5_bail_bar_d"), bhh = V("A_bail_bar_h") / 2, eqd = V("A_d5_bail_eq_d");
+        var arm = new List<List<Seg>> { D5Poly(D5Bail(-aw2, -200), D5Bail(aw2, -200), D5Bail(aw2, bd + bhh), D5Bail(-aw2, bd + bhh)) };
+        Side("Bail_arm_L", arm, W + g, W + g + at, false); Side("Bail_arm_R", arm, -W - g - at, -W - g, false);
+        Side("Bail", new List<List<Seg>> { D5Poly(D5Bail(-aw2, bd - bhh), D5Bail(aw2, bd - bhh), D5Bail(aw2, bd + bhh), D5Bail(-aw2, bd + bhh)) }, -W - g - at, W + g + at, true);
         double es = V("A_eq_s_half"), ew = V("A_equalizer_w") / 2;
         Side("Equalizer", new List<List<Seg>> { D5Poly(D5Bail(-es, bd + bhh - 10), D5Bail(es, bd + bhh - 10), D5Bail(es, eqd + 250), D5Bail(-es, eqd + 250)) }, -ew, ew, false);
         var eq = D5(D5Bail(0, eqd)); BAIL = BailRef();
         Cyl("Equalizer_pin", new double[] { eq[0], eq[1], -ew - 50 }, new double[] { eq[0], eq[1], ew + 50 }, V("A_eqpin_dia"));
-        Show(string.Format("Bail on the side walls and equalizer; the dipper is pitched {0:0.0} deg nose-up in the assembly", DipPitch() * 180 / Math.PI));
+        if (BailFree() && PinsBolts())
+        {   // the equalizer pin's keeper plates travel with the bail
+            double kt = V("A_keeper_t"), kbd = V("A_keeper_bolt_d"), off = 0.9 * kbd, ez = ew + 50, ex = V("A_keeper_eq_hx"), ey = V("A_keeper_eq_hy");
+            var two = new[] { new[] { -(ex - off), 0.0 }, new[] { ex - off, 0.0 } };
+            Keeper("equalizer_L", eq, ez, 1, ex, ey, kt, kbd, two); Keeper("equalizer_R", eq, -ez, -1, ex, ey, kt, kbd, two);
+        }
+        Show("Bail (U-yoke) and equalizer" + (BailFree() ? ", free to swing on the bail pins" : ""));
+    }
+    static void BailPart5()
+    {
+        StageBail5(); var bp = D5(D5Bail(0, 0));
+        OffsetPlane("Bailpin_x", "Right Plane", bp[0]); OffsetPlane("Bailpin_y", "Top Plane", bp[1]); AxisFromPlanes("Bailpin_axis", "Bailpin_x", "Bailpin_y");
     }
     static void StageHandleBraceLugs()
     {   // v04 shaped dipper: pitch brace lugs on each handle leg top (two plates either side of the brace eye)
@@ -1506,8 +1573,34 @@ public static class WK20
         OffsetPlane("Hpin_x", "Right Plane", hpn[0]); OffsetPlane("Hpin_y", "Top Plane", hpn[1]); AxisFromPlanes("Hpin_axis", "Hpin_x", "Hpin_y");
         OffsetPlane("Brace1_x", "Right Plane", b1[0]); OffsetPlane("Brace1_y", "Top Plane", b1[1]); AxisFromPlanes("Brace1_axis", "Brace1_x", "Brace1_y");
         OffsetPlane("Hinge_x", "Right Plane", hp[0]); OffsetPlane("Hinge_y", "Top Plane", hp[1]); AxisFromPlanes("Hinge_axis", "Hinge_x", "Hinge_y");
+        if (BailFree()) { var bp = D5(D5Bail(0, 0)); OffsetPlane("Bailpin_x", "Right Plane", bp[0]); OffsetPlane("Bailpin_y", "Top Plane", bp[1]); AxisFromPlanes("Bailpin_axis", "Bailpin_x", "Bailpin_y"); }
         if (Joints() && TripMech()) OffsetPlane("Door_stop_ref", "Right Plane", O3[0] + D4 - 2000);   // door limit reference 2 m behind the back plane
     }
+    static double[][] BraceEnds() { return new[] { D5(D5Brace0()), D5(PitchLoc(D5Brace1())) }; }   // brace end pins at the set pitch (handle frame, reference pose)
+    static void StageBraceHalf5(bool rods)
+    {   // adjustable pitch braces (G_brace_adjust): the rod (handle end) runs into the tube (dipper end) at the adjuster sleeve; lengthening or
+        // shortening the brace turns the dipper about the handle pins. Rods: rod and handle-end pin; tubes: tube, adjuster sleeve and dipper-end pin
+        double lc = V("A_leg_gap") / 2 + V("A_leg_wid") / 2, bpl = V("A_bpin_len") / 2, al = V("A_d5_adj_len") / 2; var e = BraceEnds(); var b0 = e[0]; var b1 = e[1];
+        double dx = b1[0] - b0[0], dy = b1[1] - b0[1], L = Math.Sqrt(dx * dx + dy * dy), mx = (b0[0] + b1[0]) / 2, my = (b0[1] + b1[1]) / 2;
+        foreach (int side in new[] { 1, -1 })
+        {
+            string sfx = side > 0 ? "_L" : "_R"; double z = side * lc;
+            if (rods)
+            {
+                Cyl("Pitch_brace_rod" + sfx, new[] { b0[0], b0[1], z }, new[] { mx, my, z }, 0.8 * V("A_brace_dia"));
+                Cyl("Brace_pin" + sfx + "_1", new[] { b0[0], b0[1], z - bpl }, new[] { b0[0], b0[1], z + bpl }, V("A_bpin_dia"));
+            }
+            else
+            {
+                Cyl("Pitch_brace_tube" + sfx, new[] { mx, my, z }, new[] { b1[0], b1[1], z }, V("A_brace_dia"));
+                Cyl("Pitch_brace_adjuster" + sfx, new[] { mx - dx / L * al, my - dy / L * al, z }, new[] { mx + dx / L * al, my + dy / L * al, z }, V("A_d5_adj_dia"));
+                Cyl("Brace_pin" + sfx + "_2", new[] { b1[0], b1[1], z - bpl }, new[] { b1[0], b1[1], z + bpl }, V("A_bpin_dia"));
+            }
+        }
+        Show(string.Format("v04 adjustable pitch braces ({0}): {1:0} mm between pins at {2:0.0} deg pitch", rods ? "rods, handle end" : "tubes and adjusters, dipper end", L, DipPitch() * 180 / Math.PI));
+    }
+    static void BraceRodsPart5() { StageBraceHalf5(true); var b0 = BraceEnds()[0]; OffsetPlane("Brace0_x", "Right Plane", b0[0]); OffsetPlane("Brace0_y", "Top Plane", b0[1]); AxisFromPlanes("Brace0_axis", "Brace0_x", "Brace0_y"); }
+    static void BraceTubesPart5() { StageBraceHalf5(false); var b1 = BraceEnds()[1]; OffsetPlane("Brace1_x", "Right Plane", b1[0]); OffsetPlane("Brace1_y", "Top Plane", b1[1]); AxisFromPlanes("Brace1_axis", "Brace1_x", "Brace1_y"); }
     static void BracePart5()
     {
         StageBraces5(); var b0 = D5(D5Brace0()); var b1 = D5(PitchLoc(D5Brace1()));
@@ -1520,6 +1613,17 @@ public static class WK20
     // by hoist rope length and crowd: each frame the handle angle is solved from the rope. A dig pass through a bank is planned at the spec hoist and
     // crowd speeds; the cut layer is removed as the teeth rise and a payload fills the dipper; the door is tripped open over a haul truck.
     static bool Dig() { return Dipper5() && Has("G_dig") && V("G_dig") > 0; }
+    // user review 2026-11-30 (second): free bail, one rope per line, adjustable braces, coal pile
+    static bool BailFree() { return Dipper5() && Has("G_bail_free") && V("G_bail_free") > 0; }
+    static bool BraceAdj() { return Dipper5() && Has("G_brace_adjust") && V("G_brace_adjust") > 0; }
+    static bool RopeSingle() { return RopeWrap() && Has("G_rope_single") && V("G_rope_single") > 0; }
+    static bool CoalPile() { return Has("G_coal_pile") && V("G_coal_pile") > 0; }
+    static double[][] BailLine(double[] P)
+    {   // free bail: the rope runs from the front tangent point T on the sheave straight through the equalizer pin E to the bail pins P,
+        // so the bail lies on the tangent from P to the sheave pitch circle: {T, E} (upper-works frame)
+        var T = Tangent(P); double dx = T[0] - P[0], dy = T[1] - P[1], l = Math.Sqrt(dx * dx + dy * dy), e = V("A_d5_bail_eq_d");
+        return new[] { T, P2(P[0] + dx / l * e, P[1] + dy / l * e) };
+    }
     static double[] BailLocal()   // equalizer pin (rope anchor) in the handle frame: {s - d4, n} (HOFF not included)
     {
         if (!Dipper5()) return P2(V("A_bail_s_off"), V("A_bail_n"));
@@ -1533,6 +1637,12 @@ public static class WK20
     static double RopeLen(double qrad, double d4)
     {   // hoist rope paid out per line, less the fixed back fall: straight run from the equalizer pin to its front tangent point on the sheave,
         // plus the wrap over the sheave to the back fall's tangent point
+        if (BailFree())
+        {   // the bail hangs in line with the rope: the run from the tangent point to the bail pins, less the bail length to the equalizer
+            var P = AtPose(qrad, d4, PitchLoc(D5Bail(0, 0))); double dP = Math.Sqrt(Math.Pow(P[0] - SHV[0], 2) + Math.Pow(P[1] - SHV[1], 2)), e = V("A_d5_bail_eq_d");
+            if (dP <= RopeR() + 1) return dP - RopeR() - 1 - e;
+            var TP = Tangent(P); return Math.Sqrt(Math.Pow(TP[0] - P[0], 2) + Math.Pow(TP[1] - P[1], 2)) - e + RopeR() * WrapAngle(TP);
+        }
         var B = AtPose(qrad, d4, BailLocal()); double dB = Math.Sqrt(Math.Pow(B[0] - SHV[0], 2) + Math.Pow(B[1] - SHV[1], 2));
         if (dB <= RopeR() + 1) return dB - RopeR() - 1;   // equalizer at the sheave (two-blocked): no rope left; keeps the bisection monotonic
         var T = Tangent(B);
@@ -1550,23 +1660,37 @@ public static class WK20
         return new[] { Math.Atan2(py, px) - Math.Atan2(b, sp), sp - tl[0] };
     }
     static double BankXFace(double y) { return V("A_bank_toe_x") + y / Math.Tan(V("A_bank_face_deg") * Math.PI / 180); }
+    static double CutTop()
+    {   // height where the tooth path leaves the bank: the top of a bench face; on a coal pile, where the path turned up at A_cut_exit_deg meets the slope
+        if (!CoalPile()) return V("A_bank_h");
+        double fa = V("A_bank_face_deg") * Math.PI / 180, ex = V("A_cut_exit_deg") * Math.PI / 180, y1 = V("A_cut_y1");
+        return y1 + (V("A_cut_depth") / Math.Sin(fa) * CutEase(y1)) / (1 / Math.Tan(fa) - 1 / Math.Tan(ex));
+    }
+    static double CutEase(double y) { return 1 - Math.Pow(1 - Math.Min(y / V("A_cut_ramp"), 1), 2); }
     static double BankXPath(double y)
-    {   // planned tooth path: from the toe, easing to the depth of cut (normal to the face) over A_cut_ramp, then parallel to the face;
-        // above the bank top the teeth rise almost straight up
-        double H = V("A_bank_h"), fa = V("A_bank_face_deg") * Math.PI / 180, yy = Math.Min(y, H), g = 1 - Math.Pow(1 - Math.Min(yy / V("A_cut_ramp"), 1), 2);
-        double x = BankXFace(yy) + V("A_cut_depth") / Math.Sin(fa) * g;
-        return y <= H ? x : x + (y - H) * 0.15;
+    {   // planned tooth path: from the toe, easing to the depth of cut (normal to the face) over A_cut_ramp, then parallel to the face; above the
+        // bank top the teeth rise almost straight up. Coal pile: parallel to the slope up to A_cut_y1, then turning up at A_cut_exit_deg out of the pile
+        double fa = V("A_bank_face_deg") * Math.PI / 180, top = CutTop();
+        if (CoalPile())
+        {
+            double y1 = V("A_cut_y1"), ex = V("A_cut_exit_deg") * Math.PI / 180, x1 = BankXFace(y1) + V("A_cut_depth") / Math.Sin(fa) * CutEase(y1);
+            if (y <= y1) return BankXFace(y) + V("A_cut_depth") / Math.Sin(fa) * CutEase(y);
+            if (y <= top) return x1 + (y - y1) / Math.Tan(ex);
+            return x1 + (top - y1) / Math.Tan(ex) + (y - top) * 0.15;
+        }
+        double yy = Math.Min(y, top), x = BankXFace(yy) + V("A_cut_depth") / Math.Sin(fa) * CutEase(yy);
+        return y <= top ? x : x + (y - top) * 0.15;
     }
     static double CutSlotW() { return V("A_dip_wid") + 2 * (V("A_bail_gap") + V("A_bail_arm_t") + V("A_cut_slot_margin")); }
-    static double[] CutBands() { int n = (int)V("A_bank_strips"); var b = new double[n + 1]; for (int i = 0; i <= n; i++) b[i] = V("A_bank_h") * i / n; return b; }
+    static double[] CutBands() { int n = (int)V("A_bank_strips"); var b = new double[n + 1]; double top = CutTop(); for (int i = 0; i <= n; i++) b[i] = top * i / n; return b; }
     static double BankCutVolume()   // m3: cut layer between the face and the tooth path, times the slot width
     {
-        double H = V("A_bank_h"), A = 0; int n = 400; for (int i = 0; i < n; i++) { double y = H * (i + 0.5) / n; A += (BankXPath(y) - BankXFace(y)) * H / n; }
+        double H = CutTop(), A = 0; int n = 400; for (int i = 0; i < n; i++) { double y = H * (i + 0.5) / n; A += Math.Max(0, BankXPath(y) - BankXFace(y)) * H / n; }
         return A * CutSlotW() * 1e-9;
     }
     static List<double[]> DigPlan()
     {   // dig pass rows {tip x, tip y, handle angle deg, crowd d4, hoist rope, time s}; each step takes as long as the slower drive needs at its spec speed
-        int n = (int)V("A_dig_rows"); double top = V("A_bank_h") + V("A_cut_exit"), t = 0; var rows = new List<double[]>();
+        int n = (int)V("A_dig_rows"); double top = CutTop() + V("A_cut_exit"), t = 0; var rows = new List<double[]>();
         for (int i = 0; i <= n; i++)
         {
             double y = top * i / n, x = BankXPath(y); var qd = TipIK(x, y); double L = RopeLen(qd[0], qd[1]);
@@ -1586,10 +1710,11 @@ public static class WK20
     static void BankPart()
     {   // dig bank in the machine's start frame (swing 0): full-height sides beside the cut slot, the middle behind the tooth path, the cut layer in
         // height bands (removed in the motion study as the teeth pass them) and a floor slab from the ground plate's front edge
-        double H = V("A_bank_h"), xb = BankXFace(H) + V("A_bank_back"), hw = V("A_bank_half_w"), sw2 = CutSlotW() / 2;
+        double H = V("A_bank_h"), xb = BankXFace(H) + V("A_bank_back"), hw = V("A_bank_half_w"), sw2 = CutSlotW() / 2, top = CutTop();
         var face = SidePoly(P2(V("A_bank_toe_x"), 0), P2(BankXFace(H), H), P2(xb, H), P2(xb, 0));
         Side("Bank_side_L", new List<List<Seg>> { face }, sw2, hw, false); Side("Bank_side_R", new List<List<Seg>> { face }, -hw, -sw2, false);
-        var mid = new List<double[]>(); int np = 40; for (int i = 0; i <= np; i++) { double y = H * i / np; mid.Add(P2(BankXPath(y), y)); }
+        var mid = new List<double[]>(); int np = 40; for (int i = 0; i <= np; i++) { double y = top * i / np; mid.Add(P2(BankXPath(y), y)); }
+        if (H - top > 1) mid.Add(P2(BankXFace(H), H));   // coal pile: the uncut slope above the cut
         mid.Add(P2(xb, H)); mid.Add(P2(xb, 0));
         Side("Bank_main", new List<List<Seg>> { SidePoly(mid.ToArray()) }, -sw2, sw2, false);
         var bands = CutBands();
@@ -1597,12 +1722,32 @@ public static class WK20
         {
             var pts = new List<double[]>(); int ns = 6;
             for (int i = 0; i <= ns; i++) { double y = bands[j] + (bands[j + 1] - bands[j]) * i / ns; pts.Add(P2(BankXPath(y), y)); }
-            pts.Add(P2(BankXFace(bands[j + 1]), bands[j + 1]));
+            if (BankXPath(bands[j + 1]) - BankXFace(bands[j + 1]) > 1) pts.Add(P2(BankXFace(bands[j + 1]), bands[j + 1]));   // the last band ends where the path leaves the slope
             if (BankXPath(bands[j]) - BankXFace(bands[j]) > 1) pts.Add(P2(BankXFace(bands[j]), bands[j]));   // the first band starts at the toe (a point)
             Side("Bank_cut_" + (j + 1), new List<List<Seg>> { SidePoly(pts.ToArray()) }, -sw2, sw2, false);
         }
         Plan("Bank_floor", new List<List<Seg>> { PlanRect(V("A_ground_x1"), xb, -hw, hw) }, -100, 0);
-        Show(string.Format("v04 dig bank: toe {0:0} mm, face {1} deg, {2:0} mm high; cut layer {3:0.0} m3 in {4} bands", V("A_bank_toe_x"), V("A_bank_face_deg"), H, BankCutVolume(), bands.Length - 1));
+        int nl = CoalPile() ? StageCoalLumps() : 0;
+        Show(string.Format("v04 dig {0}: toe {1:0} mm, face {2} deg, {3:0} mm high; cut layer {4:0.0} m3 in {5} bands up to {6:0} mm{7}", CoalPile() ? "coal muck pile" : "bank",
+            V("A_bank_toe_x"), V("A_bank_face_deg"), H, BankCutVolume(), bands.Length - 1, top, CoalPile() ? "; " + nl + " fragment lumps" : ""));
+    }
+    static int StageCoalLumps()
+    {   // fragment lumps half buried in the slope (visual; no fragmentation data for the coal benches, sizes assumed). Lumps inside the cut slot and
+        // below the cut top belong to the cut band they sit in and go with it; lumps straddling the slot edge or above the cut in the slot are left out
+        var rnd = new Random((int)V("A_lump_seed")); int n = (int)V("A_lump_n"), made = 0; double lo = V("A_lump_lo"), hi = V("A_lump_hi"), fa = V("A_bank_face_deg") * Math.PI / 180;
+        double H = V("A_bank_h"), hw = V("A_bank_half_w"), sw2 = CutSlotW() / 2, top = CutTop(); var bands = CutBands();
+        for (int i = 0; i < 6 * n && made < n; i++)
+        {
+            double s = lo + (hi - lo) * Math.Pow(rnd.NextDouble(), 1.6), y = s / 2 + rnd.NextDouble() * (H - s), z = (rnd.NextDouble() * 2 - 1) * (hw - s), w = s * (0.7 + 0.6 * rnd.NextDouble());   // toe to crest, no lump above the crest top
+            bool inSlot = Math.Abs(z) + w / 2 < sw2 - 30, outSlot = Math.Abs(z) - w / 2 > sw2 + 30;
+            if (!(inSlot || outSlot) || (inSlot && y > top - s / 2)) continue;
+            double cx = BankXFace(y), cy = y, a0 = rnd.NextDouble() * Math.PI; var pts = new List<double[]>();
+            for (int k = 0; k < 6; k++) { double a = a0 + k * Math.PI / 3 + (rnd.NextDouble() - 0.5) * 0.5, rr = s / 2 * (0.7 + 0.3 * rnd.NextDouble()); pts.Add(P2(cx + rr * Math.Cos(a), cy + rr * Math.Sin(a))); }
+            string nm = "Bank_lump_" + (made + 1);
+            if (inSlot) { int j = 0; while (j + 2 < bands.Length && cy > bands[j + 1]) j++; nm = "Bank_lump_cut_" + (j + 1) + "_" + (made + 1); }
+            Side(nm, new List<List<Seg>> { SidePoly(pts.ToArray()) }, z - w / 2, z + w / 2, false); made++;
+        }
+        return made;
     }
     static double LipB(double[] p) { double al = D5Ang(); var o = D5Lip(); return -(p[0] - o[0]) * Math.Sin(al) + (p[1] - o[1]) * Math.Cos(al); }   // height above the floor underside line
     static List<double[]> ClipPoly(List<double[]> P, Func<double[], double> f)
@@ -1989,7 +2134,7 @@ public static class WK20
         double ez = V("A_equalizer_w") / 2 + 50, ex = V("A_keeper_eq_hx"), ey = V("A_keeper_eq_hy");
         var two = new[] { new[] { -(ex - off), 0.0 }, new[] { ex - off, 0.0 } };
         var eqP = Dipper5() ? D5(D5Bail(0, V("A_d5_bail_eq_d"))) : BAIL;   // v04 G_dipper5: the dipper part is built before pitching
-        Keeper("equalizer_L", eqP, ez, 1, ex, ey, kt, kbd, two); Keeper("equalizer_R", eqP, -ez, -1, ex, ey, kt, kbd, two);
+        if (!BailFree()) { Keeper("equalizer_L", eqP, ez, 1, ex, ey, kt, kbd, two); Keeper("equalizer_R", eqP, -ez, -1, ex, ey, kt, kbd, two); }   // free bail: on the bail part
         double bz = V("A_dip_wid") / 2 + V("A_bail_gap") + V("A_bail_arm_t") + 30, bh = V("A_keeper_bail_half");
         var bp = Dipper5() ? D5(D5Bail(0, 0)) : Hnd(D4 + V("A_bail_s_off"), V("A_bailpin_n"));
         Keeper("bail_pin_L", bp, bz, 1, bh, bh, kt, kbd, Corners(bh - off, bh - off)); Keeper("bail_pin_R", bp, -bz, -1, bh, bh, kt, kbd, Corners(bh - off, bh - off));
@@ -2385,19 +2530,29 @@ public static class WK20
         var dc = Centroid(bd["Drum_hoist"]); double rp = V("A_hdrum_pitch_dia") / 2, wDrum = 0, wShv = 0, wTan = 0; int n = 0;
         foreach (var kv in bd)
         {
-            if (!kv.Key.StartsWith("Hoist_backfall")) continue; n++;
+            if (!kv.Key.StartsWith(RopeSingle() ? "Hoist_rope" : "Hoist_backfall")) continue; n++;
             var caps = CapCentres(kv.Value); if (caps.Count != 2) { wDrum = 1e9; continue; }
             var lo = caps[0][1] < caps[1][1] ? caps[0] : caps[1]; var up = caps[0][1] < caps[1][1] ? caps[1] : caps[0];
+            if (RopeSingle())
+            {   // one rope body: its drum end and the direction it leaves the drum (end-face normal)
+                double e0 = Math.Abs(Math.Sqrt(Math.Pow(caps[0][0] - dc[0], 2) + Math.Pow(caps[0][1] - dc[1], 2)) - rp), e1 = Math.Abs(Math.Sqrt(Math.Pow(caps[1][0] - dc[0], 2) + Math.Pow(caps[1][1] - dc[1], 2)) - rp);
+                lo = e0 < e1 ? caps[0] : caps[1]; wDrum = Math.Max(wDrum, Math.Min(e0, e1)); double[] nrm = null;
+                foreach (var o in (object[])kv.Value.GetFaces()) { var f = (Face2)o; if (!((Surface)f.GetSurface()).IsPlane()) continue; var x = (double[])f.GetBox(); if (Math.Abs((x[0] + x[3]) / 2 / MM - lo[0]) < 1 && Math.Abs((x[1] + x[4]) / 2 / MM - lo[1]) < 1) nrm = (double[])f.Normal; }
+                if (nrm == null) { wTan = 1e9; continue; }
+                double rx1 = lo[0] - dc[0], ry1 = lo[1] - dc[1], rl1 = Math.Sqrt(rx1 * rx1 + ry1 * ry1), nl = Math.Sqrt(nrm[0] * nrm[0] + nrm[1] * nrm[1]);
+                wTan = Math.Max(wTan, Math.Abs(Math.Asin(Math.Max(-1, Math.Min(1, (nrm[0] * rx1 + nrm[1] * ry1) / (nl * rl1))))) * 180 / Math.PI);
+                continue;
+            }
             var shv = Centroid(bd[up[2] > 0 ? SideName("Sheave_L") : SideName("Sheave_R")]);
             wDrum = Math.Max(wDrum, Math.Abs(Math.Sqrt(Math.Pow(lo[0] - dc[0], 2) + Math.Pow(lo[1] - dc[1], 2)) - rp));
             wShv = Math.Max(wShv, Math.Abs(Math.Sqrt(Math.Pow(up[0] - shv[0], 2) + Math.Pow(up[1] - shv[1], 2)) - RopeR()));
             double ux = up[0] - lo[0], uy = up[1] - lo[1], ul = Math.Sqrt(ux * ux + uy * uy), rx = lo[0] - dc[0], ry = lo[1] - dc[1], rl = Math.Sqrt(rx * rx + ry * ry);
             wTan = Math.Max(wTan, Math.Abs(Math.Asin(Math.Max(-1, Math.Min(1, (ux * rx + uy * ry) / (ul * rl))))) * 180 / Math.PI);
         }
-        Check("Hoist back falls found (drum to sheave)", RopeWrap() ? HoistLats().Length : 2, n, 0, "ropes");
-        Check("Back fall lower end on the drum pitch circle (worst rope)", 0, wDrum, 1, "mm");
-        Check("Back fall upper end on the sheave pitch circle (worst rope)", 0, wShv, 1, "mm");
-        Check("Back fall leaves the drum on a tangent (worst angle error)", 0, wTan, 0.1, "deg");
+        Check(RopeSingle() ? "Hoist ropes found, each running from the drum (one body per line)" : "Hoist back falls found (drum to sheave)", RopeWrap() ? HoistLats().Length : 2, n, 0, "ropes");
+        Check(RopeSingle() ? "Rope leaves the drum on its pitch circle (worst rope)" : "Back fall lower end on the drum pitch circle (worst rope)", 0, wDrum, 1, "mm");
+        if (!RopeSingle()) Check("Back fall upper end on the sheave pitch circle (worst rope)", 0, wShv, 1, "mm");
+        Check(RopeSingle() ? "Rope leaves the drum on a tangent (worst angle error)" : "Back fall leaves the drum on a tangent (worst angle error)", 0, wTan, 0.1, "deg");
         // swing pinions: root circle clearance to the rack tooth tips, measured (pinion axis radius - pinion radius - largest rack radius facing it)
         double worst = 0; int np = 0;
         foreach (var kv in bd)
@@ -3095,19 +3250,27 @@ public static class WK20
             "UpperDrives", "Drives", "DrumC", "PlanCircle", "UpperTangent", "BackfallLine", "RoofOpening", "SwingUnit", "HouseShell", "Caliper",
             "RopeWrap", "SheavePulley", "HoistLats", "RopeR", "Pinions", "Connections", "UpperConnections", "BaseFlange", "RingFlange", "CaliperFront", "BoltsPlan",
             "Joints", "UpperJoints", "StageTripBoom", "TripRopeR", "TripSheaveR", "TripDrumR", "TripSheaveC", "TripDrumC", "TripBackRun", "RevolveRings", "BoltsPlanDown", "HeadsAlong", "SideCircle", "TripMech",
-            "BoomJoint", "BjEyeZ", "StageBoomBox" },
+            "BoomJoint", "BjEyeZ", "StageBoomBox", "RopeSingle" },
             "brand=" + Brand, UpperPart, out pdUpper);
         string pSaddle = PartOrReuse(pdir, "WK20_saddle_blocks" + sfx, new[] { "SaddlePart", "StageSaddles", "Pinions" }, "", SaddlePart, out pdSaddle);
         // v04 G_dipper5: handle, dipper and pitch braces are three parts joined by pins (before: one rigid "dipper and handle" part)
         string[] D5M = { "Dipper5", "DipBot", "DoorTop", "D5", "D5L", "D5A", "D5Poly", "D5Ang", "D5HeelC", "D5Arc", "D5Lip", "LipL", "D5TopFront", "D5Toward", "D5Mid",
-            "D5TopDir", "D5TopIn", "DipPitch", "PitchLoc", "D5Bail", "D5Brace1", "D5Brace0", "D5TipB" };
-        string pFront; ModelDoc2 pdDip = null, pdBr = null; string pDip = null, pBr = null;
+            "D5TopDir", "D5TopIn", "DipPitch", "PitchLoc", "D5Bail", "D5Brace1", "D5Brace0", "D5TipB", "BailFree", "BailLine", "BraceAdj", "BraceEnds" };
+        string pFront; ModelDoc2 pdDip = null, pdBr = null, pdBrT = null, pdBail = null; string pDip = null, pBr = null, pBrT = null, pBail = null;
         if (Dipper5())
         {
             pFront = PartOrReuse(pdir, "WK20_handle" + sfx, Cat(D5M, "HandlePart5", "StageHandle", "StageHandleBraceLugs"), "", HandlePart5, out pdFront);
-            pDip = PartOrReuse(pdir, "WK20_dipper" + sfx, Cat(D5M, "DipperPart5", "StageDipper5", "HingePt", "StageLatchKeeper", "TripMech", "Joints", "FrontPinsBolts", "PinsBolts", "Hex", "BoltsSide",
+            pDip = PartOrReuse(pdir, "WK20_dipper" + sfx, Cat(D5M, "DipperPart5", "StageDipper5", "StageBail5", "HingePt", "StageLatchKeeper", "TripMech", "Joints", "FrontPinsBolts", "PinsBolts", "Hex", "BoltsSide",
                 "Keeper", "Corners", "BailRef"), "", DipperPart5, out pdDip);
-            pBr = PartOrReuse(pdir, "WK20_pitch_braces" + sfx, Cat(D5M, "BracePart5", "StageBraces5"), "", BracePart5, out pdBr);
+            // v04 G_brace_adjust: the braces as rods (handle end) and tubes with their adjusters (dipper end); before: one rigid braces part
+            if (BraceAdj())
+            {
+                pBr = PartOrReuse(pdir, "WK20_pitch_brace_rods" + sfx, Cat(D5M, "BraceRodsPart5", "StageBraceHalf5"), "", BraceRodsPart5, out pdBr);
+                pBrT = PartOrReuse(pdir, "WK20_pitch_brace_tubes" + sfx, Cat(D5M, "BraceTubesPart5", "StageBraceHalf5"), "", BraceTubesPart5, out pdBrT);
+            }
+            else pBr = PartOrReuse(pdir, "WK20_pitch_braces" + sfx, Cat(D5M, "BracePart5", "StageBraces5"), "", BracePart5, out pdBr);
+            // v04 G_bail_free: the bail with its equalizer is its own part, turning on the bail pins
+            if (BailFree()) pBail = PartOrReuse(pdir, "WK20_bail" + sfx, Cat(D5M, "BailPart5", "StageBail5", "BailRef", "PinsBolts", "Hex", "BoltsSide", "Keeper", "Corners"), "", BailPart5, out pdBail);
         }
         else pFront = PartOrReuse(pdir, "WK20_dipper_and_handle" + sfx, new[] { "FrontPart", "StageHandle", "StageDipper", "StageDipper3", "StageDoor", "StageTripRope", "HingePt", "LatchPt", "TripBoomPt", "BoomH", "FrontPinsBolts", "PinsBolts", "Hex", "BoltsSide", "Keeper", "Corners", "TripMech", "StageLatchKeeper", "Dipper5", "DipBot", "DoorTop" },
             "", FrontPart, out pdFront);
@@ -3119,13 +3282,15 @@ public static class WK20
         ModelDoc2 pdBank = null, pdPay = null, pdTruck = null; string pBank = null, pPay = null, pTruck = null;
         if (dig)
         {   // v04 dig and dump (motion study only): the bank, payload layers (dipper frame) and a haul truck with its load and the dump stream
-            string[] DIGM = Cat(D5M, "D5TipB", "TipLocal", "AtPose", "BankXFace", "BankXPath", "CutSlotW", "CutBands", "BankCutVolume", "DumpOpening");
+            string[] DIGM = Cat(D5M, "D5TipB", "TipLocal", "AtPose", "BankXFace", "BankXPath", "CutSlotW", "CutBands", "BankCutVolume", "DumpOpening", "CutTop", "CutEase", "CoalPile", "StageCoalLumps");
             pBank = PartOrReuse(pdir, "WK20_dig_bank" + sfx, Cat(DIGM, "BankPart"), "", BankPart, out pdBank);
-            if (partsBuilt.Contains("WK20_dig_bank" + sfx)) Tint(pdBank, nm => nm.StartsWith("Bank_cut") ? new[] { 0.80, 0.70, 0.52 } : new[] { 0.56, 0.50, 0.42 });
+            bool coal = CoalPile(); var mat = coal ? new[] { 0.14, 0.14, 0.15 } : new[] { 0.72, 0.64, 0.50 };   // coal or overburden
+            if (partsBuilt.Contains("WK20_dig_bank" + sfx)) Tint(pdBank, nm => nm == "Bank_floor" ? new[] { 0.45, 0.42, 0.36 } : nm.StartsWith("Bank_lump") ? (coal ? new[] { 0.24, 0.24, 0.26 } : new[] { 0.62, 0.56, 0.46 })
+                : nm.StartsWith("Bank_cut") ? (coal ? new[] { 0.17, 0.17, 0.18 } : new[] { 0.80, 0.70, 0.52 }) : (coal ? new[] { 0.09, 0.09, 0.10 } : new[] { 0.56, 0.50, 0.42 }));
             pPay = PartOrReuse(pdir, "WK20_dipper_payload" + sfx, Cat(DIGM, "PayloadPart", "D5CavityLoop", "ClipPoly", "PolyArea", "LipB"), "", PayloadPart, out pdPay);
-            if (partsBuilt.Contains("WK20_dipper_payload" + sfx)) Tint(pdPay, nm => new[] { 0.72, 0.64, 0.50 });
+            if (partsBuilt.Contains("WK20_dipper_payload" + sfx)) Tint(pdPay, nm => mat);
             pTruck = PartOrReuse(pdir, "WK20_haul_truck" + sfx, Cat(DIGM, "TruckPart"), "", TruckPart, out pdTruck);
-            if (partsBuilt.Contains("WK20_haul_truck" + sfx)) Tint(pdTruck, nm => nm.StartsWith("Truck_tyre") ? new[] { 0.08, 0.08, 0.08 } : nm == "Truck_load" || nm == "Dump_stream" ? new[] { 0.72, 0.64, 0.50 }
+            if (partsBuilt.Contains("WK20_haul_truck" + sfx)) Tint(pdTruck, nm => nm.StartsWith("Truck_tyre") ? new[] { 0.08, 0.08, 0.08 } : nm == "Truck_load" || nm == "Dump_stream" ? mat
                 : nm == "Truck_chassis" || nm == "Truck_engine" || nm == "Truck_body_bolster" ? new[] { 0.25, 0.25, 0.25 } : nm == "Truck_cab" ? new[] { 0.85, 0.85, 0.82 } : new[] { 0.95, 0.74, 0.06 });
         }
         Log(string.Format("Parts: {0} reused ({1}), {2} built ({3})", partsReused.Count, string.Join(", ", partsReused.ToArray()), partsBuilt.Count, string.Join(", ", partsBuilt.ToArray())));
@@ -3163,11 +3328,28 @@ public static class WK20
         var cLatch = pLatch == null ? null : insert(pLatch);
         var cLever = pLever == null ? null : insert(pLever);
         var cDip = pDip == null ? null : insert(pDip); var cBr = pBr == null ? null : insert(pBr);
+        var cBrT = pBrT == null ? null : insert(pBrT); var cBail = pBail == null ? null : insert(pBail);
         var cHost = cDip ?? cFront;   // the part the door hangs on
+        Func<Component2, string, Entity> cylOf = (comp, bn) =>
+        {   // the cylindrical face of a component's body (pins, rods), in the assembly
+            object bi; var arr = (object[])comp.GetBodies3((int)swBodyType_e.swSolidBody, out bi);
+            foreach (var o in arr) { var bb = (Body2)o; if (bb.Name != bn) continue; foreach (var fo in (object[])bb.GetFaces()) { var fc = (Face2)fo; if (((Surface)fc.GetSurface()).IsCylinder()) return (Entity)fc; } }
+            throw new Exception("no cylindrical face on " + bn + " in " + comp.Name2);
+        };
+        // v04 G_bail_free: the turn of the bail about its pins (dipper part frame) that puts it in line with the rope, given the dipper part's
+        // placement in the upper-works frame (Tloc * Rp); the bail is built with its arms along a = (sin p, cos p)
+        var bp0 = cBail != null ? D5(D5Bail(0, 0)) : null;
+        Func<Xf, Xf> bailTurn = (TlR) =>
+        {
+            var P = Apply(TlR, new[] { bp0[0], bp0[1], 0.0 }); var BL = BailLine(P2(P[0], P[1]));
+            var a = Apply(new Xf { R = TlR.R, t = new double[3] }, new[] { Math.Sin(DipPitch()), Math.Cos(DipPitch()), 0.0 });
+            return XRotZ(Math.Atan2(BL[0][1] - P[1], BL[0][0] - P[0]) - Math.Atan2(a[1], a[0]), bp0[0], bp0[1]);
+        };
         // v04 G_dipper5: the dipper, door, latch bar and bell crank are built before pitching; Rp turns them about the handle pins to the
         // pitch the braces hold. They are placed there before any mate is added, so every mate is already satisfied when it is made.
         Xf Rp = XI();
         if (cDip != null) { var hpw = Hnd(dRef - V("A_hpin_s"), 0); Rp = XRotZ(DipPitch(), hpw[0], hpw[1]); foreach (var cc in new[] { cDip, cDoor, cLatch, cLever }) if (cc != null) cc.Transform2 = ToSw(Rp); }
+        if (cBail != null) cBail.Transform2 = ToSw(Mul(Rp, bailTurn(Rp)));
         foreach (var skn in new[] { "Belt_path_right", "Belt_path_left" })
         {   // the belt pitch paths are reference sketches for the chain pattern: keep them hidden in the assembly views
             try { adoc.ClearSelection2(true); CF(cLower, skn).Select2(false, 0); adoc.BlankSketch(); } catch (Exception ex) { Log("could not hide " + skn + ": " + ex.Message); }
@@ -3208,7 +3390,20 @@ public static class WK20
             AddMate(ad, "Dipper: centre plane", swMateType_e.swMateCOINCIDENT, CF(cFront, "Front Plane"), CF(cDip, "Front Plane"), 0, 0, 0);
             AddMate(ad, "Pitch braces: handle-end pins", swMateType_e.swMateCOINCIDENT, CF(cFront, "Brace0_axis"), CF(cBr, "Brace0_axis"), 0, 0, 0);
             AddMate(ad, "Pitch braces: centre plane", swMateType_e.swMateCOINCIDENT, CF(cFront, "Front Plane"), CF(cBr, "Front Plane"), 0, 0, 0);
-            AddMate(ad, "Pitch braces: dipper-end pins (brace length sets the pitch)", swMateType_e.swMateCOINCIDENT, CF(cDip, "Brace1_axis"), CF(cBr, "Brace1_axis"), 0, 0, 0);
+            if (cBrT == null) AddMate(ad, "Pitch braces: dipper-end pins (brace length sets the pitch)", swMateType_e.swMateCOINCIDENT, CF(cDip, "Brace1_axis"), CF(cBr, "Brace1_axis"), 0, 0, 0);
+            else
+            {   // v04 adjustable braces: the tubes pin to the dipper, the rods slide in them, and the length between the end pins sets the pitch
+                var be = BraceEnds(); double Lb = Math.Sqrt(Math.Pow(be[1][0] - be[0][0], 2) + Math.Pow(be[1][1] - be[0][1], 2));
+                AddMate(ad, "Pitch brace tubes: dipper-end pins", swMateType_e.swMateCOINCIDENT, CF(cDip, "Brace1_axis"), CF(cBrT, "Brace1_axis"), 0, 0, 0);
+                try { AddMateEnt(ad, "Pitch braces: rod slides in its tube", swMateType_e.swMateCONCENTRIC, cylOf(cBr, SideName("Pitch_brace_rod_L")), cylOf(cBrT, SideName("Pitch_brace_tube_L")), 0); }
+                catch (Exception ex) { Log("brace slide mate not made: " + ex.Message); mateRows.Add("| Pitch braces: rod slides in its tube | CONCENTRIC | **not made (" + ex.Message + ")** |"); }
+                AddMate(ad, "Pitch braces: length between pins (sets the pitch; change it to re-pitch the dipper)", swMateType_e.swMateDISTANCE, CF(cBr, "Brace0_axis"), CF(cBrT, "Brace1_axis"), Lb, 0, 0);
+            }
+            if (cBail != null)
+            {   // v04 free bail: it turns on the bail pins; the rope tension lines it up (the scripted cycle sets that angle)
+                AddMate(ad, "Bail: turns on its side pins", swMateType_e.swMateCOINCIDENT, CF(cDip, "Bailpin_axis"), CF(cBail, "Bailpin_axis"), 0, 0, 0);
+                AddMate(ad, "Bail: centre plane", swMateType_e.swMateCOINCIDENT, CF(cDip, "Front Plane"), CF(cBail, "Front Plane"), 0, 0, 0);
+            }
         }
         AddMate(ad, "Door: hinge axis", swMateType_e.swMateCOINCIDENT, CF(cHost, "Hinge_axis"), CF(cDoor, "Hinge_axis"), 0, 0, 0);
         AddMate(ad, "Door: centre plane", swMateType_e.swMateCOINCIDENT, CF(cHost, "Front Plane"), CF(cDoor, "Front Plane"), 0, 0, 0);
@@ -3231,15 +3426,15 @@ public static class WK20
         if (dig)
         {   // v04 dig: the hoist ropes hold the dipper. A distance mate from the equalizer pin to the sheave shaft (centre to centre) stands for the
             // rope: in the saved assembly, dragging the handle crowds it and the handle pitches so the rope holds; changing the mate's distance hoists
-            Func<Component2, string, Entity> cylOf = (comp, bn) =>
-            {
-                object bi; var arr = (object[])comp.GetBodies3((int)swBodyType_e.swSolidBody, out bi);
-                foreach (var o in arr) { var bb = (Body2)o; if (bb.Name != bn) continue; foreach (var fo in (object[])bb.GetFaces()) { var fc = (Face2)fo; if (((Surface)fc.GetSurface()).IsCylinder()) return (Entity)fc; } }
-                throw new Exception("no cylindrical face on " + bn + " in " + comp.Name2);
-            };
             try
             {
-                AddMateEnt(ad, "Hoist: the rope holds the dipper (equalizer pin to sheave shaft)", swMateType_e.swMateDISTANCE, cylOf(cDip, "Equalizer_pin"), cylOf(cUpper, "Sheave_shaft"),
+                if (cBail != null)
+                {   // free bail: the rope runs straight through the equalizer to the bail pins, so the dipper is held at the bail pins' distance from the sheave
+                    var bpw = Apply(Rp, new[] { bp0[0], bp0[1], 0.0 });
+                    AddMateEnt(ad, "Hoist: the rope holds the dipper (bail pin to sheave shaft)", swMateType_e.swMateDISTANCE, cylOf(cDip, SideName("Bail_pin_L")), cylOf(cUpper, "Sheave_shaft"),
+                        Math.Sqrt(Math.Pow(bpw[0] - SHV[0], 2) + Math.Pow(bpw[1] - SHV[1], 2)));
+                }
+                else AddMateEnt(ad, "Hoist: the rope holds the dipper (equalizer pin to sheave shaft)", swMateType_e.swMateDISTANCE, cylOf(cDip, "Equalizer_pin"), cylOf(cUpper, "Sheave_shaft"),
                     Math.Sqrt(Math.Pow(BAIL[0] - SHV[0], 2) + Math.Pow(BAIL[1] - SHV[1], 2)));
             }
             catch (Exception ex) { Log("rope mate not made: " + ex.Message); mateRows.Add("| Hoist: the rope holds the dipper | DISTANCE | **not made (" + ex.Message + ")** |"); }
@@ -3256,7 +3451,7 @@ public static class WK20
         var bailRef = new double[] { BAIL[0], BAIL[1], 0 }; var latch3 = new double[] { latchRef[0], latchRef[1], 0 };
         var tipL = TipLocal();   // v04 G_dipper5: the pitched dipper's tooth tip
         double[] tipRef = new double[] { O3[0] + dRef + tipL[0], O3[1] + tipL[1] + HOFF, 0 };
-        Xf Tm = XI(), Tup = XI(), Tsa = XI(), Tfr = XI(), Tdp = XI(), Tdo = XI(), Tloc = XI(), Tdl = XI(), Tla = XI(), Tlv = XI(), Tcr = XI(); double ropeLen = 0, tripLen = 0, latchNow = 0; int displayFixes = 0;
+        Xf Tm = XI(), Tup = XI(), Tsa = XI(), Tfr = XI(), Tdp = XI(), Tdo = XI(), Tloc = XI(), Tdl = XI(), Tla = XI(), Tlv = XI(), Tcr = XI(), Tbl = XI(); double ropeLen = 0, tripLen = 0, latchNow = 0; int displayFixes = 0;
         Action<double, double, double, double, double, double, double> pose7 = null;   // swing, q3, d4, door, belts L/R, latch pulled (0..1)
         Action<double, double, double, double, double, double> pose = (psi, q3, d4, door, aL, aR) => pose7(psi, q3, d4, door, aL, aR, latchNow);
         pose7 = (psi, q3, d4, door, aL, aR, latch) =>
@@ -3271,8 +3466,9 @@ public static class WK20
             Tup = Mul(Tm, Tsw); Tsa = Mul(Tup, Tp); Tloc = Mul(Tp, Tc); Tfr = Mul(Tup, Tloc);
             Tdl = XRotZ(-door * Math.PI / 180, hp[0], hp[1]); Tdp = Mul(Tfr, Rp); Tdo = Mul(Tdp, Tdl);   // Rp: dipper pitch (identity before G_dipper5)
             cLower.Transform2 = ToSw(Tm); cUpper.Transform2 = ToSw(Tup); cSaddle.Transform2 = ToSw(Tsa); cFront.Transform2 = ToSw(Tfr); cDoor.Transform2 = ToSw(Tdo);
-            if (cDip != null) { cDip.Transform2 = ToSw(Tdp); cBr.Transform2 = ToSw(Tfr); }   // braces are built at the pitch, in the handle's frame
+            if (cDip != null) { cDip.Transform2 = ToSw(Tdp); cBr.Transform2 = ToSw(Tfr); if (cBrT != null) cBrT.Transform2 = ToSw(Tfr); }   // braces are built at the pitch, in the handle's frame
             if (cPay != null) cPay.Transform2 = ToSw(Tdp);   // the payload rides in the dipper
+            if (cBail != null) { Tbl = Mul(Tdp, bailTurn(Mul(Tloc, Rp))); cBail.Transform2 = ToSw(Tbl); }   // the free bail hangs in line with the rope
             if (cLatch != null) { Tla = Mul(Tdo, XTrans(-V("A_latch_travel") * latch, 0, 0)); cLatch.Transform2 = ToSw(Tla); }   // the bar slides back along the door
             if (cLever != null) { Tcr = XRotZ(LeverTurn(latch), pivRef[0], pivRef[1]); Tlv = Mul(Tdo, Tcr); cLever.Transform2 = ToSw(Tlv); }   // the crank turns as the rope pulls
             for (int k = 0; k < cWheels.Count; k++) { double a = wheelDefs[k][1] > 0 ? aR : aL; cWheels[k].Transform2 = ToSw(Mul(Tm, Mul(XTrans(wheelDefs[k][0], r, wheelDefs[k][1] * cl), XRotZ(-a / rp, 0, 0)))); }
@@ -3288,7 +3484,9 @@ public static class WK20
                 lastBelt = belt;
             }
             // hoist ropes: bail equalizer pin to the front tangent point of the sheave
-            var Bu = Apply(Tloc, bailRef); var Tg = Tangent(Bu);
+            var Bu = Apply(Tloc, bailRef);
+            if (cBail != null) { var Pb = Apply(Mul(Tloc, Rp), new[] { bp0[0], bp0[1], 0.0 }); var BLn = BailLine(P2(Pb[0], Pb[1])); Bu = new[] { BLn[1][0], BLn[1][1], 0.0 }; }   // free bail: the equalizer where the bail lines up with the rope
+            var Tg = Tangent(Bu);
             ropeLen = Math.Sqrt((Tg[0] - Bu[0]) * (Tg[0] - Bu[0]) + (Tg[1] - Bu[1]) * (Tg[1] - Bu[1])); double th = Math.Atan2(Tg[1] - Bu[1], Tg[0] - Bu[0]);
             ropeDim.SetSystemValue3(ropeLen * MM, (int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration, null);
             if (wrapDim != null) wrapDim.SetSystemValue3(WrapAngle(Tg), (int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration, null);
@@ -3313,6 +3511,8 @@ public static class WK20
             if (cLever != null) watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("crank", new KeyValuePair<Component2, Xf>(cLever, Tlv)));
             if (cDip != null) { watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("dipper", new KeyValuePair<Component2, Xf>(cDip, Tdp))); watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("braces", new KeyValuePair<Component2, Xf>(cBr, Tfr))); }
             if (cPay != null) watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("payload", new KeyValuePair<Component2, Xf>(cPay, Tdp)));
+            if (cBail != null) watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("bail", new KeyValuePair<Component2, Xf>(cBail, Tbl)));
+            if (cBrT != null) watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("brace tubes", new KeyValuePair<Component2, Xf>(cBrT, Tfr)));
             var shifted = new List<string>();
             foreach (var wv in watch)
             {
@@ -3336,6 +3536,7 @@ public static class WK20
         adoc.ShowNamedView2("*Isometric", 7); adoc.ViewZoomtofit2();
         var partDocs = new List<ModelDoc2> { pdLower, pdShoe, pdTum, pdIdl, pdUpper, pdSaddle, pdFront, pdDoor, pdRope, pdTrip }; if (pdGround != null) partDocs.Add(pdGround);
         if (pdDip != null) { partDocs.Add(pdDip); partDocs.Add(pdBr); }
+        foreach (var pdx in new[] { pdBrT, pdBail }) if (pdx != null) partDocs.Add(pdx);
         if (pdLatch != null) partDocs.Add(pdLatch); if (pdLever != null) partDocs.Add(pdLever);
         Action closePartWindows = () =>
         {   // the assembly keeps its components loaded; only the separate part windows are closed
@@ -3361,11 +3562,12 @@ public static class WK20
             if (cLatch != null) addBodies(pdLatch, cLatch, same);
             if (cLever != null) addBodies(pdLever, cLever, same);
             if (cDip != null) { addBodies(pdDip, cDip, same); addBodies(pdBr, cBr, same); }
+            if (cBrT != null) addBodies(pdBrT, cBrT, same); if (cBail != null) addBodies(pdBail, cBail, same);
             for (int k = 0; k < cWheels.Count; k++) { string s2 = wheelDefs[k][1] > 0 ? "_R" : "_L"; addBodies(wheelDefs[k][2] == 0 ? pdTum : pdIdl, cWheels[k], nm => nm + s2); }
             for (int k = 0; k < cShoes.Count; k++) { string s2 = (shoeDefs[k][0] > 0 ? "_R_" : "_L_") + (shoeDefs[k][1] + 1).ToString("00"); addBodies(pdShoe, cShoes[k], nm => (nm == "Shoe_plate" ? "Shoe" : nm) + s2); }
             for (int k = 0; k < cRopes.Count; k++) { string s2 = "_" + (k + 1); addBodies(pdRope, cRopes[k], nm => nm + s2); }
             addBodies(pdTrip, cTrip, same);
-            int nComp = 6 + cShoes.Count + cWheels.Count + cRopes.Count + (cLatch != null ? 1 : 0) + (cLever != null ? 1 : 0) + (cDip != null ? 2 : 0);
+            int nComp = 6 + cShoes.Count + cWheels.Count + cRopes.Count + (cLatch != null ? 1 : 0) + (cLever != null ? 1 : 0) + (cDip != null ? 2 : 0) + (cBrT != null ? 1 : 0) + (cBail != null ? 1 : 0);
             Log(string.Format("Assembled machine: {0} body instances from {1} components", bd.Count, nComp));
             // design pose for the checks (parts are modelled at q3 = 0; the assembly is posed at P_q3, P_d4)
             double qg = V("P_q3") * Math.PI / 180; U = P2(Math.Cos(qg), Math.Sin(qg)); NV = P2(-Math.Sin(qg), Math.Cos(qg));
@@ -3374,6 +3576,26 @@ public static class WK20
             var res = RunChecks(bd, V("P_d4"), eyeG, Bg, Tgt, (int)V("A_teeth_n"), V("A_dip_wid") / 2, V("A_dip_n_bot"), V("A_dip_n_top"), RS);
             var tb = crank ? TripBackRun()[1] : P2(tripRef[0], tripRef[1]);   // v04 joints: the wrapped trip rope ends where the run to the winch starts
             RopeChecks(bd, Apply(Tup, Apply(crank ? Mul(Tloc, Mul(Rp, Mul(Tdl, Tcr))) : Mul(Tloc, Mul(Rp, Tdl)), latch3)), Apply(Tup, new[] { tb[0], tb[1], 0.0 }));
+            if (cBrT != null)
+            {   // v04 adjustable braces: re-pitch the dipper about the handle pins by +/- A_brace_adj_range; it must clear the handle, and the brace
+                // length change must stay inside the adjuster sleeve
+                double rng = V("A_brace_adj_range") * Math.PI / 180, dLmax = 0; var hpw2 = Hnd(dRef - V("A_hpin_s"), 0); var be = BraceEnds(); int clash = 0;
+                double L0 = Math.Sqrt(Math.Pow(be[1][0] - be[0][0], 2) + Math.Pow(be[1][1] - be[0][1], 2));
+                var hm = Moved(PartBodies(pdFront), Tfr); var xh = Boxes(hm); var dipB = PartBodies(pdDip);
+                foreach (double sg in new[] { -1.0, 1.0 })
+                {
+                    var Ra = XRotZ(sg * rng, hpw2[0], hpw2[1]); var b1n = Apply(Ra, new[] { be[1][0], be[1][1], 0.0 });
+                    dLmax = Math.Max(dLmax, Math.Abs(Math.Sqrt(Math.Pow(b1n[0] - be[0][0], 2) + Math.Pow(b1n[1] - be[0][1], 2)) - L0));
+                    var dm = Moved(dipB, Mul(Tfr, Mul(Ra, Rp))); var xd = Boxes(dm);
+                    for (int i = 0; i < dm.Count; i++)
+                    {
+                        string a = dm[i].Key; if (a.StartsWith("Handle_pin") || a.StartsWith("Dipper_lug") || a.StartsWith("Keeper_handle_pin") || a.StartsWith("Bolt_keeper_handle_pin")) continue;   // the joint itself
+                        for (int j = 0; j < hm.Count; j++) if (OverlapB(dm[i].Value, xd[i], hm[j].Value, xh[j]) > 1e-7) { clash++; Log("  pitch adjustment clash: " + a + "/" + hm[j].Key); }
+                    }
+                }
+                Check(string.Format("Pitch adjustment +/-{0} deg about the handle pins: dipper clear of the handle (pairs)", V("A_brace_adj_range")), 0, clash, 0, "pairs");
+                Check(string.Format("Pitch adjustment +/-{0} deg: brace length change {1:0} mm inside the adjuster sleeve (1 = yes)", V("A_brace_adj_range"), dLmax), 1, dLmax <= V("A_d5_adj_len") / 2 - 50 ? 1 : 0, 0, "");
+            }
             Check("Saved hoist rope file: length on disk = design-pose length", ropeLen, SavedRopeLength(pRope, wrapDim != null), 1, "mm");
             Check("Saved trip rope file: length on disk = design-pose length", tripLen, SavedRopeLength(pTrip, tripWrapDim != null), 1, "mm");
             if (crank)
@@ -3384,7 +3606,7 @@ public static class WK20
                 foreach (var kv in bd) { if (kv.Key.StartsWith("Drum_rope_wrap")) ringZ.Add(Centroid(kv.Value)[2]); if (kv.Key.StartsWith("Rope_clamp_drum")) nClamp++; if (kv.Key.StartsWith("Trip_rope_drum_wrap")) nTw++; }
                 foreach (var kv in bd)
                 {
-                    if (!kv.Key.StartsWith("Hoist_backfall")) continue; nFall++; var cc = CapCentres(kv.Value); if (cc.Count != 2) continue;
+                    if (!kv.Key.StartsWith(RopeSingle() ? "Hoist_rope" : "Hoist_backfall")) continue; nFall++; var cc = CapCentres(kv.Value); if (cc.Count != 2) continue;   // single rope: its lower end is the drum end
                     var lo = cc[0][1] < cc[1][1] ? cc[0] : cc[1]; double rr = Math.Sqrt(Math.Pow(lo[0] - dcH[0], 2) + Math.Pow(lo[1] - dcH[1], 2));
                     bool hit = false; foreach (var z in ringZ) if (Math.Abs(z - lo[2]) < 1 && Math.Abs(rr - V("A_hdrum_pitch_dia") / 2) < 1) hit = true; if (hit) matched++;
                 }
@@ -3435,7 +3657,7 @@ public static class WK20
             adoc.ShowNamedView2("*Isometric", 7); adoc.ViewZoomtofit2(); adoc.ClearSelection2(true);
             int sv1 = 0, sv2 = 0; adoc.Save3(1, ref sv1, ref sv2);
             int eS = adoc.SaveAs3(stem + ".STEP", 0, 1); Log("exported STEP: " + (eS == 0 ? "ok" : "error " + eS));
-            int uniq = 0; foreach (var pd in new[] { pdLower, pdUpper, pdSaddle, pdFront, pdDoor, pdShoe, pdTum, pdIdl, pdRope, pdTrip, pdLatch, pdLever, pdDip, pdBr }) if (pd != null) uniq += ((object[])((PartDoc)pd).GetBodies2((int)swBodyType_e.swSolidBody, false)).Length;
+            int uniq = 0; foreach (var pd in new[] { pdLower, pdUpper, pdSaddle, pdFront, pdDoor, pdShoe, pdTum, pdIdl, pdRope, pdTrip, pdLatch, pdLever, pdDip, pdBr, pdBrT, pdBail }) if (pd != null) uniq += ((object[])((PartDoc)pd).GetBodies2((int)swBodyType_e.swSolidBody, false)).Length;
             try
             {
                 string stp = File.ReadAllText(stem + ".STEP"); int nStep = 0, ix2 = 0;
@@ -3460,6 +3682,8 @@ public static class WK20
         Log("=== Duty cycle and propel (live) ===");
         var lowerB = PartBodies(pdLower); var upperB = PartBodies(pdUpper); var saddleB = PartBodies(pdSaddle); var frontB = PartBodies(pdFront); var doorB = PartBodies(pdDoor);
         if (pdDip != null) { frontB.AddRange(Moved(PartBodies(pdDip), Rp)); frontB.AddRange(PartBodies(pdBr)); }   // v04 G_dipper5: handle, pitched dipper and braces move as one group (in the handle's frame)
+        if (pdBrT != null) frontB.AddRange(PartBodies(pdBrT));
+        var bailB = pdBail != null ? PartBodies(pdBail) : new List<KeyValuePair<string, Body2>>();   // the free bail moves on its own (Tbl)
         var shoeB = PartBodies(pdShoe); var tumB = PartBodies(pdTum); var idlB = PartBodies(pdIdl);
         double dP = V("A_propel_dist"), aPiv = B * V("A_pivot_deg") * Math.PI / 180, dOpen = V("A_door_open");
         // key poses: swing, q3, d4, door, left belt advance, right belt advance, latch pulled (0..1). v04 trip: the rope first pulls the latch
@@ -3491,7 +3715,9 @@ public static class WK20
             if (trip) addKey(new double[] { 90, cq, cd, 0, 0, 0, 1 }, "Trip: the rope pulls the latch bar out of its catch", 4);
             addKey(new double[] { 90, cq, cd, dOpen, 0, 0, trip ? 1 : 0 }, "Dump: the door falls open, the load drops into the truck", 8); kDump = keys.Count - 1;
             addKey(new double[] { 0, cq, cd, 0, 0, 0, trip ? 1 : 0 }, "Swung back to the face, door shut", 20);
-            addKey(new double[] { 0, p0[2], p0[3], 0, 0, 0, 0 }, "Lowered to the toe, latch bar back in its catch", 12);
+            // back down along the cut (the pass in reverse): lowered on an arc at fixed crowd the dipper cut ~250 mm past the dug face (run of 2026-11-30)
+            var pe = plan[plan.Count - 1]; addKey(new double[] { 0, pe[2], pe[3], 0, 0, 0, 0 }, null, 8);
+            for (int i = plan.Count - 2; i >= 0; i--) addKey(new double[] { 0, plan[i][2], plan[i][3], 0, 0, 0, 0 }, i == 0 ? "Lowered along the cut to the toe, latch bar back in its catch" : null, 1);
             dPs = -dP;   // propel away from the face (forward would drive the dipper into the bank)
         }
         addKey(new double[] { 0, 0, dRef, 0, 0, 0, 0 }, trip ? "Reference pose, latch bar back in its catch" : "Reference pose", 10);
@@ -3505,7 +3731,7 @@ public static class WK20
         var bankB = dig ? PartBodies(pdBank) : new List<KeyValuePair<string, Body2>>(); var truckB = dig ? PartBodies(pdTruck) : new List<KeyValuePair<string, Body2>>();
         truckB.RemoveAll(kv => kv.Key == "Truck_load" || kv.Key == "Dump_stream");   // drawn material, not truck structure
         var payB = dig ? PartBodies(pdPay) : new List<KeyValuePair<string, Body2>>();
-        var dipNames = new HashSet<string>(); if (pdDip != null) foreach (var kv in PartBodies(pdDip)) dipNames.Add(kv.Key);
+        var dipNames = new HashSet<string>(); if (pdDip != null) foreach (var kv in PartBodies(pdDip)) dipNames.Add(kv.Key); foreach (var kv in bailB) dipNames.Add(kv.Key);
         var hiddenCut = new HashSet<string>(); var payShown = new HashSet<string>(); double dugVol = 0, payVol = 0, payVolEnd = 0, dumpClear = double.NaN; bool loadShown = false, streamShown = false;
         var volOf = new Dictionary<string, double>(); foreach (var kv in bankB) volOf[kv.Key] = ((double[])kv.Value.GetMassProperties(1.0))[3]; foreach (var kv in payB) volOf[kv.Key] = ((double[])kv.Value.GetMassProperties(1.0))[3];
         // show or hide one body of a component (assembly context); a part-level hide is the fallback
@@ -3564,7 +3790,12 @@ public static class WK20
                     {
                         if (st == n) { var pr = plan[k]; planErr = Math.Max(planErr, Math.Sqrt(Math.Pow(tipW[0] - pr[0], 2) + Math.Pow(tipW[1] - pr[1], 2) + tipW[2] * tipW[2])); }
                         var bands = CutBands();
-                        for (int j = 0; j + 1 < bands.Length; j++) { string nm = "Bank_cut_" + (j + 1); if (!hiddenCut.Contains(nm) && tipW[1] >= bands[j + 1] - 1) { showBody(cBank, pdBank, nm, false); hiddenCut.Add(nm); dugVol += volOf[nm]; vis = true; } }
+                        for (int j = 0; j + 1 < bands.Length; j++)
+                        {
+                            string nm = "Bank_cut_" + (j + 1); if (hiddenCut.Contains(nm) || tipW[1] < bands[j + 1] - 1) continue;
+                            showBody(cBank, pdBank, nm, false); hiddenCut.Add(nm); dugVol += volOf[nm]; vis = true;
+                            foreach (var kv in bankB) if (kv.Key.StartsWith("Bank_lump_cut_" + (j + 1) + "_")) { showBody(cBank, pdBank, kv.Key, false); hiddenCut.Add(kv.Key); }   // coal lumps in that band go with it
+                        }
                         double acc = 0; foreach (var nm in payLayers) { acc += volOf[nm]; if (acc <= dugVol + 0.5 * volOf[nm] && !payShown.Contains(nm)) { showBody(cPay, pdPay, nm, true); payShown.Add(nm); vis = true; } }
                         payVol = 0; foreach (var nm in payShown) payVol += volOf[nm];
                     }
@@ -3578,7 +3809,7 @@ public static class WK20
                 // Upper and lower differ only by the swing, the front only by pitch and crowd, and during propel only the belts move, so most
                 // frames repeat an earlier check (one frame had taken 1.5 min). Every key frame still runs the full check in machine
                 // coordinates, as before, and must give the same pairs (check "Cached collision check = full check").
-                var hits = new List<string>(); bool keyFrame = st == n;
+                var hits = new List<string>(); bool keyFrame = st == n && keyPic[k];   // the full machine-frame check runs at the picture keys (dig rows are checked by the relative-pose cache)
                 Func<string, List<KeyValuePair<string, Body2>>, Xf, List<KeyValuePair<string, Body2>>, Xf, string, List<string>> rel = (tag, A0, Ta, B0, Tb, skip) =>
                 {
                     var Rab = Mul(XInv(Tb), Ta); string key = tag + "|" + XKey(Rab); List<string> res;
@@ -3612,27 +3843,34 @@ public static class WK20
                 if (cLever != null) { hits.AddRange(rel("lv-fr", leverB, Tlv, frontB, Tfr, null)); hits.AddRange(rel("lv-up", leverB, Tlv, upperB, Tup, null)); hits.AddRange(rel("lv-lo", leverB, Tlv, lowerB, Tm, null)); }   // the bell crank behind the door
                 if (k >= kProp) { var shL = shoesIn(XI()); pairs(shL, lowerB, hits); pairs(shL, wheelsIn(XI()), hits); shoeChecks++; }
                 var bth = new List<string>();
+                if (cBail != null)
+                {   // v04 free bail: as it swings to follow the rope it must clear the dipper, the braces, the handle, the door and the house and boom
+                    // (its arms turn on the bail pins: those pairs are the joint)
+                    bth.AddRange(rel("bl-fr", bailB, Tbl, frontB, Tfr, "Bail_pin")); bth.AddRange(rel("bl-up", bailB, Tbl, upperB, Tup, null)); bth.AddRange(rel("bl-dr", bailB, Tbl, doorB, Tdo, null));
+                }
                 if (dig)
                 {   // bank and truck: the uncut bank (sides, and the middle behind the tooth path) may be touched only by the tooth points, the cut layer
                     // still standing only by the dipper; the truck by nothing. The floor slab under the toe is left out, like the ground plate
                     var bankVis = new List<KeyValuePair<string, Body2>>(); foreach (var kv in bankB) if (!hiddenCut.Contains(kv.Key) && kv.Key != "Bank_floor") bankVis.Add(kv);
-                    var grp = new List<Tuple<string, List<KeyValuePair<string, Body2>>, Xf>> { Tuple.Create("fr", frontB, Tfr), Tuple.Create("dr", doorB, Tdo), Tuple.Create("sa", saddleB, Tsa),
-                        Tuple.Create("up", upperB, Tup), Tuple.Create("lo", lowerB, Tm) };
+                    // only the front end can reach the bank or the truck (house, boom and crawlers stay metres away); checking the lower works
+                    // against them made every propel frame a new, slow check
+                    var grp = new List<Tuple<string, List<KeyValuePair<string, Body2>>, Xf>> { Tuple.Create("fr", frontB, Tfr), Tuple.Create("dr", doorB, Tdo) };
+                    if (cBail != null) grp.Add(Tuple.Create("bl", bailB, Tbl));
                     if (trip) grp.Add(Tuple.Create("la", latchB, Tla)); if (cLever != null) grp.Add(Tuple.Create("lv", leverB, Tlv));
                     foreach (var g in grp)
                     {
                         foreach (var h in rel("bank" + hiddenCut.Count + "-" + g.Item1, g.Item2, g.Item3, bankVis, XI(), null))
                         {
-                            var pp = h.Split('/'); bool uncut = !pp[1].StartsWith("Bank_cut_");
+                            var pp = h.Split('/'); bool uncut = !pp[1].StartsWith("Bank_cut_") && !pp[1].StartsWith("Bank_lump_cut_");
                             if (uncut && System.Text.RegularExpressions.Regex.IsMatch(pp[0], "^Tooth_[0-9]+$")) { toothBank++; continue; }
-                            if (!uncut && g.Item1 == "fr" && dipNames.Contains(pp[0])) { digCut++; continue; }
+                            if (!uncut && (g.Item1 == "fr" || g.Item1 == "bl") && dipNames.Contains(pp[0])) { digCut++; continue; }
                             bth.Add(h);
                         }
                         bth.AddRange(rel("truck-" + g.Item1, g.Item2, g.Item3, truckB, Ttruck, null));
                     }
                     if (k <= kDigEnd) bankFrames++;
-                    hits.AddRange(bth);
                 }
+                hits.AddRange(bth);
                 List<KeyValuePair<string, Body2>> fr = null;
                 if (keyFrame)
                 {   // the full check in machine coordinates (the method before v04 step 3), to prove the cache
@@ -3659,11 +3897,14 @@ public static class WK20
                 {
                     if (k == kProp) { leftTrackAt9 = Apply(Tm, new double[] { 0, 0, -cl }); if (slipIdx >= 0) slipShoe1 = shoeWorld(slipIdx); }
                     if (k == kProp + 1) leftTrackAt10 = Apply(Tm, new double[] { 0, 0, -cl });
-                    var dirW = Apply(new Xf { R = Mul(Tup, XRotZ(c[1] * Math.PI / 180, 0, 0)).R, t = new double[] { 0, 0, 0 } }, new double[] { 1, 0, 0 });
-                    double best = double.MinValue; double[] bestP = null;
-                    foreach (var m in fr) if (System.Text.RegularExpressions.Regex.IsMatch(m.Key, "^Tooth_[0-9]+$")) { var e = Ext(m.Value, dirW[0], dirW[1], dirW[2]); double pr = e[0] * dirW[0] + e[1] * dirW[1] + e[2] * dirW[2]; if (pr > best) { best = pr; bestP = e; } }
-                    double err = Math.Max(Math.Abs(bestP[1] - tipW[1]), Math.Abs(best - (tipW[0] * dirW[0] + tipW[1] * dirW[1] + tipW[2] * dirW[2])));
-                    maxCheckErr = Math.Max(maxCheckErr, err);
+                    if (fr != null)
+                    {   // tooth tip measured on the moved bodies (picture keys)
+                        var dirW = Apply(new Xf { R = Mul(Tup, XRotZ(c[1] * Math.PI / 180, 0, 0)).R, t = new double[] { 0, 0, 0 } }, new double[] { 1, 0, 0 });
+                        double best = double.MinValue; double[] bestP = null;
+                        foreach (var m in fr) if (System.Text.RegularExpressions.Regex.IsMatch(m.Key, "^Tooth_[0-9]+$")) { var e = Ext(m.Value, dirW[0], dirW[1], dirW[2]); double pr = e[0] * dirW[0] + e[1] * dirW[1] + e[2] * dirW[2]; if (pr > best) { best = pr; bestP = e; } }
+                        double err = Math.Max(Math.Abs(bestP[1] - tipW[1]), Math.Abs(best - (tipW[0] * dirW[0] + tipW[1] * dirW[1] + tipW[2] * dirW[2])));
+                        maxCheckErr = Math.Max(maxCheckErr, err);
+                    }
                     var shown = (MathPoint)mu.CreatePoint(new double[] { tipRef[0] * MM, tipRef[1] * MM, tipRef[2] * MM });
                     shown = (MathPoint)shown.MultiplyTransform((MathTransform)cFront.Transform2); var sp = (double[])shown.ArrayData;
                     double shownErr = Math.Sqrt(Math.Pow(sp[0] / MM - tipW[0], 2) + Math.Pow(sp[1] / MM - tipW[1], 2) + Math.Pow(sp[2] / MM - tipW[2], 2));
@@ -3779,9 +4020,11 @@ public static class WK20
         sb.AppendLine(); sb.AppendLine("Not from evidence: no field video shows propel or the door opening. Propel distance (" + dP + " mm), pivot angle (" + V("A_pivot_deg") + " deg) and door angle are assumptions to show the mechanism.");
         if (dig)
         {   // v04 dig and dump
-            double rho = V("V_payload") / 20.0, cap = 20.0;   // t/m3: rated payload over rated capacity (loose material)
-            sb.AppendLine(); sb.AppendLine("## Dig pass through the bank (driven by hoist rope and crowd)"); sb.AppendLine();
-            sb.AppendLine(string.Format("Bank (assumed): toe {0:0} mm from the swing axis, face {1} deg, {2:0} mm high, cut slot {3:0} mm wide (the dipper with its bail arms). The teeth follow a cut {4:0} mm deep (normal to the face), easing in from the toe over {5:0} mm and rising {6:0} mm above the top. Each step of the pass takes as long as the slower drive needs at its spec speed (hoist rope {7:0.00} m/s, crowd {8:0.00} m/s, both V).",
+            double cap = 20.0, rho = CoalPile() ? V("A_coal_density") / 1000.0 : V("V_payload") / 1000.0 / cap;   // t/m3: loose coal (assumed), or rated payload over rated capacity
+            sb.AppendLine(); sb.AppendLine("## Dig pass through the " + (CoalPile() ? "coal muck pile" : "bank") + " (driven by hoist rope and crowd)"); sb.AppendLine();
+            if (CoalPile()) sb.AppendLine(string.Format("Coal muck pile (assumed): blasted coal at its angle of repose {0} deg, toe {1:0} mm from the swing axis, crest {2:0} mm high, with {3} fragment lumps ({4:0}-{5:0} mm) half buried in the slope. The teeth ease in from the toe to a cut {6:0} mm deep (normal to the slope), run along the slope to {7:0} mm, then turn up at {8} deg and leave the pile at {9:0} mm; cut slot {10:0} mm wide (the dipper with its bail arms). On a pile this flat the crowd reach limits one pass: the face at the exit height is already near the dipper's furthest reach, so the shovel digs the lower pile and propels forward as the upper pile slides down. Each step takes as long as the slower drive needs at its spec speed (hoist rope {11:0.00} m/s, crowd {12:0.00} m/s, both V).",
+                V("A_bank_face_deg"), V("A_bank_toe_x"), V("A_bank_h"), PartBodies(pdBank).FindAll(kv => kv.Key.StartsWith("Bank_lump")).Count, V("A_lump_lo"), V("A_lump_hi"), V("A_cut_depth"), V("A_cut_y1"), V("A_cut_exit_deg"), CutTop(), CutSlotW(), V("V_hoist_speed") / 1000, V("V_crowd_speed") / 1000));
+            else sb.AppendLine(string.Format("Bank (assumed): toe {0:0} mm from the swing axis, face {1} deg, {2:0} mm high, cut slot {3:0} mm wide (the dipper with its bail arms). The teeth follow a cut {4:0} mm deep (normal to the face), easing in from the toe over {5:0} mm and rising {6:0} mm above the top. Each step of the pass takes as long as the slower drive needs at its spec speed (hoist rope {7:0.00} m/s, crowd {8:0.00} m/s, both V).",
                 V("A_bank_toe_x"), V("A_bank_face_deg"), V("A_bank_h"), CutSlotW(), V("A_cut_depth"), V("A_cut_ramp"), V("A_cut_exit"), V("V_hoist_speed") / 1000, V("V_crowd_speed") / 1000));
             sb.AppendLine(); sb.AppendLine("| Row | Tooth tip fwd / up mm | Handle angle deg (from the rope) | Crowd mm | Hoist rope paid out mm | Time s |"); sb.AppendLine("|-|-|-|-|-|-|");
             for (int i = 0; i < plan.Count; i++) sb.AppendLine(string.Format("| {0} | {1:0} / {2:0} | {3:0.0} | {4:0} | {5:0} | {6:0.0} |", i, plan[i][0], plan[i][1], plan[i][2], plan[i][3], plan[i][4], plan[i][5]));
@@ -3789,7 +4032,7 @@ public static class WK20
             for (int i = 1; i + 1 < plan.Count; i++)
             {   // cutting clearance: how much steeper the tooth path is than the tooth line (the lip and adapters hang ~10 deg below the line behind the tip)
                 double pa = Math.Atan2(plan[i + 1][1] - plan[i - 1][1], plan[i + 1][0] - plan[i - 1][0]) * 180 / Math.PI, ta = plan[i][2] + (DipPitch() + D5Ang()) * 180 / Math.PI;
-                if (plan[i][1] <= V("A_bank_h")) clr = Math.Min(clr, pa - ta);
+                if (plan[i][1] <= CutTop()) clr = Math.Min(clr, pa - ta);
             }
             sb.AppendLine(); sb.AppendLine(string.Format("Pass: {0:0.0} s at the spec drive speeds (hoist rope {1:0} mm paid in, crowd {2:0} to {3:0} mm). Material dug: {4:0.00} m3 (cut layer removed band by band as the teeth pass), {5:0.0} t at {6:0.00} t/m3 (rated {7:0} t in {8:0} m3). Payload drawn in the dipper at the end of the pass: {9:0.00} m3. Cutting clearance: the tooth path is at least {10:0.0} deg steeper than the tooth line inside the bank. In the pass the tooth points touched the bank beyond the cut {11} times (allowed: they lead the cut) and the dipper was inside the cut layer still standing {12} times (allowed: it is digging it); anything else touching the bank counts as a collision above.",
                 tPass, plan[0][4] - plan[plan.Count - 1][4], plan[0][3], plan[plan.Count - 1][3], dugVol, dugVol * rho, rho, V("V_payload") / 1000, cap, payVolEnd, clr, toothBank, digCut));
@@ -4114,7 +4357,9 @@ public static class WK20
             "Shroud_*|Dipper", "Dipper_brace_lug_*|Dipper", "Brace_pin_*|Dipper_brace_lug_*", "Handle_brace_lug_*|Handle_*", "Brace_pin_*|Handle_brace_lug_*",
             "Pitch_brace_adjuster_*|Pitch_brace_*",
             // v04 boom joint: foot pins through the boom eyes and both clevis lugs, lugs welded into the revolving frame, shipper bearings in the webs
-            "Boom_foot_pin_*|Boom", "Boom_foot_pin_*|Boom_foot_lug_*", "Boom_foot_lug_*|Deck", "Bearing_shipper_*|Boom", "Shipper_shaft|Bearing_shipper_*" };
+            "Boom_foot_pin_*|Boom", "Boom_foot_pin_*|Boom_foot_lug_*", "Boom_foot_lug_*|Deck", "Bearing_shipper_*|Boom", "Shipper_shaft|Bearing_shipper_*",
+            // v04 single rope: the rope body runs into its dead wraps on the drum and through the roof opening; adjustable braces: the rod inside the adjuster
+            "Drum_rope_wrap_*|Hoist_rope_*", "Rope_clamp_drum_*|Hoist_rope_*", "Hoist_rope_*|House", "Hoist_rope_*|House_roof", "Pitch_brace_rod_*|Pitch_brace_tube_*" };
         if (Dipper5())
         {   // v04 shaped dipper: the braces end on their own lugs, so a brace or brace pin touching the handle leg or the dipper body is a clash
             // (the blanket v02 rules hid the adjuster sleeve sitting 21 mm into the leg top; found by the connection audit 2026-11-30)

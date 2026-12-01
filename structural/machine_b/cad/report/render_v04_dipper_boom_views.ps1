@@ -1,5 +1,7 @@
-# render_v04_dipper_boom_views.ps1 - close-up pictures of the v04 shaped dipper (G_dipper5) and boom foot joint (G_boom_joint)
-# from the GA assembly (models/v04_machinery_details/1_full_machine/WK20_full_machine_v04.SLDASM) into report/img.
+# render_v04_dipper_boom_views.ps1 - close-up pictures of the v04 shaped dipper (G_dipper5), free bail, adjustable pitch braces,
+# one-piece hoist ropes and boom foot joint (G_boom_joint) from the GA assembly
+# (models/v04_machinery_details/1_full_machine/WK20_full_machine_v04.SLDASM), and of the coal pile dig bank part, into report/img.
+# Updated by Claude (AI) on 2026-12-01: part prefixes for the bail and brace rods/tubes; bail, hoist rope and coal pile views.
 # Read-only on the model: opens the assembly, changes only the view, saves PNGs, closes it again without saving.
 # Written by Claude (AI) on 2026-11-30 for project MT-189 (user review of the dipper and the boom-to-revolving-frame joint).
 param([string]$Assembly = '', [string]$OutDir = '')
@@ -30,10 +32,16 @@ public static class V04Views {
     foreach (var t in new[] { swUserPreferenceToggle_e.swDisplayPlanes, swUserPreferenceToggle_e.swDisplayAxes, swUserPreferenceToggle_e.swDisplayTemporaryAxes,
                               swUserPreferenceToggle_e.swDisplayOrigins, swUserPreferenceToggle_e.swDisplaySketches, swUserPreferenceToggle_e.swDisplayCurves })
       d.Extension.SetUserPreferenceToggle((int)t, 0, false);
-    // dipper, door, braces and the handle end: side view (machine right) and two isometrics
-    d.ShowNamedView2("*Front", -1); ZoomTo(new[] { "WK20_dipper_v", "WK20_pitch_braces", "WK20_dipper_door" }, 1); Save("v04_dipper_side.png");
-    d.ShowNamedView2("*Isometric", -1); ZoomTo(new[] { "WK20_dipper_v", "WK20_pitch_braces", "WK20_dipper_door" }, 1); Save("v04_dipper_iso.png");
-    d.ShowNamedView2("*Trimetric", -1); ZoomTo(new[] { "WK20_dipper_v", "WK20_pitch_braces", "WK20_dipper_door" }, 1); Save("v04_dipper_trimetric.png");
+    // dipper, door, bail, braces and the handle end: side view (machine right) and two isometrics.
+    // "WK20_pitch_brace" matches the one-piece braces and the adjustable rods and tubes (G_brace_adjust); "WK20_bail" the free bail (G_bail_free)
+    var dip = new[] { "WK20_dipper_v", "WK20_pitch_brace", "WK20_bail", "WK20_dipper_door" };
+    d.ShowNamedView2("*Front", -1); ZoomTo(dip, 1); Save("v04_dipper_side.png");
+    d.ShowNamedView2("*Isometric", -1); ZoomTo(dip, 1); Save("v04_dipper_iso.png");
+    d.ShowNamedView2("*Trimetric", -1); ZoomTo(dip, 1); Save("v04_dipper_trimetric.png");
+    // the free bail on its side pins, with the equalizer the hoist ropes pull on
+    d.ShowNamedView2("*Isometric", -1); ZoomTo(new[] { "WK20_bail" }, 2); Save("v04_bail_iso.png");
+    // each hoist rope in one piece: dead wraps on the drum, back fall, over the point sheave, down to the bail equalizer
+    d.ShowNamedView2("*Front", -1); ZoomTo(new[] { "WK20_hoist_ropes" }, 0); Save("v04_hoist_rope_side.png");
     // boom foot: forked eyes, clevis lugs, pins and keepers on the revolving frame (side view, top view, isometric with the front end hidden)
     d.ShowNamedView2("*Front", -1); Box(2200, 2900, -1200, 5200, 5600, 1200); Save("v04_boom_foot_side.png");
     d.ShowNamedView2("*Isometric", -1); d.ViewZoomtofit2();
@@ -51,6 +59,21 @@ public static class V04Views {
     d.ShowNamedView2("*Front", -1); Box(2400, 3100, -1200, 4900, 5100, 1200); Save("v04_boom_foot_fork_side.png");
     d.ShowNamedView2("*Front", -1); var mv = (ModelView)d.ActiveView; mv.RotateAboutCenter(0.45, -0.7); Box(2500, 3200, -1200, 4700, 5000, 1200); Save("v04_boom_foot_fork_iso.png");
     sw.CloseDoc(d.GetTitle());   // closed without saving: only the view and body visibility were changed
+    // the dig bank part (motion study only): coal muck pile with the cut layer and the loose lumps (G_coal_pile)
+    string bk = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(asm)), "3_parts", "WK20_dig_bank_v04.SLDPRT");
+    if (File.Exists(bk)) {
+      bool wasOpen = sw.GetOpenDocumentByName(bk) != null;
+      d = (ModelDoc2)sw.OpenDoc6(bk, (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref err, ref warn);
+      if (d == null) throw new Exception("could not open " + bk + " (error " + err + ")");
+      sw.ActivateDoc3(d.GetTitle(), false, 0, ref err);
+      foreach (var t in new[] { swUserPreferenceToggle_e.swDisplayPlanes, swUserPreferenceToggle_e.swDisplayAxes, swUserPreferenceToggle_e.swDisplayTemporaryAxes,
+                                swUserPreferenceToggle_e.swDisplayOrigins, swUserPreferenceToggle_e.swDisplaySketches, swUserPreferenceToggle_e.swDisplayCurves })
+        d.Extension.SetUserPreferenceToggle((int)t, 0, false);
+      d.ShowNamedView2("*Front", -1); d.ViewZoomtofit2(); Save("v04_coal_pile_side.png");
+      // the slope faces the machine (-x): look at it from the machine side, a little from above and to one side
+      d.ShowNamedView2("*Left", -1); var mvb = (ModelView)d.ActiveView; mvb.RotateAboutCenter(0.35, -0.6); d.ViewZoomtofit2(); Save("v04_coal_pile_face.png");
+      if (!wasOpen) sw.CloseDoc(d.GetTitle());   // left open if the motion study already had it open; nothing was changed but the view
+    }
   }
 }
 '@

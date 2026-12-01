@@ -1,9 +1,9 @@
 # WK-20 GA assembly - build report (v04)
 
-Built 2026-11-30 18:24 with SolidWorks 34.3.2 by `structural/machine_b/cad/build_wk20_envelope.ps1` from `params/wk20_envelope_params_v04.json`.
+Built 2026-12-01 00:22 with SolidWorks 34.3.2 by `structural/machine_b/cad/build_wk20_envelope.ps1` from `params/wk20_envelope_params_v04.json`.
 Pose: P_q3 = 0 deg, P_d4 = 6500 mm. **NOT FOR PUBLICATION**: the model contains assumed (A_) dimensions.
 
-Assembly of 98 components from the part library `models/v04_machinery_details/3_parts` (reused unchanged: WK20_lower_works_v04, WK20_track_shoe_v04, WK20_crawler_drive_tumbler_v04, WK20_crawler_front_idler_v04, WK20_upper_works_house_boom_v04, WK20_saddle_blocks_v04, WK20_dipper_door_v04, WK20_dipper_latch_bar_v04, WK20_dipper_trip_lever_v04; built: WK20_handle_v04, WK20_dipper_v04, WK20_pitch_braces_v04): lower works, upper works, saddle, handle, dipper, pitch braces, door, 80 track shoes, 4 wheels, 5 ropes. Each part is rebuilt only when its own parameters or code change.
+Assembly of 100 components from the part library `models/v04_machinery_details/3_parts` (reused unchanged: WK20_lower_works_v04, WK20_track_shoe_v04, WK20_crawler_drive_tumbler_v04, WK20_crawler_front_idler_v04, WK20_upper_works_house_boom_v04, WK20_saddle_blocks_v04, WK20_handle_v04, WK20_dipper_v04, WK20_pitch_brace_rods_v04, WK20_pitch_brace_tubes_v04, WK20_bail_v04, WK20_dipper_door_v04, WK20_dipper_latch_bar_v04, WK20_dipper_trip_lever_v04; built: none): lower works, upper works, saddle, handle, dipper, pitch braces, door, 80 track shoes, 4 wheels, 5 ropes. Each part is rebuilt only when its own parameters or code change.
 
 ## Checks (measured on the built solids)
 
@@ -35,17 +35,20 @@ Assembly of 98 components from the part library `models/v04_machinery_details/3_
 | Handle leg clearance to boom side | 100 | 100 | +/-0.5 mm | PASS |
 | Tooth tip fwd | 17539.204 | 17539.204 | +/-0.5 mm | PASS |
 | Tooth tip up | 7293.932 | 7293.932 | +/-0.5 mm | PASS |
-| Bail pin centre fwd | 15223.13 | 15223.13 | +/-0.5 mm | PASS |
-| Bail pin centre up | 10733.061 | 10733.061 | +/-0.5 mm | PASS |
+| Bail pin centre fwd | 15285.115 | 15285.115 | +/-0.5 mm | PASS |
+| Bail pin centre up | 10732.207 | 10732.207 | +/-0.5 mm | PASS |
 | Dipper cavity volume (struck) | 20 | 20.453 | +/-2 m3 | PASS |
 | Unintended body overlaps | 0 | 0 | +/-0 pairs | PASS |
 | Hoist ropes found in the assembly (measured) | 4 | 4 | +/-0 ropes | PASS |
 | Hoist ropes: lower end at the equalizer pin (worst, measured) | 0 | 0 | +/-2 mm | PASS |
-| Hoist ropes: wrap over the sheave ends on the pitch circle (worst, measured) | 0 | 0 | +/-2 mm | PASS |
+| Hoist ropes: one body each from the drum end on the drum pitch circle (worst, measured) | 0 | 0 | +/-2 mm | PASS |
 | Hoist ropes: straight run tangent to the sheave (worst, measured from the bail end face) | 0 | 0 | +/-2 mm | PASS |
-| Hoist ropes: wrap meets its back fall to the drum (worst gap, measured) | 0 | 0 | +/-2 mm | PASS |
+| Hoist ropes: one continuous body per line from the drum to the equalizer, no separate back falls | 4 | 4 | +/-0 ropes | PASS |
+| Hoist rope in line with the bail: bail pins, equalizer pin and rope (worst angle, measured) | 0 | 0 | +/-0.1 deg | PASS |
 | Trip rope: ends at the bell crank eye and, past its wrap over the guide sheave, where the run to the winch starts (worst end, measured) | 0 | 0 | +/-2 mm | PASS |
-| Saved hoist rope file: length on disk = design-pose length | 4142.139 | 4142.139 | +/-1 mm | PASS |
+| Pitch adjustment +/-5 deg about the handle pins: dipper clear of the handle (pairs) | 0 | 0 | +/-0 pairs | PASS |
+| Pitch adjustment +/-5 deg: brace length change 52 mm inside the adjuster sleeve (1 = yes) | 1 | 1 | +/-0  | PASS |
+| Saved hoist rope file: length on disk = design-pose length | 4156.133 | 4156.133 | +/-1 mm | PASS |
 | Saved trip rope file: length on disk = design-pose length | 5693.819 | 5693.819 | +/-1 mm | PASS |
 | Each hoist back fall runs on into dead wraps on the drum (measured) | 4 | 4 | +/-0 ropes | PASS |
 | Hoist ropes clamped to the drum (one bolted clamp per rope) | 4 | 4 | +/-0 clamps | PASS |
@@ -56,18 +59,17 @@ Assembly of 98 components from the part library `models/v04_machinery_details/3_
 | Keeper plates on pin ends (sheave shaft, boom foot, equalizer, bail and handle pins) | 10 | 10 | +/-0 plates | PASS |
 | Pins added in v04 (sheave shaft, 4 gantry feet, 3 suspension, 4 wheel axles) | 12 | 12 | +/-0 pins | PASS |
 | Drive motors (2 hoist, 2 swing, 1 crowd, 2 propel: M1 counts) | 7 | 7 | +/-0 motors | PASS |
-| Hoist back falls found (drum to sheave) | 4 | 4 | +/-0 ropes | PASS |
-| Back fall lower end on the drum pitch circle (worst rope) | 0 | 0 | +/-1 mm | PASS |
-| Back fall upper end on the sheave pitch circle (worst rope) | 0 | 0 | +/-1 mm | PASS |
-| Back fall leaves the drum on a tangent (worst angle error) | 0 | 0 | +/-0.1 deg | PASS |
+| Hoist ropes found, each running from the drum (one body per line) | 4 | 4 | +/-0 ropes | PASS |
+| Rope leaves the drum on its pitch circle (worst rope) | 0 | 0 | +/-1 mm | PASS |
+| Rope leaves the drum on a tangent (worst angle error) | 0 | 0 | +/-0.1 deg | PASS |
 | Swing pinions found | 2 | 2 | +/-0 pinions | PASS |
 | Swing pinion root circle clear of the rack tooth tips by A_swing_mesh_clear (worst error) | 0 | 0 | +/-0.5 mm | PASS |
 | Shipper pinions under the handle legs | 2 | 2 | +/-0 pinions | PASS |
 | Rack teeth clear the pinion root circle by A_pinion_clear (worst error, measured) | 0 | 0 | +/-0.5 mm | PASS |
-| Bodies with a material assigned (read back, every component instance) | 984 | 984 | +/-0 bodies | PASS |
+| Bodies with a material assigned (read back, every component instance) | 982 | 982 | +/-0 bodies | PASS |
 | STEP export holds every component body (unique or per instance) | 1 | 1 | +/-0  | PASS |
 
-57 passed, 0 failed.
+59 passed, 0 failed.
 
 ## Overlaps
 
@@ -75,26 +77,6 @@ Intended (pins through their bores, ropes seated in the sheave or anchored); bor
 
 | Body | Body | Overlap |
 |-|-|-|
-| Bolt_joint_crawler_shank_R_8 | Crawler_frame_R | 1.8 litre |
-| Bolt_joint_crawler_shank_R_8 | Crawler_mount_R | 0.4 litre |
-| Crawler_frame_end_idler_in_R | Wheel_axle_idler_R | 9.6 litre |
-| Crawler_roller_bracket_out_L_5 | Crawler_roller_shaft_L_5 | 1.1 litre |
-| Roller_R_1 | Crawler_roller_shaft_R_1 | 15.9 litre |
-| Bolt_joint_crawler_shank_L_6 | Crawler_mount_L | 0.4 litre |
-| Bolt_joint_crawler_shank_L_6 | Crawler_frame_L | 1.8 litre |
-| Crawler_roller_bracket_out_L_2 | Crawler_roller_shaft_L_2 | 1.1 litre |
-| Crawler_roller_shaft_L_1 | Crawler_roller_bracket_in_L_1 | 1.1 litre |
-| Crawler_roller_shaft_L_1 | Roller_L_1 | 15.9 litre |
-| Crawler_roller_shaft_L_1 | Crawler_roller_bracket_out_L_1 | 1.1 litre |
-| Crawler_roller_bracket_in_L_6 | Crawler_roller_shaft_L_6 | 1.1 litre |
-| Bolt_joint_crawler_shank_L_9 | Crawler_mount_L | 0.4 litre |
-| Bolt_joint_crawler_shank_L_9 | Crawler_frame_L | 1.8 litre |
-| Crawler_roller_bracket_in_L_3 | Crawler_roller_shaft_L_3 | 1.1 litre |
-| Roller_R_4 | Crawler_roller_shaft_R_4 | 15.9 litre |
-| Crawler_roller_shaft_L_4 | Crawler_roller_bracket_in_L_4 | 1.1 litre |
-| Crawler_roller_shaft_L_4 | Roller_L_4 | 15.9 litre |
-| Crawler_roller_shaft_L_4 | Crawler_roller_bracket_out_L_4 | 1.1 litre |
-| Crawler_frame_end_idler_out_L | Wheel_axle_idler_L | 9.6 litre |
 | Bolt_joint_crawler_shank_R_11 | Crawler_frame_R | 1.8 litre |
 | Bolt_joint_crawler_shank_R_11 | Crawler_mount_R | 0.4 litre |
 | Crawler_frame_end_tumbler_in_L | Wheel_axle_tumbler_L | 9.6 litre |
@@ -113,6 +95,7 @@ Intended (pins through their bores, ropes seated in the sheave or anchored); bor
 | Bolt_joint_crawler_shank_L_12 | Crawler_frame_L | 1.8 litre |
 | Crawler_roller_bracket_in_R_7 | Crawler_roller_shaft_R_6 | 1.1 litre |
 | Wheel_axle_idler_L | Crawler_frame_end_idler_in_L | 9.6 litre |
+| Wheel_axle_idler_L | Crawler_frame_end_idler_out_L | 9.6 litre |
 | Wheel_axle_idler_L | Idler_L | 98.2 litre |
 | Crawler_roller_shaft_R_3 | Crawler_roller_bracket_in_R_4 | 1.1 litre |
 | Crawler_roller_shaft_R_3 | Crawler_roller_bracket_out_R_2 | 1.1 litre |
@@ -138,11 +121,15 @@ Intended (pins through their bores, ropes seated in the sheave or anchored); bor
 | Roller_R_2 | Crawler_roller_shaft_R_2 | 15.9 litre |
 | Crawler_roller_shaft_L_2 | Crawler_roller_bracket_in_L_2 | 1.1 litre |
 | Crawler_roller_shaft_L_2 | Roller_L_2 | 15.9 litre |
+| Crawler_roller_shaft_L_2 | Crawler_roller_bracket_out_L_2 | 1.1 litre |
+| Crawler_roller_bracket_in_L_4 | Crawler_roller_shaft_L_4 | 1.1 litre |
 | Bolt_joint_crawler_shank_R_1 | Crawler_frame_R | 1.8 litre |
 | Bolt_joint_crawler_shank_R_1 | Crawler_mount_R | 0.4 litre |
+| Crawler_roller_bracket_in_L_1 | Crawler_roller_shaft_L_1 | 1.1 litre |
 | Roller_R_5 | Crawler_roller_shaft_R_5 | 15.9 litre |
 | Crawler_roller_shaft_L_5 | Crawler_roller_bracket_in_L_5 | 1.1 litre |
 | Crawler_roller_shaft_L_5 | Roller_L_5 | 15.9 litre |
+| Crawler_roller_shaft_L_5 | Crawler_roller_bracket_out_L_5 | 1.1 litre |
 | Crawler_frame_end_tumbler_out_L | Wheel_axle_tumbler_L | 9.6 litre |
 | Bolt_joint_crawler_shank_R_12 | Crawler_frame_R | 1.8 litre |
 | Bolt_joint_crawler_shank_R_12 | Crawler_mount_R | 0.4 litre |
@@ -152,223 +139,240 @@ Intended (pins through their bores, ropes seated in the sheave or anchored); bor
 | Crawler_mount_L | Bolt_joint_crawler_shank_L_8 | 0.4 litre |
 | Crawler_mount_L | Bolt_joint_crawler_shank_L_11 | 0.4 litre |
 | Crawler_mount_L | Bolt_joint_crawler_shank_L_3 | 0.4 litre |
+| Crawler_mount_L | Bolt_joint_crawler_shank_L_6 | 0.4 litre |
+| Crawler_mount_L | Bolt_joint_crawler_shank_L_9 | 0.4 litre |
+| Roller_L_1 | Crawler_roller_shaft_L_1 | 15.9 litre |
 | Bolt_joint_crawler_shank_L_10 | Crawler_frame_L | 1.8 litre |
 | Trailing_cable_1 | Trailing_cable_2 | 0.1 litre |
 | Crawler_roller_shaft_R_1 | Crawler_roller_bracket_in_R_2 | 1.1 litre |
 | Crawler_roller_shaft_R_1 | Crawler_roller_bracket_out_R_7 | 1.1 litre |
+| Crawler_roller_shaft_R_1 | Roller_R_1 | 15.9 litre |
 | Bolt_joint_crawler_shank_R_4 | Crawler_frame_R | 1.8 litre |
 | Bolt_joint_crawler_shank_R_4 | Crawler_mount_R | 0.4 litre |
 | Crawler_roller_bracket_in_R_1 | Crawler_roller_shaft_R_7 | 1.1 litre |
+| Roller_L_4 | Crawler_roller_shaft_L_4 | 15.9 litre |
 | Bolt_joint_crawler_shank_L_2 | Crawler_frame_L | 1.8 litre |
 | Crawler_roller_bracket_in_R_5 | Crawler_roller_shaft_R_4 | 1.1 litre |
+| Wheel_axle_idler_R | Crawler_frame_end_idler_in_R | 9.6 litre |
 | Wheel_axle_idler_R | Idler_R | 98.2 litre |
 | Crawler_roller_shaft_R_4 | Crawler_roller_bracket_out_R_3 | 1.1 litre |
+| Crawler_roller_shaft_R_4 | Roller_R_4 | 15.9 litre |
 | Crawler_frame_R | Bolt_joint_crawler_shank_R_7 | 1.8 litre |
 | Crawler_frame_R | Bolt_joint_crawler_shank_R_10 | 1.8 litre |
 | Crawler_frame_R | Bolt_joint_crawler_shank_R_2 | 1.8 litre |
 | Crawler_frame_R | Bolt_joint_crawler_shank_R_5 | 1.8 litre |
+| Crawler_frame_R | Bolt_joint_crawler_shank_R_8 | 1.8 litre |
 | Bolt_joint_crawler_shank_R_7 | Crawler_mount_R | 0.4 litre |
 | Bolt_joint_crawler_shank_L_5 | Crawler_frame_L | 1.8 litre |
 | Crawler_mount_R | Bolt_joint_crawler_shank_R_10 | 0.4 litre |
 | Crawler_mount_R | Bolt_joint_crawler_shank_R_2 | 0.4 litre |
 | Crawler_mount_R | Bolt_joint_crawler_shank_R_5 | 0.4 litre |
+| Crawler_mount_R | Bolt_joint_crawler_shank_R_8 | 0.4 litre |
+| Crawler_roller_bracket_out_L_4 | Crawler_roller_shaft_L_4 | 1.1 litre |
 | Crawler_roller_shaft_R_7 | Crawler_roller_bracket_out_R_6 | 1.1 litre |
+| Crawler_roller_bracket_out_L_1 | Crawler_roller_shaft_L_1 | 1.1 litre |
 | Crawler_frame_L | Bolt_joint_crawler_shank_L_8 | 1.8 litre |
 | Crawler_frame_L | Bolt_joint_crawler_shank_L_11 | 1.8 litre |
 | Crawler_frame_L | Bolt_joint_crawler_shank_L_3 | 1.8 litre |
+| Crawler_frame_L | Bolt_joint_crawler_shank_L_6 | 1.8 litre |
+| Crawler_frame_L | Bolt_joint_crawler_shank_L_9 | 1.8 litre |
+| Crawler_roller_shaft_L_3 | Crawler_roller_bracket_in_L_3 | 1.1 litre |
+| Crawler_roller_shaft_L_6 | Crawler_roller_bracket_in_L_6 | 1.1 litre |
 | Crawler_roller_shaft_R_2 | Crawler_roller_bracket_in_R_3 | 1.1 litre |
 | Crawler_roller_bracket_in_R_6 | Crawler_roller_shaft_R_5 | 1.1 litre |
 | Wheel_axle_tumbler_L | Tumbler_L | 98.2 litre |
-| Rope_clamp_trip | Trip_rope_drum_wrap_2 | 0.0 litre |
-| Rope_clamp_trip | Trip_rope_drum_wrap_3 | 0.1 litre |
-| Trip_winch_plate_2 | Trip_drum_shaft | 0.2 litre |
-| Bolt_flange_motor_crowd_3 | Flange_motor_crowd_2 | 0.0 litre |
-| Gantry_foot_pin_4 | Gantry | 22.8 litre |
-| Coupling_hoist_1 | Hoist_motor_shaft_1 | 11.4 litre |
-| Sheave_shaft | Boom | 49.5 litre |
-| Gearcase_trip_winch | Trip_drum_shaft | 0.4 litre |
-| Gearcase_trip_winch | Trip_motor_shaft | 0.2 litre |
-| Flange_motor_crowd_1 | Bolt_flange_motor_crowd_1 | 0.0 litre |
-| Flange_motor_crowd_1 | Bolt_flange_motor_crowd_2 | 0.0 litre |
-| Flange_motor_crowd_1 | Motor_crowd | 1.6 litre |
-| Aux_winch_shaft | Motor_aux_winch | 0.5 litre |
-| Aux_winch_shaft | Drum_aux_winch | 0.5 litre |
-| Rope_clamp_drum_3 | Drum_rope_wrap_8 | 0.5 litre |
-| Rope_clamp_drum_3 | Drum_rope_wrap_4 | 0.2 litre |
-| Flange_aux_winch_2 | Motor_aux_winch | 0.4 litre |
-| Flange_aux_winch_2 | Drum_aux_winch | 0.2 litre |
-| Trip_rope_back | Trip_rope_drum_wrap_1 | 0.1 litre |
-| Drum_rope_wrap_5 | Rope_clamp_drum_2 | 0.2 litre |
-| Drum_rope_wrap_5 | Hoist_backfall_2 | 0.4 litre |
-| Shipper_shaft | Boom | 15.7 litre |
-| Shipper_shaft | Shipper_pinion_L | 98.2 litre |
-| Shipper_shaft | Bearing_shipper_L | 31.4 litre |
-| Shipper_shaft | Shipper_pinion_R | 98.2 litre |
-| Shipper_shaft | Bearing_shipper_R | 31.4 litre |
-| Shipper_shaft | Saddle_L | 31.4 litre |
-| Shipper_shaft | Saddle_R | 31.4 litre |
-| Hoist_backfall_3 | Drum_rope_wrap_4 | 0.4 litre |
-| Flange_motor_crowd_2 | Bolt_flange_motor_crowd_4 | 0.0 litre |
-| Flange_motor_crowd_2 | Motor_crowd | 1.0 litre |
-| Trip_sheave_flange_2 | Trip_sheave_pin | 0.1 litre |
-| Flange_aux_winch_1 | Motor_aux_winch | 0.4 litre |
-| Flange_aux_winch_1 | Drum_aux_winch | 0.2 litre |
-| Susp_pin_gantry | Suspension_strand_3 | 0.6 litre |
-| Susp_pin_gantry | Suspension_strand_1 | 0.6 litre |
-| Susp_pin_gantry | Suspension_strand_4 | 0.6 litre |
-| Susp_pin_gantry | Suspension_strand_2 | 0.6 litre |
-| Susp_pin_gantry | Gantry_apex_box | 50.3 litre |
-| Susp_pin_gantry | Gantry | 51.8 litre |
-| Trip_sheave_bracket_2 | Trip_sheave_pin | 0.2 litre |
-| Boom_foot_lug_L_in | Boom_foot_pin_L | 8.5 litre |
-| Boom_foot_lug_L_in | Deck | 33.6 litre |
-| Hoist_motor_shaft_2 | Coupling_hoist_2 | 11.4 litre |
-| Hoist_motor_shaft_2 | Gearcase_hoist | 5.7 litre |
-| Hoist_motor_shaft_2 | Motor_hoist_2 | 5.7 litre |
-| Boom | Bearing_shipper_L | 6.4 litre |
-| Boom | Susp_pin_boom_L | 2.1 litre |
-| Boom | Boom_foot_pin_L | 14.1 litre |
-| Boom | Bearing_shipper_R | 6.4 litre |
-| Boom | Susp_pin_boom_R | 2.1 litre |
-| Boom | Boom_foot_pin_R | 14.1 litre |
-| Drum_trip_boom_flange_1 | Trip_drum_shaft | 0.1 litre |
-| Flange_motor_hoist_1_1 | Motor_hoist_1 | 1.9 litre |
-| Drum_rope_wrap_1 | Rope_clamp_drum_1 | 0.5 litre |
-| Suspension_strand_3 | Susp_pin_boom_L | 0.6 litre |
-| Suspension_strand_3 | Gantry_apex_box | 2.9 litre |
-| Suspension_strand_3 | Gantry | 1.9 litre |
-| Motor_hoist_1 | Flange_motor_hoist_1_2 | 1.9 litre |
-| Motor_hoist_1 | Hoist_motor_shaft_1 | 5.7 litre |
-| Gantry_foot_pin_2 | Gantry | 22.8 litre |
-| Base_motor_crowd | Motor_crowd | 1.8 litre |
-| Drum_rope_wrap_7 | Rope_clamp_drum_1 | 0.2 litre |
-| Trip_drum_shaft | Drum_trip_boom_flange_2 | 0.1 litre |
-| Trip_drum_shaft | Trip_winch_plate_1 | 0.2 litre |
-| Trip_drum_shaft | Drum_trip_boom | 1.5 litre |
-| Drum_rope_wrap_6 | Rope_clamp_drum_4 | 0.2 litre |
-| Hoist_backfall_1 | Drum_rope_wrap_3 | 0.4 litre |
-| Trip_sheave | Trip_sheave_pin | 0.2 litre |
-| Rope_clamp_drum_2 | Drum_rope_wrap_9 | 0.5 litre |
-| Susp_pin_boom_L | Suspension_strand_4 | 0.6 litre |
-| Flange_motor_hoist_2_2 | Motor_hoist_2 | 1.9 litre |
-| Hoist_backfall_4 | Drum_rope_wrap_2 | 0.4 litre |
-| Trip_sheave_pin | Trip_sheave_flange_1 | 0.1 litre |
-| Trip_sheave_pin | Trip_sheave_bracket_1 | 0.2 litre |
-| Suspension_strand_1 | Susp_pin_boom_R | 0.6 litre |
-| Suspension_strand_1 | Gantry_apex_box | 2.9 litre |
-| Suspension_strand_1 | Gantry | 1.9 litre |
-| Boom_foot_pin_L | Boom_foot_lug_L_out | 8.5 litre |
-| Boom_foot_lug_R_in | Deck | 33.6 litre |
-| Boom_foot_lug_R_in | Boom_foot_pin_R | 8.5 litre |
-| Flange_motor_hoist_2_1 | Motor_hoist_2 | 1.9 litre |
-| Gearcase_hoist | Hoist_motor_shaft_1 | 5.7 litre |
+| Motor_aux_winch | Flange_aux_winch_2 | 0.4 litre |
+| Motor_aux_winch | Flange_aux_winch_1 | 0.4 litre |
+| Motor_aux_winch | Aux_winch_shaft | 0.5 litre |
+| Trip_winch_plate_1 | Trip_drum_shaft | 0.2 litre |
 | Suspension_strand_4 | Gantry_apex_box | 2.9 litre |
 | Suspension_strand_4 | Gantry | 1.9 litre |
-| Gantry_foot_pin_3 | Gantry | 22.8 litre |
-| Motor_trip_winch | Trip_motor_shaft | 0.2 litre |
+| Suspension_strand_4 | Susp_pin_gantry | 0.6 litre |
+| Suspension_strand_4 | Susp_pin_boom_L | 0.6 litre |
+| Motor_hoist_2 | Hoist_motor_shaft_2 | 5.7 litre |
+| Motor_hoist_2 | Flange_motor_hoist_2_2 | 1.9 litre |
+| Motor_hoist_2 | Flange_motor_hoist_2_1 | 1.9 litre |
+| Drum_rope_wrap_8 | Rope_clamp_drum_3 | 0.5 litre |
+| Drum_trip_boom_flange_1 | Trip_drum_shaft | 0.1 litre |
 | Rope_clamp_drum_4 | Drum_rope_wrap_10 | 0.5 litre |
+| Rope_clamp_drum_4 | Drum_rope_wrap_6 | 0.2 litre |
+| Trip_rope_drum_wrap_1 | Trip_rope_back | 0.1 litre |
+| Motor_trip_winch | Trip_motor_shaft | 0.2 litre |
 | Deck | Boom_foot_lug_L_out | 33.6 litre |
 | Deck | Boom_foot_lug_R_out | 33.6 litre |
-| Susp_pin_boom_R | Suspension_strand_2 | 0.6 litre |
+| Deck | Boom_foot_lug_L_in | 33.6 litre |
+| Deck | Boom_foot_lug_R_in | 33.6 litre |
+| Bolt_flange_motor_crowd_1 | Flange_motor_crowd_1 | 0.0 litre |
+| Gantry_foot_pin_2 | Gantry | 22.8 litre |
+| Trip_motor_shaft | Gearcase_trip_winch | 0.2 litre |
+| Rope_clamp_drum_1 | Drum_rope_wrap_1 | 0.5 litre |
+| Rope_clamp_drum_1 | Drum_rope_wrap_7 | 0.2 litre |
+| Shipper_pinion_R | Shipper_shaft | 98.2 litre |
+| Boom_foot_lug_L_out | Boom_foot_pin_L | 8.5 litre |
+| Bolt_flange_motor_crowd_4 | Flange_motor_crowd_2 | 0.0 litre |
+| Drum_rope_wrap_4 | Rope_clamp_drum_3 | 0.2 litre |
+| Drum_rope_wrap_4 | Hoist_rope_3 | 0.4 litre |
+| Trip_sheave_bracket_1 | Trip_sheave_pin | 0.2 litre |
+| Trip_sheave_flange_1 | Trip_sheave_pin | 0.1 litre |
+| Coupling_hoist_2 | Hoist_motor_shaft_2 | 11.4 litre |
 | Boom_foot_lug_R_out | Boom_foot_pin_R | 8.5 litre |
-| Suspension_strand_2 | Gantry_apex_box | 2.9 litre |
-| Suspension_strand_2 | Gantry | 1.9 litre |
+| Susp_pin_boom_R | Suspension_strand_2 | 0.6 litre |
+| Susp_pin_boom_R | Boom | 2.1 litre |
+| Susp_pin_boom_R | Suspension_strand_1 | 0.6 litre |
+| Trip_rope_drum_wrap_3 | Rope_clamp_trip | 0.1 litre |
+| Hoist_motor_shaft_1 | Motor_hoist_1 | 5.7 litre |
+| Hoist_motor_shaft_1 | Coupling_hoist_1 | 11.4 litre |
+| Hoist_motor_shaft_1 | Gearcase_hoist | 5.7 litre |
+| Gantry_apex_box | Suspension_strand_2 | 2.9 litre |
 | Gantry_apex_box | Gantry | 576.0 litre |
-| Gantry_foot_pin_1 | Gantry | 22.8 litre |
+| Gantry_apex_box | Susp_pin_gantry | 50.3 litre |
+| Gantry_apex_box | Suspension_strand_3 | 2.9 litre |
+| Gantry_apex_box | Suspension_strand_1 | 2.9 litre |
+| Bearing_shipper_L | Shipper_shaft | 31.4 litre |
+| Bearing_shipper_L | Boom | 6.4 litre |
+| Suspension_strand_2 | Gantry | 1.9 litre |
+| Suspension_strand_2 | Susp_pin_gantry | 0.6 litre |
+| Drum_rope_wrap_9 | Rope_clamp_drum_2 | 0.5 litre |
+| Gantry | Gantry_foot_pin_3 | 22.8 litre |
+| Gantry | Susp_pin_gantry | 51.8 litre |
+| Gantry | Suspension_strand_3 | 1.9 litre |
+| Gantry | Gantry_foot_pin_1 | 22.8 litre |
+| Gantry | Gantry_foot_pin_4 | 22.8 litre |
+| Gantry | Suspension_strand_1 | 1.9 litre |
+| Motor_crowd | Flange_motor_crowd_1 | 1.6 litre |
+| Motor_crowd | Flange_motor_crowd_2 | 1.0 litre |
+| Motor_crowd | Base_motor_crowd | 1.8 litre |
+| Rope_clamp_trip | Trip_rope_drum_wrap_2 | 0.0 litre |
+| Trip_winch_plate_2 | Trip_drum_shaft | 0.2 litre |
+| Boom_foot_pin_L | Boom_foot_lug_L_in | 8.5 litre |
+| Boom_foot_pin_L | Boom | 14.1 litre |
+| Drum_trip_boom_flange_2 | Trip_drum_shaft | 0.1 litre |
+| Flange_motor_crowd_1 | Bolt_flange_motor_crowd_2 | 0.0 litre |
+| Flange_aux_winch_2 | Drum_aux_winch | 0.2 litre |
+| Drum_rope_wrap_5 | Rope_clamp_drum_2 | 0.2 litre |
+| Drum_rope_wrap_5 | Hoist_rope_2 | 0.4 litre |
+| Sheave_shaft | Boom | 49.5 litre |
+| Flange_motor_crowd_2 | Bolt_flange_motor_crowd_3 | 0.0 litre |
+| Flange_aux_winch_1 | Drum_aux_winch | 0.2 litre |
+| Shipper_shaft | Boom | 15.7 litre |
+| Shipper_shaft | Bearing_shipper_R | 31.4 litre |
+| Shipper_shaft | Shipper_pinion_L | 98.2 litre |
+| Shipper_shaft | Saddle_L | 31.4 litre |
+| Shipper_shaft | Saddle_R | 31.4 litre |
+| Trip_sheave_bracket_2 | Trip_sheave_pin | 0.2 litre |
+| Trip_sheave_flange_2 | Trip_sheave_pin | 0.1 litre |
+| Drum_aux_winch | Aux_winch_shaft | 0.5 litre |
+| Boom | Bearing_shipper_R | 6.4 litre |
+| Boom | Boom_foot_pin_R | 14.1 litre |
+| Boom | Susp_pin_boom_L | 2.1 litre |
+| Flange_motor_hoist_1_2 | Motor_hoist_1 | 1.9 litre |
+| Susp_pin_gantry | Suspension_strand_3 | 0.6 litre |
+| Susp_pin_gantry | Suspension_strand_1 | 0.6 litre |
+| Hoist_motor_shaft_2 | Gearcase_hoist | 5.7 litre |
+| Suspension_strand_3 | Susp_pin_boom_L | 0.6 litre |
+| Flange_motor_hoist_1_1 | Motor_hoist_1 | 1.9 litre |
+| Drum_trip_boom | Trip_drum_shaft | 1.5 litre |
+| Boom_foot_pin_R | Boom_foot_lug_R_in | 8.5 litre |
+| Trip_drum_shaft | Gearcase_trip_winch | 0.4 litre |
+| Trip_sheave | Trip_sheave_pin | 0.2 litre |
+| Drum_rope_wrap_3 | Hoist_rope_1 | 0.4 litre |
+| Drum_rope_wrap_2 | Hoist_rope_4 | 0.4 litre |
+| Handle_brace_lug_R_2 | Handle_R | 0.5 litre |
+| Handle_brace_lug_R_2 | Brace_pin_R_1 | 0.7 litre |
 | Handle_L | Handle_brace_lug_L_2 | 0.5 litre |
 | Handle_L | Handle_brace_lug_L_1 | 0.5 litre |
 | Handle_L | Handle_pin_L | 15.7 litre |
-| Handle_R | Handle_brace_lug_R_1 | 0.5 litre |
-| Handle_R | Handle_brace_lug_R_2 | 0.5 litre |
-| Handle_R | Handle_pin_R | 15.7 litre |
 | Handle_brace_lug_L_2 | Brace_pin_L_1 | 0.7 litre |
 | Handle_brace_lug_L_1 | Brace_pin_L_1 | 0.7 litre |
+| Handle_brace_lug_R_1 | Handle_R | 0.5 litre |
 | Handle_brace_lug_R_1 | Brace_pin_R_1 | 0.7 litre |
-| Handle_brace_lug_R_2 | Brace_pin_R_1 | 0.7 litre |
-| Door_lever_pin | Door_lever_lug_2 | 0.1 litre |
-| Door_lever_pin | Door_lever_lug_1 | 0.1 litre |
+| Handle_R | Handle_pin_R | 15.7 litre |
+| Door_lever_lug_2 | Door_lever_pin | 0.1 litre |
+| Door_latch | Door_latch_bar | 1.8 litre |
+| Door_lever_lug_1 | Door_lever_pin | 0.1 litre |
 | Door_lever_pin | Trip_lever_plate_2 | 0.1 litre |
 | Door_lever_pin | Trip_lever_plate_1 | 0.1 litre |
-| Dipper_door | Door_hinge_pin_R | 1.5 litre |
 | Dipper_door | Door_hinge_pin_L | 1.5 litre |
-| Door_latch | Door_latch_bar | 1.8 litre |
+| Dipper_door | Door_hinge_pin_R | 1.5 litre |
 | Door_latch_bar | Trip_lever_link_pin | 0.4 litre |
-| Trip_rope_socket | Trip_lever_eye_pin | 0.1 litre |
-| Trip_rope_socket | Trip_rope_wrap | 0.0 litre |
 | Trip_lever_eye_pin | Trip_lever_plate_2 | 0.0 litre |
 | Trip_lever_eye_pin | Trip_lever_plate_1 | 0.0 litre |
+| Trip_lever_eye_pin | Trip_rope_socket | 0.1 litre |
 | Trip_lever_eye_pin | Trip_rope_wrap | 0.0 litre |
 | Trip_lever_plate_2 | Trip_lever_link_pin | 0.0 litre |
 | Trip_lever_plate_1 | Trip_lever_link_pin | 0.0 litre |
-| Lip_shroud_4 | Dipper_lip | 3.3 litre |
-| Lip_shroud_4 | Dipper | 3.3 litre |
-| Adapter_4 | Dipper_lip | 7.3 litre |
-| Adapter_4 | Dipper | 7.4 litre |
-| Bail | Bail_pin_R | 4.9 litre |
-| Bail | Equalizer | 3.0 litre |
-| Bail | Bail_pin_L | 4.9 litre |
-| Tooth_pin_1 | Tooth_1 | 0.7 litre |
-| Equalizer_pin | Equalizer | 49.1 litre |
-| Equalizer_pin | Hoist_rope_wrap_1 | 0.3 litre |
-| Equalizer_pin | Hoist_rope_wrap_2 | 0.3 litre |
-| Equalizer_pin | Hoist_rope_wrap_3 | 0.3 litre |
-| Equalizer_pin | Hoist_rope_wrap_4 | 0.3 litre |
-| Lip_shroud_5 | Dipper_lip | 3.3 litre |
-| Lip_shroud_5 | Dipper | 3.3 litre |
-| Handle_pin_L | Dipper_lug_L_out | 1.9 litre |
-| Handle_pin_L | Dipper_lug_L_in | 1.9 litre |
-| Door_snubber_R | Dipper | 1.2 litre |
-| Tooth_2 | Tooth_pin_2 | 0.7 litre |
-| Adapter_6 | Dipper_lip | 7.3 litre |
-| Adapter_6 | Dipper | 7.4 litre |
-| Tooth_pin_4 | Tooth_4 | 0.7 litre |
-| Dipper_brace_lug_L_1 | Dipper | 0.5 litre |
-| Dipper_brace_lug_L_1 | Brace_pin_L_2 | 0.7 litre |
-| Adapter_2 | Dipper_lip | 7.3 litre |
-| Adapter_2 | Dipper | 7.4 litre |
-| Adapter_5 | Dipper_lip | 7.3 litre |
-| Adapter_5 | Dipper | 7.4 litre |
-| Dipper_lug_R_in | Handle_pin_R | 1.9 litre |
-| Tooth_3 | Tooth_pin_3 | 0.7 litre |
-| Handle_pin_R | Dipper_lug_R_out | 1.9 litre |
-| Lip_shroud_3 | Dipper_lip | 3.3 litre |
-| Lip_shroud_3 | Dipper | 3.3 litre |
+| Trip_rope_socket | Trip_rope_wrap | 0.0 litre |
 | Bail_pin_R | Dipper | 3.9 litre |
-| Dipper_brace_lug_R_1 | Dipper | 0.5 litre |
-| Dipper_brace_lug_R_1 | Brace_pin_R_2 | 0.7 litre |
+| Bail_pin_R | Bail | 4.9 litre |
 | Door_snubber_L | Dipper | 1.2 litre |
-| Lip_shroud_6 | Dipper_lip | 3.3 litre |
-| Lip_shroud_6 | Dipper | 3.3 litre |
-| Adapter_1 | Dipper_lip | 7.3 litre |
-| Adapter_1 | Dipper | 7.4 litre |
-| Tooth_pin_5 | Tooth_5 | 0.7 litre |
-| Lip_shroud_1 | Dipper_lip | 3.3 litre |
-| Lip_shroud_1 | Dipper | 3.3 litre |
 | Tooth_6 | Tooth_pin_6 | 0.7 litre |
-| Tooth_pin_7 | Tooth_7 | 0.7 litre |
-| Dipper_brace_lug_R_2 | Dipper | 0.5 litre |
-| Dipper_brace_lug_R_2 | Brace_pin_R_2 | 0.7 litre |
+| Dipper | Lip_shroud_4 | 3.3 litre |
+| Dipper | Dipper_brace_lug_L_2 | 0.5 litre |
+| Dipper | Lip_shroud_1 | 3.3 litre |
+| Dipper | Dipper_brace_lug_R_1 | 0.5 litre |
+| Dipper | Adapter_4 | 7.4 litre |
+| Dipper | Door_hinge_pin_L | 0.9 litre |
+| Dipper | Adapter_3 | 7.4 litre |
+| Dipper | Door_snubber_R | 1.2 litre |
+| Dipper | Lip_shroud_5 | 3.3 litre |
+| Dipper | Lip_shroud_2 | 3.3 litre |
+| Dipper | Dipper_brace_lug_R_2 | 0.5 litre |
+| Dipper | Adapter_7 | 7.4 litre |
+| Dipper | Adapter_2 | 7.4 litre |
+| Dipper | Bail_pin_L | 3.9 litre |
+| Dipper | Door_hinge_pin_R | 0.9 litre |
+| Dipper | Adapter_6 | 7.4 litre |
+| Dipper | Lip_shroud_3 | 3.3 litre |
+| Dipper | Dipper_brace_lug_L_1 | 0.5 litre |
+| Dipper | Adapter_1 | 7.4 litre |
+| Dipper | Lip_shroud_6 | 3.3 litre |
+| Dipper | Adapter_5 | 7.4 litre |
+| Handle_pin_R | Dipper_lug_R_out | 1.9 litre |
+| Handle_pin_R | Dipper_lug_R_in | 1.9 litre |
+| Lip_shroud_4 | Dipper_lip | 3.3 litre |
+| Dipper_brace_lug_L_2 | Brace_pin_L_2 | 0.7 litre |
+| Lip_shroud_1 | Dipper_lip | 3.3 litre |
+| Dipper_brace_lug_R_1 | Brace_pin_R_2 | 0.7 litre |
+| Tooth_1 | Tooth_pin_1 | 0.7 litre |
+| Adapter_4 | Dipper_lip | 7.3 litre |
+| Tooth_pin_3 | Tooth_3 | 0.7 litre |
+| Tooth_5 | Tooth_pin_5 | 0.7 litre |
 | Dipper_lip | Adapter_3 | 7.3 litre |
+| Dipper_lip | Lip_shroud_5 | 3.3 litre |
 | Dipper_lip | Lip_shroud_2 | 3.3 litre |
 | Dipper_lip | Adapter_7 | 7.3 litre |
-| Equalizer | Hoist_rope_wrap_1 | 0.5 litre |
-| Equalizer | Hoist_rope_wrap_2 | 0.5 litre |
-| Equalizer | Hoist_rope_wrap_3 | 0.5 litre |
-| Equalizer | Hoist_rope_wrap_4 | 0.5 litre |
-| Adapter_3 | Dipper | 7.4 litre |
-| Bail_pin_L | Dipper | 3.9 litre |
-| Lip_shroud_2 | Dipper | 3.3 litre |
-| Adapter_7 | Dipper | 7.4 litre |
-| Dipper | Door_hinge_pin_R | 0.9 litre |
-| Dipper | Dipper_brace_lug_L_2 | 0.5 litre |
-| Dipper | Door_hinge_pin_L | 0.9 litre |
-| Dipper_brace_lug_L_2 | Brace_pin_L_2 | 0.7 litre |
-| Brace_pin_L_1 | Pitch_brace_L | 2.1 litre |
-| Brace_pin_L_2 | Pitch_brace_L | 2.1 litre |
-| Pitch_brace_adjuster_L | Pitch_brace_L | 29.5 litre |
-| Brace_pin_R_2 | Pitch_brace_R | 2.1 litre |
-| Pitch_brace_adjuster_R | Pitch_brace_R | 29.5 litre |
-| Brace_pin_R_1 | Pitch_brace_R | 2.1 litre |
+| Dipper_lip | Adapter_2 | 7.3 litre |
+| Dipper_lip | Adapter_6 | 7.3 litre |
+| Dipper_lip | Lip_shroud_3 | 3.3 litre |
+| Dipper_lip | Adapter_1 | 7.3 litre |
+| Dipper_lip | Lip_shroud_6 | 3.3 litre |
+| Dipper_lip | Adapter_5 | 7.3 litre |
+| Dipper_brace_lug_R_2 | Brace_pin_R_2 | 0.7 litre |
+| Tooth_4 | Tooth_pin_4 | 0.7 litre |
+| Dipper_lug_L_in | Handle_pin_L | 1.9 litre |
+| Tooth_pin_7 | Tooth_7 | 0.7 litre |
+| Bail_pin_L | Bail | 4.9 litre |
+| Handle_pin_L | Dipper_lug_L_out | 1.9 litre |
+| Dipper_brace_lug_L_1 | Brace_pin_L_2 | 0.7 litre |
+| Tooth_pin_2 | Tooth_2 | 0.7 litre |
+| Pitch_brace_rod_L | Brace_pin_L_1 | 1.6 litre |
+| Pitch_brace_rod_L | Pitch_brace_adjuster_L | 9.4 litre |
+| Pitch_brace_rod_R | Brace_pin_R_1 | 1.6 litre |
+| Pitch_brace_rod_R | Pitch_brace_adjuster_R | 9.4 litre |
+| Brace_pin_R_2 | Pitch_brace_tube_R | 2.1 litre |
+| Pitch_brace_tube_L | Pitch_brace_adjuster_L | 14.7 litre |
+| Pitch_brace_tube_L | Brace_pin_L_2 | 2.1 litre |
+| Pitch_brace_tube_R | Pitch_brace_adjuster_R | 14.7 litre |
+| Bail | Equalizer | 3.0 litre |
+| Equalizer | Equalizer_pin | 49.1 litre |
+| Equalizer | Hoist_rope_1 | 0.5 litre |
+| Equalizer | Hoist_rope_2 | 0.5 litre |
+| Equalizer | Hoist_rope_3 | 0.5 litre |
+| Equalizer | Hoist_rope_4 | 0.5 litre |
+| Equalizer_pin | Hoist_rope_1 | 0.3 litre |
+| Equalizer_pin | Hoist_rope_2 | 0.3 litre |
+| Equalizer_pin | Hoist_rope_3 | 0.3 litre |
+| Equalizer_pin | Hoist_rope_4 | 0.3 litre |
 | Track_pin_R_01 | Shoe_R_01 | 2.8 litre |
 | Track_pin_R_01 | Shoe_R_02 | 1.0 litre |
 | Shoe_R_01 | Track_pin_R_40 | 1.0 litre |
@@ -627,7 +631,7 @@ SolidWorks library names stand in for the real material classes (general enginee
 | `Roller_` | 14 | Cast Alloy Steel | forged/cast alloy-steel roller |
 | `Swing_rack` | 1 | Alloy Steel | forged alloy-steel ring gear |
 | `Sheave` | 2 | Cast Carbon Steel | cast steel, hardened groove |
-| `Hoist_` | 8 | Alloy Steel | steel wire rope (no wire-rope material in the library) |
+| `Hoist_` | 4 | Alloy Steel | steel wire rope (no wire-rope material in the library) |
 | `Suspension_` | 4 | Alloy Steel | steel wire rope (bridge strand) |
 | `Trip_rope` | 2 | Alloy Steel | steel wire rope |
 | `Propel_gearcase` | 2 | Cast Carbon Steel | cast steel housing |
@@ -644,7 +648,7 @@ SolidWorks library names stand in for the real material classes (general enginee
 | `Stairs` | 17 | Galvanized Steel | galvanised steel |
 | `Railing` | 9 | Galvanized Steel | galvanised tube |
 | `Boarding_ladder` | 3 | Galvanized Steel | galvanised steel |
-| all other (structure) | 77 | ASTM A36 Steel | welded structural steel plate (high-strength low-alloy grade in practice) |
+| all other (structure) | 79 | ASTM A36 Steel | welded structural steel plate (high-strength low-alloy grade in practice) |
 
 ## Pins, ropes and cables (counted in the model)
 
@@ -662,7 +666,7 @@ SolidWorks library names stand in for the real material classes (general enginee
 | Shipper shaft | 1 | 500 mm | handle pitch axis, carries the crowd pinions |
 | Centre pintle | 1 | 600 mm | swing centre |
 | Hoist rope lines (bail to sheave) | 4 | 52 mm | 4 red lines in photo IMG20261008125059 (2 per sheave) |
-| Hoist back falls (sheave to drum) | 4 | 52 mm | one per front line, in the same sheave groove: each rope runs dipper - over its groove - drum (photo IMG20261008125059: 2 ropes over each spoked sheave) |
+| Hoist back falls (sheave to drum) | 0 | 52 mm | one per front line, in the same sheave groove: each rope runs dipper - over its groove - drum (photo IMG20261008125059: 2 ropes over each spoked sheave) |
 | Boom point sheaves | 2 | outer 2170 mm (V), rope pitch 2050 mm | spoked pulleys (8 lightening holes), one groove per rope with 3 mm clearance; the rope wrap over the top is part of each hoist rope |
 | Suspension strands | 4 | 90 mm | about 4 visible in photo 1 |
 | Dipper trip rope | 2 | 32 mm | anchored on the trip winch drum under the boom (dead wraps and clamp), over the guide sheave, down to the bell crank on the door that pulls the latch bar |
@@ -712,46 +716,6 @@ Not yet bolted in the model: boom point cheek plates, crowd gearcase, cab, walkw
 
 | Body | Volume (m3) |
 |-|-|
-| Bolt_roller_path_18 | 0.000 |
-| Bolt_joint_crawler_shank_R_8 | 0.002 |
-| Crawler_frame_end_idler_in_R | 0.074 |
-| Bolt_roller_path_19 | 0.000 |
-| Crawler_roller_bracket_out_L_5 | 0.007 |
-| Collector_ring_6 | 0.013 |
-| Bolt_ring_gear_47 | 0.000 |
-| Roller_R_1 | 0.177 |
-| Bolt_joint_crawler_shank_L_6 | 0.002 |
-| Flange_motor_propel_R | 0.010 |
-| Bolt_ring_gear_48 | 0.000 |
-| Crawler_roller_bracket_out_L_2 | 0.007 |
-| Flange_adapter_propel_L | 0.008 |
-| Bolt_gearcase_cover_R_5 | 0.000 |
-| Bolt_ring_gear_1 | 0.000 |
-| Bolt_roller_path_20 | 0.000 |
-| Bolt_crawler_frame_L_5 | 0.000 |
-| Bolt_crawler_frame_R_4 | 0.000 |
-| Bolt_ring_gear_29 | 0.000 |
-| Crawler_roller_shaft_L_1 | 0.018 |
-| Bolt_roller_path_21 | 0.000 |
-| Collector_ring_4 | 0.013 |
-| Crawler_roller_bracket_in_L_6 | 0.007 |
-| Bolt_roller_path_22 | 0.000 |
-| Bolt_joint_crawler_shank_L_9 | 0.002 |
-| Bolt_ring_gear_2 | 0.000 |
-| Bolt_flange_motor_propel_R_8 | 0.000 |
-| Crawler_roller_bracket_in_L_3 | 0.007 |
-| Motor_propel_R | 1.018 |
-| Bolt_ring_gear_3 | 0.000 |
-| Bolt_gearcase_cover_R_6 | 0.000 |
-| Bolt_ring_gear_4 | 0.000 |
-| Bolt_roller_path_23 | 0.000 |
-| Roller_R_4 | 0.177 |
-| Crawler_roller_shaft_L_4 | 0.018 |
-| Bolt_crawler_frame_L_6 | 0.000 |
-| Bolt_crawler_frame_R_5 | 0.000 |
-| Bolt_ring_gear_5 | 0.000 |
-| Crawler_frame_end_idler_out_L | 0.074 |
-| Bolt_roller_path_24 | 0.000 |
 | Bolt_joint_crawler_shank_R_11 | 0.002 |
 | Bolt_roller_path_25 | 0.000 |
 | Crawler_frame_end_tumbler_in_L | 0.074 |
@@ -969,189 +933,395 @@ Not yet bolted in the model: boom point cheek plates, crowd gearcase, cab, walkw
 | Bolt_crawler_frame_L_4 | 0.000 |
 | Bolt_crawler_frame_R_3 | 0.000 |
 | Roller_circle | 1.433 |
-| Rope_clamp_trip | 0.001 |
-| Motor_swing_L | 0.653 |
-| Trip_winch_plate_2 | 0.005 |
-| Bolt_flange_motor_crowd_3 | 0.000 |
-| Flange_drum_hoist_pedestal_4 | 0.003 |
+| Bolt_roller_path_18 | 0.000 |
+| Bolt_joint_crawler_shank_R_8 | 0.002 |
+| Crawler_frame_end_idler_in_R | 0.074 |
+| Bolt_roller_path_19 | 0.000 |
+| Crawler_roller_bracket_out_L_5 | 0.007 |
+| Collector_ring_6 | 0.013 |
+| Bolt_ring_gear_47 | 0.000 |
+| Roller_R_1 | 0.177 |
+| Bolt_joint_crawler_shank_L_6 | 0.002 |
+| Flange_motor_propel_R | 0.010 |
+| Bolt_ring_gear_48 | 0.000 |
+| Crawler_roller_bracket_out_L_2 | 0.007 |
+| Flange_adapter_propel_L | 0.008 |
+| Bolt_gearcase_cover_R_5 | 0.000 |
+| Bolt_ring_gear_1 | 0.000 |
+| Bolt_roller_path_20 | 0.000 |
+| Bolt_crawler_frame_L_5 | 0.000 |
+| Bolt_crawler_frame_R_4 | 0.000 |
+| Bolt_ring_gear_29 | 0.000 |
+| Crawler_roller_shaft_L_1 | 0.018 |
+| Bolt_roller_path_21 | 0.000 |
+| Collector_ring_4 | 0.013 |
+| Crawler_roller_bracket_in_L_6 | 0.007 |
+| Bolt_roller_path_22 | 0.000 |
+| Bolt_joint_crawler_shank_L_9 | 0.002 |
+| Bolt_ring_gear_2 | 0.000 |
+| Bolt_flange_motor_propel_R_8 | 0.000 |
+| Crawler_roller_bracket_in_L_3 | 0.007 |
+| Motor_propel_R | 1.018 |
+| Bolt_ring_gear_3 | 0.000 |
+| Bolt_gearcase_cover_R_6 | 0.000 |
+| Bolt_ring_gear_4 | 0.000 |
+| Bolt_roller_path_23 | 0.000 |
+| Roller_R_4 | 0.177 |
+| Crawler_roller_shaft_L_4 | 0.018 |
+| Bolt_crawler_frame_L_6 | 0.000 |
+| Bolt_crawler_frame_R_5 | 0.000 |
+| Bolt_ring_gear_5 | 0.000 |
+| Crawler_frame_end_idler_out_L | 0.074 |
+| Bolt_roller_path_24 | 0.000 |
+| Flange_motor_swing_L | 0.009 |
+| Bolt_flange_gearcase_swing_L_3 | 0.000 |
+| Bolt_flange_motor_swing_R_6 | 0.000 |
+| Motor_aux_winch | 0.137 |
+| Bolt_flange_crowd_gearcase_L_1 | 0.000 |
+| Bolt_joint_caliper_hoist_1_2 | 0.000 |
+| Bolt_flange_operator_cab_3 | 0.000 |
+| Flange_drum_hoist_pedestal_2 | 0.001 |
+| Bolt_joint_rope_clamp_3_3 | 0.000 |
+| Bolt_keeper_boom_foot_R_4 | 0.000 |
+| Bolt_joint_drum_bearing_1 | 0.000 |
+| Operator_cab | 17.123 |
+| Drum_hoist_shaft_1 | 0.013 |
+| Stairs_tread_13 | 0.008 |
+| Bolt_flange_motor_hoist_2_4 | 0.000 |
+| Bolt_joint_drum_bearing_4 | 0.000 |
+| Trip_winch_plate_1 | 0.005 |
+| Bolt_flange_gearcase_hoist_5 | 0.000 |
+| Suspension_strand_4 | 0.096 |
+| Bolt_joint_trip_winch_4 | 0.000 |
+| Flange_house_filter_R_2 | 0.004 |
+| Bolt_flange_plinth_aux_winch_8 | 0.000 |
+| Bolt_flange_transformer_main_drive_2 | 0.000 |
+| Bolt_joint_rope_clamp_2_1 | 0.000 |
+| Bolt_keeper_sheave_L_3 | 0.000 |
+| Stairs_tread_4 | 0.008 |
+| Bolt_joint_collector_lid_6 | 0.000 |
+| Motor_hoist_2 | 1.901 |
+| Bolt_flange_crowd_gearcase_R_1 | 0.000 |
+| Bolt_flange_plinth_hoist_motors_2 | 0.000 |
+| Flange_switchgear_hv_3 | 0.004 |
+| Flange_drive_cabinets_1 | 0.016 |
+| Bolt_flange_motor_hoist_1_4 | 0.000 |
+| Drum_rope_wrap_8 | 0.013 |
+| Bolt_flange_motor_swing_L_1 | 0.000 |
+| Bolt_flange_gearcase_swing_L_4 | 0.000 |
+| Bolt_flange_motor_swing_R_7 | 0.000 |
+| Bolt_joint_caliper_hoist_1_1 | 0.000 |
+| Bolt_flange_collector_housing_8 | 0.000 |
+| Bolt_flange_operator_cab_4 | 0.000 |
+| Drum_trip_boom_flange_1 | 0.005 |
+| Flange_drum_hoist_pedestal_3 | 0.001 |
+| Rope_clamp_drum_4 | 0.003 |
+| Keeper_boom_foot_L | 0.007 |
+| Stairs_tread_8 | 0.008 |
+| Trip_rope_drum_wrap_1 | 0.001 |
+| Flange_house_filter_L_2 | 0.004 |
+| Bolt_joint_drum_bearing_2 | 0.000 |
+| Transformer_main_drive | 7.084 |
+| Bolt_flange_motor_hoist_2_5 | 0.000 |
+| Swing_pinion_shaft_L | 0.085 |
+| House_roof | 11.421 |
+| Brake_disc_hoist_1 | 0.106 |
+| Flange_plinth_aux_winch_2 | 0.004 |
+| Bolt_flange_gearcase_hoist_6 | 0.000 |
+| Cabinet_drive_6 | 0.792 |
+| Flange_house_filter_R_3 | 0.004 |
+| Bolt_flange_transformer_main_drive_3 | 0.000 |
+| Drum_rope_wrap_10 | 0.013 |
+| Crowd_gearcase | 0.980 |
+| Stairs_tread_12 | 0.008 |
+| Bolt_flange_house_filter_R_8 | 0.000 |
+| Motor_trip_winch | 0.034 |
+| Flange_crowd_gearcase_L | 0.004 |
+| Deck | 93.470 |
+| Bolt_flange_motor_crowd_1 | 0.000 |
+| Plinth_aux_winch | 0.165 |
+| Sheave_L | 0.472 |
+| Bolt_flange_plinth_hoist_motors_3 | 0.000 |
+| Flange_drive_cabinets_2 | 0.002 |
+| Bolt_flange_motor_swing_L_8 | 0.000 |
+| Bolt_flange_motor_swing_L_2 | 0.000 |
+| Bolt_flange_gearcase_swing_L_5 | 0.000 |
+| Bolt_flange_plinth_hoist_motors_13 | 0.000 |
+| Bolt_flange_drive_cabinets_9 | 0.000 |
+| Cabinet_drive_3 | 0.792 |
+| Bolt_joint_caliper_hoist_2_2 | 0.000 |
+| Gantry_foot_pin_2 | 0.029 |
+| Stairs_stringer_outer | 0.020 |
+| Bolt_flange_operator_cab_5 | 0.000 |
+| House_rear | 18.804 |
+| Bolt_flange_drum_hoist_pedestal_1 | 0.000 |
+| Bolt_flange_motor_hoist_2_3 | 0.000 |
+| Bolt_joint_rope_clamp_4_4 | 0.000 |
+| Bolt_keeper_boom_foot_L_4 | 0.000 |
+| Flange_house_filter_L_3 | 0.004 |
+| Bolt_flange_switchgear_hv_5 | 0.000 |
+| Bolt_joint_drum_bearing_3 | 0.000 |
+| Trip_motor_shaft | 0.000 |
+| Bolt_flange_transformer_auxiliary_1 | 0.000 |
+| Brake_shaft_hoist_2 | 0.005 |
+| Bolt_flange_motor_hoist_2_6 | 0.000 |
+| Cab_window_side | 0.057 |
+| Cabinet_drive_8 | 0.792 |
+| Railing_walkway_L | 0.144 |
+| Flange_plinth_aux_winch_3 | 0.004 |
+| Bolt_flange_gearcase_hoist_7 | 0.000 |
+| Bolt_flange_house_filter_R_9 | 0.000 |
+| Bolt_flange_gearcase_hoist_4 | 0.000 |
+| Bolt_flange_transformer_main_drive_4 | 0.000 |
+| Rope_clamp_drum_1 | 0.003 |
+| Keeper_sheave_R | 0.014 |
+| Shipper_pinion_R | 0.132 |
+| Boom_foot_lug_L_out | 0.070 |
+| House_filter_R | 2.352 |
+| Bolt_flange_motor_crowd_4 | 0.000 |
+| Drum_rope_wrap_4 | 0.013 |
+| Bolt_flange_plinth_hoist_motors_4 | 0.000 |
+| Bolt_flange_drive_cabinets_10 | 0.000 |
+| Gearcase_swing_L | 0.942 |
+| Flange_collector_housing | 0.014 |
+| Bolt_flange_motor_swing_L_3 | 0.000 |
+| Bolt_flange_gearcase_swing_L_6 | 0.000 |
+| Trip_winch_base | 0.013 |
+| Brake_caliper_hoist_1 | 0.018 |
+| Bolt_flange_operator_cab_6 | 0.000 |
+| Railing_L | 0.123 |
+| Trip_sheave_bracket_1 | 0.008 |
+| Trip_sheave_flange_1 | 0.008 |
+| Bolt_flange_drum_hoist_pedestal_8 | 0.000 |
+| Bolt_flange_drum_hoist_pedestal_2 | 0.000 |
+| Bolt_joint_rope_clamp_4_1 | 0.000 |
+| Bolt_keeper_boom_foot_L_1 | 0.000 |
+| Bolt_flange_house_filter_L_10 | 0.000 |
+| Coupling_hoist_2 | 0.085 |
+| Bolt_flange_motor_hoist_2_1 | 0.000 |
+| Boom_foot_lug_R_out | 0.070 |
+| Boarding_ladder_grab_2 | 0.003 |
+| Susp_pin_boom_R | 0.014 |
+| Bolt_joint_trip_sheave_3 | 0.000 |
+| Bolt_flange_plinth_aux_winch_1 | 0.000 |
+| Bolt_flange_gearcase_hoist_8 | 0.000 |
+| Bolt_flange_house_filter_R_10 | 0.000 |
+| Bolt_flange_transformer_main_drive_5 | 0.000 |
+| Bolt_joint_rope_clamp_1_4 | 0.000 |
+| Bolt_keeper_sheave_R_1 | 0.000 |
+| Brand_text_4 | 0.002 |
+| Trip_rope_drum_wrap_3 | 0.001 |
+| Hoist_motor_shaft_1 | 0.023 |
+| Gantry_apex_box | 1.152 |
+| Plinth_hoist_motors | 1.466 |
+| Bearing_shipper_L | 0.102 |
 | Bolt_flange_plinth_hoist_motors_5 | 0.000 |
-| Bolt_flange_drive_cabinets_3 | 0.000 |
+| Bolt_flange_drive_cabinets_1 | 0.000 |
+| Bolt_flange_collector_housing_1 | 0.000 |
+| Bolt_flange_motor_swing_L_4 | 0.000 |
+| Bolt_flange_gearcase_swing_L_7 | 0.000 |
+| Railing_stair | 0.045 |
+| Bolt_flange_operator_cab_7 | 0.000 |
+| Drum_hoist_flange_1 | 0.415 |
+| Brand_text_1 | 0.002 |
+| Flange_gearcase_swing_R | 0.011 |
+| Bolt_flange_drum_hoist_pedestal_3 | 0.000 |
+| Bolt_joint_rope_clamp_4_2 | 0.000 |
+| Bolt_keeper_boom_foot_L_2 | 0.000 |
+| Bolt_flange_house_filter_L_1 | 0.000 |
+| Bolt_flange_motor_hoist_2_2 | 0.000 |
+| Suspension_strand_2 | 0.096 |
+| Bolt_joint_trip_winch_2 | 0.000 |
+| Bolt_flange_plinth_aux_winch_2 | 0.000 |
+| Bolt_flange_gearcase_hoist_10 | 0.000 |
+| Drum_rope_wrap_9 | 0.013 |
+| Stairs_tread_2 | 0.008 |
+| Gantry | 10.410 |
+| Bolt_flange_house_filter_R_1 | 0.000 |
+| Bolt_flange_transformer_main_drive_6 | 0.000 |
+| Bolt_joint_rope_clamp_1_1 | 0.000 |
+| Bolt_keeper_sheave_R_2 | 0.000 |
+| Motor_crowd | 0.891 |
+| Rope_clamp_trip | 0.001 |
+| Bolt_flange_crowd_gearcase_L_2 | 0.000 |
+| Trip_winch_plate_2 | 0.005 |
+| Flange_drum_hoist_pedestal_4 | 0.003 |
+| Bolt_flange_plinth_hoist_motors_6 | 0.000 |
+| Bolt_flange_drive_cabinets_2 | 0.000 |
 | Bolt_flange_collector_housing_2 | 0.000 |
 | Bolt_flange_motor_swing_L_5 | 0.000 |
-| Stairs_tread_14 | 0.008 |
-| Bolt_joint_collector_lid_8 | 0.000 |
-| Bolt_joint_rope_clamp_2_3 | 0.000 |
+| Drum_hoist_shaft_2 | 0.050 |
+| Stairs_tread_7 | 0.008 |
+| Bolt_joint_collector_lid_7 | 0.000 |
+| Bolt_joint_rope_clamp_2_2 | 0.000 |
 | Bolt_keeper_sheave_L_4 | 0.000 |
-| Bolt_flange_operator_cab_7 | 0.000 |
-| Gantry_foot_pin_4 | 0.029 |
+| Bolt_flange_operator_cab_8 | 0.000 |
 | Bolt_flange_gearcase_swing_R_1 | 0.000 |
 | Bolt_flange_drum_hoist_pedestal_4 | 0.000 |
 | Flange_switchgear_hv_1 | 0.003 |
 | Bolt_flange_house_filter_L_2 | 0.000 |
-| Flange_house_filter_R_2 | 0.005 |
-| Swing_pinion_shaft_R | 0.085 |
-| Coupling_hoist_1 | 0.085 |
-| Stairs_tread_4 | 0.008 |
+| Swing_pinion_L | 0.051 |
+| Flange_house_filter_R_4 | 0.005 |
+| Boom_foot_pin_L | 0.033 |
+| Stairs_tread_11 | 0.008 |
 | Bolt_flange_plinth_aux_winch_3 | 0.000 |
-| Bolt_flange_gearcase_hoist_7 | 0.000 |
-| Bolt_flange_house_filter_R_1 | 0.000 |
+| Bolt_flange_gearcase_hoist_11 | 0.000 |
+| Motor_swing_L | 0.653 |
+| Bolt_flange_crowd_gearcase_R_2 | 0.000 |
+| Bolt_flange_house_filter_R_2 | 0.000 |
 | Bolt_flange_transformer_main_drive_7 | 0.000 |
 | Switchgear_hv | 2.640 |
 | Bolt_joint_rope_clamp_1_2 | 0.000 |
 | Bolt_keeper_sheave_R_3 | 0.000 |
-| Sheave_shaft | 0.106 |
-| Bolt_joint_trip_sheave_2 | 0.000 |
-| Bolt_joint_rope_clamp_trip_4 | 0.000 |
-| Cabinet_drive_8 | 0.792 |
-| Stairs_tread_8 | 0.008 |
+| Bolt_joint_rope_clamp_trip_1 | 0.000 |
+| Drum_trip_boom_flange_2 | 0.005 |
+| Cabinet_drive_7 | 0.792 |
+| Stairs_tread_1 | 0.008 |
 | Flange_house_filter_L_4 | 0.005 |
-| Bolt_flange_plinth_hoist_motors_6 | 0.000 |
-| Bolt_flange_drive_cabinets_4 | 0.000 |
-| Gearcase_trip_winch | 0.019 |
+| Bolt_flange_plinth_hoist_motors_7 | 0.000 |
+| Bolt_flange_drive_cabinets_3 | 0.000 |
 | Flange_motor_crowd_1 | 0.025 |
 | Bolt_flange_collector_housing_3 | 0.000 |
 | Bolt_flange_motor_swing_L_6 | 0.000 |
-| Aux_winch_shaft | 0.001 |
 | Rope_clamp_drum_3 | 0.003 |
 | Keeper_boom_foot_R | 0.007 |
 | Trip_sheave_base | 0.009 |
+| Swing_pinion_shaft_R | 0.085 |
 | Flange_aux_winch_2 | 0.007 |
 | Bolt_flange_gearcase_swing_R_8 | 0.000 |
 | Bolt_flange_gearcase_swing_R_2 | 0.000 |
 | Bolt_flange_drum_hoist_pedestal_5 | 0.000 |
 | Flange_switchgear_hv_2 | 0.003 |
+| Brake_disc_hoist_2 | 0.106 |
 | Boom_walkway_1 | 0.079 |
-| Trip_rope_back | 0.002 |
 | Bolt_flange_house_filter_L_3 | 0.000 |
 | Flange_plinth_aux_winch_4 | 0.002 |
-| Flange_transformer_auxiliary_2 | 0.005 |
-| Cabinet_drive_5 | 0.792 |
-| Drum_hoist | 4.623 |
-| Stairs_tread_10 | 0.008 |
+| Flange_transformer_auxiliary_1 | 0.005 |
+| Cabinet_drive_4 | 0.792 |
+| Stairs_tread_3 | 0.008 |
 | Bolt_joint_caliper_hoist_2_1 | 0.000 |
 | Drum_rope_wrap_5 | 0.013 |
+| Sheave_shaft | 0.106 |
 | House_raised | 49.368 |
+| Bolt_flange_motor_crowd_2 | 0.000 |
 | Flange_gearcase_hoist_3 | 0.018 |
 | Brake_caliper_hoist_2 | 0.018 |
 | Bolt_flange_plinth_aux_winch_4 | 0.000 |
-| Bolt_flange_gearcase_hoist_8 | 0.000 |
+| Bolt_flange_gearcase_hoist_12 | 0.000 |
 | Flange_transformer_main_drive_3 | 0.008 |
-| Shipper_shaft | 0.589 |
-| Bolt_joint_trip_winch_1 | 0.000 |
-| Bolt_flange_house_filter_R_2 | 0.000 |
-| Cabinet_drive_2 | 0.792 |
+| Bolt_flange_house_filter_R_3 | 0.000 |
+| Cabinet_drive_1 | 0.792 |
 | Cab_door | 0.057 |
-| Bolt_joint_rope_clamp_trip_1 | 0.000 |
-| Flange_plinth_hoist_motors_3 | 0.009 |
-| Hoist_backfall_3 | 0.040 |
-| Bolt_flange_crowd_gearcase_L_1 | 0.000 |
-| Bolt_flange_plinth_hoist_motors_7 | 0.000 |
-| Bolt_flange_drive_cabinets_5 | 0.000 |
+| Bolt_joint_rope_clamp_trip_2 | 0.000 |
+| Gantry_foot_pin_3 | 0.029 |
+| Flange_plinth_hoist_motors_1 | 0.009 |
+| Bolt_flange_plinth_hoist_motors_8 | 0.000 |
+| Bolt_flange_drive_cabinets_4 | 0.000 |
 | Brand_text_3 | 0.002 |
 | House_filter_L | 2.352 |
+| Trip_rope_back | 0.002 |
 | Flange_motor_crowd_2 | 0.025 |
 | Bolt_flange_collector_housing_4 | 0.000 |
 | Bolt_flange_motor_swing_L_7 | 0.000 |
+| Collector_housing_lid | 0.066 |
 | Bolt_joint_rope_clamp_3_4 | 0.000 |
-| Bolt_keeper_boom_foot_R_4 | 0.000 |
-| Trip_sheave_flange_2 | 0.008 |
+| Bolt_keeper_boom_foot_R_1 | 0.000 |
 | Bolt_flange_aux_winch_5 | 0.000 |
 | Flange_aux_winch_1 | 0.007 |
 | Flange_motor_swing_R | 0.009 |
 | Bolt_flange_gearcase_swing_R_3 | 0.000 |
 | Bolt_flange_drum_hoist_pedestal_6 | 0.000 |
 | Bolt_flange_switchgear_hv_6 | 0.000 |
-| Drum_hoist_shaft_1 | 0.013 |
 | Railing_R | 0.078 |
 | Bolt_flange_house_filter_L_4 | 0.000 |
-| Flange_transformer_auxiliary_1 | 0.004 |
+| Flange_transformer_auxiliary_2 | 0.004 |
 | Brake_post_hoist_1 | 0.008 |
-| Susp_pin_gantry | 0.052 |
+| Shipper_shaft | 0.589 |
+| Bolt_joint_trip_sheave_1 | 0.000 |
 | Trip_sheave_bracket_2 | 0.008 |
-| Bolt_joint_trip_winch_4 | 0.000 |
 | Railing_walkway_R_rear | 0.021 |
 | Bolt_flange_plinth_aux_winch_5 | 0.000 |
-| Bolt_flange_gearcase_hoist_9 | 0.000 |
-| Bolt_flange_house_filter_R_3 | 0.000 |
+| Bolt_flange_gearcase_hoist_13 | 0.000 |
+| Bolt_flange_house_filter_R_4 | 0.000 |
+| Gearcase_swing_R | 0.942 |
 | Boom_foot_lug_L_in | 0.070 |
-| Bolt_joint_rope_clamp_trip_2 | 0.000 |
-| Hoist_motor_shaft_2 | 0.023 |
-| Bolt_flange_crowd_gearcase_R_1 | 0.000 |
-| Bolt_flange_plinth_hoist_motors_8 | 0.000 |
-| Bolt_flange_drive_cabinets_6 | 0.000 |
+| Bolt_joint_rope_clamp_trip_3 | 0.000 |
+| Trip_sheave_flange_2 | 0.008 |
+| Bolt_flange_plinth_hoist_motors_9 | 0.000 |
+| Bolt_flange_drive_cabinets_5 | 0.000 |
+| Drum_aux_winch | 0.079 |
 | Boom | 5.893 |
-| Bolt_joint_collector_lid_1 | 0.000 |
+| Bolt_joint_collector_lid_8 | 0.000 |
 | Bolt_flange_collector_housing_5 | 0.000 |
-| Drum_trip_boom_flange_1 | 0.005 |
 | Bolt_joint_rope_clamp_3_1 | 0.000 |
-| Bolt_keeper_boom_foot_R_1 | 0.000 |
+| Bolt_keeper_boom_foot_R_2 | 0.000 |
 | Boarding_ladder | 0.029 |
 | Bolt_flange_aux_winch_6 | 0.000 |
-| Flange_motor_hoist_1_1 | 0.055 |
+| Flange_motor_hoist_1_2 | 0.055 |
 | Bolt_flange_motor_swing_R_1 | 0.000 |
 | Bolt_flange_gearcase_swing_R_4 | 0.000 |
 | Bolt_flange_drum_hoist_pedestal_7 | 0.000 |
 | Bolt_flange_switchgear_hv_1 | 0.000 |
 | Drum_rope_wrap_1 | 0.013 |
+| Susp_pin_gantry | 0.052 |
+| Bolt_joint_trip_sheave_4 | 0.000 |
 | Bolt_flange_house_filter_L_5 | 0.000 |
-| Bolt_flange_transformer_auxiliary_5 | 0.000 |
-| Suspension_strand_3 | 0.096 |
+| Bolt_flange_transformer_auxiliary_2 | 0.000 |
 | Railing_landing_outer | 0.034 |
-| Brake_disc_hoist_1 | 0.106 |
+| Hoist_motor_shaft_2 | 0.023 |
 | Bolt_joint_rope_clamp_4_3 | 0.000 |
-| Bolt_keeper_boom_foot_L_4 | 0.000 |
+| Bolt_keeper_boom_foot_L_3 | 0.000 |
 | Bolt_flange_plinth_aux_winch_6 | 0.000 |
-| Bolt_flange_gearcase_hoist_10 | 0.000 |
-| Bolt_flange_house_filter_R_4 | 0.000 |
-| Motor_hoist_1 | 1.901 |
-| Bolt_flange_motor_crowd_1 | 0.000 |
-| Stairs_tread_13 | 0.008 |
+| Bolt_flange_gearcase_hoist_14 | 0.000 |
+| Bearing_shipper_R | 0.102 |
+| Bolt_flange_house_filter_R_5 | 0.000 |
+| Drum_hoist_flange_2 | 0.415 |
+| Stairs_tread_6 | 0.008 |
 | Walkway_R | 0.927 |
-| Bolt_flange_plinth_hoist_motors_9 | 0.000 |
-| Bolt_flange_drive_cabinets_7 | 0.000 |
-| Gantry_foot_pin_2 | 0.029 |
-| Bolt_joint_collector_lid_2 | 0.000 |
+| Bolt_flange_plinth_hoist_motors_10 | 0.000 |
+| Bolt_flange_drive_cabinets_6 | 0.000 |
+| Bolt_joint_collector_lid_1 | 0.000 |
 | Bolt_flange_collector_housing_6 | 0.000 |
 | Bolt_joint_rope_clamp_3_2 | 0.000 |
-| Bolt_keeper_boom_foot_R_2 | 0.000 |
+| Bolt_keeper_boom_foot_R_3 | 0.000 |
+| Suspension_strand_3 | 0.096 |
+| Bolt_joint_trip_winch_3 | 0.000 |
 | Flange_drum_hoist_pedestal_1 | 0.003 |
 | Bolt_flange_aux_winch_1 | 0.000 |
-| Flange_motor_hoist_1_2 | 0.055 |
+| Flange_motor_hoist_1_1 | 0.055 |
 | Bolt_flange_motor_swing_R_8 | 0.000 |
 | Bolt_flange_motor_swing_R_2 | 0.000 |
 | Bolt_flange_gearcase_swing_R_5 | 0.000 |
 | Bolt_flange_switchgear_hv_2 | 0.000 |
-| Swing_pinion_R | 0.051 |
 | Bolt_flange_house_filter_L_6 | 0.000 |
-| Bolt_flange_transformer_auxiliary_1 | 0.000 |
-| Brake_shaft_hoist_2 | 0.005 |
-| Stairs_tread_3 | 0.008 |
-| Flange_operator_cab_1 | 0.009 |
-| Bolt_flange_operator_cab_8 | 0.000 |
-| Motor_swing_R | 0.653 |
-| Bolt_flange_motor_crowd_4 | 0.000 |
-| Flange_house_filter_R_3 | 0.005 |
+| Bolt_flange_transformer_auxiliary_3 | 0.000 |
+| Stairs_tread_10 | 0.008 |
+| Flange_operator_cab_2 | 0.009 |
+| Motor_hoist_1 | 1.901 |
+| Bolt_flange_operator_cab_9 | 0.000 |
+| Bolt_flange_crowd_gearcase_L_3 | 0.000 |
+| Flange_house_filter_R_1 | 0.005 |
 | Bolt_flange_plinth_aux_winch_7 | 0.000 |
-| Bolt_flange_gearcase_hoist_11 | 0.000 |
-| Bolt_flange_house_filter_R_5 | 0.000 |
+| Bolt_flange_gearcase_hoist_1 | 0.000 |
+| Bolt_flange_house_filter_R_6 | 0.000 |
 | Brand_text_2 | 0.001 |
-| Stairs_tread_7 | 0.008 |
-| Gearcase_swing_L | 0.942 |
+| Drum_trip_boom | 0.039 |
+| Stairs_tread_14 | 0.008 |
 | Bolt_flange_transformer_main_drive_8 | 0.000 |
 | Base_motor_crowd | 0.189 |
-| Bolt_flange_plinth_hoist_motors_10 | 0.000 |
-| Bolt_flange_drive_cabinets_8 | 0.000 |
+| Bolt_flange_plinth_hoist_motors_11 | 0.000 |
+| Bolt_flange_drive_cabinets_7 | 0.000 |
+| Swing_pinion_R | 0.051 |
 | Bolt_joint_rope_clamp_1_3 | 0.000 |
 | Bolt_keeper_sheave_R_4 | 0.000 |
 | Walkway_L | 0.927 |
-| Bolt_joint_collector_lid_3 | 0.000 |
+| Bolt_joint_collector_lid_2 | 0.000 |
 | Bolt_flange_collector_housing_7 | 0.000 |
 | Drum_rope_wrap_7 | 0.013 |
-| Trip_drum_shaft | 0.003 |
+| Boom_foot_pin_R | 0.033 |
 | Bolt_flange_aux_winch_2 | 0.000 |
-| Coupling_hoist_2 | 0.085 |
 | Bolt_flange_motor_hoist_1_6 | 0.000 |
-| Stairs_tread_12 | 0.008 |
+| Stairs_tread_5 | 0.008 |
 | Flange_house_filter_L_1 | 0.005 |
 | Flange_gearcase_swing_L | 0.011 |
 | Bolt_flange_motor_swing_R_3 | 0.000 |
@@ -1159,374 +1329,206 @@ Not yet bolted in the model: boom point cheek plates, crowd gearcase, cab, walkw
 | Bolt_flange_switchgear_hv_3 | 0.000 |
 | Transformer_auxiliary | 3.344 |
 | Bolt_flange_house_filter_L_7 | 0.000 |
-| Bolt_flange_transformer_auxiliary_2 | 0.000 |
-| Flange_operator_cab_2 | 0.007 |
+| Bolt_flange_transformer_auxiliary_4 | 0.000 |
+| Motor_swing_R | 0.653 |
+| Flange_operator_cab_1 | 0.007 |
+| Bolt_flange_crowd_gearcase_R_3 | 0.000 |
 | House | 12.411 |
-| Shipper_pinion_L | 0.132 |
-| Bolt_joint_trip_sheave_3 | 0.000 |
 | Flange_plinth_aux_winch_1 | 0.002 |
-| Cabinet_drive_6 | 0.792 |
+| Cabinet_drive_5 | 0.792 |
 | Drum_rope_wrap_6 | 0.013 |
 | Boom_walkway_2 | 0.281 |
-| Bolt_flange_gearcase_hoist_12 | 0.000 |
-| Stairs_tread_2 | 0.008 |
-| Bolt_flange_house_filter_R_6 | 0.000 |
+| Bolt_flange_gearcase_hoist_2 | 0.000 |
+| Gantry_foot_pin_1 | 0.029 |
+| Stairs_tread_9 | 0.008 |
+| Bolt_flange_house_filter_R_7 | 0.000 |
 | Flange_crowd_gearcase_R | 0.004 |
-| Hoist_backfall_1 | 0.040 |
 | Flange_gearcase_hoist_1 | 0.002 |
 | Sheave_R | 0.472 |
-| Bearing_shipper_L | 0.102 |
+| Trip_drum_shaft | 0.003 |
 | Flange_transformer_main_drive_1 | 0.004 |
 | Brake_post_hoist_2 | 0.008 |
-| Trip_sheave | 0.011 |
-| Bolt_flange_plinth_hoist_motors_11 | 0.000 |
-| Bolt_flange_drive_cabinets_9 | 0.000 |
-| Cabinet_drive_3 | 0.792 |
+| Brake_shaft_hoist_1 | 0.005 |
+| Bolt_flange_plinth_hoist_motors_12 | 0.000 |
+| Bolt_flange_drive_cabinets_8 | 0.000 |
+| Cabinet_drive_2 | 0.792 |
 | Rope_clamp_drum_2 | 0.003 |
 | Keeper_sheave_L | 0.014 |
-| Bolt_joint_collector_lid_4 | 0.000 |
-| Drum_hoist_flange_1 | 0.415 |
+| Bolt_joint_collector_lid_3 | 0.000 |
 | Cab_roof | 0.853 |
 | Stairs_stringer_inner | 0.020 |
-| Flange_plinth_hoist_motors_1 | 0.007 |
+| Flange_plinth_hoist_motors_2 | 0.007 |
 | Bolt_flange_aux_winch_3 | 0.000 |
 | Bolt_flange_motor_hoist_1_1 | 0.000 |
-| Bolt_flange_gearcase_swing_L_7 | 0.000 |
+| Shipper_pinion_L | 0.132 |
+| Bolt_flange_motor_crowd_3 | 0.000 |
+| Bolt_flange_gearcase_swing_L_1 | 0.000 |
 | Bolt_flange_motor_swing_R_4 | 0.000 |
 | Bolt_flange_gearcase_swing_R_7 | 0.000 |
 | Bolt_flange_switchgear_hv_4 | 0.000 |
 | Bolt_flange_house_filter_L_8 | 0.000 |
-| Bolt_flange_transformer_auxiliary_3 | 0.000 |
-| Susp_pin_boom_L | 0.014 |
+| Bolt_flange_transformer_auxiliary_5 | 0.000 |
 | Cab_window_front | 0.077 |
-| Bolt_joint_trip_winch_2 | 0.000 |
-| Bolt_flange_operator_cab_9 | 0.000 |
+| Bolt_flange_operator_cab_1 | 0.000 |
 | Collector_housing | 0.216 |
 | Railing_walkway_R_front | 0.068 |
 | Drum_hoist_pedestal | 0.288 |
+| Gantry_foot_pin_4 | 0.029 |
 | Railing_front | 0.082 |
-| Bolt_flange_gearcase_hoist_13 | 0.000 |
+| Bolt_flange_gearcase_hoist_3 | 0.000 |
 | Flange_motor_hoist_2_2 | 0.055 |
-| Hoist_backfall_4 | 0.040 |
-| Bolt_flange_crowd_gearcase_L_2 | 0.000 |
+| Trip_sheave | 0.011 |
 | Flange_gearcase_hoist_2 | 0.002 |
-| Trip_sheave_pin | 0.001 |
+| Coupling_hoist_1 | 0.085 |
 | Flange_transformer_main_drive_2 | 0.004 |
 | Drum_rope_wrap_3 | 0.013 |
-| Drum_hoist_shaft_2 | 0.050 |
 | Bolt_flange_motor_hoist_1_5 | 0.000 |
-| Bolt_joint_rope_clamp_2_4 | 0.000 |
+| Bolt_joint_rope_clamp_2_3 | 0.000 |
 | Bolt_keeper_sheave_L_1 | 0.000 |
-| Bolt_joint_collector_lid_5 | 0.000 |
+| Bolt_joint_collector_lid_4 | 0.000 |
+| Susp_pin_boom_L | 0.014 |
 | Brand_plate | 0.062 |
-| Bolt_joint_rope_clamp_trip_3 | 0.000 |
-| Flange_plinth_hoist_motors_2 | 0.007 |
+| Bolt_joint_trip_sheave_2 | 0.000 |
+| Bolt_joint_rope_clamp_trip_4 | 0.000 |
+| Flange_plinth_hoist_motors_3 | 0.007 |
 | Bolt_flange_aux_winch_4 | 0.000 |
 | Bolt_flange_motor_hoist_1_2 | 0.000 |
-| Suspension_strand_1 | 0.096 |
-| Bolt_flange_gearcase_swing_L_6 | 0.000 |
 | Bolt_flange_gearcase_swing_L_8 | 0.000 |
+| Bolt_flange_gearcase_swing_L_2 | 0.000 |
 | Bolt_flange_motor_swing_R_5 | 0.000 |
-| Boom_foot_pin_L | 0.033 |
 | Bolt_flange_house_filter_L_9 | 0.000 |
 | Boom_foot_lug_R_in | 0.070 |
 | Railing_landing_front | 0.015 |
-| Bolt_flange_operator_cab_1 | 0.000 |
+| Gearcase_trip_winch | 0.019 |
+| Bolt_flange_operator_cab_2 | 0.000 |
 | Drum_rope_wrap_2 | 0.013 |
-| Boarding_ladder_grab_2 | 0.002 |
-| Motor_aux_winch | 0.137 |
+| Boarding_ladder_grab_1 | 0.002 |
+| Aux_winch_shaft | 0.001 |
 | Bearing_drum_hoist | 0.087 |
-| Bolt_flange_crowd_gearcase_R_2 | 0.000 |
+| Trip_sheave_pin | 0.001 |
 | Flange_motor_hoist_2_1 | 0.055 |
 | Trip_rope_drum_wrap_2 | 0.001 |
+| Drum_hoist | 4.623 |
 | Counterweight | 90.257 |
-| Drum_trip_boom_flange_2 | 0.005 |
-| Bolt_flange_gearcase_hoist_5 | 0.000 |
+| Bolt_flange_gearcase_hoist_9 | 0.000 |
 | Bolt_flange_transformer_main_drive_1 | 0.000 |
 | Gearcase_hoist | 11.072 |
-| Bolt_joint_rope_clamp_2_1 | 0.000 |
+| Suspension_strand_1 | 0.096 |
+| Bolt_joint_trip_winch_1 | 0.000 |
+| Bolt_joint_rope_clamp_2_4 | 0.000 |
 | Bolt_keeper_sheave_L_2 | 0.000 |
-| Bolt_joint_collector_lid_6 | 0.000 |
-| Suspension_strand_4 | 0.096 |
-| Brake_disc_hoist_2 | 0.106 |
+| Bolt_joint_collector_lid_5 | 0.000 |
 | Stairs_landing | 0.170 |
-| Bolt_flange_plinth_hoist_motors_13 | 0.000 |
-| Bolt_flange_motor_hoist_1_3 | 0.000 |
-| Flange_motor_swing_L | 0.009 |
-| Bolt_flange_gearcase_swing_L_1 | 0.000 |
-| Bolt_flange_motor_swing_R_6 | 0.000 |
-| Bolt_joint_caliper_hoist_1_2 | 0.000 |
-| Bolt_flange_operator_cab_2 | 0.000 |
-| Motor_hoist_2 | 1.901 |
-| Bolt_flange_motor_crowd_2 | 0.000 |
-| Flange_drum_hoist_pedestal_2 | 0.001 |
-| Bolt_joint_rope_clamp_3_3 | 0.000 |
-| Bolt_keeper_boom_foot_R_3 | 0.000 |
-| Bolt_joint_drum_bearing_4 | 0.000 |
-| Operator_cab | 17.123 |
-| Stairs_tread_6 | 0.008 |
-| Bolt_flange_motor_hoist_2_6 | 0.000 |
-| Bolt_joint_drum_bearing_3 | 0.000 |
-| Gantry_foot_pin_3 | 0.029 |
-| Trip_winch_plate_1 | 0.005 |
-| Bolt_flange_gearcase_hoist_1 | 0.000 |
-| Flange_house_filter_R_4 | 0.004 |
-| Bolt_flange_plinth_aux_winch_8 | 0.000 |
-| Bolt_flange_transformer_main_drive_2 | 0.000 |
-| Swing_pinion_shaft_L | 0.085 |
-| Collector_housing_lid | 0.066 |
-| Bolt_joint_rope_clamp_2_2 | 0.000 |
-| Bolt_keeper_sheave_L_3 | 0.000 |
-| Stairs_tread_11 | 0.008 |
-| Bolt_joint_collector_lid_7 | 0.000 |
 | Bolt_flange_plinth_hoist_motors_1 | 0.000 |
-| Flange_switchgear_hv_3 | 0.004 |
-| Flange_drive_cabinets_2 | 0.016 |
-| Bolt_flange_motor_hoist_1_4 | 0.000 |
-| Drum_rope_wrap_8 | 0.013 |
-| Motor_trip_winch | 0.034 |
-| Bolt_flange_motor_swing_L_1 | 0.000 |
-| Bolt_flange_gearcase_swing_L_2 | 0.000 |
-| Bolt_flange_motor_swing_R_7 | 0.000 |
-| Bolt_joint_trip_sheave_1 | 0.000 |
-| Bolt_joint_caliper_hoist_1_1 | 0.000 |
-| Bolt_flange_collector_housing_8 | 0.000 |
-| Bolt_flange_operator_cab_3 | 0.000 |
-| Flange_drum_hoist_pedestal_3 | 0.001 |
-| Rope_clamp_drum_4 | 0.003 |
-| Keeper_boom_foot_L | 0.007 |
-| Stairs_tread_1 | 0.008 |
-| Trip_rope_drum_wrap_1 | 0.001 |
-| Flange_house_filter_L_2 | 0.004 |
-| Bolt_joint_drum_bearing_1 | 0.000 |
-| Transformer_main_drive | 7.084 |
-| Gearcase_swing_R | 0.942 |
-| Bolt_flange_motor_hoist_2_1 | 0.000 |
-| House_roof | 11.421 |
-| Trip_motor_shaft | 0.000 |
-| Flange_plinth_aux_winch_2 | 0.004 |
-| Bolt_flange_gearcase_hoist_2 | 0.000 |
-| Cabinet_drive_7 | 0.792 |
-| Flange_house_filter_R_1 | 0.004 |
-| Bolt_flange_transformer_main_drive_3 | 0.000 |
-| Drum_aux_winch | 0.079 |
-| Drum_rope_wrap_10 | 0.013 |
-| Crowd_gearcase | 0.980 |
-| Stairs_tread_5 | 0.008 |
-| Bolt_flange_house_filter_R_7 | 0.000 |
-| Flange_crowd_gearcase_L | 0.004 |
-| Deck | 93.470 |
-| Plinth_aux_winch | 0.165 |
-| Shipper_pinion_R | 0.132 |
-| Sheave_L | 0.472 |
-| Bolt_joint_trip_sheave_4 | 0.000 |
-| Bolt_flange_plinth_hoist_motors_2 | 0.000 |
-| Flange_drive_cabinets_1 | 0.002 |
-| Bolt_flange_motor_swing_L_8 | 0.000 |
-| Bolt_flange_motor_swing_L_2 | 0.000 |
-| Bolt_flange_gearcase_swing_L_3 | 0.000 |
-| Bolt_flange_plinth_hoist_motors_12 | 0.000 |
-| Bolt_flange_drive_cabinets_10 | 0.000 |
-| Cabinet_drive_4 | 0.792 |
-| Bolt_joint_caliper_hoist_2_2 | 0.000 |
-| Stairs_stringer_outer | 0.020 |
-| Bolt_flange_operator_cab_4 | 0.000 |
-| House_rear | 18.804 |
-| Bolt_flange_drum_hoist_pedestal_1 | 0.000 |
-| Bolt_flange_motor_hoist_2_5 | 0.000 |
-| Bolt_joint_rope_clamp_4_4 | 0.000 |
-| Bolt_keeper_boom_foot_L_1 | 0.000 |
-| Hoist_backfall_2 | 0.040 |
-| Flange_house_filter_L_3 | 0.004 |
-| Bolt_flange_switchgear_hv_5 | 0.000 |
-| Bolt_joint_drum_bearing_2 | 0.000 |
-| Bearing_shipper_R | 0.102 |
-| Bolt_flange_transformer_auxiliary_4 | 0.000 |
-| Bolt_flange_motor_hoist_2_2 | 0.000 |
-| Cab_window_side | 0.057 |
-| Trip_sheave_flange_1 | 0.008 |
-| Cabinet_drive_1 | 0.792 |
-| Drum_hoist_flange_2 | 0.415 |
-| Railing_walkway_L | 0.144 |
-| Flange_plinth_aux_winch_3 | 0.004 |
-| Bolt_flange_gearcase_hoist_3 | 0.000 |
-| Bolt_flange_house_filter_R_8 | 0.000 |
-| Bolt_flange_gearcase_hoist_14 | 0.000 |
-| Bolt_flange_transformer_main_drive_4 | 0.000 |
-| Rope_clamp_drum_1 | 0.003 |
-| Keeper_sheave_R | 0.014 |
-| Boom_foot_lug_L_out | 0.070 |
-| House_filter_R | 2.352 |
-| Drum_rope_wrap_4 | 0.013 |
-| Susp_pin_boom_R | 0.014 |
-| Bolt_joint_trip_winch_3 | 0.000 |
-| Bolt_flange_plinth_hoist_motors_3 | 0.000 |
-| Bolt_flange_drive_cabinets_1 | 0.000 |
-| Flange_collector_housing | 0.014 |
-| Bolt_flange_motor_swing_L_3 | 0.000 |
-| Bolt_flange_gearcase_swing_L_4 | 0.000 |
-| Trip_winch_base | 0.013 |
-| Brake_caliper_hoist_1 | 0.018 |
-| Hoist_motor_shaft_1 | 0.023 |
-| Bolt_flange_operator_cab_5 | 0.000 |
-| Bolt_flange_crowd_gearcase_L_3 | 0.000 |
-| Railing_L | 0.123 |
-| Trip_sheave_bracket_1 | 0.008 |
-| Bolt_flange_drum_hoist_pedestal_8 | 0.000 |
-| Bolt_flange_drum_hoist_pedestal_2 | 0.000 |
-| Bolt_joint_rope_clamp_4_1 | 0.000 |
-| Bolt_keeper_boom_foot_L_2 | 0.000 |
-| Bolt_flange_house_filter_L_10 | 0.000 |
-| Drum_trip_boom | 0.039 |
-| Bolt_flange_motor_hoist_2_3 | 0.000 |
-| Boom_foot_lug_R_out | 0.070 |
-| Boarding_ladder_grab_1 | 0.003 |
-| Bolt_flange_plinth_aux_winch_1 | 0.000 |
-| Bolt_flange_gearcase_hoist_4 | 0.000 |
-| Bolt_flange_house_filter_R_9 | 0.000 |
-| Bolt_flange_transformer_main_drive_5 | 0.000 |
-| Bolt_joint_rope_clamp_1_4 | 0.000 |
-| Bolt_keeper_sheave_R_1 | 0.000 |
-| Suspension_strand_2 | 0.096 |
-| Brand_text_4 | 0.002 |
-| Boom_foot_pin_R | 0.033 |
-| Trip_rope_drum_wrap_3 | 0.001 |
-| Gantry_apex_box | 1.152 |
-| Plinth_hoist_motors | 1.466 |
-| Bolt_flange_plinth_hoist_motors_4 | 0.000 |
-| Bolt_flange_drive_cabinets_2 | 0.000 |
-| Motor_crowd | 0.891 |
-| Bolt_flange_crowd_gearcase_R_3 | 0.000 |
-| Bolt_flange_collector_housing_1 | 0.000 |
-| Bolt_flange_motor_swing_L_4 | 0.000 |
-| Bolt_flange_gearcase_swing_L_5 | 0.000 |
-| Railing_stair | 0.045 |
-| Bolt_flange_operator_cab_6 | 0.000 |
-| Brand_text_1 | 0.002 |
-| Flange_gearcase_swing_R | 0.011 |
-| Bolt_flange_drum_hoist_pedestal_3 | 0.000 |
-| Bolt_joint_rope_clamp_4_2 | 0.000 |
-| Bolt_keeper_boom_foot_L_3 | 0.000 |
-| Bolt_flange_house_filter_L_1 | 0.000 |
-| Gantry_foot_pin_1 | 0.029 |
-| Bolt_flange_motor_hoist_2_4 | 0.000 |
-| Swing_pinion_L | 0.051 |
-| Bolt_flange_plinth_aux_winch_2 | 0.000 |
-| Bolt_flange_gearcase_hoist_6 | 0.000 |
-| Brake_shaft_hoist_1 | 0.005 |
-| Drum_rope_wrap_9 | 0.013 |
-| Stairs_tread_9 | 0.008 |
-| Gantry | 10.410 |
-| Bolt_flange_house_filter_R_10 | 0.000 |
-| Bolt_flange_transformer_main_drive_6 | 0.000 |
-| Bolt_joint_rope_clamp_1_1 | 0.000 |
-| Bolt_keeper_sheave_R_2 | 0.000 |
+| Bolt_flange_motor_hoist_1_3 | 0.000 |
 | Saddle_L | 0.350 |
 | Saddle_R | 0.350 |
-| Handle_L | 3.251 |
-| Handle_R | 3.251 |
-| Handle_brace_lug_L_2 | 0.006 |
-| Handle_tie | 0.714 |
-| Handle_brace_lug_L_1 | 0.006 |
-| Handle_brace_lug_R_1 | 0.006 |
 | Handle_brace_lug_R_2 | 0.006 |
-| Door_lever_pin | 0.001 |
-| Dipper_door | 0.620 |
+| Handle_L | 3.251 |
+| Handle_brace_lug_L_2 | 0.006 |
+| Handle_brace_lug_L_1 | 0.006 |
+| Handle_tie | 0.714 |
+| Handle_brace_lug_R_1 | 0.006 |
+| Handle_R | 3.251 |
 | Latch_return_spring | 0.003 |
 | Door_lever_lug_2 | 0.001 |
 | Door_latch | 0.026 |
 | Door_lever_lug_1 | 0.001 |
+| Door_lever_pin | 0.001 |
+| Dipper_door | 0.620 |
 | Door_latch_bar | 0.010 |
-| Trip_rope_socket | 0.001 |
 | Trip_lever_eye_pin | 0.000 |
 | Trip_lever_plate_2 | 0.002 |
 | Trip_lever_plate_1 | 0.002 |
 | Trip_lever_link_pin | 0.000 |
-| Lip_shroud_4 | 0.015 |
-| Adapter_4 | 0.047 |
-| Bolt_keeper_handle_pin_R_1 | 0.000 |
-| Bail | 0.415 |
-| Tooth_pin_1 | 0.001 |
-| Keeper_handle_pin_L | 0.003 |
-| Keeper_equalizer_L | 0.005 |
-| Equalizer_pin | 0.054 |
-| Lip_shroud_5 | 0.015 |
-| Bolt_keeper_equalizer_L_1 | 0.000 |
-| Handle_pin_L | 0.019 |
-| Door_snubber_R | 0.003 |
-| Tooth_2 | 0.010 |
-| Bolt_keeper_handle_pin_R_2 | 0.000 |
-| Adapter_6 | 0.047 |
-| Tooth_pin_4 | 0.001 |
-| Dipper_brace_lug_L_1 | 0.006 |
-| Adapter_2 | 0.047 |
-| Adapter_5 | 0.047 |
-| Tooth_4 | 0.010 |
-| Bolt_keeper_handle_pin_R_3 | 0.000 |
-| Dipper_lug_R_in | 0.037 |
-| Bolt_keeper_bail_pin_L_1 | 0.000 |
-| Tooth_3 | 0.010 |
-| Bolt_keeper_equalizer_R_1 | 0.000 |
-| Handle_pin_R | 0.019 |
-| Dipper_lug_R_out | 0.037 |
-| Shroud_L | 0.004 |
-| Shroud_R | 0.004 |
-| Lip_shroud_3 | 0.015 |
+| Trip_rope_socket | 0.001 |
 | Bail_pin_R | 0.012 |
-| Dipper_brace_lug_R_1 | 0.006 |
-| Door_snubber_L | 0.003 |
-| Keeper_equalizer_R | 0.005 |
-| Lip_shroud_6 | 0.015 |
 | Bolt_keeper_bail_pin_L_2 | 0.000 |
-| Adapter_1 | 0.047 |
-| Bolt_keeper_bail_pin_L_3 | 0.000 |
-| Tooth_pin_5 | 0.001 |
-| Bolt_keeper_handle_pin_L_1 | 0.000 |
-| Keeper_bail_pin_R | 0.006 |
-| Dipper_lug_L_out | 0.037 |
-| Lip_shroud_1 | 0.015 |
+| Bolt_keeper_handle_pin_R_4 | 0.000 |
+| Door_snubber_L | 0.003 |
 | Tooth_6 | 0.010 |
-| Bolt_keeper_bail_pin_R_1 | 0.000 |
-| Bolt_keeper_equalizer_R_2 | 0.000 |
-| Bolt_keeper_bail_pin_L_4 | 0.000 |
-| Tooth_pin_7 | 0.001 |
-| Tooth_pin_6 | 0.001 |
-| Dipper_brace_lug_R_2 | 0.006 |
-| Dipper_lip | 0.146 |
+| Dipper | 2.890 |
+| Bolt_keeper_bail_pin_L_3 | 0.000 |
+| Keeper_handle_pin_L | 0.003 |
+| Handle_pin_R | 0.019 |
+| Lip_shroud_4 | 0.015 |
+| Dipper_brace_lug_L_2 | 0.006 |
+| Lip_shroud_1 | 0.015 |
+| Dipper_brace_lug_R_1 | 0.006 |
+| Tooth_1 | 0.010 |
+| Adapter_4 | 0.047 |
+| Dipper_lug_R_out | 0.037 |
 | Tooth_pin_3 | 0.001 |
 | Bolt_keeper_handle_pin_L_2 | 0.000 |
-| Equalizer | 0.265 |
-| Bolt_keeper_bail_pin_R_2 | 0.000 |
-| Adapter_3 | 0.047 |
+| Shroud_L | 0.004 |
+| Keeper_bail_pin_R | 0.006 |
+| Bolt_keeper_handle_pin_L_1 | 0.000 |
+| Tooth_pin_6 | 0.001 |
 | Bolt_keeper_handle_pin_L_3 | 0.000 |
-| Bail_pin_L | 0.012 |
-| Keeper_bail_pin_L | 0.006 |
-| Bolt_keeper_bail_pin_R_3 | 0.000 |
-| Lip_shroud_2 | 0.015 |
-| Latch_keeper | 0.008 |
-| Tooth_1 | 0.010 |
-| Bolt_keeper_handle_pin_L_4 | 0.000 |
-| Bolt_keeper_bail_pin_R_4 | 0.000 |
-| Bolt_keeper_equalizer_L_2 | 0.000 |
-| Dipper_lug_L_in | 0.037 |
-| Tooth_7 | 0.010 |
-| Bolt_keeper_handle_pin_R_4 | 0.000 |
-| Adapter_7 | 0.047 |
-| Dipper | 2.890 |
-| Keeper_handle_pin_R | 0.003 |
-| Door_hinge_pin_R | 0.005 |
 | Tooth_5 | 0.010 |
-| Tooth_pin_2 | 0.001 |
-| Dipper_brace_lug_L_2 | 0.006 |
+| Bolt_keeper_bail_pin_R_1 | 0.000 |
+| Bolt_keeper_handle_pin_L_4 | 0.000 |
 | Door_hinge_pin_L | 0.005 |
+| Shroud_R | 0.004 |
+| Bolt_keeper_bail_pin_R_2 | 0.000 |
+| Dipper_lip | 0.146 |
+| Adapter_3 | 0.047 |
+| Bolt_keeper_bail_pin_L_4 | 0.000 |
+| Door_snubber_R | 0.003 |
+| Bolt_keeper_bail_pin_R_3 | 0.000 |
+| Lip_shroud_5 | 0.015 |
+| Tooth_pin_1 | 0.001 |
+| Keeper_handle_pin_R | 0.003 |
+| Lip_shroud_2 | 0.015 |
+| Dipper_brace_lug_R_2 | 0.006 |
+| Tooth_4 | 0.010 |
+| Adapter_7 | 0.047 |
+| Dipper_lug_L_in | 0.037 |
+| Latch_keeper | 0.008 |
+| Tooth_pin_4 | 0.001 |
+| Bolt_keeper_handle_pin_R_1 | 0.000 |
+| Tooth_pin_7 | 0.001 |
+| Adapter_2 | 0.047 |
+| Bail_pin_L | 0.012 |
+| Bolt_keeper_handle_pin_R_2 | 0.000 |
+| Door_hinge_pin_R | 0.005 |
+| Bolt_keeper_handle_pin_R_3 | 0.000 |
+| Tooth_3 | 0.010 |
+| Adapter_6 | 0.047 |
+| Handle_pin_L | 0.019 |
+| Bolt_keeper_bail_pin_R_4 | 0.000 |
+| Lip_shroud_3 | 0.015 |
+| Dipper_brace_lug_L_1 | 0.006 |
+| Tooth_pin_2 | 0.001 |
+| Tooth_7 | 0.010 |
+| Dipper_lug_L_out | 0.037 |
+| Adapter_1 | 0.047 |
+| Keeper_bail_pin_L | 0.006 |
+| Dipper_lug_R_in | 0.037 |
+| Tooth_pin_5 | 0.001 |
+| Lip_shroud_6 | 0.015 |
+| Bolt_keeper_bail_pin_L_1 | 0.000 |
+| Tooth_2 | 0.010 |
+| Adapter_5 | 0.047 |
+| Pitch_brace_rod_L | 0.035 |
 | Brace_pin_L_1 | 0.006 |
-| Brace_pin_L_2 | 0.006 |
-| Pitch_brace_adjuster_L | 0.051 |
-| Brace_pin_R_2 | 0.006 |
-| Pitch_brace_adjuster_R | 0.051 |
+| Pitch_brace_rod_R | 0.035 |
 | Brace_pin_R_1 | 0.006 |
-| Pitch_brace_L | 0.111 |
-| Pitch_brace_R | 0.111 |
+| Brace_pin_R_2 | 0.006 |
+| Pitch_brace_tube_L | 0.055 |
+| Pitch_brace_adjuster_L | 0.051 |
+| Pitch_brace_tube_R | 0.055 |
+| Brace_pin_L_2 | 0.006 |
+| Pitch_brace_adjuster_R | 0.051 |
+| Bolt_keeper_equalizer_R_1 | 0.000 |
+| Bolt_keeper_equalizer_R_2 | 0.000 |
+| Bolt_keeper_equalizer_L_2 | 0.000 |
+| Keeper_equalizer_L | 0.005 |
+| Bolt_keeper_equalizer_L_1 | 0.000 |
+| Bail | 0.415 |
+| Equalizer | 0.265 |
+| Keeper_equalizer_R | 0.005 |
+| Equalizer_pin | 0.054 |
 | Tumbler_R | 1.698 |
 | Tumbler_L | 1.698 |
 | Idler_R | 1.663 |
@@ -1691,18 +1693,18 @@ Not yet bolted in the model: boom point cheek plates, crowd gearcase, cab, walkw
 | Shoe_L_39 | 0.133 |
 | Track_pin_L_40 | 0.014 |
 | Shoe_L_40 | 0.133 |
-| Hoist_rope_wrap_1 | 0.013 |
-| Hoist_rope_wrap_2 | 0.013 |
-| Hoist_rope_wrap_3 | 0.013 |
-| Hoist_rope_wrap_4 | 0.013 |
+| Hoist_rope_1 | 0.054 |
+| Hoist_rope_2 | 0.054 |
+| Hoist_rope_3 | 0.054 |
+| Hoist_rope_4 | 0.054 |
 | Trip_rope_wrap | 0.005 |
 
 ## Files
 
-- WK20_full_machine_v04.SLDASM (2,218 KB)
-- WK20_full_machine_v04.STEP (13,953 KB)
-- WK20_full_machine_v04_picture.png (315 KB)
-- WK20_full_machine_v04_drawing.SLDDRW (2,828 KB)
+- WK20_full_machine_v04.SLDASM (2,220 KB)
+- WK20_full_machine_v04.STEP (13,959 KB)
+- WK20_full_machine_v04_picture.png (318 KB)
+- WK20_full_machine_v04_drawing.SLDDRW (2,830 KB)
 - WK20_full_machine_v04_drawing.PDF (184 KB)
 - 3_parts (folder)
 

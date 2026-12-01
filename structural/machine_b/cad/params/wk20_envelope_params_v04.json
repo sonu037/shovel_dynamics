@@ -1,5 +1,5 @@
 {
-  "_about": "v04 parameters for build_wk20_envelope.ps1: the v03 values unchanged, plus the v04 additions (G_stair_landing and the A_ values below for the open stair, landing, handrails and cab door). v04 also fixes the rope files (saved at their pose length) and checks the ropes on the built bodies; that needs no parameter. Step 2 adds G_pins_bolts and the A_ values for pins, keeper plates and bolt heads at the joints. Unchanged v03 parts are carried over by fingerprint instead of being rebuilt. Layout evidence for the stair and landing: the user's review (2026-11-26: the stair reached a closed railing with no deck) and two generic rope-shovel drawings the user shared (NCL schematic from Mathur and Singh, Coal Mining and Management; a labelled motion drawing) - topology only, no dimensions taken (Audit Rule V28). Tags as in wk20_envelope_params.json: V = OEM sheet, D = derived, A = assumed, P = pose, G = build switches. Step 3 (G_drives): drives and electrical inside a hollow house; motor counts are V (M1), sizes and positions A. G_rope_wrap: grooved spoked sheaves with the ropes wrapped over them, 4 rope lines front and back. Front end and connections (2026-11-27): G_shipper_pinions, G_connections, G_trip_mech. Access route (2026-11-27): G_access_route. Joints (2026-11-28): G_joints. Literature bounds (2026-11-30): group L, documentation only. v04 dipper redesign and boom foot joint (2026-11-30): switches G_dipper5, G_boom_joint; values A_d5_*, A_bj_* (all assumed). Dig and dump motion (2026-11-30): switch G_dig; V_hoist_speed, V_crowd_speed, V_payload, V_dump_h_max, V_dump_r_max, V_cycle_time from M1; A_bank_*, A_cut_*, A_truck_*, A_payload_layers assumed.",
+  "_about": "v04 parameters for build_wk20_envelope.ps1: the v03 values unchanged, plus the v04 additions (G_stair_landing and the A_ values below for the open stair, landing, handrails and cab door). v04 also fixes the rope files (saved at their pose length) and checks the ropes on the built bodies; that needs no parameter. Step 2 adds G_pins_bolts and the A_ values for pins, keeper plates and bolt heads at the joints. Unchanged v03 parts are carried over by fingerprint instead of being rebuilt. Layout evidence for the stair and landing: the user's review (2026-11-26: the stair reached a closed railing with no deck) and two generic rope-shovel drawings the user shared (NCL schematic from Mathur and Singh, Coal Mining and Management; a labelled motion drawing) - topology only, no dimensions taken (Audit Rule V28). Tags as in wk20_envelope_params.json: V = OEM sheet, D = derived, A = assumed, P = pose, G = build switches. Step 3 (G_drives): drives and electrical inside a hollow house; motor counts are V (M1), sizes and positions A. G_rope_wrap: grooved spoked sheaves with the ropes wrapped over them, 4 rope lines front and back. Front end and connections (2026-11-27): G_shipper_pinions, G_connections, G_trip_mech. Access route (2026-11-27): G_access_route. Joints (2026-11-28): G_joints. Literature bounds (2026-11-30): group L, documentation only. v04 dipper redesign and boom foot joint (2026-11-30): switches G_dipper5, G_boom_joint; values A_d5_*, A_bj_* (all assumed). Dig and dump motion (2026-11-30): switch G_dig; V_hoist_speed, V_crowd_speed, V_payload, V_dump_h_max, V_dump_r_max, V_cycle_time from M1; A_bank_*, A_cut_*, A_truck_*, A_payload_layers assumed. User review 2026-11-30 (second): switches G_bail_free, G_rope_single, G_brace_adjust, G_coal_pile; coal pile values assumed.",
   "coordinates": "origin on ground at swing axis; fwd = +X toward boom; up = +Y; lat = +Z = the machine's RIGHT side (operator facing the dipper; corrected in v03, v01/v02 said 'left'). v03 body suffixes _L/_R follow the machine's own left/right. Handle frame: s along handle from shipper-shaft centre, n perpendicular (+ up when q3 = 0).",
   "V": {
     "V_crawler_len": {
@@ -1843,15 +1843,15 @@
       "note": "dig bank (motion study): toe distance from the swing axis, machine at its start position"
     },
     "A_bank_face_deg": {
-      "value": 65,
-      "note": "dig bank face angle from horizontal (assumed bench face; a blasted muck pile is flatter)"
+      "value": 40,
+      "note": "dig bank face angle from horizontal. Coal pile (G_coal_pile): angle of repose of broken coal, assumed 40 (loose coal about 35-40 deg); one pass then fills about 17 m3 within the crowd reach, 45 deg would allow a full 20 m3"
     },
     "A_bank_h": {
-      "value": 8000,
-      "note": "dig bank height above the floor"
+      "value": 9000,
+      "note": "dig bank (coal pile) crest height above the floor"
     },
     "A_bank_back": {
-      "value": 9000,
+      "value": 6000,
       "note": "dig bank: top runs back this far beyond the face top edge"
     },
     "A_bank_half_w": {
@@ -1859,11 +1859,11 @@
       "note": "dig bank half width (lateral)"
     },
     "A_cut_depth": {
-      "value": 620,
-      "note": "depth of cut normal to the face for one pass; 620 fills the 20 m3 dipper (sizing sketch: 20.2 m3)"
+      "value": 1400,
+      "note": "depth of cut normal to the slope; with A_cut_y1 and A_cut_exit_deg it gives the largest pass the crowd reach allows on a 40 deg pile (sizing sketch: 17.3 m3)"
     },
     "A_cut_ramp": {
-      "value": 1500,
+      "value": 1200,
       "note": "the cut eases in from the toe over this height"
     },
     "A_cut_exit": {
@@ -1921,6 +1921,38 @@
     "A_truck_clear": {
       "value": 300,
       "note": "least clearance required between the dipper (door open) and the truck body top at dump"
+    },
+    "A_cut_y1": {
+      "value": 1000,
+      "note": "coal pile pass: the cut runs along the slope up to this height, then turns up"
+    },
+    "A_cut_exit_deg": {
+      "value": 65,
+      "note": "coal pile pass: the teeth leave the pile at this path angle (steeper than the slope)"
+    },
+    "A_coal_density": {
+      "value": 850,
+      "note": "loose broken coal density, kg/m3 (assumed: bituminous coal about 800-900 loose); the dipper fills by volume before it reaches the rated payload"
+    },
+    "A_lump_n": {
+      "value": 200,
+      "note": "coal pile: fragment lumps placed on the slope from toe to crest (visual)"
+    },
+    "A_lump_lo": {
+      "value": 300,
+      "note": "coal pile: smallest lump size"
+    },
+    "A_lump_hi": {
+      "value": 900,
+      "note": "coal pile: largest lump size (assumed; no fragmentation data for the coal benches)"
+    },
+    "A_lump_seed": {
+      "value": 2026,
+      "note": "coal pile: random seed for the lump layout (fixed, so the part is rebuilt only when a value changes)"
+    },
+    "A_brace_adj_range": {
+      "value": 5,
+      "note": "pitch adjustment checked either side of the set pitch, deg (clash check and brace length change)"
     }
   },
   "P": {
@@ -1995,6 +2027,22 @@
     "G_dig": {
       "value": 1,
       "note": "v04 (user, 2026-11-30: \"does the bucket have actual motion, coupled with the hoist ropes and the handle, picking the material from the bank\"; \"the bottom plate opens and puts the material into the trucks\"): motion study driven by hoist rope length and crowd (the handle angle is solved from the rope every frame), a pass through a bank planned at the spec hoist and crowd speeds, the cut layer removed as the teeth rise while a payload fills the dipper, the door tripped open over a haul truck and the load shown in its body; a rope-length mate in the saved assembly. Kinematics only: no soil forces"
+    },
+    "G_bail_free": {
+      "value": 1,
+      "note": "v04 (user review 2026-11-30: the hoist rope should always be in line with the bail arm): the bail and equalizer are their own part, free to swing on the bail side pins; every frame it is set along the tangent from the bail pins to the sheave, so rope, equalizer pin and bail pins stay in one line"
+    },
+    "G_rope_single": {
+      "value": 1,
+      "note": "v04 (user review 2026-11-30: the hoist rope was in pieces): each hoist rope line is one body from the drum (back fall) over the sheave down to the equalizer; the back fall is extruded from the end of the wrap, so it follows the wrap at every pose. Needs G_rope_wrap"
+    },
+    "G_brace_adjust": {
+      "value": 1,
+      "note": "v04 (user review 2026-11-30: the handle pin should have motion): each pitch brace is a rod (handle end) and a tube with its adjuster (dipper end) sliding in one another; a length mate between the end pins sets the pitch, so changing it turns the dipper about the handle pins"
+    },
+    "G_coal_pile": {
+      "value": 1,
+      "note": "v04 (user review 2026-11-30: the bank should be a fragmented coal bank): the dig bank is a blasted coal muck pile at its angle of repose with fragment lumps on its surface; the pass eases in from the toe, runs along the slope and turns up out of it"
     }
   },
   "L": {

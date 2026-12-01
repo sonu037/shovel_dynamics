@@ -401,4 +401,49 @@ The user asked whether the bucket really moves with the hoist ropes and the hand
   - the bail free on its pins and always in line with the rope;
   - each hoist rope one body from the drum;
   - telescoping pitch braces, so the pitch can be adjusted about the handle pins.
-- **Pictures:** `report/img/v04_dipper_side.png`, `v04_dipper_iso.png`, `v04_dipper_trimetric.png`, `v04_boom_foot_side.png`, `v04_boom_foot_fork_side.png` (outer lug hidden), `v04_boom_foot_fork_iso.png`; made by `report/render_v04_dipper_boom_views.ps1`.
+
+## Free bail, one-piece ropes, adjustable braces, coal pile (user review 2026-11-30; switches `G_bail_free`, `G_rope_single`, `G_brace_adjust`, `G_coal_pile`)
+
+- **Bail in line with the rope.** On the machine the bail hangs free on its two side pins, and the rope tension pulls it into line: rope, equalizer pin and bail pins are one straight line (the user's "180°").
+  - The bail, cross-bar, equalizer, equalizer pin and its keepers are now their own part (`WK20_bail`), turning on the bail pins (hinge mate).
+  - Every frame the script sets it along the tangent from the bail pins to the sheave pitch circle.
+  - The hoist rope length is solved with that geometry, and the rope mate holds the bail pins (not the equalizer) at the rope's distance from the sheave shaft.
+  - In the saved assembly the bail swings freely, as it does when the ropes are slack.
+  - Its largest swing in the cycle is about 36° back, at the toe of the pass; the cross-bar stays about 1 m above the braces.
+- **One rope per line.** The back fall to the drum is extruded from the end face of the rope's wrap over the sheave, with its fixed length.
+  - Each rope line is one body from the drum, over the sheave, to the equalizer, and the back fall follows the wrap at every pose.
+  - The upper works no longer carries separate back falls. The dead wraps on the drum stay as rings beside the rope's drum end (the turns on the drum).
+- **Adjustable pitch braces.** Each brace is a rod (pinned to its lug on the handle leg) sliding in a tube with the adjuster sleeve (pinned to its lug on the dipper), as two parts: rods and tubes.
+  - Mates: rod in tube (concentric) and a distance mate for the brace length between the end pins.
+  - Changing that length turns the dipper about the handle pins, which is how the pitch is set on the machine (in the workshop, not while digging). The handle pin keepers stay bolted to the lugs.
+- **Coal muck pile** (all values assumed: no coal-pile data for the benches; site photo IMG20261009105630 shows an overburden pile).
+  - Blasted coal at its angle of repose (40°), crest 9 m, toe 14.5 m from the swing axis.
+  - 200 fragment lumps (300–900 mm) half buried in the slope from toe to crest; lumps in the cut go with their band. (The first run had 160 lumps placed only up to 7 m, which left the top 2 m of the slope bare.)
+  - The pass eases in from the toe to a 1.4 m cut along the slope, runs to 1 m height, then turns up at 65° and leaves the pile.
+  - **Crowd reach limits one pass on a flat pile.** At the exit height the face is already at the dipper's furthest reach, so a pass takes about 17 m³, not 20. The shovel digs the lower pile and propels forward as the upper pile slides down; a 45° pile would allow about 23 m³.
+  - Loose coal is assumed at 0.85 t/m³, so the dipper fills by volume at about 15 t, well below the 36 t rated payload, which is for overburden.
+- **Fixes from the previous run:**
+  - The dipper is lowered back along its own cut (the pass in reverse) instead of on an arc.
+  - The bank and truck checks cover only the front end (dipper, door, latch, crank, bail).
+  - The full machine-frame collision check runs at the picture frames.
+  - The dig report printed the payload density in kg/m³ as t/m³; fixed.
+- **Full machine: 59/59 checks**, 0 unintended overlaps, 100 components. New checks, all passing:
+  - each hoist rope one body from the drum pitch circle (0 mm) to the equalizer (0 mm), leaving the drum on a tangent (0.0°);
+  - bail pins, equalizer pin and rope in one line (0.0°);
+  - the dipper re-pitched ±5° about the handle pins clears the handle, with a 52 mm brace length change inside the ±250 mm adjuster.
+  - Rebuilt 2026-12-01 with the rope bodies named `Hoist_rope_1..4`; the first build listed each one-piece rope as `Hoist_rope_backfall_n`, because SolidWorks names a body after its last feature. Still 59/59, 0 unintended overlaps.
+- **Connection audit** (`WK20_full_machine_v04_connections.md`, 982 body instances, 2161 pairs):
+  - the bail touches the dipper only at its two pins, and the ropes only at the equalizer and its pin;
+  - the brace rods touch the handle only through their pins in the handle lugs, the tubes touch the dipper only through theirs, and each rod touches its tube;
+  - each rope touches the upper works at its drum wraps.
+  - The rods and tubes are listed as "floating" inside their own part only because the left and right braces of each part meet nothing but the handle and dipper lugs; the saddle blocks were listed the same way before.
+- **Motion study (2026-12-01): 173 frames, 0 with collisions, all checks passed.** The 2 colliding frames of the previous run are gone.
+  - Rope fit 0 mm at every frame (handle angle solved from the rope length, with the free bail); tooth tip on the planned cut 0 mm.
+  - Material dug in one pass 17.33 m³ (target 17.34, measured from the removed bands); payload drawn 16.88 m³, within one layer.
+  - In the pass, the tooth points touch the uncut pile (42 pairs, allowed: that is the cut) and the dipper body is only in the cut layer (932 pairs with the 200 lumps up to the crest; 902 with the first 160, allowed); nothing else touches the pile.
+  - Dump: dipper and open door 935 mm above the truck body top (at least 300); the load is in the truck after the door opens.
+  - Transforms match the built geometry (0 mm); propel returns to the start (0 mm, 0°); mates restored without moving the parts; saved rope lengths match the reference pose.
+  - The cycle took 7584 s for 173 frames (2025 collision checks computed, 2127 reused from identical relative poses). Rerun 2026-12-01 after the lump and rope-name change: same results, all checks passed.
+  - The belts stay as 40 scripted shoes per crawler: the chain pattern still cannot be made through the API (see the v03 notes).
+- **Pictures:** `report/img/v04_dipper_side.png`, `v04_dipper_iso.png`, `v04_dipper_trimetric.png` (with the bail and the brace rods and tubes), `v04_bail_iso.png`, `v04_hoist_rope_side.png`, `v04_coal_pile_side.png`, `v04_coal_pile_face.png` (the slope seen from the machine, with the slot one pass cuts; no lumps in the slot), `v04_boom_foot_side.png`, `v04_boom_foot_fork_side.png` (outer lug hidden), `v04_boom_foot_fork_iso.png`; made by `report/render_v04_dipper_boom_views.ps1`. Key frames: `models/v04_machinery_details/2_motion_study/WK20_motion_study_v04_keyframes.png`.
+- The one-piece braces part `WK20_pitch_braces_v04.SLDPRT` is no longer used (replaced by the rods and tubes) and was removed from `3_parts`; the build makes it again only with `G_brace_adjust = 0`.
