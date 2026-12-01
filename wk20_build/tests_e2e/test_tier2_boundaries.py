@@ -243,7 +243,7 @@ class TestTier2Boundaries(unittest.TestCase):
         frames = get_spec_frames(spec)
         d4_min = float(wr["d4_min_m"])
         d4_max = float(wr["d4_max_m"])
-        d4_nom = float(wr.get("nominal_pose_d4_m") or 6.5)
+        d4_nom = float(wr["nominal_pose_d4_m"])
         l_h = float(wr["L_handle_eff_m"])
         self.assertLess(d4_min, d4_nom)
         self.assertLess(d4_nom, d4_max)

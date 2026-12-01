@@ -38,6 +38,7 @@ Right-handed Cartesian convention (`PROJECT.md`): Origin `{0}` at ground plane o
 ### Mapping from `M1/scripts/shovel_params_wk20.m`
 - Planar MATLAB origin `O_3 = [0; 0]` maps identically to Frame `{4}` Shipper Shaft `(8.365, 0.000, 8.905) m` in `{0}`: `[X_0; Y_0; Z_0] = [X_4; 0; Z_4] + [x_fwd; 0; y_up]` at `q1 = 0`.
 - Reconciled updates applied here: `L_b1 = 7.000 m` (inline point sheave offset `0.000 m`), heel-datum `d4_max = 9.700 m` + tooth offset `(2.903, -1.150) m`, `58 mm` tender hoist rope, and exclusion of unverified legacy drivetrain gear ratios.
+- **Coupled Anti-Two-Blocking Workspace Constraint:** Although independent actuator box bounds are `q3 in [-52.40, +26.70] deg` and `d4 in [4.20, 9.70] m`, feasible motion additionally requires coupled clearance `L_56(q3, d4) = ||p_5 - p_6(q3, d4)||_2 >= 1.851 m` (`L_rope >= 1.500 m`, strictly exceeding `r_point(1.085) + r_padlock(0.580) = 1.665 m`). The non-operational high-pitch retracted corner (`q3 = +26.70 deg`, `d4 = 7.15 m`, `L_56 = 1.219 m`) is excluded by PLC limit, while all 5 OEM operational boundary poses maintain `L_rope >= 2.529 m` (`L_56 >= 2.752 m`).
 
 ---
 

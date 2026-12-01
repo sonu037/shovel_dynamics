@@ -164,7 +164,7 @@ class TestTier1Features(unittest.TestCase):
         f_c = float(drv["crowd_force_max_kN"])
         v_c = float(drv["crowd_speed_max_ms"])
         f_d = float(drv["drag_force_max_kN"])
-        p_c_peak = float(drv.get("crowd_peak_kw") or 437.5)
+        p_c_peak = float(drv["crowd_peak_kw"])
         self.assertAlmostEqual(f_h, 1540.0, delta=10.0)
         self.assertAlmostEqual(v_h, 1.58, delta=0.05)
         self.assertAlmostEqual(f_c, 745.0, delta=10.0)
@@ -364,7 +364,7 @@ class TestTier1Features(unittest.TestCase):
         _, rows = load_bom()
         tot_1321 = sum(float(r["total_mass_kg"]) for r in rows)
         self.assertAlmostEqual(tot_1321, 779000.0, delta=779000.0 * 0.02)
-        delta_1778 = float(ms.get("shoe_1778_mass_delta_kg") or 12995.69)
+        delta_1778 = float(ms["shoe_1778_mass_delta_kg"])
         self.assertAlmostEqual(tot_1321 + delta_1778, 792000.0, delta=792000.0 * 0.02)
 
     # =========================================================================

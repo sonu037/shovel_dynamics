@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schema": "urn:tyhi:wk20:master-spec:v2.0-leaf-envelope",
-    "title": "TYHI WK-20 Electric Rope Mining Shovel — Master Engineering Specification",
+    "title": "TYHI WK-20 Electric Rope Mining Shovel \u2014 Master Engineering Specification",
     "version": "2.0.0",
     "date": "2026-11-26",
     "target_machine": "Taiyuan Heavy Industry (TYHI / TZ) WK-20 (NCL Amlohri 2016 build)",
@@ -635,7 +635,8 @@
           "provenance_type": "ASSUMED",
           "provenance_detail": "Reconciles floor radius 13.77 m & max cut 13.54 m with 18.3 deg boom clearance",
           "assumption_id": "ASSUMP_107"
-        }
+        },
+        "coupled_constraint": "Coupled anti-two-blocking PLC soft-limit: L_56(q3, d4) >= 1.851 m (L_rope >= 1.500 m > r_5 + r_6 = 1.665 m)"
       },
       "J3_crowd_extension": {
         "joint_id": "d4",
@@ -662,13 +663,40 @@
           "provenance_type": "ASSUMED",
           "provenance_detail": "d4_max=9.700 m [PRIMARY] OEM handle length; d4_min=4.200 m [ASSUMED]",
           "assumption_id": "ASSUMP_106"
-        }
+        },
+        "coupled_constraint": "Coupled anti-two-blocking PLC soft-limit: L_56(q3, d4) >= 1.851 m (L_rope >= 1.500 m > r_5 + r_6 = 1.665 m)"
       }
     },
     "shovel_params_wk20_m_mapping": {
       "matlab_origin_O3_mapping": "O_3 = [0; 0] in M1/scripts/shovel_params_wk20.m maps identically to {4} Shipper Shaft at (8.365, 0.000, 8.905) m in {0}.",
       "planar_transform_formula": "[X_0; Y_0; Z_0] = [X_4; 0; Z_4] + [x_fwd; 0; y_up] at q1=0.",
       "migrated_corrections": "Excluded prior unverified rope diameter estimate in favor of 58 mm tender spec; excluded unverified table-II gear ratios; replaced prior L_b1=5.50 m and h_sheave_offset=1.15 m with L_b1=7.000 m and inline centerline sheave offset=0.000 m; replaced d4_max=8.80 m + x_tip=2.65 m with d4_max=9.700 m + x_tip_rel=2.903 m."
+    },
+    "workspace_constraints": {
+      "anti_two_blocking": {
+        "constraint_rule": "L_56(q3, d4) = hypot(X_5 - X_6(q3,d4), Z_5 - Z_6(q3,d4)) >= 1.851 m (hoist rope free span L_rope = sqrt(L_56^2 - r_5^2) >= 1.500 m, strictly exceeding point sheave radius 1.085 m + padlock radius 0.580 m = 1.665 m; excludes box corner q3=+26.7 deg, d4=7.15 m where L_56=1.219 m)",
+        "min_sheave_center_distance_L56_m": {
+          "value": 1.851,
+          "unit": "m",
+          "provenance_type": "DERIVED",
+          "provenance_detail": "Derived sqrt(1.500^2 + 1.085^2) = 1.851 m > r_point(1.085) + r_padlock(0.580) = 1.665 m",
+          "assumption_id": null
+        },
+        "min_hoist_rope_free_length_m": {
+          "value": 1.5,
+          "unit": "m",
+          "provenance_type": "DERIVED",
+          "provenance_detail": "Coupled anti-two-blocking rope clearance threshold L_rope >= 1.50 m (all 5 OEM poses achieve >= 2.529 m)",
+          "assumption_id": null
+        },
+        "min_observed_operational_L_rope_m": {
+          "value": 2.529,
+          "unit": "m",
+          "provenance_type": "DERIVED",
+          "provenance_detail": "Minimum across all 5 OEM boundary poses occurs at H_max_dump (d4=8.15 m, q3=18.50 deg)",
+          "assumption_id": null
+        }
+      }
     }
   },
   "subsystems": {

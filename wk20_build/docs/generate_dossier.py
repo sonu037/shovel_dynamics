@@ -168,7 +168,7 @@ def compute_kinematics_poses(master: dict[str, Any]) -> dict[str, Any]:
         "q3_min": q3_min, "q3_max": q3_max, "d4_min": d4_min, "d4_max": d4_max,
         "poses": poses,
         "boundary_pts": boundary_pts,
-        "nominal": eval_pose("Nominal Home", 6.50, 0.0),
+        "nominal": eval_pose("Nominal Home", float(kp["nominal_pose_d4_m"]["value"]), float(kp["nominal_pose_q3_deg"]["value"])),
     }
 
 
@@ -183,30 +183,45 @@ def compute_all_metrics(bundle: dict[str, Any]) -> dict[str, Any]:
         sub_stats[s] = compute_group_mass_inertia(srows)
 
     tot_1321 = compute_group_mass_inertia(bom)
+    mo = master["machine_overview"]
+    uc = master["subsystems"]["M01_undercarriage_crawlers"]
+    wr = master["working_ranges"]
+    m_tgt_1321 = float(mo["operating_mass_1321mm_kg"]["value"])
+    m_tgt_1778 = float(mo["operating_mass_1778mm_kg"]["value"])
     delta_1778 = float(master["mass_budget_summary"]["shoe_1778_mass_delta_kg"]["value"])
     m_1321 = tot_1321["mass_kg"]
     m_1778 = m_1321 + delta_1778
-    # Shoe delta CG is centered near M01-07/08 CG (~0, 0, 980 mm)
+    shoe_cg_z_mm = float(next(r["cg_z_mm"] for r in bom if r["part_id"] == "M01-07"))
     cg_1778_mm = (
-        (tot_1321["cg_mm"] * m_1321 + np.array([0.0, 0.0, 980.0]) * delta_1778) / m_1778
+        (tot_1321["cg_mm"] * m_1321 + np.array([0.0, 0.0, shoe_cg_z_mm]) * delta_1778) / m_1778
     )
 
-    payload_kg = float(master["machine_overview"]["rated_payload_kg"]["value"])
-    # Nominal dipper cavity (16.250, 0, 8.234) m and max digging radius (21.020, 0, 8.905) m
-    cg_nom_1321 = (tot_1321["cg_mm"] * m_1321 + np.array([16250.0, 0.0, 8234.0]) * payload_kg) / (m_1321 + payload_kg)
-    cg_nom_1778 = (cg_1778_mm * m_1778 + np.array([16250.0, 0.0, 8234.0]) * payload_kg) / (m_1778 + payload_kg)
-    cg_max_1321 = (tot_1321["cg_mm"] * m_1321 + np.array([21020.0, 0.0, 8905.0]) * payload_kg) / (m_1321 + payload_kg)
-    cg_max_1778 = (cg_1778_mm * m_1778 + np.array([21020.0, 0.0, 8905.0]) * payload_kg) / (m_1778 + payload_kg)
+    payload_kg = float(mo["rated_payload_kg"]["value"])
+    kin = compute_kinematics_poses(master)
+    m06_cg_mm = sub_stats["M06_dipper_bucket"]["cg_mm"]
+    max_dig_cg_mm = np.array([
+        float(wr["max_digging_radius_m"]["value"]) * 1000.0,
+        0.0,
+        float(kin["f4"][2]) * 1000.0,
+    ])
+    cg_nom_1321 = (tot_1321["cg_mm"] * m_1321 + m06_cg_mm * payload_kg) / (m_1321 + payload_kg)
+    cg_nom_1778 = (cg_1778_mm * m_1778 + m06_cg_mm * payload_kg) / (m_1778 + payload_kg)
+    cg_max_1321 = (tot_1321["cg_mm"] * m_1321 + max_dig_cg_mm * payload_kg) / (m_1321 + payload_kg)
+    cg_max_1778 = (cg_1778_mm * m_1778 + max_dig_cg_mm * payload_kg) / (m_1778 + payload_kg)
 
-    half_contact_mm = 3680.0
+    half_contact_mm = float(uc["effective_ground_contact_length_m"]["value"]) * 1000.0 / 2.0
     i_all = tot_1321["inertia"]
     cg_m = tot_1321["cg_mm"] / 1000.0
     izz_swing = float(i_all[2, 2] + m_1321 * (cg_m[0] ** 2 + cg_m[1] ** 2))
 
-    # Ground contact length check
+    # Ground contact length check from OEM machine mass & ground pressure
     g = 9.80665
-    lc_1321 = (779000.0 * g) / (2.0 * 1.321 * 393000.0)
-    lc_1778 = (792000.0 * g) / (2.0 * 1.778 * 297000.0)
+    s_1321_m = float(uc["shoe_width_std_mm"]["value"]) / 1000.0
+    s_1778_m = float(uc["shoe_width_wide_mm"]["value"]) / 1000.0
+    p_1321_pa = float(mo["ground_pressure_1321mm_kpa"]["value"]) * 1000.0
+    p_1778_pa = float(mo["ground_pressure_1778mm_kpa"]["value"]) * 1000.0
+    lc_1321 = (m_tgt_1321 * g) / (2.0 * s_1321_m * p_1321_pa)
+    lc_1778 = (m_tgt_1778 * g) / (2.0 * s_1778_m * p_1778_pa)
 
     # Provenance counts
     bom_prov = {}
@@ -238,9 +253,13 @@ def compute_all_metrics(bundle: dict[str, Any]) -> dict[str, Any]:
         "izz_swing": izz_swing,
         "lc_1321": lc_1321,
         "lc_1778": lc_1778,
-        "kin": compute_kinematics_poses(master),
+        "kin": kin,
         "bom_prov": bom_prov,
         "mat_prov": mat_prov,
+        "m_tgt_1321": m_tgt_1321,
+        "m_tgt_1778": m_tgt_1778,
+        "m06_cg_mm": m06_cg_mm,
+        "max_dig_cg_mm": max_dig_cg_mm,
     }
 
 
@@ -372,8 +391,8 @@ def build_latex(bundle: dict[str, Any], m: dict[str, Any]) -> str:
         rf"same-class peer (\texttt{{P\&H 2300XPC/2800XPC/4100XPC}}, \texttt{{Cat 7295/7395/7495}}, \texttt{{Bucyrus 295BII/495HR}}, "
         rf"\texttt{{IZ-KARTEX EKG-15/18R/20K/20KM}}) comparisons. The reconciled assembly comprises {len(bom)} unique structural "
         rf"and mechanical components across subsystems \texttt{{M01}}--\texttt{{M08}} totaling {m['m_1321']:,.2f}\,kg "
-        rf"({(m['m_1321']-779000.0)/779000.0:+.4f}\% vs.\ 779,000\,kg OEM target) and {m['m_1778']:,.2f}\,kg with wide shoes "
-        rf"({(m['m_1778']-792000.0)/792000.0:+.4f}\% vs.\ 792,000\,kg OEM target), modeled with {len(mats)} verified engineering "
+        rf"({100.0*(m['m_1321']-m['m_tgt_1321'])/m['m_tgt_1321']:+.4f}\% vs.\ {m['m_tgt_1321']:,.0f}\,kg OEM target) and {m['m_1778']:,.2f}\,kg with wide shoes "
+        rf"({100.0*(m['m_1778']-m['m_tgt_1778'])/m['m_tgt_1778']:+.4f}\% vs.\ {m['m_tgt_1778']:,.0f}\,kg OEM target), modeled with {len(mats)} verified engineering "
         rf"materials, strictly symmetric positive-definite (SPD) $3\times 3$ inertia tensors in Global $\{{0\}}$ orientation, "
         rf"and {len(assumps)} explicitly logged assumptions (\texttt{{\detokenize{{ASSUMP_001}}}}--\texttt{{\detokenize{{ASSUMP_114}}}})."
     )
@@ -501,7 +520,7 @@ def build_latex(bundle: dict[str, Any], m: dict[str, Any]) -> str:
             s1 = "---"
         else:
             s1 = f"({v1[0]:.3f}, {v1[1]:.3f}, {v1[2]:.3f})"
-        desc_short = fd["description"].split("(")[0].strip()[:44]
+        desc_short = fd["description"].split("(")[0].strip()
         a(rf"{tex_esc(fid)} & {tex_esc(par)} & {tex_esc(desc_short)} & {tex_esc(s0)} & {tex_esc(s1)} & {tex_detok(prov) if 'ASSUMP_' in prov else tex_esc(prov)} \\")
     a(r"\bottomrule \end{tabular}")
     a(r"\end{table}")
@@ -545,7 +564,7 @@ def build_latex(bundle: dict[str, Any], m: dict[str, Any]) -> str:
     a(r"\centering\footnotesize")
     a(r"\caption{Analytical Forward-Kinematics Verification at 5 Operational Boundary Poses ($q_1 = 0^\circ$)}")
     a(r"\label{tab:poses}")
-    a(r"\begin{tabular}{@{}lrrrrrrr@{}}")
+    a(r"\begin{tabular}{@{}lrrrrrr@{}}")
     a(r"\toprule \textbf{Operational Boundary Pose} & \textbf{$d_4$ (m)} & \textbf{$q_3$ (deg)} & \textbf{Tooth $(X_T, Z_T)$ (m)} & \textbf{Door $(X_D, Z_D)$ (m)} & \textbf{$L_{\mathrm{rope}}$ (m)} & \textbf{OEM Target (m)} \\ \midrule")
     oem_targets = [
         "R_max = 21.02",
@@ -646,7 +665,7 @@ def build_latex(bundle: dict[str, Any], m: dict[str, Any]) -> str:
     a(r"\centering\scriptsize")
     a(r"\caption{Subsystem Mass, Center of Gravity ($\{0\}$), and $3\times 3$ Inertia Tensor Rollup (1,321\,mm Baseline)}")
     a(r"\label{tab:sub_inertia}")
-    a(r"\begin{tabular}{@{}lrrrrrrrrr@{}}")
+    a(r"\begin{tabular}{@{}lrrrrrrrr@{}}")
     a(r"\toprule \textbf{Sub.} & \textbf{Cnt} & \textbf{Mass (kg)} & \textbf{Share} & \textbf{CG $(X,Y,Z)$ (mm)} & \textbf{$I_{xx}$} & \textbf{$I_{yy}$} & \textbf{$I_{zz}$} & \textbf{$I_{xz}$} \\ \midrule")
     for s in m["sub_order"]:
         code, _ = SUBSYSTEM_LABELS[s]
@@ -696,7 +715,7 @@ def build_latex(bundle: dict[str, Any], m: dict[str, Any]) -> str:
     a(rf"\addplot[fill=hdrblue!75, draw=hdrblue] coordinates {{{coords}}};")
     a(r"\end{axis}")
     a(r"\end{tikzpicture}")
-    a(r"\caption{Subsystem mass distribution across \texttt{M01}--\texttt{M08} (1,321\,mm baseline; total 778.99\,t).}")
+    a(rf"\caption{{Subsystem mass distribution across \texttt{{M01}}--\texttt{{M08}} (1,321\,mm baseline; total {m['m_1321']/1000.0:.2f}\,t).}}")
     a(r"\label{fig:mass_share}")
     a(r"\end{figure}")
 
@@ -728,9 +747,9 @@ def build_latex(bundle: dict[str, Any], m: dict[str, Any]) -> str:
     a(r"\endlastfoot")
     for r in bom:
         pid = tex_detok(r["part_id"])
-        pname = tex_esc(r["name"][:34])
+        pname = tex_esc(r["name"])
         qty = r["qty"]
-        shp = tex_esc(r["shape_type"][:11])
+        shp = tex_esc(r["shape_type"])
         dims = tex_esc(fmt_dims(r))
         um = f"{float(r['unit_mass_kg']):,.1f}"
         tm = f"{float(r['total_mass_kg']):,.1f}"
@@ -739,7 +758,7 @@ def build_latex(bundle: dict[str, Any], m: dict[str, Any]) -> str:
         ioff = f"({float(r['ixy_kgm2']):.1f},{float(r['ixz_kgm2']):.1f},{float(r['iyz_kgm2']):.1f})"
         mat_s = tex_detok(r["material_id"])
         aid = r["assumption_id"].strip()
-        prov_s = tex_detok(aid) if aid else tex_esc(r["provenance_type"][:7])
+        prov_s = tex_detok(aid) if aid else tex_esc(r["provenance_type"])
         a(rf"{pid} & {pname} & {qty} & {shp} & {dims} & {um} & {tm} & {cg_s} & {idiag} & {ioff} & {mat_s} & {prov_s} \\")
     a(r"\end{longtable}")
     a(r"\end{landscape}")
@@ -767,7 +786,7 @@ def build_latex(bundle: dict[str, Any], m: dict[str, Any]) -> str:
         sy = f"{md['yield_MPa']:.0f}" if md["yield_MPa"] is not None else "N/A"
         el = f"{md['elongation_pct']:.1f}" if md["elongation_pct"] is not None else "N/A"
         prov_m = tex_detok(md["assumption_id"]) if md.get("assumption_id") else tex_esc(md["provenance_type"])
-        a(rf"{tex_detok(mid)} & {tex_esc(md['grade'][:18])} & {tex_esc(md['standard'][:16])} & {md['density_kg_m3']:.0f} & {md['E_GPa']:.1f} & {md['nu']:.2f} & {sy} & {md['uts_MPa']:.0f} & {el} & {tex_esc(md['hardness'][:14])} & {prov_m} \\")
+        a(rf"{tex_detok(mid)} & {tex_esc(md['grade'])} & {tex_esc(md['standard'])} & {md['density_kg_m3']:.0f} & {md['E_GPa']:.1f} & {md['nu']:.2f} & {sy} & {md['uts_MPa']:.0f} & {el} & {tex_esc(md['hardness'])} & {prov_m} \\")
     a(r"\end{longtable}")
     a(r"\normalsize")
 
@@ -829,7 +848,7 @@ def build_latex(bundle: dict[str, Any], m: dict[str, Any]) -> str:
     a(r"\endhead")
     a(r"\bottomrule \endlastfoot")
     for r in cc:
-        a(rf"{tex_detok(r['model_id'])} & {tex_esc(r['manufacturer'][:12])} & {tex_esc(r['std_dipper_m3'])} & {tex_esc(r['rated_payload_t'][:12])} & {tex_esc(r['operating_weight_t'][:16])} & {tex_esc(r['counterweight_t'][:12])} & {tex_esc(r['boom_length_m'][:12])} & {tex_esc(r['max_dig_radius_m'][:12])} & {tex_esc(r['hoist_power_kw'][:15])} & {tex_esc(r['source_citation'][:18])} \\")
+        a(rf"{tex_detok(r['model_id'])} & {tex_esc(r['manufacturer'])} & {tex_esc(r['std_dipper_m3'])} & {tex_esc(r['rated_payload_t'])} & {tex_esc(r['operating_weight_t'])} & {tex_esc(r['counterweight_t'])} & {tex_esc(r['boom_length_m'])} & {tex_esc(r['max_dig_radius_m'])} & {tex_esc(r['hoist_power_kw'])} & {tex_esc(r['source_citation'])} \\")
     a(r"\end{longtable}")
     a(r"\end{landscape}")
 
@@ -890,7 +909,7 @@ def build_latex(bundle: dict[str, Any], m: dict[str, Any]) -> str:
     a(r"\endhead")
     a(r"\bottomrule \endlastfoot")
     for r in assumps:
-        a(rf"{tex_detok(r['assumption_id'])} & {tex_esc(r['parameter'][:24])} & {tex_esc(r['value'][:22])} & {tex_detok(r['baseline_ref_model'][:20])} & {tex_esc(r['ref_value'][:18])} & {tex_esc(r['scaling_rule'][:55])} & {tex_esc(r['statement_assumed_X_from_Y'][:85])} & {tex_esc(r['source_citation'][:18])} \\")
+        a(rf"{tex_detok(r['assumption_id'])} & {tex_esc(r['parameter'])} & {tex_esc(r['value'])} & {tex_detok(r['baseline_ref_model'])} & {tex_esc(r['ref_value'])} & {tex_esc(r['scaling_rule'])} & {tex_esc(r['statement_assumed_X_from_Y'])} & {tex_esc(r['source_citation'])} \\")
     a(r"\end{longtable}")
     a(r"\end{landscape}")
 
@@ -1014,49 +1033,126 @@ class PDFCanvas:
         self.line(self.margin, self.y - 3, self.w - self.margin, self.y - 3, color=(0.75, 0.80, 0.88), lw=0.6)
         self.y -= 15.0
 
-    def paragraph(self, txt: str, size: float = 8.8, leading: float = 11.5) -> None:
-        max_chars = int((self.w - 2 * self.margin) / (size * 0.49))
-        words = txt.split()
-        cur = ""
-        for w in words:
-            if len(cur) + len(w) + 1 <= max_chars:
-                cur = (cur + " " + w).strip()
+    def _approx_units(self, s: str) -> float:
+        """Approximate width in units of average glyph advance for Helvetica."""
+        u = 0.0
+        for ch in s:
+            if ch in "WM":
+                u += 1.45
+            elif ch.isupper() or ch in "@%&":
+                u += 1.22
+            elif ch in "ilI1.,|:;'![]()":
+                u += 0.55
+            elif ch == " ":
+                u += 0.55
             else:
-                self.ensure_space(leading + 2)
-                self.text(self.margin, self.y, cur, size=size)
-                self.y -= leading
+                u += 0.96
+        return u
+
+    def _wrap_text(self, txt: str, max_pt: float, font_size: float, bold: bool = False) -> list[str]:
+        """Word-wrap text using glyph-aware Helvetica width so uppercase IDs never overflow cells."""
+        s = str(txt)
+        if not s:
+            return [""]
+        unit_pt = font_size * (0.60 if bold else 0.57)
+        cap = max(font_size * 2.5, max_pt - 2.0)
+
+        def fits(cand: str) -> bool:
+            return self._approx_units(cand) * unit_pt <= cap
+
+        tokens: list[str] = []
+        for raw_w in s.split():
+            if fits(raw_w):
+                tokens.append(raw_w)
+            else:
+                parts = re.split(r"([/_;,-])", raw_w)
+                buf = ""
+                for pt in parts:
+                    if not pt:
+                        continue
+                    if fits(buf + pt):
+                        buf += pt
+                    else:
+                        if buf:
+                            tokens.append(buf)
+                        if fits(pt):
+                            buf = pt
+                        else:
+                            buf = ""
+                            for ch in pt:
+                                if fits(buf + ch):
+                                    buf += ch
+                                else:
+                                    if buf:
+                                        tokens.append(buf)
+                                    buf = ch
+                if buf:
+                    tokens.append(buf)
+        lines: list[str] = []
+        cur = ""
+        for w in tokens:
+            cand = f"{cur} {w}" if cur else w
+            if fits(cand):
+                cur = cand
+            else:
+                if cur:
+                    lines.append(cur)
                 cur = w
         if cur:
+            lines.append(cur)
+        return lines or [""]
+
+    def paragraph(self, txt: str, size: float = 8.8, leading: float = 11.5) -> None:
+        max_pt = self.w - 2 * self.margin - 2.0
+        for ln in self._wrap_text(txt, max_pt, size, bold=False):
             self.ensure_space(leading + 2)
-            self.text(self.margin, self.y, cur, size=size)
+            self.text(self.margin, self.y, ln, size=size)
             self.y -= leading
         self.y -= 3.0
 
     def table(self, headers: list[str], rows: list[list[str]], col_widths: list[float], font_size: float = 7.0, row_h: float = 13.0, landscape: bool = False) -> None:
+        line_h = font_size * 1.22
+
+        def wrap_cells(cells: list[Any], bold: bool = False) -> list[list[str]]:
+            return [
+                self._wrap_text(str(val), cw - 4.0, font_size, bold=bold)
+                for val, cw in zip(cells, col_widths)
+            ]
+
         def draw_header() -> None:
-            self.ensure_space(row_h * 2.5, landscape=landscape)
-            self.rect(self.margin, self.y - row_h + 3, sum(col_widths), row_h, fill=(0.14, 0.30, 0.48))
+            wrapped_hdr = wrap_cells(headers, bold=True)
+            n_lines = max(len(c) for c in wrapped_hdr)
+            hdr_h = max(row_h, n_lines * line_h + 4.0)
+            self.ensure_space(hdr_h + row_h * 1.2, landscape=landscape)
+            self.rect(self.margin, self.y - hdr_h + 3, sum(col_widths), hdr_h, fill=(0.14, 0.30, 0.48))
             cx = self.margin + 2.0
-            for h_txt, cw in zip(headers, col_widths):
-                max_c = max(4, int((cw - 4) / (font_size * 0.50)))
-                self.text(cx, self.y - row_h + 6, h_txt[:max_c], size=font_size, bold=True, color=(1, 1, 1))
+            for lines_cell, cw in zip(wrapped_hdr, col_widths):
+                ty = self.y - font_size + 0.5
+                for ln in lines_cell:
+                    self.text(cx, ty, ln, size=font_size, bold=True, color=(1, 1, 1))
+                    ty -= line_h
                 cx += cw
-            self.y -= row_h
+            self.y -= hdr_h
 
         draw_header()
         for idx, row in enumerate(rows):
-            if self.y - row_h < 42.0:
+            wrapped_row = wrap_cells(row, bold=False)
+            n_lines = max(len(c) for c in wrapped_row)
+            dyn_h = max(row_h, n_lines * line_h + 3.5)
+            if self.y - dyn_h < 42.0:
                 self.new_page(landscape=landscape)
                 draw_header()
             if idx % 2 == 1:
-                self.rect(self.margin, self.y - row_h + 3, sum(col_widths), row_h, fill=(0.95, 0.965, 0.985))
+                self.rect(self.margin, self.y - dyn_h + 3, sum(col_widths), dyn_h, fill=(0.95, 0.965, 0.985))
             cx = self.margin + 2.0
-            for val, cw in zip(row, col_widths):
-                max_c = max(4, int((cw - 4) / (font_size * 0.48)))
-                self.text(cx, self.y - row_h + 6, str(val)[:max_c], size=font_size)
+            for lines_cell, cw in zip(wrapped_row, col_widths):
+                ty = self.y - font_size + 0.5
+                for ln in lines_cell:
+                    self.text(cx, ty, ln, size=font_size)
+                    ty -= line_h
                 cx += cw
-            self.line(self.margin, self.y - row_h + 3, self.margin + sum(col_widths), self.y - row_h + 3, color=(0.86, 0.89, 0.93), lw=0.3)
-            self.y -= row_h
+            self.line(self.margin, self.y - dyn_h + 3, self.margin + sum(col_widths), self.y - dyn_h + 3, color=(0.86, 0.89, 0.93), lw=0.3)
+            self.y -= dyn_h
         self.y -= 6.0
 
     def finalize_bytes(self) -> bytes:
@@ -1129,9 +1225,16 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
     kin = m["kin"]
     mo = master["machine_overview"]
     wr = master["working_ranges"]
+    uc = master["subsystems"]["M01_undercarriage_crawlers"]
+    m08 = master["subsystems"]["M08_sheaves_ropes"]
     ed = master["electrical_and_drives"]
+    kp = master["kinematics"]["parameters"]
+    wc = master["kinematics"]["workspace_constraints"]["anti_two_blocking"]
     v2 = master["variants"]["V2_K1606_00SM"]
+    v3 = master["variants"]["V3_WK20A"]
     v4 = master["variants"]["V4_WK20C"]
+    err_1321_pct = 100.0 * (m["m_1321"] - m["m_tgt_1321"]) / m["m_tgt_1321"]
+    err_1778_pct = 100.0 * (m["m_1778"] - m["m_tgt_1778"]) / m["m_tgt_1778"]
 
     pdf = PDFCanvas()
     pdf.new_page(landscape=False)
@@ -1141,18 +1244,19 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
     pdf.text(pdf.margin + 12, pdf.y - 16, "TAIYUAN HEAVY INDUSTRY (TYHI) WK-20 ELECTRIC MINING ROPE SHOVEL", size=12.5, bold=True, color=(1, 1, 1))
     pdf.text(pdf.margin + 12, pdf.y - 34, "Complete Engineering Specification, Analytical Kinematics, 92-Part Structural BOM,", size=10.5, bold=True, color=(0.88, 0.93, 1.0))
     pdf.text(pdf.margin + 12, pdf.y - 49, "34-Material Property Matrix, Class Comparison & Provenance Dossier", size=10.5, bold=True, color=(0.88, 0.93, 1.0))
-    pdf.text(pdf.margin + 12, pdf.y - 68, "Baseline: V1_AMLOHRI_2016 (Project MT-189) | Schema v2.0.0 | Date: 2026-11-27", size=8.5, color=(0.80, 0.88, 0.96))
+    pdf.text(pdf.margin + 12, pdf.y - 68, f"Baseline: V1_AMLOHRI_2016 (Project MT-189) | Schema v{master['metadata']['version']} | Date: {master['metadata']['date']}", size=8.5, color=(0.80, 0.88, 0.96))
     pdf.y -= 94
 
     pdf.subsection("Abstract & Reconciled Engineering Summary")
     pdf.paragraph(
         f"This specification dossier documents the reconciled engineering baseline for the TYHI WK-20 electric mining "
         f"rope shovel ({mo['dipper_capacity_rated_m3']['value']:.1f} m3 SAE struck dipper, {mo['rated_payload_kg']['value']/1000:.0f} t "
-        f"payload, {mo['operating_mass_1321mm_kg']['value']/1000:.0f} t with 1,321 mm crawler shoes / "
-        f"{mo['operating_mass_1778mm_kg']['value']/1000:.0f} t with 1,778 mm shoes, 15.50 m boom @ 45 deg, 9.70 m effective handle). "
-        f"All 92 structural/mechanical BOM parts across subsystems M01--M08 sum to {m['m_1321']:,.2f} kg (-0.0015% vs 779,000 kg) "
-        f"and {m['m_1778']:,.2f} kg (-0.0020% vs 792,000 kg), with 34 material grades, 23 parent/peer comparison machines, and "
-        f"114 explicitly logged assumptions (ASSUMP_001--ASSUMP_114)."
+        f"payload, {mo['operating_mass_1321mm_kg']['value']/1000:.0f} t with {uc['shoe_width_std_mm']['value']:.0f} mm crawler shoes / "
+        f"{mo['operating_mass_1778mm_kg']['value']/1000:.0f} t with {uc['shoe_width_wide_mm']['value']:.0f} mm shoes, "
+        f"{kp['boom_length_m']['value']:.2f} m boom @ {kp['boom_angle_deg']['value']:.0f} deg, {kp['effective_handle_length_m']['value']:.2f} m effective handle). "
+        f"All {len(bom)} structural/mechanical BOM parts across subsystems M01--M08 sum to {m['m_1321']:,.2f} kg ({err_1321_pct:+.4f}% vs {m['m_tgt_1321']:,.0f} kg) "
+        f"and {m['m_1778']:,.2f} kg ({err_1778_pct:+.4f}% vs {m['m_tgt_1778']:,.0f} kg), with {len(mats)} material grades, {len(cc)} parent/peer comparison machines, and "
+        f"{len(assumps)} explicitly logged assumptions ({assumps[0]['assumption_id']}--{assumps[-1]['assumption_id']})."
     )
     pdf.subsection("Nomenclature & Provenance Taxonomy")
     pdf.table(
@@ -1160,9 +1264,9 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
         [
             ["{0}..{7b}", "-", "Right-handed Cartesian coordinate frames (+X fwd, +Y port, +Z up)"],
             ["q1", "deg", "Upper revolving frame slew angle about {0} +Z axis [-180, +180] deg"],
-            ["q3, d4", "deg, m", "Dipper handle pitch [-52.40, +26.70] deg and crowd extension [4.20, 9.70] m"],
-            ["L_b, alpha_b", "m, deg", "Boom length (15.50 m) and fixed elevation angle (45.0 deg)"],
-            ["R_s, D_s", "m", "Boom point sheave pitch radius (1.085 m) and diameter (2.17 / 2.16 m)"],
+            ["q3, d4", "deg, m", f"Dipper handle pitch [{kin['q3_min']:.2f}, {kin['q3_max']:+.2f}] deg and crowd extension [{kin['d4_min']:.2f}, {kin['d4_max']:.2f}] m"],
+            ["L_b, alpha_b", "m, deg", f"Boom length ({kp['boom_length_m']['value']:.2f} m) and fixed elevation angle ({kp['boom_angle_deg']['value']:.1f} deg)"],
+            ["R_s, D_s", "m", f"Boom point sheave pitch radius ({kin['r_sh']:.3f} m) and diameter ({m08['boom_point_sheave_diameter_m']['value']:.2f} / {v2['boom_point_sheave_diameter_m']['value']:.2f} m)"],
             ["Ixx..Iyz", "kg*m2", "3x3 inertia tensor components about CG in Global {0}-aligned axes"],
             ["E, nu, rho", "GPa, -, kg/m3", "Young's modulus, Poisson's ratio, and bulk/effective continuum density"],
             ["Sy, Su", "MPa", "Yield strength (with GB/T 1591/16270 thickness derating) and UTS"],
@@ -1180,20 +1284,22 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
 
     # Sec 1
     pdf.section("1. Executive Summary & OEM Configuration Reconciliation (V1--V4)")
+    hoist_kw_ea = ed["hoist_drive"]["rated_power_each_kW"]["value"]
+    hoist_pk_ea = ed["hoist_drive"]["peak_power_each_kW"]["value"]
     pdf.table(
         ["Parameter", "V1 Amlohri (Baseline)", "V2 K1606.00SM", "V3 WK-20A", "V4 WK-20C"],
         [
-            ["Operating Mass (t)", "779 (1321mm) / 792 (1778mm)", f"{v2['operating_mass_min_kg']['value']/1000:.0f}-{v2['operating_mass_max_kg']['value']/1000:.0f}", f"{master['variants']['V3_WK20A']['operating_mass_kg']['value']/1000:.0f}", f"{v4['operating_mass_kg']['value']/1000:.0f}"],
-            ["Dipper / Payload", "20.0 m3 (16-34) / 36 t", "20.0 m3 / 36 t", "20.0 m3 / 36 t", "20-37 m3 / 45 t (WK-20C)"],
-            ["Counterweight (t)", "135.0", "NR", "NR", f"{v4['counterweight_kg']['value']/1000:.0f}"],
-            ["Ground Pressure (kPa)", "393 / 297", f"{v2['ground_pressure_kpa']['value']:.0f}", "NR", "297 / 337"],
-            ["Hoist Motors (kW)", "2x600 (YJ56B1) / 2x750 pk", "2x560 (1,120 kW)", "2x560 (1,120)", "NR"],
-            ["Point Sheave Dia (m)", "2.170", f"{v2['boom_point_sheave_diameter_m']['value']:.3f}", "NR", "NR"],
-            ["Handle Eff/Overall (m)", "9.70 / 11.45", f"{v2['effective_handle_length_m']['value']:.3f} / 11.45", "NR", "NR"],
-            ["Crawler L x W (m)", "10.17 x 8.713 / 9.170", f"{v2['crawler_overall_length_m']['value']:.2f} x {v2['crawler_overall_width_m']['value']:.2f}", "NR", "NR"],
-            ["Tail Swing Radius (m)", "9.340", f"{v2['tail_swing_radius_m']['value']:.3f} (alt 7.80)", "NR", "NR"],
-            ["Max Dig Radius (m)", "21.02", f"{v2['max_digging_radius_m']['value']:.2f} (21.02 web)", "NR", f"{v4['max_digging_radius_m']['value']:.2f}"],
-            ["Max Cut / Dump H (m)", "13.54 / 9.07", f"{v2['max_height_of_cut_m']['value']:.2f} / {v2['max_dumping_height_m']['value']:.2f}", "NR", f"{v4['max_height_of_cut_m']['value']:.2f} / 8.80"],
+            ["Operating Mass (t)", f"{mo['operating_mass_1321mm_kg']['value']/1000:.0f} ({uc['shoe_width_std_mm']['value']:.0f}mm) / {mo['operating_mass_1778mm_kg']['value']/1000:.0f} ({uc['shoe_width_wide_mm']['value']:.0f}mm)", f"{v2['operating_mass_min_kg']['value']/1000:.0f}-{v2['operating_mass_max_kg']['value']/1000:.0f}", f"{v3['operating_mass_kg']['value']/1000:.0f}", f"{v4['operating_mass_kg']['value']/1000:.0f}"],
+            ["Dipper / Payload", f"{mo['dipper_capacity_rated_m3']['value']:.1f} m3 ({mo['dipper_capacity_min_m3']['value']:.0f}-{mo['dipper_capacity_max_m3']['value']:.0f}) / {mo['rated_payload_kg']['value']/1000:.0f} t", "20.0 m3 / 36 t", "20.0 m3 / 36 t", "20-37 m3 / 45 t (WK-20C)"],
+            ["Counterweight (t)", f"{mo['counterweight_mass_kg']['value']/1000:.1f}", "NR", "NR", f"{v4['counterweight_kg']['value']/1000:.0f}"],
+            ["Ground Pressure (kPa)", f"{mo['ground_pressure_1321mm_kpa']['value']:.0f} / {mo['ground_pressure_1778mm_kpa']['value']:.0f}", f"{v2['ground_pressure_kpa']['value']:.0f}", "NR", "297 / 337"],
+            ["Hoist Motors (kW)", f"2x{hoist_kw_ea:.0f} (YJ56B1) / 2x{hoist_pk_ea:.0f} pk", f"2x560 ({v2['hoist_power_rated_kW']['value']:,.0f} kW)", "2x560 (1,120)", "NR"],
+            ["Point Sheave Dia (m)", f"{m08['boom_point_sheave_diameter_m']['value']:.3f}", f"{v2['boom_point_sheave_diameter_m']['value']:.3f}", "NR", "NR"],
+            ["Handle Eff/Overall (m)", f"{kp['effective_handle_length_m']['value']:.2f} / 11.45", f"{v2['effective_handle_length_m']['value']:.3f} / 11.45", "NR", "NR"],
+            ["Crawler L x W (m)", f"{uc['crawler_overall_length_m']['value']:.2f} x {uc['crawler_overall_width_1321mm_m']['value']:.3f} / {uc['crawler_overall_width_1778mm_m']['value']:.3f}", f"{v2['crawler_overall_length_m']['value']:.2f} x {v2['crawler_overall_width_m']['value']:.2f}", "NR", "NR"],
+            ["Tail Swing Radius (m)", f"{mo['rear_end_tail_swing_radius_m']['value']:.3f}", f"{v2['tail_swing_radius_m']['value']:.3f} (alt 7.80)", "NR", "NR"],
+            ["Max Dig Radius (m)", f"{wr['max_digging_radius_m']['value']:.2f}", f"{v2['max_digging_radius_m']['value']:.2f} (21.02 web)", "NR", f"{v4['max_digging_radius_m']['value']:.2f}"],
+            ["Max Cut / Dump H (m)", f"{wr['max_height_of_cut_m']['value']:.2f} / {wr['max_dumping_height_door_open_m']['value']:.2f}", f"{v2['max_height_of_cut_m']['value']:.2f} / {v2['max_dumping_height_m']['value']:.2f}", "NR", f"{v4['max_height_of_cut_m']['value']:.2f} / 8.80"],
         ],
         [115, 115, 105, 75, 105],
         font_size=7.0,
@@ -1211,84 +1317,140 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
         v1 = [v0[0], v0[1], v0[2] - z_sw] if k != "F0_ground_center" else None
         s0 = f"({v0[0]:.3f}, {v0[1]:.3f}, {v0[2]:.3f})"
         s1 = f"({v1[0]:.3f}, {v1[1]:.3f}, {v1[2]:.3f})" if v1 else "N/A"
-        f_rows.append([fd["frame_id"], fd["parent_frame"], fd["description"][:38], s0, s1])
+        f_rows.append([fd["frame_id"], fd["parent_frame"], fd["description"], s0, s1])
     pdf.table(["Frame", "Parent", "Joint / Location", "Origin in {0} (m)", "Origin in {1} (m)"], f_rows, [45, 45, 185, 120, 120], font_size=7.0)
 
     pdf.paragraph(
-        f"Analytical Forward/Inverse Kinematics (q1=0, q3 in [{kin['q3_min']:.2f}, {kin['q3_max']:+.2f}] deg, "
+        f"Analytical Forward & Inverse Kinematics (q1=0, q3 in [{kin['q3_min']:.2f}, {kin['q3_max']:+.2f}] deg, "
         f"d4 in [{kin['d4_min']:.2f}, {kin['d4_max']:.2f}] m): "
-        f"X_T = X_4 + (d4 + x_tip)*cos(q3) - z_tip*sin(q3); Z_T = Z_4 + (d4 + x_tip)*sin(q3) + z_tip*cos(q3). "
-        f"IK: r = hypot(X_T-X_4, Z_T-Z_4), d4 = sqrt(r^2 - z_tip^2) - x_tip, q3 = atan2(dz,dx) - atan2(z_tip, d4+x_tip). "
-        f"Rope tangent: L_rope = sqrt(Dc^2 - R_s^2), R_s = {kin['r_sh']:.3f} m."
+        f"FK Tooth: X_T = X_4 + (d4 + x_tip)*cos(q3) - z_tip*sin(q3), Z_T = Z_4 + (d4 + x_tip)*sin(q3) + z_tip*cos(q3); "
+        f"FK Bail {6}: X_b = X_4 + (d4 + x_bail)*cos(q3) - z_bail*sin(q3), Z_b = Z_4 + (d4 + x_bail)*sin(q3) + z_bail*cos(q3). "
+        f"IK Closure: r = hypot(X_T-X_4, Z_T-Z_4), d4 = sqrt(r^2 - z_tip^2) - x_tip, q3 = atan2(dZ, dX) - atan2(z_tip, d4+x_tip). "
+        f"Hoist Tangent & Anti-Two-Blocking Constraint: Dc = hypot(X_5-X_b, Z_5-Z_b) >= {wc['min_sheave_center_distance_L56_m']['value']:.3f} m, "
+        f"L_rope = sqrt(Dc^2 - R_s^2) >= {wc['min_hoist_rope_free_length_m']['value']:.2f} m (R_s = {kin['r_sh']:.3f} m), "
+        f"psi_rope = atan2(Z_5-Z_b, X_5-X_b) + asin(R_s / Dc)."
     )
     pdf.table(
         ["Boundary Pose", "d4 (m)", "q3 (deg)", "Tooth (X_T, Z_T) m", "Door (X_D, Z_D) m", "L_rope (m)", "OEM Target"],
         [[p["label"], f"{p['d4_m']:.2f}", f"{p['q3_deg']:+.2f}", f"({p['xt_m']:.3f}, {p['zt_m']:.3f})", f"({p['xd_m']:.3f}, {p['zd_m']:.3f})", f"{p['l_rope_m']:.2f}", t]
-         for p, t in zip(kin["poses"], ["R_max=21.02", "H_cut=13.54", "R_floor=13.77", "9.07 @ 17.30", "R_dump=17.50"])],
+         for p, t in zip(kin["poses"], [f"R_max={wr['max_digging_radius_m']['value']:.2f}", f"H_cut={wr['max_height_of_cut_m']['value']:.2f}", f"R_floor={wr['floor_level_digging_radius_m']['value']:.2f}", f"{wr['max_dumping_height_door_open_m']['value']:.2f} @ {wr['dumping_radius_at_max_height_m']['value']:.2f}", f"R_dump={wr['max_dumping_radius_m']['value']:.2f}"])],
         [130, 42, 46, 92, 92, 50, 63],
         font_size=6.8,
     )
 
-    # Vector Figure 1: Kinematic Skeleton
-    pdf.ensure_space(215.0)
+    # Vector Figure 1: Kinematic Skeleton with improved vertical headroom, ticks, dynamic coordinates & legend
+    pdf.ensure_space(240.0)
     pdf.subsection("Figure 1: Scaled 2D Sagittal (X0-Z0) Kinematic Skeleton & Reachable Envelope")
-    ox, oy, sc = pdf.margin + 135.0, pdf.y - 175.0, 10.5  # 1 m = 10.5 pt
-    pdf.rect(pdf.margin, oy - 15, pdf.w - 2 * pdf.margin, 185, fill=(0.985, 0.99, 0.995), stroke=(0.75, 0.80, 0.88), lw=0.6)
-    # Axes
-    pdf.line(ox - 105, oy, ox + 240, oy, color=(0.1, 0.1, 0.1), lw=0.9)
-    pdf.line(ox, oy, ox, oy + 168, color=(0.3, 0.3, 0.3), lw=0.7, dash="2 2")
-    # Crawlers & house
-    pdf.rect(ox - 5.085 * sc, oy + 0.5, 10.17 * sc, 1.8 * sc, fill=(0.82, 0.84, 0.88), stroke=(0.2, 0.2, 0.2), lw=0.7)
-    pdf.rect(ox - 9.34 * sc, oy + 2.25 * sc, 13.34 * sc, 5.05 * sc, fill=(0.88, 0.92, 0.97), stroke=(0.15, 0.30, 0.50), lw=0.8)
-    pdf.rect(ox - 9.34 * sc, oy + 2.25 * sc, 2.40 * sc, 2.25 * sc, fill=(0.65, 0.68, 0.72), stroke=(0.2, 0.2, 0.2), lw=0.6)
-    # Gantry {3}
-    pdf.line(ox + 3.2 * sc, oy + 2.25 * sc, ox + 2.0 * sc, oy + 11.0 * sc, color=(0.10, 0.28, 0.52), lw=1.6)
-    pdf.line(ox - 3.5 * sc, oy + 2.25 * sc, ox + 2.0 * sc, oy + 11.0 * sc, color=(0.10, 0.28, 0.52), lw=1.6)
-    # Boom {2} -> {5}
-    pdf.line(ox + 3.415 * sc, oy + 3.955 * sc, ox + 14.375 * sc, oy + 14.915 * sc, color=(0.09, 0.23, 0.38), lw=2.6)
-    # Suspension rope
-    pdf.line(ox + 2.0 * sc, oy + 11.0 * sc, ox + 13.526 * sc, oy + 14.066 * sc, color=(0.75, 0.15, 0.15), lw=0.9, dash="3 2")
-    # Sheave {5}
-    pdf.circle(ox + 14.375 * sc, oy + 14.915 * sc, 1.085 * sc, fill=(1, 1, 1), stroke=(0.1, 0.1, 0.1), lw=0.9)
-    # Handle & dipper
-    pdf.line(ox + 6.615 * sc, oy + 8.905 * sc, ox + 14.865 * sc, oy + 8.905 * sc, color=(0.85, 0.45, 0.05), lw=2.2)
-    pdf.rect(ox + 14.865 * sc, oy + 7.755 * sc, 2.903 * sc, 2.60 * sc, fill=(0.98, 0.85, 0.65), stroke=(0.80, 0.38, 0.05), lw=0.9)
-    # Hoist rope
-    pdf.line(ox - 2.0 * sc, oy + 4.30 * sc, ox + 13.68 * sc, oy + 15.74 * sc, color=(0.78, 0.12, 0.12), lw=0.9)
-    pdf.line(ox + 15.44 * sc, oy + 14.70 * sc, ox + 15.765 * sc, oy + 10.355 * sc, color=(0.78, 0.12, 0.12), lw=0.9)
+    ox, oy, sc = pdf.margin + 132.0, pdf.y - 192.0, 10.2  # 1 m = 10.2 pt -> Z=16m @ oy+163.2 inside oy+192 top
+    panel_w = pdf.w - 2 * pdf.margin
+    pdf.rect(pdf.margin, oy - 24, panel_w, 216, fill=(0.985, 0.99, 0.995), stroke=(0.75, 0.80, 0.88), lw=0.6)
+    # Grid lines & axes
+    for xm in (-5, 0, 5, 10, 15, 20):
+        px = ox + xm * sc
+        pdf.line(px, oy, px, oy + 174, color=(0.90, 0.92, 0.95), lw=0.4)
+        pdf.text(px - 4, oy - 11, str(xm), size=6.0, color=(0.35, 0.40, 0.48))
+    for zm in (5, 10, 15):
+        pz = oy + zm * sc
+        pdf.line(ox - 102, pz, ox + 220, pz, color=(0.90, 0.92, 0.95), lw=0.4)
+        pdf.text(pdf.margin + 10, pz - 2, str(zm), size=6.0, color=(0.35, 0.40, 0.48))
+    pdf.line(ox - 102, oy, ox + 225, oy, color=(0.1, 0.1, 0.1), lw=0.9)
+    pdf.line(ox, oy, ox, oy + 174, color=(0.25, 0.25, 0.25), lw=0.7, dash="2 2")
+    pdf.text(ox + 195, oy - 20, "X0 (m)", size=6.8, bold=True)
+    pdf.text(pdf.margin + 6, oy + 178, "Z0 (m)", size=6.8, bold=True)
+    # Crawlers, revolving house & counterweight from spec
+    c_len = uc["crawler_overall_length_m"]["value"]
+    r_tail = mo["rear_end_tail_swing_radius_m"]["value"]
+    z_roof = mo["main_house_roof_height_m"]["value"]
+    pdf.rect(ox - (c_len / 2.0) * sc, oy + 0.5, c_len * sc, 1.8 * sc, fill=(0.82, 0.84, 0.88), stroke=(0.2, 0.2, 0.2), lw=0.7)
+    pdf.rect(ox - r_tail * sc, oy + z_sw * sc, (r_tail + 4.0) * sc, (z_roof - z_sw) * sc, fill=(0.88, 0.92, 0.97), stroke=(0.15, 0.30, 0.50), lw=0.8)
+    pdf.rect(ox - r_tail * sc, oy + z_sw * sc, 2.40 * sc, 2.25 * sc, fill=(0.65, 0.68, 0.72), stroke=(0.2, 0.2, 0.2), lw=0.6)
+    f2, f3, f4, f5, f7a = kin["f2"], kin["f3"], kin["f4"], kin["f5"], kin["f7a"]
+    nom = kin["nominal"]
+    # Gantry {3} & Boom {2}->{5} & Suspension rope
+    pdf.line(ox + 3.0 * sc, oy + z_sw * sc, ox + f3[0] * sc, oy + f3[2] * sc, color=(0.10, 0.28, 0.52), lw=1.6)
+    pdf.line(ox - 6.8 * sc, oy + z_sw * sc, ox + f3[0] * sc, oy + f3[2] * sc, color=(0.10, 0.28, 0.52), lw=1.6)
+    pdf.line(ox + f2[0] * sc, oy + f2[2] * sc, ox + f5[0] * sc, oy + f5[2] * sc, color=(0.09, 0.23, 0.38), lw=2.6)
+    l_hitch = kp["boom_suspension_hitch_L_hitch_m"]["value"]
+    alp = math.radians(kp["boom_angle_deg"]["value"])
+    hx, hz = f2[0] + l_hitch * math.cos(alp), f2[2] + l_hitch * math.sin(alp)
+    pdf.line(ox + f3[0] * sc, oy + f3[2] * sc, ox + hx * sc, oy + hz * sc, color=(0.75, 0.15, 0.15), lw=0.9, dash="3 2")
+    pdf.circle(ox + f5[0] * sc, oy + f5[2] * sc, kin["r_sh"] * sc, fill=(1, 1, 1), stroke=(0.1, 0.1, 0.1), lw=0.9)
+    # Nominal handle & dipper dynamically from kin["nominal"]
+    h_tot = float(kp["overall_handle_length_m"]["value"])
+    d_nom = float(nom["d4_m"])
+    pdf.line(ox + (f4[0] + (d_nom - h_tot)) * sc, oy + f4[2] * sc, ox + (f4[0] + d_nom) * sc, oy + f4[2] * sc, color=(0.85, 0.45, 0.05), lw=2.2)
+    pdf.rect(ox + (f4[0] + d_nom) * sc, oy + float(nom["zt_m"]) * sc, kin["x_tip"] * sc, 2.60 * sc, fill=(0.98, 0.85, 0.65), stroke=(0.80, 0.38, 0.05), lw=0.9)
+    # Hoist rope tangent to upper side of {5} from {7a} and front tangent from {5} to {6}
+    dc_7a = math.hypot(f7a[0] - f5[0], f7a[2] - f5[2])
+    n_ang1 = math.atan2(f7a[2] - f5[2], f7a[0] - f5[0]) - math.acos(min(1.0, kin["r_sh"] / dc_7a))
+    t1x, t1z = f5[0] + kin["r_sh"] * math.cos(n_ang1), f5[2] + kin["r_sh"] * math.sin(n_ang1)
+    xb, zb = float(nom["xb_m"]), float(nom["zb_m"])
+    dc_5b = math.hypot(xb - f5[0], zb - f5[2])
+    n_ang2 = math.atan2(zb - f5[2], xb - f5[0]) + math.acos(min(1.0, kin["r_sh"] / dc_5b))
+    t2x, t2z = f5[0] + kin["r_sh"] * math.cos(n_ang2), f5[2] + kin["r_sh"] * math.sin(n_ang2)
+    pdf.line(ox + f7a[0] * sc, oy + f7a[2] * sc, ox + t1x * sc, oy + t1z * sc, color=(0.78, 0.12, 0.12), lw=0.9)
+    pdf.line(ox + t2x * sc, oy + t2z * sc, ox + xb * sc, oy + zb * sc, color=(0.78, 0.12, 0.12), lw=0.9)
     # Envelope polygon
     pts = kin["boundary_pts"]
     for i in range(len(pts)):
         x1, z1 = pts[i]
         x2, z2 = pts[(i + 1) % len(pts)]
         pdf.line(ox + x1 * sc, oy + z1 * sc, ox + x2 * sc, oy + z2 * sc, color=(0.05, 0.55, 0.50), lw=0.7, dash="2 2")
-    for lbl, (px, pz) in [("{0}", (0, 0)), ("{2}", (3.415, 3.955)), ("{3}", (2.0, 11.0)), ("{4}", (8.365, 8.905)), ("{5}", (14.375, 14.915)), ("{6}", (15.765, 10.355)), ("{7a}", (-2.0, 4.3))]:
-        pdf.circle(ox + px * sc, oy + pz * sc, 2.2, fill=(0.05, 0.05, 0.05), stroke=(0.05, 0.05, 0.05), lw=0.4)
-        pdf.text(ox + px * sc + 3, oy + pz * sc + 3, lbl, size=6.5, bold=True)
-    pdf.y = oy - 22
+    for lbl, (px, pz) in [("{0}", (0, 0)), ("{2}", (f2[0], f2[2])), ("{3}", (f3[0], f3[2])), ("{4}", (f4[0], f4[2])), ("{5}", (f5[0], f5[2])), ("{6}", (xb, zb)), ("{7a}", (f7a[0], f7a[2]))]:
+        pdf.circle(ox + px * sc, oy + pz * sc, 2.1, fill=(0.05, 0.05, 0.05), stroke=(0.05, 0.05, 0.05), lw=0.4)
+        pdf.text(ox + px * sc + 3, oy + pz * sc + 3, lbl, size=6.2, bold=True)
+    # Legend cleanly positioned clear of Z0 axis & ticks and X=0 line
+    lx, ly = pdf.margin + 30.0, oy + 180.0
+    pdf.rect(lx - 4, ly - 38, 96, 46, fill=(1.0, 1.0, 1.0), stroke=(0.80, 0.84, 0.90), lw=0.5)
+    pdf.line(lx, ly, lx + 14, ly, color=(0.09, 0.23, 0.38), lw=2.2)
+    pdf.text(lx + 18, ly - 2, "Boom & Gantry", size=6.0)
+    pdf.line(lx, ly - 10, lx + 14, ly - 10, color=(0.85, 0.45, 0.05), lw=2.0)
+    pdf.text(lx + 18, ly - 12, "Handle & Dipper", size=6.0)
+    pdf.line(lx, ly - 20, lx + 14, ly - 20, color=(0.78, 0.12, 0.12), lw=0.9)
+    pdf.text(lx + 18, ly - 22, "Hoist / Susp. Ropes", size=6.0)
+    pdf.line(lx, ly - 30, lx + 14, ly - 30, color=(0.05, 0.55, 0.50), lw=0.8, dash="2 2")
+    pdf.text(lx + 18, ly - 32, "Reachable Envelope", size=6.0)
+    pdf.y = oy - 30
 
     # Sec 3
     pdf.section("3. Working Envelope, Undercarriage & Electrical Drive Systems")
-    uc = master["subsystems"]["M01_undercarriage_crawlers"]
+    hoist_d = ed["hoist_drive"]
+    crowd_d = ed["crowd_drive"]
+    swing_d = ed["swing_drive"]
+    propel_d = ed["propel_drive"]
+    aux_t = ed["aux_transformer"]
+    tot_kw = (hoist_d["motor_count"]["value"] * hoist_d["rated_power_each_kW"]["value"]
+              + crowd_d["motor_count"]["value"] * crowd_d["rated_power_kW"]["value"]
+              + swing_d["motor_count"]["value"] * swing_d["rated_power_each_kW"]["value"]
+              + propel_d["motor_count"]["value"] * propel_d["rated_power_each_kW"]["value"])
+    tot_pk_kw = (hoist_d["motor_count"]["value"] * hoist_d["peak_power_each_kW"]["value"]
+                 + crowd_d["motor_count"]["value"] * crowd_d["peak_power_kW"]["value"]
+                 + swing_d["motor_count"]["value"] * swing_d["peak_power_each_kW"]["value"]
+                 + propel_d["motor_count"]["value"] * propel_d["peak_power_each_kW"]["value"])
     pdf.paragraph(
-        f"Undercarriage M01 spans 10.170 m crawler length with 7.392 m track gauge (8.713 m width @ 1,321 mm shoes / 9.170 m @ 1,778 mm). "
-        f"Ground contact length evaluates to lc = {m['lc_1321']:.3f} m (393 kPa @ 779 t) and {m['lc_1778']:.3f} m (297 kPa @ 792 t). "
-        f"Electrical architecture uses 6.6 kV (3-11 kV) supply, 300 m trailing cable (3x70+2x35+1x35 mm2, 12 kV ins.), 150 MVA field VCB, "
-        f"Siemens SINAMICS S120 VFD (690 VAC / 675-1080 VDC), S7-300/400 PLC (PROFIBUS DP 12 Mbps), 110 VAC ctrl, PS 307 24 VDC/10 A, "
-        f"and Hainan Jinpan ZLSC-300/6.6 (300 kVA, 6600/415 V, 2,350 kg) auxiliary transformer."
+        f"Undercarriage M01 spans {uc['crawler_overall_length_m']['value']:.3f} m crawler length with {uc['track_centerline_gauge_m']['value']:.3f} m "
+        f"track gauge ({uc['crawler_overall_width_1321mm_m']['value']:.3f} m width @ {uc['shoe_width_std_mm']['value']:,.0f} mm shoes / "
+        f"{uc['crawler_overall_width_1778mm_m']['value']:.3f} m @ {uc['shoe_width_wide_mm']['value']:,.0f} mm). "
+        f"Ground contact length evaluates to lc = {m['lc_1321']:.3f} m ({mo['ground_pressure_1321mm_kpa']['value']:.0f} kPa @ {m['m_tgt_1321']/1000:.0f} t) "
+        f"and {m['lc_1778']:.3f} m ({mo['ground_pressure_1778mm_kpa']['value']:.0f} kPa @ {m['m_tgt_1778']/1000:.0f} t). "
+        f"Electrical architecture uses {ed['supply_voltage_nominal_kV']['value']:.1f} kV (3-11 kV) supply, {ed['trailing_cable_length_m']['value']:.0f} m "
+        f"trailing cable (3x70+2x35+1x35 mm2, 12 kV ins.), {ed['field_vcb_rating_MVA']['value']:.0f} MVA field VCB, "
+        f"Siemens SINAMICS S120 VFD ({ed['motor_bus_voltage_VAC']['value']:.0f} VAC / {ed['dc_link_voltage_min_VDC']['value']:.0f}-{ed['dc_link_voltage_max_VDC']['value']:.0f} VDC), "
+        f"S7-300/400 PLC (PROFIBUS DP 12 Mbps), {ed['control_voltage_VAC']['value']:.0f} VAC ctrl, PS 307 24 VDC/10 A, "
+        f"and Hainan Jinpan ZLSC-300/6.6 ({aux_t['rated_power_kVA']['value']:.0f} kVA, {aux_t['primary_voltage_V']['value']:.0f}/{aux_t['secondary_voltage_V']['value']:.0f} V, {aux_t['mass_kg']['value']:,.0f} kg) auxiliary transformer."
     )
     pdf.table(
         ["Working Range / Undercarriage Parameter", "Value", "Unit", "Provenance"],
         [
-            ["Dipper Capacity (SAE struck / range)", "20.0 (16-34)", "m3", "PRIMARY"],
-            ["Rated Payload", "36,000", "kg", "PRIMARY"],
-            ["Max Digging Radius / Height of Cut", "21.02 / 13.54", "m", "PRIMARY"],
-            ["Floor-Level Digging Radius", "13.77", "m", "PRIMARY"],
-            ["Max Dumping Radius / Max Dump Height", "17.50 / 9.07 (@ 17.30 m)", "m", "PRIMARY"],
-            ["Boom Length / Elevation / Point Sheave", "15.50 @ 45.0 deg / 2.17 m", "m, deg", "PRIMARY"],
-            ["Crawler Length / Width (1321 / 1778 mm)", "10.170 / 8.713 / 9.170", "m", "PRIMARY"],
-            ["Track Gauge / Ground Contact Length lc", "7.392 / 7.360", "m", "DERIVED"],
-            ["Ground Pressure (1321 / 1778 mm)", "393 / 297", "kPa", "PRIMARY"],
+            ["Dipper Capacity (SAE struck / range)", f"{mo['dipper_capacity_rated_m3']['value']:.1f} ({mo['dipper_capacity_min_m3']['value']:.0f}-{mo['dipper_capacity_max_m3']['value']:.0f})", "m3", "PRIMARY"],
+            ["Rated Payload", f"{mo['rated_payload_kg']['value']:,.0f}", "kg", "PRIMARY"],
+            ["Max Digging Radius / Height of Cut", f"{wr['max_digging_radius_m']['value']:.2f} / {wr['max_height_of_cut_m']['value']:.2f}", "m", "PRIMARY"],
+            ["Floor-Level Digging Radius", f"{wr['floor_level_digging_radius_m']['value']:.2f}", "m", "PRIMARY"],
+            ["Max Dumping Radius / Max Dump Height", f"{wr['max_dumping_radius_m']['value']:.2f} / {wr['max_dumping_height_door_open_m']['value']:.2f} (@ {wr['dumping_radius_at_max_height_m']['value']:.2f} m)", "m", "PRIMARY"],
+            ["Boom Length / Elevation / Point Sheave", f"{kp['boom_length_m']['value']:.2f} @ {kp['boom_angle_deg']['value']:.1f} deg / {m08['boom_point_sheave_diameter_m']['value']:.2f} m", "m, deg", "PRIMARY"],
+            ["Crawler Length / Width (1321 / 1778 mm)", f"{uc['crawler_overall_length_m']['value']:.3f} / {uc['crawler_overall_width_1321mm_m']['value']:.3f} / {uc['crawler_overall_width_1778mm_m']['value']:.3f}", "m", "PRIMARY"],
+            ["Track Gauge / Ground Contact Length lc", f"{uc['track_centerline_gauge_m']['value']:.3f} / {uc['effective_ground_contact_length_m']['value']:.3f}", "m", "DERIVED"],
+            ["Ground Pressure (1321 / 1778 mm)", f"{mo['ground_pressure_1321mm_kpa']['value']:.0f} / {mo['ground_pressure_1778mm_kpa']['value']:.0f}", "kPa", "PRIMARY"],
         ],
         [185, 145, 70, 115],
         font_size=6.8,
@@ -1297,11 +1459,11 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
     pdf.table(
         ["Motion", "Motors", "Rated kW", "Peak kW", "Force / Speed", "Specs / Bearings"],
         [
-            ["Hoist", "2x CRRC YJ56B1", "1,200", "1,500", "1,540 kN / 1.58 m/s", "690V, 628A, 25.4Hz, NU332/NJ320"],
-            ["Crowd", "1x CRRC AC", "350", "437.5", "745 kN / 0.54 m/s", "690VAC VFD rack-pinion"],
-            ["Swing", "2x CRRC YJ80A1", "520", "650", "30 s 90-deg cycle", "690V, 281A, 53.0Hz, NU324/NU224"],
-            ["Propel", "2x CRRC AC", "900", "1,125", "3,734 kN / 1.25 km/h", "13 deg gradeability"],
-            ["TOTAL", "7 AC Motors", "2,970", "3,712.5", "PF >= 0.9 lag", "100% Primary OEM / Field Verified"],
+            ["Hoist", f"{int(hoist_d['motor_count']['value'])}x CRRC YJ56B1", f"{int(hoist_d['motor_count']['value']*hoist_d['rated_power_each_kW']['value']):,}", f"{int(hoist_d['motor_count']['value']*hoist_d['peak_power_each_kW']['value']):,}", f"{wr['max_hoist_force_kN']['value']:,.0f} kN / {wr['max_hoist_speed_m_per_s']['value']:.2f} m/s", f"{ed['motor_bus_voltage_VAC']['value']:.0f}V, {hoist_d['rated_current_A']['value']:.0f}A, {hoist_d['rated_frequency_Hz']['value']:.1f}Hz, NU332/NJ320"],
+            ["Crowd", f"{int(crowd_d['motor_count']['value'])}x CRRC AC", f"{crowd_d['rated_power_kW']['value']:.0f}", f"{crowd_d['peak_power_kW']['value']:.1f}", f"{wr['max_crowd_force_kN']['value']:.0f} kN / {wr['max_crowd_speed_m_per_s']['value']:.2f} m/s", f"{ed['motor_bus_voltage_VAC']['value']:.0f}VAC VFD rack-pinion"],
+            ["Swing", f"{int(swing_d['motor_count']['value'])}x CRRC YJ80A1", f"{int(swing_d['motor_count']['value']*swing_d['rated_power_each_kW']['value'])}", f"{int(swing_d['motor_count']['value']*swing_d['peak_power_each_kW']['value'])}", f"{mo['rated_cycle_time_90deg_s']['value']:.0f} s 90-deg cycle", f"{ed['motor_bus_voltage_VAC']['value']:.0f}V, {swing_d['rated_current_A']['value']:.0f}A, {swing_d['rated_frequency_Hz']['value']:.1f}Hz, NU324/NU224"],
+            ["Propel", f"{int(propel_d['motor_count']['value'])}x CRRC AC", f"{int(propel_d['motor_count']['value']*propel_d['rated_power_each_kW']['value'])}", f"{propel_d['motor_count']['value']*propel_d['peak_power_each_kW']['value']:,.0f}", f"{wr['max_crawler_dragging_force_kN']['value']:,.0f} kN / {wr['max_propel_speed_km_per_h']['value']:.2f} km/h", f"{mo['max_gradeability_deg']['value']:.0f} deg gradeability"],
+            ["TOTAL", "7 AC Motors", f"{tot_kw:,.0f}", f"{tot_pk_kw:,.1f}", f"PF >= {ed['power_factor_min']['value']:.1f} lag", "100% Primary OEM / Field Verified"],
         ],
         [55, 95, 55, 55, 110, 145],
         font_size=7.0,
@@ -1321,7 +1483,7 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
         ])
     cg_all = m["tot_1321"]["cg_mm"]
     I_all = m["tot_1321"]["inertia"]
-    sub_rows.append(["TOTAL", "92", f"{m['m_1321']:,.2f}", "100.0%", f"({cg_all[0]:.1f},{cg_all[1]:.1f},{cg_all[2]:.1f})", f"{I_all[0,0]:.2e}", f"{I_all[1,1]:.2e}", f"{I_all[2,2]:.2e}", f"{I_all[0,2]:.2e}"])
+    sub_rows.append(["TOTAL", str(len(bom)), f"{m['m_1321']:,.2f}", "100.0%", f"({cg_all[0]:.1f},{cg_all[1]:.1f},{cg_all[2]:.1f})", f"{I_all[0,0]:.2e}", f"{I_all[1,1]:.2e}", f"{I_all[2,2]:.2e}", f"{I_all[0,2]:.2e}"])
     pdf.table(
         ["Sub", "Cnt", "Mass (kg)", "Share", "CG (X,Y,Z) mm", "Ixx", "Iyy", "Izz", "Ixz"],
         sub_rows,
@@ -1332,8 +1494,8 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
         ["Loading Case", "1,321 mm Mass (kg)", "1,321 mm CG (mm)", "1,778 mm Mass (kg)", "Tipping SF (1321/1778)"],
         [
             ["Empty (Nominal)", f"{m['m_1321']:,.2f}", f"({cg_all[0]:.1f}, {cg_all[1]:.1f}, {cg_all[2]:.1f})", f"{m['m_1778']:,.2f}", "- (rearward)"],
-            ["Loaded (36 t @ 16.25 m)", f"{m['m_1321']+m['payload_kg']:,.2f}", f"({m['cg_nom_1321'][0]:.1f}, {m['cg_nom_1321'][1]:.1f}, {m['cg_nom_1321'][2]:.1f})", f"{m['m_1778']+m['payload_kg']:,.2f}", f"{m['sf_nom_1321']:.2f} / {m['sf_nom_1778']:.2f}"],
-            ["Loaded (36 t @ 21.02 m)", f"{m['m_1321']+m['payload_kg']:,.2f}", f"({m['cg_max_1321'][0]:.1f}, {m['cg_max_1321'][1]:.1f}, {m['cg_max_1321'][2]:.1f})", f"{m['m_1778']+m['payload_kg']:,.2f}", f"{m['sf_max_1321']:.2f} / {m['sf_max_1778']:.2f}"],
+            [f"Loaded (36 t @ {m['m06_cg_mm'][0]/1000:.2f} m)", f"{m['m_1321']+m['payload_kg']:,.2f}", f"({m['cg_nom_1321'][0]:.1f}, {m['cg_nom_1321'][1]:.1f}, {m['cg_nom_1321'][2]:.1f})", f"{m['m_1778']+m['payload_kg']:,.2f}", f"{m['sf_nom_1321']:.2f} / {m['sf_nom_1778']:.2f}"],
+            [f"Loaded (36 t @ {m['max_dig_cg_mm'][0]/1000:.2f} m)", f"{m['m_1321']+m['payload_kg']:,.2f}", f"({m['cg_max_1321'][0]:.1f}, {m['cg_max_1321'][1]:.1f}, {m['cg_max_1321'][2]:.1f})", f"{m['m_1778']+m['payload_kg']:,.2f}", f"{m['sf_max_1321']:.2f} / {m['sf_max_1778']:.2f}"],
         ],
         [115, 90, 125, 90, 95],
         font_size=6.8,
@@ -1341,15 +1503,15 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
     )
     pdf.paragraph(
         f"Full-machine empty inertia tensor about CG (kg*m2): Ixy={I_all[0,1]:.4e}, Iyz={I_all[1,2]:.4e}; "
-        f"swing-axis Izz_swing={m['izz_swing']:.4e} kg*m2. Longitudinal stability verified against lc/2=3,680 mm."
+        f"swing-axis Izz_swing={m['izz_swing']:.4e} kg*m2. Longitudinal stability verified against lc/2={uc['effective_ground_contact_length_m']['value']*500:.0f} mm."
     )
 
     # Vector Figure 2: Subsystem Mass Bar Chart
     pdf.ensure_space(135.0)
-    pdf.subsection("Figure 2: Subsystem Mass Distribution (M01--M08, Total 778.99 t)")
+    pdf.subsection(f"Figure 2: Subsystem Mass Distribution (M01--M08, Total {m['m_1321']/1000:.2f} t)")
     bx, by = pdf.margin + 42, pdf.y - 108
     pdf.rect(pdf.margin, by - 8, pdf.w - 2 * pdf.margin, 112, fill=(0.985, 0.99, 0.995), stroke=(0.75, 0.80, 0.88), lw=0.6)
-    max_t = 360.0
+    max_t = max(360.0, max(m["sub_stats"][s]["mass_kg"] / 1000.0 for s in m["sub_order"]) * 1.15)
     bw_max = pdf.w - 2 * pdf.margin - 110
     for i, s in enumerate(m["sub_order"]):
         code, _ = SUBSYSTEM_LABELS[s]
@@ -1361,31 +1523,31 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
         pdf.text(bx + wbar + 4, ry + 1.5, f"{mt:.2f} t ({100*mt/(m['m_1321']/1000):.1f}%)", size=6.8)
     pdf.y = by - 16
 
-    # Sec 5: Complete 92-Part BOM (Landscape)
+    # Sec 5: Complete 92-Part BOM (Landscape, zero string truncation)
     pdf.new_page(landscape=True)
     pdf.section("5. 8-Subsystem Breakdown & Complete 92-Part Structural BOM (M01-01 .. M08-08)")
     bom_rows_tbl = []
     for r in bom:
         aid = r["assumption_id"].strip()
-        prov = aid if aid else r["provenance_type"][:7]
+        prov = aid if aid else r["provenance_type"]
         bom_rows_tbl.append([
-            r["part_id"], r["name"][:24], r["qty"], r["shape_type"][:10], fmt_dims(r),
-            f"{float(r['unit_mass_kg']):,.1f}", f"{float(r['total_mass_kg']):,.1f}",
+            r["part_id"], r["name"], r["qty"], r["shape_type"], fmt_dims(r),
+            f"{float(r['unit_mass_kg']):,.2f}", f"{float(r['total_mass_kg']):,.2f}",
             f"({float(r['cg_x_mm']):.0f},{float(r['cg_y_mm']):.0f},{float(r['cg_z_mm']):.0f})",
-            f"({float(r['ixx_kgm2']):.0f},{float(r['iyy_kgm2']):.0f},{float(r['izz_kgm2']):.0f})",
-            f"({float(r['ixy_kgm2']):.0f},{float(r['ixz_kgm2']):.0f},{float(r['iyz_kgm2']):.0f})",
-            r["material_id"][:17], prov,
+            f"({float(r['ixx_kgm2']):.2f},{float(r['iyy_kgm2']):.2f},{float(r['izz_kgm2']):.2f})",
+            f"({float(r['ixy_kgm2']):.2f},{float(r['ixz_kgm2']):.2f},{float(r['iyz_kgm2']):.2f})",
+            r["material_id"], prov,
         ])
     pdf.table(
         ["Part ID", "Name", "Qty", "Shape", "Dims (mm)", "Unit(kg)", "Tot(kg)", "CG (mm)", "Diag I (kg*m2)", "Off-Diag I", "Material ID", "Prov/Assump"],
         bom_rows_tbl,
-        [42, 92, 20, 48, 84, 42, 44, 76, 92, 72, 86, 65],
-        font_size=6.1,
-        row_h=11.5,
+        [42, 92, 20, 62, 80, 40, 42, 70, 88, 62, 100, 62],
+        font_size=6.0,
+        row_h=11.0,
         landscape=True,
     )
 
-    # Sec 6: 34-Material Matrix
+    # Sec 6: 34-Material Matrix (zero truncation, fitted cleanly on one page)
     pdf.new_page(landscape=False)
     pdf.section("6. 34-Material Property Matrix, Thick-Plate Derating & Wire-Rope Continuum")
     mat_rows_tbl = []
@@ -1393,15 +1555,15 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
         sy = f"{md['yield_MPa']:.0f}" if md["yield_MPa"] is not None else "N/A"
         el = f"{md['elongation_pct']:.1f}" if md["elongation_pct"] is not None else "N/A"
         mat_rows_tbl.append([
-            mid[:22], md["grade"][:16], md["standard"][:15], f"{md['density_kg_m3']:.0f}",
-            f"{md['E_GPa']:.1f}", f"{md['nu']:.2f}", sy, f"{md['uts_MPa']:.0f}", el, md["provenance_type"][:7]
+            mid, md["grade"], md["standard"], f"{md['density_kg_m3']:.0f}",
+            f"{md['E_GPa']:.1f}", f"{md['nu']:.2f}", sy, f"{md['uts_MPa']:.0f}", el, md["provenance_type"]
         ])
     pdf.table(
         ["Material ID", "Grade", "Standard", "rho", "E(GPa)", "nu", "Sy(MPa)", "Su(MPa)", "El%", "Prov"],
         mat_rows_tbl,
-        [102, 74, 70, 36, 36, 26, 40, 42, 32, 57],
-        font_size=6.4,
-        row_h=11.8,
+        [118, 68, 68, 34, 34, 24, 38, 40, 28, 63],
+        font_size=5.8,
+        row_h=10.2,
     )
     der_rows = []
     for mk in ("MAT_Q345D", "MAT_Q345E", "MAT_Q460D", "MAT_Q550D", "MAT_Q690D"):
@@ -1409,22 +1571,28 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
         td = md.get("thickness_derating_MPa", {})
         der_rows.append([mk, f"{md['yield_MPa']:.0f} MPa", ", ".join(f"{k}: {v}" for k, v in td.items())])
     pdf.subsection("Thick-Plate Yield Derating (GB/T 1591-2018 & GB/T 16270-2009)")
-    pdf.table(["Material ID", "Nominal (<=16 mm)", "Thickness-Derated Yield Tiers (MPa)"], der_rows, [110, 90, 315], font_size=6.8, row_h=12.0)
+    pdf.table(["Material ID", "Nominal (<=16 mm)", "Thickness-Derated Yield Tiers (MPa)"], der_rows, [106, 86, 323], font_size=6.2, row_h=10.8)
+    r58 = mats["MAT_ROPE_6X36_58_1770"]
+    r76 = mats["MAT_STRAND_GALV_ASTM_A586"]
+    r16 = mats["MAT_ROPE_6X19_16_1770"]
     pdf.paragraph(
-        "Wire-Rope Effective Continuum: 58 mm 6x36SW+IWR-1770 (M08-05) rho_eff=5,204 kg/m3, E_eff=110.0 GPa, fill=0.663, "
-        "MBF=2,124 kN (1770 MPa, SF=2.76) / 2,349 kN (1960 MPa, SF=3.05); 76 mm ASTM A586 strand (M08-06) rho_eff=5,966 kg/m3, E_eff=165.0 GPa; "
-        "16 mm trip rope (M08-08) rho_eff=5,100 kg/m3, E_eff=105.0 GPa."
+        f"Wire-Rope Effective Continuum: 58 mm 6x36SW+IWR-1770 (M08-05) rho_eff={r58['density_kg_m3']:,.0f} kg/m3, "
+        f"E_eff={r58['E_GPa']:.1f} GPa, MBF=2,124 kN (1770 MPa, SF=2.76); "
+        f"76 mm ASTM A586 strand (M08-06) rho_eff={r76['density_kg_m3']:,.0f} kg/m3, E_eff={r76['E_GPa']:.1f} GPa; "
+        f"16 mm trip rope (M08-08) rho_eff={r16['density_kg_m3']:,.0f} kg/m3, E_eff={r16['E_GPa']:.1f} GPa.",
+        size=8.0,
+        leading=10.2,
     )
 
-    # Sec 7: Peer Comparison (Landscape)
+    # Sec 7: Peer Comparison (Landscape, zero truncation)
     pdf.new_page(landscape=True)
     pdf.section("7. Parent-Company (WK-4--WK-75) & Same-Class Peer Comparison (23 Models)")
     cc_tbl = []
     for r in cc:
         cc_tbl.append([
-            r["model_id"], r["manufacturer"][:11], r["std_dipper_m3"], r["rated_payload_t"][:10],
-            r["operating_weight_t"][:15], r["counterweight_t"][:10], r["boom_length_m"][:12],
-            r["max_dig_radius_m"][:12], r["hoist_power_kw"][:14], r["source_citation"][:16]
+            r["model_id"], r["manufacturer"], r["std_dipper_m3"], r["rated_payload_t"],
+            r["operating_weight_t"], r["counterweight_t"], r["boom_length_m"],
+            r["max_dig_radius_m"], r["hoist_power_kw"], r["source_citation"]
         ])
     pdf.table(
         ["Model ID", "OEM", "Dipper", "Payload(t)", "Op Wt(t)", "CWT(t)", "Boom(m)", "Dig R(m)", "Hoist(kW)", "Source"],
@@ -1435,11 +1603,11 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
         landscape=True,
     )
 
-    # Vector Figure 3: Peer Scaling
+    # Vector Figure 3: Peer Scaling with axis titles, ticks & legend
     pdf.new_page(landscape=False)
     pdf.subsection("Figure 3: Operating Mass (t) vs. Standard Dipper Capacity (m3) Scaling")
-    gx, gy, gw, gh = pdf.margin + 36, pdf.y - 165, pdf.w - 2 * pdf.margin - 56, 150
-    pdf.rect(pdf.margin, gy - 22, pdf.w - 2 * pdf.margin, 180, fill=(0.985, 0.99, 0.995), stroke=(0.75, 0.80, 0.88), lw=0.6)
+    gx, gy, gw, gh = pdf.margin + 46, pdf.y - 175, pdf.w - 2 * pdf.margin - 66, 152
+    pdf.rect(pdf.margin, gy - 30, pdf.w - 2 * pdf.margin, 194, fill=(0.985, 0.99, 0.995), stroke=(0.75, 0.80, 0.88), lw=0.6)
     pdf.line(gx, gy, gx + gw, gy, color=(0.1, 0.1, 0.1), lw=0.8)
     pdf.line(gx, gy, gx, gy + gh, color=(0.1, 0.1, 0.1), lw=0.8)
     for xv in (10, 20, 30, 40, 50, 60):
@@ -1449,7 +1617,9 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
     for yv in (500, 1000, 1500, 2000):
         py = gy + (yv / 2150.0) * gh
         pdf.line(gx, py, gx + gw, py, color=(0.86, 0.89, 0.93), lw=0.4)
-        pdf.text(gx - 24, py - 2, str(yv), size=6.5)
+        pdf.text(gx - 26, py - 2, str(yv), size=6.5)
+    pdf.text(gx + gw * 0.36, gy - 23, "Standard Dipper Capacity (m3)", size=7.2, bold=True)
+    pdf.text(pdf.margin + 6, gy + gh + 4, "Mass (t)", size=7.2, bold=True)
     for r in cc:
         xv = parse_first_float(r["std_dipper_m3"])
         yv = parse_first_float(r["operating_weight_t"])
@@ -1458,10 +1628,19 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
             py = gy + (yv / 2150.0) * gh
             col = (0.09, 0.23, 0.38) if r["family_group"] == "TYHI_WK_SERIES" else (0.78, 0.15, 0.15)
             pdf.circle(px, py, 2.5, fill=col, stroke=col, lw=0.5)
-    # Highlight WK-20
-    pdf.circle(gx + (20.0 / 65.0) * gw, gy + (779.0 / 2150.0) * gh, 4.2, fill=(0.05, 0.55, 0.48), stroke=(0, 0, 0), lw=0.7)
-    pdf.text(gx + (20.0 / 65.0) * gw + 6, gy + (779.0 / 2150.0) * gh + 2, "WK-20 (20 m3, 779 t)", size=7.0, bold=True)
-    pdf.y = gy - 32
+    wk20_dip = mo["dipper_capacity_rated_m3"]["value"]
+    wk20_wt_t = m["m_tgt_1321"] / 1000.0
+    pdf.circle(gx + (wk20_dip / 65.0) * gw, gy + (wk20_wt_t / 2150.0) * gh, 4.2, fill=(0.05, 0.55, 0.48), stroke=(0, 0, 0), lw=0.7)
+    pdf.text(gx + (wk20_dip / 65.0) * gw + 6, gy + (wk20_wt_t / 2150.0) * gh + 2, f"WK-20 ({wk20_dip:.0f} m3, {wk20_wt_t:.0f} t)", size=7.0, bold=True)
+    # Legend box (upper-left of plot)
+    lx3, ly3 = gx + 10, gy + gh - 12
+    pdf.circle(lx3, ly3, 2.5, fill=(0.09, 0.23, 0.38), stroke=(0.09, 0.23, 0.38), lw=0.5)
+    pdf.text(lx3 + 6, ly3 - 2, "TYHI WK-Series (WK-4..WK-75)", size=6.2)
+    pdf.circle(lx3, ly3 - 11, 2.5, fill=(0.78, 0.15, 0.15), stroke=(0.78, 0.15, 0.15), lw=0.5)
+    pdf.text(lx3 + 6, ly3 - 13, "Same-Class Peers (P&H, Cat, Bucyrus, EKG)", size=6.2)
+    pdf.circle(lx3, ly3 - 22, 3.2, fill=(0.05, 0.55, 0.48), stroke=(0, 0, 0), lw=0.6)
+    pdf.text(lx3 + 6, ly3 - 24, "TYHI WK-20 (V1 Baseline)", size=6.2, bold=True)
+    pdf.y = gy - 38
 
     # Sec 8: Quarantine Exclusions (EVERY single line carries explicit 'Excluded' marker, <=95 chars so zero wrap!)
     pdf.section("8. Quarantine and OCR Artifact Exclusions")
@@ -1479,19 +1658,19 @@ def build_pdf(bundle: dict[str, Any], m: dict[str, Any]) -> bytes:
         pdf.text(pdf.margin, pdf.y, qline, size=8.0)
         pdf.y -= 12.0
 
-    # Appendix A: 114-Entry Assumption Ledger (Landscape)
+    # Appendix A: 114-Entry Assumption Ledger (Landscape, zero truncation)
     pdf.new_page(landscape=True)
-    pdf.section("Appendix A. Complete Assumption Provenance Ledger (ASSUMP_001 .. ASSUMP_114)")
+    pdf.section(f"Appendix A. Complete Assumption Provenance Ledger ({assumps[0]['assumption_id']} .. {assumps[-1]['assumption_id']})")
     a_tbl = []
     for r in assumps:
         a_tbl.append([
-            r["assumption_id"], r["parameter"][:22], r["value"][:20], r["baseline_ref_model"][:18],
-            r["ref_value"][:15], r["scaling_rule"][:36], r["statement_assumed_X_from_Y"][:48], r["source_citation"][:14]
+            r["assumption_id"], r["parameter"], r["value"], r["baseline_ref_model"],
+            r["ref_value"], r["scaling_rule"], r["statement_assumed_X_from_Y"], r["source_citation"]
         ])
     pdf.table(
         ["Assump ID", "Parameter", "Value", "Ref Model", "Ref Value", "Scaling Rule", "Assumed Statement", "Source"],
         a_tbl,
-        [62, 86, 78, 76, 62, 136, 195, 66],
+        [62, 86, 78, 96, 62, 130, 181, 66],
         font_size=6.0,
         row_h=11.5,
         landscape=True,

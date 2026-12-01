@@ -202,10 +202,10 @@ class TestTier4Scenarios(unittest.TestCase):
         self.assertAlmostEqual(eq["counterweight_mass_kg"], 135000.0, delta=135000.0 * 0.02)
         self.assertLess(eq["counterweight_moment_kgm"], -500_000.0)
 
-        spec_cg = ms.get("overall_empty_cg_F0_mm")
-        if isinstance(spec_cg, (list, tuple)) and len(spec_cg) >= 3:
-            for ax in range(3):
-                self.assertAlmostEqual(eq["cg_empty_m"][ax] * 1000.0, float(spec_cg[ax]), delta=50.0)
+        spec_cg = ms["overall_empty_cg_F0_mm"]
+        self.assertTrue(isinstance(spec_cg, (list, tuple)) and len(spec_cg) >= 3, "Missing overall_empty_cg_F0_mm")
+        for ax in range(3):
+            self.assertAlmostEqual(eq["cg_empty_m"][ax] * 1000.0, float(spec_cg[ax]), delta=50.0)
 
         half_contact = 0.5 * eq["contact_length_m"]  # 3.68 m
         self.assertTrue(-half_contact <= eq["cg_empty_m"][0] <= half_contact)

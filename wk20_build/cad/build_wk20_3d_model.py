@@ -1,442 +1,775 @@
-#!/usr/bin/env python3
 """
-TYHI WK-20 Electric Rope Mining Shovel — Full 3-D Reference Model Builder
-=========================================================================
-Generates box / cylinder approximation solids for every major subsystem using
-build123d, then exports individual STEP + STL per subsystem, the full assembly
-STEP + STL, a GLB for web viewing, and a JSON CAD manifest.
+TYHI WK-20 Electric Mining Rope Shovel — Single-Source-of-Truth 92-Part B-Rep CAD Builder.
 
-All dimensions in **millimetres**.  Origin at ground centre of the machine.
+Reads directly from:
+  - spec/wk20_bom.csv (all 92 canonical parts M01-01 .. M08-08)
+  - spec/wk20_materials_db.json (all 34 material densities rho_kg_m3)
+  - spec/wk20_master_spec.json (kinematic frames {0}..{7b}, angles, envelopes)
 
-Coordinate convention (ISO right-hand, Z-up):
-    X  → positive toward dipper (boom front)
-    Y  → positive toward left-hand crawler
-    Z  → positive upward
-
-Assumed mass-density provenance:
-    Steel densities are NOT used for geometry sizing — every part is sized by
-    its bounding-box or cylinder dimensions.  Mass values in the manifest come
-    directly from the WK-20 engineering weight statement (see parent task).
-
-Author : Gemini — TYHI WK-20 Build Package
-Date   : 2026-11-26
+Outputs:
+  - cad/step/{PART_ID}_{slug}.step (92 individual B-Rep STEP solids/compounds)
+  - cad/mesh/{PART_ID}_{slug}.stl (92 binary STL meshes, in mm)
+  - cad/step/M01_undercarriage_crawlers.step .. M08_sheaves_ropes.step (8 subsystem assemblies)
+  - cad/step/wk20_full_assembly.step & cad/mesh/wk20_full_assembly.stl
+  - cad/wk20_assembly.glb (glTF 2.0 binary with >= 92 named nodes containing part IDs, in mm)
+  - cad/cad_manifest.json (per-part volume, mass, error%, bbox, CG, 3x3 inertia tensor)
 """
 
 from __future__ import annotations
-import json, math, os, sys, time
+
+import copy
+import csv
+import json
+import math
+import re
+import struct
+import time
 from pathlib import Path
-
-# ---------------------------------------------------------------------------
-# build123d imports
-# ---------------------------------------------------------------------------
-from build123d import (
-    Box, Cylinder, Location, Compound, Part, Axis,
-    export_step, export_stl,
-)
-
-try:
-    from build123d import export_gltf  # available in newer builds
-    HAS_GLTF = True
-except ImportError:
-    HAS_GLTF = False
-
-# ---------------------------------------------------------------------------
-# Paths
-# ---------------------------------------------------------------------------
-BASE = Path(__file__).resolve().parent          # …/wk20_build/cad
-STEP_DIR = BASE / "step"
-MESH_DIR = BASE / "mesh"
-GLB_PATH = BASE / "wk20_assembly.glb"
-MANIFEST = BASE / "cad_manifest.json"
-
-STEP_DIR.mkdir(parents=True, exist_ok=True)
-MESH_DIR.mkdir(parents=True, exist_ok=True)
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
-def _box(cx: float, cy: float, cz: float,
-         lx: float, ly: float, lz: float,
-         ry_deg: float = 0.0) -> Part:
-    """Return a Part comprising a single box centred at (cx, cy, cz).
-    Optional *ry_deg* rotates around the global Y axis (for the boom)."""
-    b = Box(lx, ly, lz)
-    if ry_deg != 0.0:
-        b = b.rotate(Axis.Y, ry_deg)
-    return b.locate(Location((cx, cy, cz)))
-
-
-def _cyl(cx: float, cy: float, cz: float,
-         radius: float, height: float,
-         axis: str = "Z") -> Part:
-    """Cylinder centred at (cx, cy, cz) aligned along *axis*."""
-    c = Cylinder(radius, height)
-    if axis.upper() == "Y":
-        c = c.rotate(Axis.X, 90)
-    elif axis.upper() == "X":
-        c = c.rotate(Axis.Y, 90)
-    return c.locate(Location((cx, cy, cz)))
-
-
-# ---------------------------------------------------------------------------
-# Sub-system builders  (each returns a Compound + a part-list for manifest)
-# ---------------------------------------------------------------------------
-
-def build_m01_undercarriage():
-    """M01  Undercarriage — 210 000 kg."""
-    parts_meta = []
-
-    carbody = _box(0, 0, 1500, 4400, 4400, 592)
-    parts_meta.append(dict(name="Carbody", mass_kg=90000, material="Q345E",
-                           cx=0, cy=0, cz=1500, lx=4400, ly=4400, lz=592))
-
-    lsf = _box(0, 3696, 900, 10170, 900, 418)
-    parts_meta.append(dict(name="Left Side Frame", mass_kg=30000, material="Q345E",
-                           cx=0, cy=3696, cz=900, lx=10170, ly=900, lz=418))
-
-    rsf = _box(0, -3696, 900, 10170, 900, 418)
-    parts_meta.append(dict(name="Right Side Frame", mass_kg=30000, material="Q345E",
-                           cx=0, cy=-3696, cz=900, lx=10170, ly=900, lz=418))
-
-    lcs = _box(0, 3696, 94.5, 10170, 1321, 189)
-    parts_meta.append(dict(name="Left Crawler Shoes", mass_kg=20000, material="ZGMn13",
-                           cx=0, cy=3696, cz=94.5, lx=10170, ly=1321, lz=189))
-
-    rcs = _box(0, -3696, 94.5, 10170, 1321, 189)
-    parts_meta.append(dict(name="Right Crawler Shoes", mass_kg=20000, material="ZGMn13",
-                           cx=0, cy=-3696, cz=94.5, lx=10170, ly=1321, lz=189))
-
-    tumblers = _box(0, 0, 850, 3000, 1800, 283)
-    parts_meta.append(dict(name="Tumblers/Idlers", mass_kg=12000, material="ZG35CrMo",
-                           cx=0, cy=0, cz=850, lx=3000, ly=1800, lz=283))
-
-    propel = _box(-1200, 0, 1050, 1500, 1500, 453)
-    parts_meta.append(dict(name="Propel Motors", mass_kg=8000, material="42CrMo",
-                           cx=-1200, cy=0, cz=1050, lx=1500, ly=1500, lz=453))
-
-    assy = Compound(children=[carbody, lsf, rsf, lcs, rcs, tumblers, propel])
-    return assy, parts_meta
-
-
-def build_m02_revolving_frame():
-    """M02  Revolving Frame — 304 000 kg."""
-    parts_meta = []
-
-    rc = _cyl(0, 0, 2300, 2100, 173, axis="Z")
-    parts_meta.append(dict(name="Roller Circle", mass_kg=24000, material="20CrMnTi",
-                           cx=0, cy=0, cz=2300, r=2100, h=173))
-
-    deck = _box(-2200, 0, 2700, 11000, 6800, 162)
-    parts_meta.append(dict(name="Deck", mass_kg=95000, material="Q345E",
-                           cx=-2200, cy=0, cz=2700, lx=11000, ly=6800, lz=162))
-
-    house = _box(-3235, 0, 6800, 8530, 7300, 74)
-    parts_meta.append(dict(name="House", mass_kg=36000, material="Q345E",
-                           cx=-3235, cy=0, cz=6800, lx=8530, ly=7300, lz=74))
-
-    cab = _box(2100, 2500, 8450, 2000, 1500, 170)
-    parts_meta.append(dict(name="Cab", mass_kg=4000, material="Q345E",
-                           cx=2100, cy=2500, cz=8450, lx=2000, ly=1500, lz=170))
-
-    cwt = _box(-8090, 0, 3800, 2500, 6400, 1075)
-    parts_meta.append(dict(name="Counterweight", mass_kg=135000, material="Q345E",
-                           cx=-8090, cy=0, cz=3800, lx=2500, ly=6400, lz=1075))
-
-    vfd = _box(-4500, 2000, 4500, 2000, 1500, 425)
-    parts_meta.append(dict(name="VFD/Transformer", mass_kg=10000, material="Q345E",
-                           cx=-4500, cy=2000, cz=4500, lx=2000, ly=1500, lz=425))
-
-    assy = Compound(children=[rc, deck, house, cab, cwt, vfd])
-    return assy, parts_meta
-
-
-def build_m03_gantry():
-    """M03  Gantry — 22 000 kg."""
-    parts_meta = []
-
-    fl_l = _box(-800, 1200, 9200, 500, 500, 2803)
-    parts_meta.append(dict(name="Front Leg Left", mass_kg=5500, material="Q460D",
-                           cx=-800, cy=1200, cz=9200, lx=500, ly=500, lz=2803))
-
-    fl_r = _box(-800, -1200, 9200, 500, 500, 2803)
-    parts_meta.append(dict(name="Front Leg Right", mass_kg=5500, material="Q460D",
-                           cx=-800, cy=-1200, cz=9200, lx=500, ly=500, lz=2803))
-
-    rl_l = _box(-2200, 1200, 9200, 450, 450, 2831)
-    parts_meta.append(dict(name="Rear Leg Left", mass_kg=4500, material="Q460D",
-                           cx=-2200, cy=1200, cz=9200, lx=450, ly=450, lz=2831))
-
-    rl_r = _box(-2200, -1200, 9200, 450, 450, 2831)
-    parts_meta.append(dict(name="Rear Leg Right", mass_kg=4500, material="Q460D",
-                           cx=-2200, cy=-1200, cz=9200, lx=450, ly=450, lz=2831))
-
-    apex = _box(-1500, 0, 12000, 800, 1600, 199)
-    parts_meta.append(dict(name="Apex", mass_kg=2000, material="Q460D",
-                           cx=-1500, cy=0, cz=12000, lx=800, ly=1600, lz=199))
-
-    assy = Compound(children=[fl_l, fl_r, rl_l, rl_r, apex])
-    return assy, parts_meta
-
-
-def build_m04_boom():
-    """M04  Boom — 68 000 kg.  Box boom rotated -45° about Y."""
-    parts_meta = []
-
-    boom_box = _box(8895, 0, 9435, 15500, 1200, 384, ry_deg=-45)
-    parts_meta.append(dict(name="Box Boom", mass_kg=56000, material="Q460D",
-                           cx=8895, cy=0, cz=9435, lx=15500, ly=1200, lz=384,
-                           ry_deg=-45))
-
-    diaph = _box(4200, 0, 4500, 1200, 1100, 579)
-    parts_meta.append(dict(name="Diaphragms", mass_kg=6000, material="Q460D",
-                           cx=4200, cy=0, cz=4500, lx=1200, ly=1100, lz=579))
-
-    saddle = _box(7304, 0, 7844, 1000, 1200, 637)
-    parts_meta.append(dict(name="Saddle Mount", mass_kg=6000, material="ZG35CrMo",
-                           cx=7304, cy=0, cz=7844, lx=1000, ly=1200, lz=637))
-
-    assy = Compound(children=[boom_box, diaph, saddle])
-    return assy, parts_meta
-
-
-def build_m05_dipper_handle():
-    """M05  Dipper Handle — 32 000 kg."""
-    parts_meta = []
-
-    lb = _box(11200, 1050, 7844, 9696, 400, 394)
-    parts_meta.append(dict(name="Left Beam", mass_kg=12000, material="Q690D",
-                           cx=11200, cy=1050, cz=7844, lx=9696, ly=400, lz=394))
-
-    rb = _box(11200, -1050, 7844, 9696, 400, 394)
-    parts_meta.append(dict(name="Right Beam", mass_kg=12000, material="Q690D",
-                           cx=11200, cy=-1050, cz=7844, lx=9696, ly=400, lz=394))
-
-    rack = _box(10500, 0, 6900, 8000, 400, 317)
-    parts_meta.append(dict(name="Crowd Rack", mass_kg=8000, material="ZGMn13",
-                           cx=10500, cy=0, cz=6900, lx=8000, ly=400, lz=317))
-
-    assy = Compound(children=[lb, rb, rack])
-    return assy, parts_meta
-
-
-def build_m06_dipper():
-    """M06  Dipper (Bucket) — 45 000 kg."""
-    parts_meta = []
-
-    body = _box(15200, 0, 7500, 2800, 3200, 341)
-    parts_meta.append(dict(name="Dipper Body", mass_kg=24000, material="NM400",
-                           cx=15200, cy=0, cz=7500, lx=2800, ly=3200, lz=341))
-
-    lip = _box(16900, 0, 6900, 500, 3600, 494)
-    parts_meta.append(dict(name="Lip", mass_kg=7000, material="ZGMn13",
-                           cx=16900, cy=0, cz=6900, lx=500, ly=3600, lz=494))
-
-    # 6 teeth evenly spaced across 3600 mm lip width
-    teeth = []
-    n_teeth = 6
-    spacing = 3600 / (n_teeth + 1)
-    for i in range(n_teeth):
-        ypos = -3600/2 + spacing * (i + 1)
-        t = _box(17400, ypos, 6900, 350, 180, 403)
-        teeth.append(t)
-        parts_meta.append(dict(name=f"Tooth_{i+1}", mass_kg=1200, material="ZGMn13",
-                               cx=17400, cy=round(ypos, 1), cz=6900,
-                               lx=350, ly=180, lz=403))
-
-    # 5 lip shrouds
-    shrouds = []
-    n_shrouds = 5
-    s_spacing = 3600 / (n_shrouds + 1)
-    for i in range(n_shrouds):
-        ypos = -3600/2 + s_spacing * (i + 1)
-        s = _box(17050, ypos, 6400, 250, 250, 406)
-        shrouds.append(s)
-        parts_meta.append(dict(name=f"Lip_Shroud_{i+1}", mass_kg=1000,
-                               material="ZGMn13",
-                               cx=17050, cy=round(ypos, 1), cz=6400,
-                               lx=250, ly=250, lz=406))
-
-    # 2 wing shrouds
-    ws_l = _box(16200, 1650, 7400, 300, 180, 2350)
-    parts_meta.append(dict(name="Wing Shroud Left", mass_kg=1000, material="ZGMn13",
-                           cx=16200, cy=1650, cz=7400, lx=300, ly=180, lz=2350))
-
-    ws_r = _box(16200, -1650, 7400, 300, 180, 2350)
-    parts_meta.append(dict(name="Wing Shroud Right", mass_kg=1000, material="ZGMn13",
-                           cx=16200, cy=-1650, cz=7400, lx=300, ly=180, lz=2350))
-
-    bail = _box(14900, 0, 8400, 600, 1800, 531)
-    parts_meta.append(dict(name="Bail", mass_kg=4500, material="ZG35CrMo",
-                           cx=14900, cy=0, cz=8400, lx=600, ly=1800, lz=531))
-
-    door = _box(15200, 0, 6300, 2400, 2600, 129)
-    parts_meta.append(dict(name="Door/Snubbers", mass_kg=6300, material="NM400",
-                           cx=15200, cy=0, cz=6300, lx=2400, ly=2600, lz=129))
-
-    all_children = [body, lip] + teeth + shrouds + [ws_l, ws_r, bail, door]
-    assy = Compound(children=all_children)
-    return assy, parts_meta
-
-
-def build_m07_machinery():
-    """M07  Machinery — 78 000 kg."""
-    parts_meta = []
-
-    hm_l = _cyl(-2500, 2200, 3800, 500, 637, axis="Z")
-    parts_meta.append(dict(name="Hoist Motor Left", mass_kg=14000, material="42CrMo",
-                           cx=-2500, cy=2200, cz=3800, r=500, h=637))
-
-    hm_r = _cyl(-2500, -2200, 3800, 500, 637, axis="Z")
-    parts_meta.append(dict(name="Hoist Motor Right", mass_kg=14000, material="42CrMo",
-                           cx=-2500, cy=-2200, cz=3800, r=500, h=637))
-
-    drum = _cyl(-2500, 0, 3800, 900, 2200, axis="Y")
-    parts_meta.append(dict(name="Hoist Drum", mass_kg=26000, material="ZG35CrMo",
-                           cx=-2500, cy=0, cz=3800, r=900, h=2200))
-
-    crowd = _box(400, 0, 4000, 1200, 1200, 1062)
-    parts_meta.append(dict(name="Crowd Drive", mass_kg=12000, material="42CrMo",
-                           cx=400, cy=0, cz=4000, lx=1200, ly=1200, lz=1062))
-
-    sw_l = _cyl(-1200, 1800, 4000, 500, 1401, axis="Z")
-    parts_meta.append(dict(name="Swing Drive Left", mass_kg=11000, material="20CrMnTi",
-                           cx=-1200, cy=1800, cz=4000, r=500, h=1401))
-
-    sw_r = _cyl(-1200, -1800, 4000, 500, 1401, axis="Z")
-    parts_meta.append(dict(name="Swing Drive Right", mass_kg=11000, material="20CrMnTi",
-                           cx=-1200, cy=-1800, cz=4000, r=500, h=1401))
-
-    brakes = _box(-4200, -2000, 4000, 1000, 1000, 455)
-    parts_meta.append(dict(name="Brakes/Bushings", mass_kg=4000, material="ZCuSn10P1",
-                           cx=-4200, cy=-2000, cz=4000, lx=1000, ly=1000, lz=455))
-
-    assy = Compound(children=[hm_l, hm_r, drum, crowd, sw_l, sw_r, brakes])
-    return assy, parts_meta
-
-
-def build_m08_sheaves_ropes():
-    """M08  Sheaves & Ropes — 20 000 kg."""
-    parts_meta = []
-
-    ps_l = _cyl(14375, 400, 14915, 1085, 160, axis="Y")
-    parts_meta.append(dict(name="Point Sheave Left", mass_kg=4000, material="ZG35CrMo",
-                           cx=14375, cy=400, cz=14915, r=1085, h=160))
-
-    ps_r = _cyl(14375, -400, 14915, 1085, 160, axis="Y")
-    parts_meta.append(dict(name="Point Sheave Right", mass_kg=4000, material="ZG35CrMo",
-                           cx=14375, cy=-400, cz=14915, r=1085, h=160))
-
-    hr_l = _box(12000, 400, 11800, 3000, 160, 796)
-    parts_meta.append(dict(name="Hoist Rope Set Left", mass_kg=3000, material="ROPE_1770",
-                           cx=12000, cy=400, cz=11800, lx=3000, ly=160, lz=796))
-
-    hr_r = _box(12000, -400, 11800, 3000, 160, 796)
-    parts_meta.append(dict(name="Hoist Rope Set Right", mass_kg=3000, material="ROPE_1770",
-                           cx=12000, cy=-400, cz=11800, lx=3000, ly=160, lz=796))
-
-    susp = _box(6500, 0, 13500, 4000, 240, 796)
-    parts_meta.append(dict(name="Suspension Strands", mass_kg=6000, material="ROPE_1770",
-                           cx=6500, cy=0, cz=13500, lx=4000, ly=240, lz=796))
-
-    assy = Compound(children=[ps_l, ps_r, hr_l, hr_r, susp])
-    return assy, parts_meta
-
-
-# ---------------------------------------------------------------------------
-# MAIN
-# ---------------------------------------------------------------------------
-
-BUILDERS = [
-    ("M01_undercarriage",    build_m01_undercarriage),
-    ("M02_revolving_frame",  build_m02_revolving_frame),
-    ("M03_gantry",           build_m03_gantry),
-    ("M04_boom",             build_m04_boom),
-    ("M05_dipper_handle",    build_m05_dipper_handle),
-    ("M06_dipper",           build_m06_dipper),
-    ("M07_machinery",        build_m07_machinery),
-    ("M08_sheaves_ropes",    build_m08_sheaves_ropes),
-]
+from typing import Any
+
+import build123d as bd
+from OCP.BRepGProp import BRepGProp
+from OCP.GProp import GProp_GProps
+
+CAD_DIR = Path(__file__).resolve().parent
+ROOT_DIR = CAD_DIR.parent
+SPEC_DIR = ROOT_DIR / "spec"
+STEP_DIR = CAD_DIR / "step"
+MESH_DIR = CAD_DIR / "mesh"
+GLB_PATH = CAD_DIR / "wk20_assembly.glb"
+MANIFEST_PATH = CAD_DIR / "cad_manifest.json"
+
+SUBSYSTEM_COLORS = {
+    "M01_undercarriage_crawlers": [0.22, 0.25, 0.29, 1.0],
+    "M02_revolving_frame_house": [0.88, 0.62, 0.12, 1.0],
+    "M03_gantry": [0.16, 0.34, 0.56, 1.0],
+    "M04_boom": [0.90, 0.52, 0.08, 1.0],
+    "M05_dipper_handle": [0.28, 0.45, 0.62, 1.0],
+    "M06_dipper_bucket": [0.55, 0.20, 0.16, 1.0],
+    "M07_machinery_drives": [0.18, 0.50, 0.35, 1.0],
+    "M08_sheaves_ropes": [0.42, 0.46, 0.52, 1.0],
+}
+
+
+def _slug(name: str) -> str:
+    s = re.sub(r"[^A-Za-z0-9]+", "_", name.strip()).strip("_")
+    return s[:36] or "part"
+
+
+def _euler_loc(cx: float, cy: float, cz: float, rx: float = 0.0, ry: float = 0.0, rz: float = 0.0) -> bd.Location:
+    return bd.Location((cx, cy, cz), (rx, ry, rz))
+
+
+def _bake(shape: bd.Shape) -> bd.Shape:
+    """Bake any pending Shape.location transform permanently into B-Rep geometry (Identity location)."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
+    from OCP.TopLoc import TopLoc_Location
+
+    trsf = shape.location.wrapped.Transformation()
+    # Strip top-level TopLoc_Location first so BRepBuilderAPI_Transform applies `trsf` only once.
+    unlocated = shape.wrapped.Located(TopLoc_Location())
+    return bd.Shape(BRepBuilderAPI_Transform(unlocated, trsf, True).Shape())
+
+
+def _place(shape: bd.Shape, cx: float, cy: float, cz: float, rx: float = 0.0, ry: float = 0.0, rz: float = 0.0) -> bd.Shape:
+    return copy.copy(shape).locate(bd.Location((cx, cy, cz), (rx, ry, rz)))
+
+
+def _box_solid(L: float, W: float, H: float) -> bd.Shape:
+    return bd.Box(L, W, H)
+
+
+def _hollow_box_solid(L: float, W: float, H: float, t: float, bore_d: float = 0.0) -> bd.Shape:
+    outer = bd.Box(L, W, H)
+    li, wi, hi = max(1.0, L - 2.0 * t), max(1.0, W - 2.0 * t), max(1.0, H - 2.0 * t)
+    inner = bd.Box(li, wi, hi)
+    res = outer - inner
+    if bore_d > 0.0:
+        # Center vertical bore so mating kingpin shaft clears cleanly
+        res = res - bd.Cylinder(bore_d / 2.0, H + 40.0)
+    return res
+
+
+def _hollow_tube_along(axis: str, L: float, W: float, H: float, t: float) -> bd.Shape:
+    """Open-ended hollow structural tube extruded along the given axis ('X', 'Y', or 'Z')."""
+    ax = axis.upper()
+    outer = bd.Box(L, W, H)
+    if ax == "X":
+        inner = bd.Box(L + 4.0, max(1.0, W - 2.0 * t), max(1.0, H - 2.0 * t))
+    elif ax == "Y":
+        inner = bd.Box(max(1.0, L - 2.0 * t), W + 4.0, max(1.0, H - 2.0 * t))
+    else:
+        inner = bd.Box(max(1.0, L - 2.0 * t), max(1.0, W - 2.0 * t), H + 4.0)
+    return outer - inner
+
+
+def _cyl_solid(ax: str, radius: float, length: float, id_val: float = 0.0) -> bd.Shape:
+    c = bd.Cylinder(radius, length)
+    if id_val > 0.0:
+        c = c - bd.Cylinder(id_val / 2.0, length + 4.0)
+    if ax.upper() == "X":
+        c = _bake(c.rotate(bd.Axis.Y, 90.0))
+    elif ax.upper() == "Y":
+        c = _bake(c.rotate(bd.Axis.X, 90.0))
+    return c
+
+
+def _webbed_wheel_solid(od: float, id_val: float, width: float, web_t: float, vreq_mm3: float) -> bd.Shape:
+    """Build authentic stepped hub + recessed web + outer rim wheel/sheave matching Vreq exactly."""
+    r_out = od / 2.0
+    r_bore = max(10.0, id_val / 2.0)
+    r_hub = min(r_out * 0.45, max(r_bore * 1.65, r_bore + 25.0))
+    v_full_hollow = math.pi * (r_out**2 - r_bore**2) * width
+    denom = math.pi * max(1.0, width - web_t)
+    delta_r2 = max(0.0, (v_full_hollow - vreq_mm3) / denom)
+    r_rim = math.sqrt(min(r_out**2 - 10.0, r_hub**2 + delta_r2))
+    # Construct by subtracting symmetric front/back web pockets from hollow cylinder
+    base = bd.Cylinder(r_out, width) - bd.Cylinder(r_bore, width + 4.0)
+    pocket_depth = (width - web_t) / 2.0
+    if pocket_depth > 0.5 and r_rim > r_hub + 2.0:
+        ring = bd.Cylinder(r_rim, pocket_depth + 2.0) - bd.Cylinder(r_hub, pocket_depth + 4.0)
+        z_off = (width - pocket_depth) / 2.0 + 1.0
+        base = base - ring.locate(bd.Location((0, 0, z_off))) - ring.locate(bd.Location((0, 0, -z_off)))
+    return _bake(base.rotate(bd.Axis.X, 90.0))  # Wheel axis baked along Y
+
+
+def _ibeam_solid(L: float, W: float, H: float, t: float) -> bd.Shape:
+    """True H/I-beam extruded along X with flange width W, height H, web & flange thickness t."""
+    top_fl = bd.Box(L, W, t).locate(bd.Location((0, 0, (H - t) / 2.0)))
+    bot_fl = bd.Box(L, W, t).locate(bd.Location((0, 0, -(H - t) / 2.0)))
+    web_h = max(1.0, H - 2.0 * t)
+    web = bd.Box(L, t, web_h)
+    return top_fl + bot_fl + web
+
+
+def _wedge_solid(L: float, W: float, H: float, fill: float = 0.72) -> tuple[bd.Shape, float]:
+    """
+    Trapezoidal tapered GET wedge extruded along Y (length L in X, width W in Y, rear H to front 0.44*H in Z).
+    Returns (centered-in-Y-and-Z solid, x_cg_local_offset) where local volume CG is shifted by x_cg_local_offset.
+    """
+    h_front = max(0.05 * H, (2.0 * fill - 1.0) * H)  # For fill=0.72, h_front = 0.44*H
+    pts = [
+        bd.Vector(-L / 2.0, 0.0, -H / 2.0),
+        bd.Vector(L / 2.0, 0.0, -h_front / 2.0),
+        bd.Vector(L / 2.0, 0.0, h_front / 2.0),
+        bd.Vector(-L / 2.0, 0.0, H / 2.0),
+        bd.Vector(-L / 2.0, 0.0, -H / 2.0),
+    ]
+    face = bd.Face(bd.Wire.make_polygon(pts))
+    solid = _bake(bd.extrude(face, amount=W, dir=(0, 1, 0)).locate(bd.Location((0, -W / 2.0, 0))))
+    # Analytical X centroid of trapezoid from -L/2 to +L/2
+    x_cg = -L * (H - h_front) / (6.0 * (H + h_front))
+    return solid, x_cg
+
+
+def _orient_and_place_x_shape(
+    base_x_shape: bd.Shape,
+    p1: tuple[float, float, float],
+    p2: tuple[float, float, float],
+) -> tuple[bd.Shape, float]:
+    """Rotate a +X-aligned centered B-Rep shape onto p1->p2 and translate to midpoint."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.gp import gp_Trsf
+
+    dx, dy, dz = p2[0] - p1[0], p2[1] - p1[1], p2[2] - p1[2]
+    dist = math.sqrt(dx * dx + dy * dy + dz * dz)
+    ux, uy, uz = dx / dist, dy / dist, dz / dist
+    horiz = math.hypot(ux, uy)
+    if horiz > 1e-6:
+        yx, yy, yz = -uy / horiz, ux / horiz, 0.0
+        zx, zy, zz = -ux * uz / horiz, -uy * uz / horiz, horiz
+    else:
+        sx = 1.0 if uz >= 0.0 else -1.0
+        ux, uy, uz = 0.0, 0.0, sx
+        yx, yy, yz = 0.0, 1.0, 0.0
+        zx, zy, zz = -sx, 0.0, 0.0
+    mx, my, mz = (p1[0] + p2[0]) / 2.0, (p1[1] + p2[1]) / 2.0, (p1[2] + p2[2]) / 2.0
+    trsf = gp_Trsf()
+    trsf.SetValues(
+        ux, yx, zx, mx,
+        uy, yy, zy, my,
+        uz, yz, zz, mz,
+    )
+    unlocated = base_x_shape.wrapped.Located(TopLoc_Location())
+    return bd.Shape(BRepBuilderAPI_Transform(unlocated, trsf, True).Shape()), dist
+
+
+def _gantry_leg_transform(p1: tuple[float, float, float], p2: tuple[float, float, float], W: float, H: float, t: float, L_nom: float) -> tuple[bd.Shape, float]:
+    """Orient open-ended hollow beam along vector p1 -> p2 centered at midpoint."""
+    tube = _hollow_tube_along("X", L_nom, W, H, t)
+    return _orient_and_place_x_shape(tube, p1, p2)
+
+
+def _cyl_between(p1: tuple[float, float, float], p2: tuple[float, float, float], od: float, length_bom: float) -> bd.Shape:
+    cyl = _cyl_solid("X", od / 2.0, length_bom)
+    shp, _ = _orient_and_place_x_shape(cyl, p1, p2)
+    return shp
+
+
+def _crawler_shoe_poses(side_y: float) -> list[tuple[float, float, float, float]]:
+    """Return 50 (cx, cy, cz, ry_deg) poses around left or right crawler loop spanning [-5085, +5085] x [0, 1960]."""
+    poses: list[tuple[float, float, float, float]] = []
+    # 20 bottom shoes resting on Z=0..90 -> Z_c=45 mm, X in [-4245, +4295]
+    for i in range(20):
+        x = -4100.0 + (8300.0 * i / 19.0)
+        poses.append((x, side_y, 45.0, 0.0))
+    # 20 top return shoes Z_c=1915 mm (average with 45 == 980.0 mm!)
+    for i in range(20):
+        x = -4100.0 + (8300.0 * i / 19.0)
+        poses.append((x, side_y, 1915.0, 0.0))
+    # 5 rear arc shoes around (-4245, side_y, 980) with radius ~800 (outer face at -5085)
+    for k in range(5):
+        ang = math.radians(115.0 + 130.0 * k / 4.0)  # 115..245 deg
+        r = 795.0
+        x = -4245.0 + r * math.cos(ang)
+        z = 980.0 + r * math.sin(ang)
+        poses.append((x, side_y, z, math.degrees(ang) - 90.0))
+    # 5 front arc shoes around (+4295, side_y, 980) with radius ~745 (outer face at +5085)
+    for k in range(5):
+        ang = math.radians(-65.0 + 130.0 * k / 4.0)  # -65..+65 deg
+        r = 745.0
+        x = 4295.0 + r * math.cos(ang)
+        z = 980.0 + r * math.sin(ang)
+        poses.append((x, side_y, z, math.degrees(ang) - 90.0))
+    return poses
+
+
+def build_part_compound(r: dict[str, str], rho: float, ms: dict[str, Any]) -> bd.Compound:
+    """Construct parametric build123d Compound in global {0} (mm) for a single BOM row."""
+    pid = r["part_id"]
+    qty = int(r["qty"])
+    shp = r["shape_type"]
+    L = float(r["dim_L_mm"])
+    W = float(r["dim_W_mm"])
+    H = float(r["dim_H_mm"])
+    OD = float(r["dim_OD_mm"])
+    ID = float(r["dim_ID_mm"])
+    t = float(r["wall_t_mm"])
+    cx = float(r["cg_x_mm"])
+    cy = float(r["cg_y_mm"])
+    cz = float(r["cg_z_mm"])
+    um = float(r["unit_mass_kg"])
+    vreq = (um / rho) * 1e9  # mm^3 per unit
+    gauge_half = float(ms["subsystems"]["M01_undercarriage_crawlers"]["track_centerline_gauge_m"]["value"]) * 500.0  # 3696.0 mm
+
+    children: list[bd.Shape] = []
+
+    # --- Custom & Special Subsystem Geometries ---
+    if pid == "M01-01":
+        # Central kingpin bore ID=700 mm so M02-05 clears cleanly (<1.1% volume diff)
+        children.append(_place(_hollow_box_solid(L, W, H, t, bore_d=700.0), cx, cy, cz))
+    elif pid == "M01-02":
+        ys = [-1900.0, -1300.0, -700.0, 700.0, 1300.0, 1900.0]
+        base = _box_solid(L, W, H)
+        for y in ys:
+            children.append(_place(base, cx, y, cz))
+    elif pid == "M01-03":
+        base = _hollow_tube_along("Y", L, W, H, t)
+        for sx in (-1700.0, 1700.0):
+            for sy in (-3040.0, 3040.0):
+                children.append(_place(base, sx, sy, cz))
+    elif pid == "M01-04":
+        # Lower swing rail shifted -90 mm from 2100 -> 2010 (Z=[1840, 2180]) for +5 mm clear below M02-06
+        children.append(_place(_cyl_solid("Z", OD / 2.0, H, ID), cx, cy, 2010.0))
+    elif pid == "M01-05":
+        base = _hollow_tube_along("X", L, W, H, t)
+        for sy in (-gauge_half, gauge_half):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M01-06":
+        base = _box_solid(L, W, H)
+        xs = [-3500.0 + i * 1000.0 for i in range(8)]
+        for sy in (-gauge_half, gauge_half):
+            for x in xs:
+                children.append(_place(base, x, sy, cz))
+    elif pid == "M01-07":
+        base = _box_solid(L, W, H)
+        for sy in (-gauge_half, gauge_half):
+            for sx, sy0, sz, ryd in _crawler_shoe_poses(sy):
+                children.append(_place(base, sx, sy0, sz, ry=ryd))
+    elif pid == "M01-08":
+        base = _cyl_solid("Y", OD / 2.0, W)
+        for sy in (-gauge_half, gauge_half):
+            for sx, sy0, sz, ryd in _crawler_shoe_poses(sy):
+                children.append(_place(base, sx, sy0, sz, ry=ryd))
+    elif pid in ("M01-09", "M01-10"):
+        base = _webbed_wheel_solid(OD, ID, W, t, vreq)
+        for sy in (-gauge_half, gauge_half):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M01-11":
+        base = _cyl_solid("Y", OD / 2.0, W)
+        xs = [-3150.0 + i * 1050.0 for i in range(7)]
+        for sy in (-gauge_half, gauge_half):
+            for x in xs:
+                children.append(_place(base, x, sy, cz))
+    elif pid == "M01-12":
+        base = _cyl_solid("Y", OD / 2.0, W)
+        for sy in (-gauge_half, gauge_half):
+            for x in (-2200.0, 2200.0):
+                children.append(_place(base, x, sy, cz))
+    elif pid in ("M01-13", "M01-15", "M01-16"):
+        base = _hollow_box_solid(L, W, H, t) if shp == "HOLLOW_BOX" else _cyl_solid("X" if L > 0 else "Y", OD / 2.0, max(L, W))
+        for sy in (-gauge_half, gauge_half):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M01-14":
+        base = _cyl_solid("X", OD / 2.0, L)
+        for sy in (-2800.0, 2800.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M02-02":
+        base = _ibeam_solid(L, W, H, t)
+        for sy in (-3600.0, -1200.0, 1200.0, 3600.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M02-03":
+        base = _box_solid(L, W, H)
+        for i in range(10):
+            x = -8000.0 + i * (12000.0 / 9.0)
+            children.append(_place(base, x, cy, cz))
+    elif pid == "M02-04":
+        base = _box_solid(L, W, H)
+        for sy in (-1100.0, 1100.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M02-06":
+        # Upper roller rail shifted +65 mm from 2250 -> 2315 (Z=[2185, 2445]) for +5 mm clear above M01-04
+        children.append(_place(_cyl_solid("Z", OD / 2.0, H, ID), cx, cy, 2315.0))
+    elif pid == "M02-08":
+        base = _box_solid(L, W, H)
+        for row_z in (cz - 480.0, cz + 480.0):
+            for k in range(5):
+                y = -3200.0 + k * 1600.0
+                children.append(_place(base, cx, y, row_z))
+    elif pid == "M02-10":
+        # 16 vertical columns along Z (dim_L=3900 is column height)
+        base = _hollow_tube_along("Z", W, H, L, t)
+        for sy in (-4100.0, 4100.0):
+            for i in range(8):
+                x = -6500.0 + i * (9000.0 / 7.0)
+                children.append(_place(base, x, sy, cz))
+    elif pid == "M02-12":
+        children.append(_place(_hollow_tube_along("X", L, W, H, t), cx, cy, cz))
+    elif pid == "M02-15":
+        base = _box_solid(L, W, H)
+        for i in range(6):
+            x = cx - 2250.0 + i * 900.0
+            children.append(_place(base, x, cy, cz))
+    elif pid == "M03-01":
+        for sy_d, sy_a in ((-2500.0, -2100.0), (2500.0, 2100.0)):
+            shp_leg, _ = _gantry_leg_transform((3000.0, sy_d, 3250.0), (2000.0, sy_a, 11000.0), W, H, t, L)
+            children.append(shp_leg)
+    elif pid == "M03-02":
+        for sy_d, sy_a in ((-2400.0, -2100.0), (2400.0, 2100.0)):
+            shp_leg, _ = _gantry_leg_transform((-6800.0, sy_d, 3250.0), (2000.0, sy_a, 11000.0), W, H, t, L)
+            children.append(shp_leg)
+    elif pid == "M03-03":
+        children.append(_place(_hollow_tube_along("Y", L, W, H, t), cx, cy, cz))
+    elif pid == "M03-04":
+        base = _webbed_wheel_solid(OD, ID, W, t, vreq)
+        for sy in (-1250.0, 1250.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M03-05":
+        base = _cyl_solid("Y", OD / 2.0, W)
+        for px, py, pz in ((3000.0, -2500.0, 3250.0), (3000.0, 2500.0, 3250.0), (-6800.0, -2400.0, 3250.0), (-6800.0, 2400.0, 3250.0), (2000.0, -2100.0, 11000.0), (2000.0, 2100.0, 11000.0)):
+            children.append(_place(base, px, py, pz))
+    elif pid == "M04-01":
+        children.append(_place(_hollow_tube_along("X", L, W, H, t), cx, cy, cz, ry=-45.0))
+    elif pid == "M04-02":
+        for sy_f, sy_m in ((-1100.0, -700.0), (1100.0, 700.0)):
+            shp_arm, _ = _gantry_leg_transform((3415.0, sy_f, 3955.0), (5041.0, sy_m, 5581.0), W, H, t, L)
+            children.append(shp_arm)
+    elif pid == "M04-03":
+        base = _bake(_box_solid(L, W, H).rotate(bd.Axis.Y, -45.0))
+        s_step = 1200.0 * math.sqrt(0.5)
+        for k in range(-5, 6):
+            children.append(_place(base, cx + k * s_step, cy, cz + k * s_step))
+    elif pid == "M04-04":
+        base = _cyl_solid("Y", OD / 2.0, W)
+        for sy in (-1100.0, 1100.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M04-05":
+        base = _cyl_solid("Y", OD / 2.0, W, ID)
+        for sy in (-1300.0, -900.0, 900.0, 1300.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M04-06":
+        base = _cyl_solid("Y", OD / 2.0, W, ID)
+        for sy in (-1050.0, 1050.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M04-07":
+        base = _box_solid(L, W, H)
+        for sy in (-700.0, 700.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M04-08":
+        children.append(_place(_hollow_tube_along("X", L, W, H, t), cx, cy, cz, ry=-45.0))
+    elif pid in ("M05-01", "M05-03", "M05-04", "M05-05", "M05-08", "M05-09"):
+        if shp == "CUSTOM_EXTRUSION":
+            base = _hollow_tube_along("X", L, W, H, t)
+        elif shp == "HOLLOW_BOX":
+            base = _hollow_box_solid(L, W, H, t)
+        elif shp == "HOLLOW_CYLINDER":
+            base = _cyl_solid("Y", OD / 2.0, W, ID)
+        else:
+            base = _box_solid(L, W, H)
+        for sy in (-1050.0, 1050.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M05-02":
+        base = _hollow_tube_along("Y", L, W, H, t)
+        for x in (4500.0, 13600.0):
+            children.append(_place(base, x, cy, cz))
+    elif pid == "M05-06":
+        base = _box_solid(L, W, H)
+        for sy in (-1050.0, 1050.0):
+            for sz in (cz - 420.0, cz + 420.0):
+                children.append(_place(base, cx, sy, sz))
+    elif pid == "M06-01":
+        base = _box_solid(L, W, H)
+        for sy in (-1769.0, 1769.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid in ("M06-05", "M06-06", "M06-07", "M06-08", "M06-09"):
+        base, xoff = _wedge_solid(L, W, H, fill=0.72)
+        if qty == 1:
+            children.append(_place(base, cx - xoff, cy, cz))
+        elif qty == 2:
+            for sy in (-1780.0, 1780.0):
+                children.append(_place(base, cx - xoff, sy, cz))
+        elif qty == 5:
+            for y in (-1200.0, -600.0, 0.0, 600.0, 1200.0):
+                children.append(_place(base, cx - xoff, y, cz))
+        elif qty == 6:
+            for i in range(6):
+                y = -1500.0 + i * 600.0
+                children.append(_place(base, cx - xoff, y, cz))
+    elif pid == "M06-10":
+        children.append(_place(_hollow_tube_along("Y", L, W, H, t), cx, cy, cz))
+    elif pid == "M06-11":
+        for sy in (-1300.0, 1300.0):
+            children.append(_cyl_between((14200.0, sy, 9600.0), (16200.0, sy, 9100.0), OD, L))
+    elif pid == "M06-14":
+        base = _cyl_solid("Y", OD / 2.0, W)
+        for sy in (-1400.0, 1400.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M07-01":
+        base = _cyl_solid("Y", OD / 2.0, W)
+        for sy in (-1500.0, 1500.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M07-04":
+        base = _cyl_solid("Y", OD / 2.0, W)
+        for sy in (-900.0, 900.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M07-07":
+        base = _cyl_solid("Y", OD / 2.0, W, ID)
+        for sy in (-1500.0, 1500.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid in ("M07-11", "M07-12", "M07-13"):
+        base = _cyl_solid("Z", OD / 2.0, H, ID)
+        for sy in (-1800.0, 1800.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M08-01":
+        base = _webbed_wheel_solid(OD, ID, W, t, vreq)
+        for sy in (-220.0, 220.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M08-03":
+        base = _webbed_wheel_solid(OD, ID, W, t, vreq)
+        for sy in (-150.0, 150.0):
+            children.append(_place(base, cx, sy, cz))
+    elif pid == "M08-05":
+        p5 = (14375.0, 0.0, 14915.0)
+        p6 = (15765.0, 0.0, 10355.0)
+        dx_r, dz_r = p6[0] - p5[0], p6[2] - p5[2]
+        ang_r = math.degrees(math.atan2(dx_r, -dz_r))
+        strand_len = H / 10.0
+        single_strand = _bake(_cyl_solid("Z", OD / 2.0, strand_len).rotate(bd.Axis.Y, -ang_r))
+        for sy in (-220.0, 220.0):
+            passes = []
+            for k in range(10):
+                dx_p = ((k // 5) - 0.5) * 65.0
+                dy_p = ((k % 5) - 2.0) * 65.0
+                passes.append(_place(single_strand, cx + dx_p, sy + dy_p, cz))
+            children.append(bd.Compound(children=passes))
+    elif pid == "M08-06":
+        for sy in (-1350.0, -1150.0, 1150.0, 1350.0):
+            children.append(_cyl_between((2000.0, sy, 11000.0), (13528.0, sy, 14068.0), OD, L))
+    elif pid == "M08-07":
+        dx = 13528.0 - 2000.0
+        dz = 14068.0 - 11000.0
+        ang = math.degrees(math.atan2(-dz, dx))
+        base = _cyl_solid("X", OD / 2.0, L)
+        for end_pt in ((2000.0, 11000.0), (13528.0, 14068.0)):
+            for sy in (-1350.0, -1150.0, 1150.0, 1350.0):
+                children.append(_place(base, end_pt[0], sy, end_pt[1], ry=ang))
+    elif pid == "M08-08":
+        half_span = _bake(_cyl_solid("X", OD / 2.0, L / 2.0).rotate(bd.Axis.Y, -17.07))
+        children.append(bd.Compound(children=[
+            _place(half_span, cx, cy - 25.0, cz),
+            _place(half_span, cx, cy + 25.0, cz),
+        ]))
+    else:
+        if shp in ("BOX", "PLATE"):
+            children.append(_place(_box_solid(L, W, H), cx, cy, cz))
+        elif shp == "HOLLOW_BOX":
+            children.append(_place(_hollow_box_solid(L, W, H, t), cx, cy, cz))
+        elif shp == "CYLINDER":
+            ax = "X" if L > max(W, H) else ("Y" if W > max(L, H) else "Z")
+            children.append(_place(_cyl_solid(ax, OD / 2.0, max(L, W, H)), cx, cy, cz))
+        elif shp == "HOLLOW_CYLINDER":
+            ax = "X" if L > max(W, H) else ("Y" if W > max(L, H) else "Z")
+            children.append(_place(_cyl_solid(ax, OD / 2.0, max(L, W, H), ID), cx, cy, cz))
+        else:
+            children.append(_place(_box_solid(L, W, H), cx, cy, cz))
+
+    assert len(children) == qty, f"{pid}: built {len(children)} instances vs BOM qty={qty}"
+    return bd.Compound(children=children)
+
+
+def _measure_solid(shape: bd.Shape, rho: float) -> dict[str, Any]:
+    gp = GProp_GProps()
+    BRepGProp.VolumeProperties_s(shape.wrapped, gp)
+    vol_mm3 = float(gp.Mass())
+    vol_m3 = vol_mm3 * 1e-9
+    cad_mass = vol_m3 * rho
+    cg = gp.CentreOfMass()
+    mat = gp.MatrixOfInertia()
+    scale_i = rho * 1e-15  # mm^5 * kg/m^3 -> kg*m^2
+    inertia = [
+        [float(mat.Value(1, 1)) * scale_i, float(mat.Value(1, 2)) * scale_i, float(mat.Value(1, 3)) * scale_i],
+        [float(mat.Value(2, 1)) * scale_i, float(mat.Value(2, 2)) * scale_i, float(mat.Value(2, 3)) * scale_i],
+        [float(mat.Value(3, 1)) * scale_i, float(mat.Value(3, 2)) * scale_i, float(mat.Value(3, 3)) * scale_i],
+    ]
+    bb = shape.bounding_box()
+    return {
+        "volume_m3": vol_m3,
+        "cad_mass_kg": cad_mass,
+        "cg_mm": [float(cg.X()), float(cg.Y()), float(cg.Z())],
+        "inertia_tensor_kg_m2": inertia,
+        "bbox_mm": {
+            "xmin": float(bb.min.X), "ymin": float(bb.min.Y), "zmin": float(bb.min.Z),
+            "xmax": float(bb.max.X), "ymax": float(bb.max.Y), "zmax": float(bb.max.Z),
+        },
+    }
+
+
+def _read_binary_stl_triangles(path: Path) -> bytes:
+    """Return tightly packed float32 xyz vertex bytes (9 floats per tri = 3 vertices * 3 floats) and tri count & min/max."""
+    data = path.read_bytes()
+    n_tri = struct.unpack("<I", data[80:84])[0]
+    verts = bytearray()
+    vmin = [float("inf"), float("inf"), float("inf")]
+    vmax = [float("-inf"), float("-inf"), float("-inf")]
+    off = 84
+    for _ in range(n_tri):
+        # skip normal (12 bytes), read 3 vertices (36 bytes), skip attr (2 bytes)
+        vbytes = data[off + 12 : off + 48]
+        verts.extend(vbytes)
+        coords = struct.unpack("<9f", vbytes)
+        for k in range(0, 9, 3):
+            for ax in range(3):
+                val = coords[k + ax]
+                if val < vmin[ax]:
+                    vmin[ax] = val
+                if val > vmax[ax]:
+                    vmax[ax] = val
+        off += 50
+    return bytes(verts), n_tri * 3, vmin, vmax
+
+
+def _build_glb_from_meshes(out_path: Path, parts_for_glb: list[dict[str, Any]]) -> None:
+    """Assemble valid glTF 2.0 binary (.glb) with >= 92 named nodes using actual STL triangle meshes (in mm)."""
+    bin_blob = bytearray()
+    buffer_views = []
+    accessors = []
+    meshes = []
+    nodes = []
+    materials = []
+
+    sub_list = sorted(SUBSYSTEM_COLORS.keys())
+    sub_to_mat_idx = {s: i for i, s in enumerate(sub_list)}
+    for s in sub_list:
+        materials.append({
+            "name": s,
+            "pbrMetallicRoughness": {
+                "baseColorFactor": SUBSYSTEM_COLORS[s],
+                "metallicFactor": 0.35,
+                "roughnessFactor": 0.55,
+            },
+        })
+
+    for idx, entry in enumerate(parts_for_glb):
+        stl_path = ROOT_DIR / entry["stl_path"]
+        vbytes, vcount, vmin, vmax = _read_binary_stl_triangles(stl_path)
+        while len(bin_blob) % 4 != 0:
+            bin_blob.append(0)
+        byte_offset = len(bin_blob)
+        bin_blob.extend(vbytes)
+
+        bv_idx = len(buffer_views)
+        buffer_views.append({
+            "buffer": 0,
+            "byteOffset": byte_offset,
+            "byteLength": len(vbytes),
+            "target": 34962,  # ARRAY_BUFFER
+        })
+        acc_idx = len(accessors)
+        accessors.append({
+            "bufferView": bv_idx,
+            "componentType": 5126,  # FLOAT
+            "count": vcount,
+            "type": "VEC3",
+            "min": vmin,
+            "max": vmax,
+        })
+        meshes.append({
+            "name": entry["glb_node_name"],
+            "primitives": [{
+                "attributes": {"POSITION": acc_idx},
+                "material": sub_to_mat_idx[entry["subsystem"]],
+            }],
+        })
+        nodes.append({"name": entry["glb_node_name"], "mesh": idx})
+
+    while len(bin_blob) % 4 != 0:
+        bin_blob.append(0)
+
+    gltf_json = {
+        "asset": {"version": "2.0", "generator": "TYHI-WK20-CAD-Builder"},
+        "scene": 0,
+        "scenes": [{"name": "WK20_Full_Assembly", "nodes": list(range(len(nodes)))}],
+        "nodes": nodes,
+        "meshes": meshes,
+        "materials": materials,
+        "accessors": accessors,
+        "bufferViews": buffer_views,
+        "buffers": [{"byteLength": len(bin_blob)}],
+    }
+    json_bytes = json.dumps(gltf_json, separators=(",", ":")).encode("utf-8")
+    while len(json_bytes) % 4 != 0:
+        json_bytes += b" "
+
+    total_len = 12 + 8 + len(json_bytes) + 8 + len(bin_blob)
+    glb = bytearray()
+    glb.extend(struct.pack("<III", 0x46546C67, 2, total_len))
+    glb.extend(struct.pack("<II", len(json_bytes), 0x4E4F534A))
+    glb.extend(json_bytes)
+    glb.extend(struct.pack("<II", len(bin_blob), 0x004E4942))
+    glb.extend(bin_blob)
+    out_path.write_bytes(bytes(glb))
 
 
 def main() -> None:
     t0 = time.time()
+    STEP_DIR.mkdir(parents=True, exist_ok=True)
+    MESH_DIR.mkdir(parents=True, exist_ok=True)
+    for stale in list(STEP_DIR.glob("*.step")) + list(MESH_DIR.glob("*.stl")):
+        stale.unlink()
+
+    master = json.loads((SPEC_DIR / "wk20_master_spec.json").read_text(encoding="utf-8"))
+    mats = json.loads((SPEC_DIR / "wk20_materials_db.json").read_text(encoding="utf-8"))["materials"]
+    with open(SPEC_DIR / "wk20_bom.csv", encoding="utf-8", newline="") as f:
+        bom = list(csv.DictReader(f))
+
+    sub_solids: dict[str, list[bd.Shape]] = {k: [] for k in SUBSYSTEM_COLORS}
+    manifest_parts: dict[str, dict[str, Any]] = {}
+    parts_for_glb: list[dict[str, Any]] = []
+
+    print(f"Building {len(bom)} canonical TYHI WK-20 B-Rep parts from spec/...")
+    for r in bom:
+        pid = r["part_id"]
+        sub = r["subsystem_group"]
+        mat_id = r["material_id"]
+        rho = float(mats[mat_id]["density_kg_m3"])
+        bom_mass = float(r["total_mass_kg"])
+        slug = _slug(r["name"])
+
+        comp = build_part_compound(r, rho, master)
+        sub_solids[sub].extend(bd.Shape(s.wrapped) for s in comp.solids())
+
+        step_rel = f"cad/step/{pid}_{slug}.step"
+        stl_rel = f"cad/mesh/{pid}_{slug}.stl"
+        bd.export_step(comp, str(ROOT_DIR / step_rel))
+        # Use coarse deflection on massive track-shoe / rope arrays to keep STL/GLB compact
+        tol = 8.0 if int(r["qty"]) > 12 or r["shape_type"] == "COMPOUND_ROPE" else 3.0
+        bd.export_stl(comp, str(ROOT_DIR / stl_rel), tolerance=tol, angular_tolerance=0.25)
+
+        meas = _measure_solid(comp, rho)
+        err_pct = abs(meas["cad_mass_kg"] - bom_mass) / max(bom_mass, 1e-6) * 100.0
+        node_name = f"{pid}_{slug}"
+
+        entry = {
+            "part_id": pid,
+            "name": r["name"],
+            "subsystem": sub,
+            "qty": int(r["qty"]),
+            "shape_type": r["shape_type"],
+            "step_path": step_rel,
+            "stl_path": stl_rel,
+            "glb_node_name": node_name,
+            "material_id": mat_id,
+            "density_kg_m3": rho,
+            "volume_m3": round(meas["volume_m3"], 6),
+            "cad_mass_kg": round(meas["cad_mass_kg"], 3),
+            "bom_mass_kg": bom_mass,
+            "mass_error_pct": round(err_pct, 4),
+            "bbox_mm": {k: round(v, 3) for k, v in meas["bbox_mm"].items()},
+            "cg_mm": [round(v, 3) for v in meas["cg_mm"]],
+            "inertia_tensor_kg_m2": [[round(x, 4) for x in row] for row in meas["inertia_tensor_kg_m2"]],
+        }
+        manifest_parts[pid] = entry
+        parts_for_glb.append(entry)
+
+    # Export all 8 canonical subsystem STEPs
+    sub_summaries: dict[str, dict[str, Any]] = {}
+    all_solids: list[bd.Shape] = []
+    for sub, sols in sub_solids.items():
+        sub_assy = bd.Compound(children=[bd.Shape(s.wrapped) for s in sols])
+        sub_step_rel = f"cad/step/{sub}.step"
+        bd.export_step(sub_assy, str(ROOT_DIR / sub_step_rel))
+        all_solids.extend(bd.Shape(s.wrapped) for s in sols)
+        sub_parts = [p for p in manifest_parts.values() if p["subsystem"] == sub]
+        sub_summaries[sub] = {
+            "step_path": sub_step_rel,
+            "part_count": len(sub_parts),
+            "cad_mass_kg": round(sum(p["cad_mass_kg"] for p in sub_parts), 2),
+            "bom_mass_kg": round(sum(p["bom_mass_kg"] for p in sub_parts), 2),
+        }
+
+    # Export full machine STEP & STL
+    full_assy = bd.Compound(children=all_solids)
+    full_step_rel = "cad/step/wk20_full_assembly.step"
+    full_stl_rel = "cad/mesh/wk20_full_assembly.stl"
+    bd.export_step(full_assy, str(ROOT_DIR / full_step_rel))
+    bd.export_stl(full_assy, str(ROOT_DIR / full_stl_rel), tolerance=8.0, angular_tolerance=0.3)
+
+    # Build 92-node GLB directly from actual STL triangles
+    _build_glb_from_meshes(GLB_PATH, parts_for_glb)
+
+    total_cad_kg = sum(p["cad_mass_kg"] for p in manifest_parts.values())
+    total_bom_kg = sum(p["bom_mass_kg"] for p in manifest_parts.values())
+    full_bb = full_assy.bounding_box()
+
     manifest = {
-        "project": "TYHI WK-20 Electric Rope Mining Shovel",
-        "units": "mm",
-        "coordinate_system": "ISO right-hand, Z-up, X toward dipper",
-        "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "subsystems": [],
+        "schema_version": "2.0.0",
+        "target_machine": "TYHI WK-20 Electric Rope Mining Shovel (V1_AMLOHRI_2016)",
+        "unit": "mm",
+        "coordinate_system": "ISO right-hand {0}: +X forward, +Y port, +Z up; Z=0 ground plane",
+        "part_count": len(manifest_parts),
+        "total_cad_mass_kg": round(total_cad_kg, 2),
+        "total_bom_mass_kg": round(total_bom_kg, 2),
+        "overall_mass_error_pct": round(abs(total_cad_kg - total_bom_kg) / total_bom_kg * 100.0, 4),
+        "overall_bbox_mm": {
+            "xmin": round(float(full_bb.min.X), 2),
+            "ymin": round(float(full_bb.min.Y), 2),
+            "zmin": round(float(full_bb.min.Z), 2),
+            "xmax": round(float(full_bb.max.X), 2),
+            "ymax": round(float(full_bb.max.Y), 2),
+            "zmax": round(float(full_bb.max.Z), 2),
+        },
+        "full_assembly_glb": "cad/wk20_assembly.glb",
+        "full_assembly_step": full_step_rel,
+        "full_assembly_stl": full_stl_rel,
+        "subsystems": sub_summaries,
+        "parts": manifest_parts,
     }
+    MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
-    all_subsystem_parts: list[Part | Compound] = []
-
-    for tag, builder_fn in BUILDERS:
-        print(f"  Building {tag} …", end=" ", flush=True)
-        assy, parts_meta = builder_fn()
-
-        step_path = STEP_DIR / f"{tag}.step"
-        stl_path  = MESH_DIR / f"{tag}.stl"
-
-        export_step(assy, str(step_path))
-        export_stl(assy,  str(stl_path))
-
-        total_mass = sum(p["mass_kg"] for p in parts_meta)
-        manifest["subsystems"].append(dict(
-            id=tag,
-            step_file=str(step_path.relative_to(BASE)),
-            stl_file=str(stl_path.relative_to(BASE)),
-            total_mass_kg=total_mass,
-            part_count=len(parts_meta),
-            parts=parts_meta,
-        ))
-        all_subsystem_parts.append(assy)
-        print(f"OK  ({len(parts_meta)} parts, {total_mass:,.0f} kg)")
-
-    # Full assembly
-    print("  Assembling full machine …", end=" ", flush=True)
-    full = Compound(children=all_subsystem_parts)
-    full_step = STEP_DIR / "wk20_full_assembly.step"
-    full_stl  = MESH_DIR / "wk20_full_assembly.stl"
-    export_step(full, str(full_step))
-    export_stl(full,  str(full_stl))
-    manifest["full_assembly_step"] = str(full_step.relative_to(BASE))
-    manifest["full_assembly_stl"]  = str(full_stl.relative_to(BASE))
-    print("OK")
-
-    # GLB export (best effort)
-    if HAS_GLTF:
-        print("  Exporting GLB …", end=" ", flush=True)
-        try:
-            export_gltf(full, str(GLB_PATH))
-            manifest["glb_file"] = str(GLB_PATH.relative_to(BASE))
-            print("OK")
-        except Exception as exc:
-            print(f"SKIP ({exc})")
-            manifest["glb_file"] = None
-    else:
-        # Try trimesh-based conversion from STL → GLB
-        print("  GLB via trimesh …", end=" ", flush=True)
-        try:
-            import trimesh
-            mesh = trimesh.load(str(full_stl))
-            mesh.export(str(GLB_PATH))
-            manifest["glb_file"] = str(GLB_PATH.relative_to(BASE))
-            print("OK")
-        except Exception as exc:
-            print(f"SKIP ({exc})")
-            manifest["glb_file"] = None
-
-    # Manifest
-    with open(MANIFEST, "w") as f:
-        json.dump(manifest, f, indent=2)
-    print(f"  Manifest → {MANIFEST}")
-
-    grand_mass = sum(s["total_mass_kg"] for s in manifest["subsystems"])
-    grand_parts = sum(s["part_count"] for s in manifest["subsystems"])
     dt = time.time() - t0
-    print(f"\n  ✓ WK-20 build complete: {grand_parts} parts, "
-          f"{grand_mass:,.0f} kg total, {dt:.1f}s")
+    print(f"Built {len(manifest_parts)} parts in {dt:.1f}s | CAD={total_cad_kg:,.2f} kg vs BOM={total_bom_kg:,.2f} kg ({manifest['overall_mass_error_pct']:.4f}%)")
+    print(f"Overall bbox (mm): X=[{manifest['overall_bbox_mm']['xmin']}, {manifest['overall_bbox_mm']['xmax']}], Y=[{manifest['overall_bbox_mm']['ymin']}, {manifest['overall_bbox_mm']['ymax']}], Z=[{manifest['overall_bbox_mm']['zmin']}, {manifest['overall_bbox_mm']['zmax']}]")
 
 
 if __name__ == "__main__":

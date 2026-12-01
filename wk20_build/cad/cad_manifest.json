@@ -1,0 +1,4305 @@
+{
+  "schema_version": "2.0.0",
+  "target_machine": "TYHI WK-20 Electric Rope Mining Shovel (V1_AMLOHRI_2016)",
+  "unit": "mm",
+  "coordinate_system": "ISO right-hand {0}: +X forward, +Y port, +Z up; Z=0 ground plane",
+  "part_count": 92,
+  "total_cad_mass_kg": 778650.2,
+  "total_bom_mass_kg": 778988.39,
+  "overall_mass_error_pct": 0.0434,
+  "overall_bbox_mm": {
+    "xmin": -9340.0,
+    "ymin": -5000.0,
+    "zmin": -0.0,
+    "xmax": 17934.07,
+    "ymax": 4366.0,
+    "zmax": 16000.0
+  },
+  "full_assembly_glb": "cad/wk20_assembly.glb",
+  "full_assembly_step": "cad/step/wk20_full_assembly.step",
+  "full_assembly_stl": "cad/mesh/wk20_full_assembly.stl",
+  "subsystems": {
+    "M01_undercarriage_crawlers": {
+      "step_path": "cad/step/M01_undercarriage_crawlers.step",
+      "part_count": 16,
+      "cad_mass_kg": 224177.63,
+      "bom_mass_kg": 224515.91
+    },
+    "M02_revolving_frame_house": {
+      "step_path": "cad/step/M02_revolving_frame_house.step",
+      "part_count": 18,
+      "cad_mass_kg": 343036.49,
+      "bom_mass_kg": 343036.44
+    },
+    "M03_gantry": {
+      "step_path": "cad/step/M03_gantry.step",
+      "part_count": 5,
+      "cad_mass_kg": 21859.33,
+      "bom_mass_kg": 21859.31
+    },
+    "M04_boom": {
+      "step_path": "cad/step/M04_boom.step",
+      "part_count": 8,
+      "cad_mass_kg": 44111.62,
+      "bom_mass_kg": 44111.58
+    },
+    "M05_dipper_handle": {
+      "step_path": "cad/step/M05_dipper_handle.step",
+      "part_count": 9,
+      "cad_mass_kg": 26443.59,
+      "bom_mass_kg": 26443.6
+    },
+    "M06_dipper_bucket": {
+      "step_path": "cad/step/M06_dipper_bucket.step",
+      "part_count": 14,
+      "cad_mass_kg": 37632.92,
+      "bom_mass_kg": 37633.0
+    },
+    "M07_machinery_drives": {
+      "step_path": "cad/step/M07_machinery_drives.step",
+      "part_count": 14,
+      "cad_mass_kg": 68391.61,
+      "bom_mass_kg": 68391.6
+    },
+    "M08_sheaves_ropes": {
+      "step_path": "cad/step/M08_sheaves_ropes.step",
+      "part_count": 8,
+      "cad_mass_kg": 12997.0,
+      "bom_mass_kg": 12996.95
+    }
+  },
+  "parts": {
+    "M01-01": {
+      "part_id": "M01-01",
+      "name": "Carbody Central Box Weldment",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 1,
+      "shape_type": "HOLLOW_BOX",
+      "step_path": "cad/step/M01-01_Carbody_Central_Box_Weldment.step",
+      "stl_path": "cad/mesh/M01-01_Carbody_Central_Box_Weldment.stl",
+      "glb_node_name": "M01-01_Carbody_Central_Box_Weldment",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 4.179609,
+      "cad_mass_kg": 32809.932,
+      "bom_mass_kg": 33148.29,
+      "mass_error_pct": 1.0207,
+      "bbox_mm": {
+        "xmin": -2700.0,
+        "ymin": -2400.0,
+        "zmin": 670.0,
+        "xmax": 2700.0,
+        "ymax": 2400.0,
+        "zmax": 1950.0
+      },
+      "cg_mm": [
+        -0.0,
+        0.0,
+        1310.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          93354.7452,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          112806.0857,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          186976.2614
+        ]
+      ]
+    },
+    "M01-02": {
+      "part_id": "M01-02",
+      "name": "Carbody Internal Bulkhead & Ring Stiffeners",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 6,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M01-02_Carbody_Internal_Bulkhead_Ring_Stiff.step",
+      "stl_path": "cad/mesh/M01-02_Carbody_Internal_Bulkhead_Ring_Stiff.stl",
+      "glb_node_name": "M01-02_Carbody_Internal_Bulkhead_Ring_Stiff",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.458,
+      "cad_mass_kg": 11445.3,
+      "bom_mass_kg": 11445.3,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -2250.0,
+        "ymin": -1925.0,
+        "zmin": 770.0,
+        "xmax": 2250.0,
+        "ymax": 1925.0,
+        "zmax": 1850.0
+      },
+      "cg_mm": [
+        -0.0,
+        0.0,
+        1310.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          23204.2966,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          20426.4269,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          41405.7572
+        ]
+      ]
+    },
+    "M01-03": {
+      "part_id": "M01-03",
+      "name": "Carbody Outrigger Axle Arms (4 corners)",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 4,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M01-03_Carbody_Outrigger_Axle_Arms_4_corner.step",
+      "stl_path": "cad/mesh/M01-03_Carbody_Outrigger_Axle_Arms_4_corner.stl",
+      "glb_node_name": "M01-03_Carbody_Outrigger_Axle_Arms_4_corner",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.690214,
+      "cad_mass_kg": 13268.183,
+      "bom_mass_kg": 13268.2,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": -2375.0,
+        "ymin": -3840.0,
+        "zmin": 700.0,
+        "xmax": 2375.0,
+        "ymax": 3840.0,
+        "zmax": 1820.0
+      },
+      "cg_mm": [
+        -0.0,
+        0.0,
+        1260.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          128081.9538,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          44506.6915,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          167324.3099
+        ]
+      ]
+    },
+    "M01-04": {
+      "part_id": "M01-04",
+      "name": "Swing Ring Bottom Rail & Bull Gear Base",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 1,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M01-04_Swing_Ring_Bottom_Rail_Bull_Gear_Bas.step",
+      "stl_path": "cad/mesh/M01-04_Swing_Ring_Bottom_Rail_Bull_Gear_Bas.stl",
+      "glb_node_name": "M01-04_Swing_Ring_Bottom_Rail_Bull_Gear_Bas",
+      "material_id": "MAT_ZG30CRNIMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.692337,
+      "cad_mass_kg": 13284.843,
+      "bom_mass_kg": 13284.84,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -2300.0,
+        "ymin": -2300.0,
+        "zmin": 1840.0,
+        "xmax": 2300.0,
+        "ymax": 2300.0,
+        "zmax": 2180.0
+      },
+      "cg_mm": [
+        0.0,
+        -0.0,
+        2010.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          30004.3439,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          30004.3439,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          59752.7331
+        ]
+      ]
+    },
+    "M01-05": {
+      "part_id": "M01-05",
+      "name": "Crawler Side Frames (L & R)",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M01-05_Crawler_Side_Frames_L_R.step",
+      "stl_path": "cad/mesh/M01-05_Crawler_Side_Frames_L_R.stl",
+      "glb_node_name": "M01-05_Crawler_Side_Frames_L_R",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 4.18132,
+      "cad_mass_kg": 32823.362,
+      "bom_mass_kg": 32823.36,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -4300.0,
+        "ymin": -4176.0,
+        "zmin": 340.0,
+        "xmax": 4300.0,
+        "ymax": 4176.0,
+        "zmax": 1700.0
+      },
+      "cg_mm": [
+        0.0,
+        0.0,
+        1020.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          461773.2582,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          210792.7459,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          655583.1545
+        ]
+      ]
+    },
+    "M01-06": {
+      "part_id": "M01-06",
+      "name": "Crawler Side Frame Internal Diaphragms",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 16,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M01-06_Crawler_Side_Frame_Internal_Diaphrag.step",
+      "stl_path": "cad/mesh/M01-06_Crawler_Side_Frame_Internal_Diaphrag.stl",
+      "glb_node_name": "M01-06_Crawler_Side_Frame_Internal_Diaphrag",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.714,
+      "cad_mass_kg": 5604.9,
+      "bom_mass_kg": 5604.96,
+      "mass_error_pct": 0.0011,
+      "bbox_mm": {
+        "xmin": -3521.0,
+        "ymin": -4121.0,
+        "zmin": 395.0,
+        "xmax": 3521.0,
+        "ymax": 4121.0,
+        "zmax": 1645.0
+      },
+      "cg_mm": [
+        -0.0,
+        -0.0,
+        1020.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          77632.532,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          30156.3536,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          106329.2762
+        ]
+      ]
+    },
+    "M01-07": {
+      "part_id": "M01-07",
+      "name": "Crawler Track Shoes (1321 mm Std, 50/side)",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 100,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M01-07_Crawler_Track_Shoes_1321_mm_Std_50_s.step",
+      "stl_path": "cad/mesh/M01-07_Crawler_Track_Shoes_1321_mm_Std_50_s.stl",
+      "glb_node_name": "M01-07_Crawler_Track_Shoes_1321_mm_Std_50_s",
+      "material_id": "MAT_ZGMN13",
+      "density_kg_m3": 7880.0,
+      "volume_m3": 5.052825,
+      "cad_mass_kg": 39816.261,
+      "bom_mass_kg": 39816.0,
+      "mass_error_pct": 0.0007,
+      "bbox_mm": {
+        "xmin": -5085.0,
+        "ymin": -4356.5,
+        "zmin": 0.0,
+        "xmax": 5085.0,
+        "ymax": 4356.5,
+        "zmax": 1960.0
+      },
+      "cg_mm": [
+        41.468,
+        0.0,
+        980.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          579732.674,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          417503.7682,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          937164.6399
+        ]
+      ]
+    },
+    "M01-08": {
+      "part_id": "M01-08",
+      "name": "Crawler Track Shoe Hinge Pins",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 100,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M01-08_Crawler_Track_Shoe_Hinge_Pins.step",
+      "stl_path": "cad/mesh/M01-08_Crawler_Track_Shoe_Hinge_Pins.stl",
+      "glb_node_name": "M01-08_Crawler_Track_Shoe_Hinge_Pins",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.852471,
+      "cad_mass_kg": 6691.899,
+      "bom_mass_kg": 6692.0,
+      "mass_error_pct": 0.0015,
+      "bbox_mm": {
+        "xmin": -5085.0,
+        "ymin": -4366.0,
+        "zmin": -0.0,
+        "xmax": 5085.0,
+        "ymax": 4366.0,
+        "zmax": 1960.0
+      },
+      "cg_mm": [
+        41.468,
+        0.0,
+        980.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          97451.742,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          70071.1767,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          157450.3358
+        ]
+      ]
+    },
+    "M01-09": {
+      "part_id": "M01-09",
+      "name": "Propel Drive Tumblers (Rear, L & R)",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M01-09_Propel_Drive_Tumblers_Rear_L_R.step",
+      "stl_path": "cad/mesh/M01-09_Propel_Drive_Tumblers_Rear_L_R.stl",
+      "glb_node_name": "M01-09_Propel_Drive_Tumblers_Rear_L_R",
+      "material_id": "MAT_ZG30CRNIMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.403478,
+      "cad_mass_kg": 11017.3,
+      "bom_mass_kg": 11017.3,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -5085.0,
+        "ymin": -4076.0,
+        "zmin": 180.0,
+        "xmax": -3405.0,
+        "ymax": 4076.0,
+        "zmax": 1860.0
+      },
+      "cg_mm": [
+        -4245.0,
+        0.0,
+        1020.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          153298.3728,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          4756.5763,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          153298.3728
+        ]
+      ]
+    },
+    "M01-10": {
+      "part_id": "M01-10",
+      "name": "Front Idler Wheels & Shafts (L & R)",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M01-10_Front_Idler_Wheels_Shafts_L_R.step",
+      "stl_path": "cad/mesh/M01-10_Front_Idler_Wheels_Shafts_L_R.stl",
+      "glb_node_name": "M01-10_Front_Idler_Wheels_Shafts_L_R",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.139692,
+      "cad_mass_kg": 8946.58,
+      "bom_mass_kg": 8946.58,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 3505.0,
+        "ymin": -4056.0,
+        "zmin": 230.0,
+        "xmax": 5085.0,
+        "ymax": 4056.0,
+        "zmax": 1810.0
+      },
+      "cg_mm": [
+        4295.0,
+        -0.0,
+        1020.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          124287.711,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3531.7366,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          124287.711
+        ]
+      ]
+    },
+    "M01-11": {
+      "part_id": "M01-11",
+      "name": "Lower Track Rollers & Axles (7/side)",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 14,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M01-11_Lower_Track_Rollers_Axles_7_side.step",
+      "stl_path": "cad/mesh/M01-11_Lower_Track_Rollers_Axles_7_side.stl",
+      "glb_node_name": "M01-11_Lower_Track_Rollers_Axles_7_side",
+      "material_id": "MAT_ZG35SIMN",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 2.958458,
+      "cad_mass_kg": 23223.897,
+      "bom_mass_kg": 23223.9,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -3447.5,
+        "ymin": -4076.0,
+        "zmin": 152.5,
+        "xmax": 3447.5,
+        "ymax": 4076.0,
+        "zmax": 747.5
+      },
+      "cg_mm": [
+        0.0,
+        0.0,
+        450.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          318879.8034,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          103445.116,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          421297.1893
+        ]
+      ]
+    },
+    "M01-12": {
+      "part_id": "M01-12",
+      "name": "Upper Carrier Rollers (2/side)",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 4,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M01-12_Upper_Carrier_Rollers_2_side.step",
+      "stl_path": "cad/mesh/M01-12_Upper_Carrier_Rollers_2_side.stl",
+      "glb_node_name": "M01-12_Upper_Carrier_Rollers_2_side",
+      "material_id": "MAT_ZG35SIMN",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.331752,
+      "cad_mass_kg": 2604.255,
+      "bom_mass_kg": 2604.24,
+      "mass_error_pct": 0.0006,
+      "bbox_mm": {
+        "xmin": -2400.0,
+        "ymin": -4026.0,
+        "zmin": 1480.0,
+        "xmax": 2400.0,
+        "ymax": 4026.0,
+        "zmax": 1880.0
+      },
+      "cg_mm": [
+        0.0,
+        0.0,
+        1680.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          35695.7788,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          12656.6776,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          48300.3713
+        ]
+      ]
+    },
+    "M01-13": {
+      "part_id": "M01-13",
+      "name": "Track Tensioning Cylinders & Slide Blocks",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 2,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M01-13_Track_Tensioning_Cylinders_Slide_Blo.step",
+      "stl_path": "cad/mesh/M01-13_Track_Tensioning_Cylinders_Slide_Blo.stl",
+      "glb_node_name": "M01-13_Track_Tensioning_Cylinders_Slide_Blo",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.328893,
+      "cad_mass_kg": 2581.813,
+      "bom_mass_kg": 2581.82,
+      "mass_error_pct": 0.0003,
+      "bbox_mm": {
+        "xmin": 2175.0,
+        "ymin": -3886.0,
+        "zmin": 830.0,
+        "xmax": 3625.0,
+        "ymax": 3886.0,
+        "zmax": 1210.0
+      },
+      "cg_mm": [
+        2900.0,
+        -0.0,
+        1020.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          35315.2369,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          475.656,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          35744.2912
+        ]
+      ]
+    },
+    "M01-14": {
+      "part_id": "M01-14",
+      "name": "Propel Motors (2x450 kW CRRC Yongji 690V)",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 2,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M01-14_Propel_Motors_2x450_kW_CRRC_Yongji_6.step",
+      "stl_path": "cad/mesh/M01-14_Propel_Motors_2x450_kW_CRRC_Yongji_6.stl",
+      "glb_node_name": "M01-14_Propel_Motors_2x450_kW_CRRC_Yongji_6",
+      "material_id": "MAT_MOTOR_AC_CORE",
+      "density_kg_m3": 4500.0,
+      "volume_m3": 1.654338,
+      "cad_mass_kg": 7444.519,
+      "bom_mass_kg": 7444.52,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -3880.0,
+        "ymin": -3240.0,
+        "zmin": 1040.0,
+        "xmax": -2520.0,
+        "ymax": 3240.0,
+        "zmax": 1920.0
+      },
+      "cg_mm": [
+        -3200.0,
+        0.0,
+        1480.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          59085.6585,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1507.7633,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          59872.7923
+        ]
+      ]
+    },
+    "M01-15": {
+      "part_id": "M01-15",
+      "name": "Propel Reduction Gearbox Housings (L & R)",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 2,
+      "shape_type": "HOLLOW_BOX",
+      "step_path": "cad/step/M01-15_Propel_Reduction_Gearbox_Housings_L_.step",
+      "stl_path": "cad/mesh/M01-15_Propel_Reduction_Gearbox_Housings_L_.stl",
+      "glb_node_name": "M01-15_Propel_Reduction_Gearbox_Housings_L_",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.974483,
+      "cad_mass_kg": 7649.694,
+      "bom_mass_kg": 7649.7,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": -4750.0,
+        "ymin": -4221.0,
+        "zmin": 680.0,
+        "xmax": -3050.0,
+        "ymax": 4221.0,
+        "zmax": 1880.0
+      },
+      "cg_mm": [
+        -3900.0,
+        0.0,
+        1280.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          107085.1587,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          4019.3451,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          108234.6542
+        ]
+      ]
+    },
+    "M01-16": {
+      "part_id": "M01-16",
+      "name": "Propel Final Drive Gears & Shafts",
+      "subsystem": "M01_undercarriage_crawlers",
+      "qty": 2,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M01-16_Propel_Final_Drive_Gears_Shafts.step",
+      "stl_path": "cad/mesh/M01-16_Propel_Final_Drive_Gears_Shafts.stl",
+      "glb_node_name": "M01-16_Propel_Final_Drive_Gears_Shafts",
+      "material_id": "MAT_20CRMNTI",
+      "density_kg_m3": 7800.0,
+      "volume_m3": 0.636524,
+      "cad_mass_kg": 4964.89,
+      "bom_mass_kg": 4964.9,
+      "mass_error_pct": 0.0002,
+      "bbox_mm": {
+        "xmin": -4420.0,
+        "ymin": -4066.0,
+        "zmin": 810.0,
+        "xmax": -3680.0,
+        "ymax": 4066.0,
+        "zmax": 1550.0
+      },
+      "cg_mm": [
+        -4050.0,
+        0.0,
+        1180.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          68218.9519,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          339.8467,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          68218.9519
+        ]
+      ]
+    },
+    "M02-01": {
+      "part_id": "M02-01",
+      "name": "Revolving Frame Main Deck Weldment",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "HOLLOW_BOX",
+      "step_path": "cad/step/M02-01_Revolving_Frame_Main_Deck_Weldment.step",
+      "stl_path": "cad/mesh/M02-01_Revolving_Frame_Main_Deck_Weldment.stl",
+      "glb_node_name": "M02-01_Revolving_Frame_Main_Deck_Weldment",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 8.246376,
+      "cad_mass_kg": 64734.052,
+      "bom_mass_kg": 64734.05,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -9100.0,
+        "ymin": -4100.0,
+        "zmin": 2250.0,
+        "xmax": 5100.0,
+        "ymax": 4100.0,
+        "zmax": 3250.0
+      },
+      "cg_mm": [
+        -2000.0,
+        -0.0,
+        2750.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          445748.8167,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          1221729.3915,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          1640212.3927
+        ]
+      ]
+    },
+    "M02-02": {
+      "part_id": "M02-02",
+      "name": "Revolving Deck Longitudinal Main Girders",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 4,
+      "shape_type": "I_BEAM",
+      "step_path": "cad/step/M02-02_Revolving_Deck_Longitudinal_Main_Gir.step",
+      "stl_path": "cad/mesh/M02-02_Revolving_Deck_Longitudinal_Main_Gir.stl",
+      "glb_node_name": "M02-02_Revolving_Deck_Longitudinal_Main_Gir",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 3.29316,
+      "cad_mass_kg": 25851.308,
+      "bom_mass_kg": 25851.32,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -8950.0,
+        "ymin": -3730.0,
+        "zmin": 2300.0,
+        "xmax": 4950.0,
+        "ymax": 3730.0,
+        "zmax": 3200.0
+      },
+      "cg_mm": [
+        -2000.0,
+        0.0,
+        2750.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          188901.8631,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          418940.549,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          602416.5034
+        ]
+      ]
+    },
+    "M02-03": {
+      "part_id": "M02-03",
+      "name": "Revolving Deck Transverse Cross-Beams",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 10,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M02-03_Revolving_Deck_Transverse_Cross_Beam.step",
+      "stl_path": "cad/mesh/M02-03_Revolving_Deck_Transverse_Cross_Beam.stl",
+      "glb_node_name": "M02-03_Revolving_Deck_Transverse_Cross_Beam",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 3.6,
+      "cad_mass_kg": 28260.0,
+      "bom_mass_kg": 28260.0,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -8025.0,
+        "ymin": -4000.0,
+        "zmin": 2300.0,
+        "xmax": 4025.0,
+        "ymax": 4000.0,
+        "zmax": 3200.0
+      },
+      "cg_mm": [
+        -2000.0,
+        -0.0,
+        2750.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          152627.55,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          416393.4375,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          565205.8875
+        ]
+      ]
+    },
+    "M02-04": {
+      "part_id": "M02-04",
+      "name": "Boom Foot Support Pedestal Lugs (L & R)",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 2,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M02-04_Boom_Foot_Support_Pedestal_Lugs_L_R.step",
+      "stl_path": "cad/mesh/M02-04_Boom_Foot_Support_Pedestal_Lugs_L_R.stl",
+      "glb_node_name": "M02-04_Boom_Foot_Support_Pedestal_Lugs_L_R",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.7056,
+      "cad_mass_kg": 5538.96,
+      "bom_mass_kg": 5538.96,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 2715.0,
+        "ymin": -1220.0,
+        "zmin": 3125.0,
+        "xmax": 4115.0,
+        "ymax": 1220.0,
+        "zmax": 4175.0
+      },
+      "cg_mm": [
+        3415.0,
+        0.0,
+        3650.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          7237.6206,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1413.5887,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          7633.4254
+        ]
+      ]
+    },
+    "M02-05": {
+      "part_id": "M02-05",
+      "name": "Center Gudgeon / Kingpin & Nut Assembly",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M02-05_Center_Gudgeon_Kingpin_Nut_Assembly.step",
+      "stl_path": "cad/mesh/M02-05_Center_Gudgeon_Kingpin_Nut_Assembly.stl",
+      "glb_node_name": "M02-05_Center_Gudgeon_Kingpin_Nut_Assembly",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.510634,
+      "cad_mass_kg": 4008.481,
+      "bom_mass_kg": 4008.48,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -320.0,
+        "ymin": -320.0,
+        "zmin": 1350.0,
+        "xmax": 320.0,
+        "ymax": 320.0,
+        "zmax": 3150.0
+      },
+      "cg_mm": [
+        0.0,
+        0.0,
+        2250.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1197.0325,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          1197.0325,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          229.4855
+        ]
+      ]
+    },
+    "M02-06": {
+      "part_id": "M02-06",
+      "name": "Conical Roller Circle Upper Rail & 48 Rollers",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M02-06_Conical_Roller_Circle_Upper_Rail_48_.step",
+      "stl_path": "cad/mesh/M02-06_Conical_Roller_Circle_Upper_Rail_48_.stl",
+      "glb_node_name": "M02-06_Conical_Roller_Circle_Upper_Rail_48_",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.915342,
+      "cad_mass_kg": 7185.437,
+      "bom_mass_kg": 7185.44,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -2175.0,
+        "ymin": -2175.0,
+        "zmin": 2185.0,
+        "xmax": 2175.0,
+        "ymax": 2175.0,
+        "zmax": 2445.0
+      },
+      "cg_mm": [
+        0.0,
+        -0.0,
+        2315.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          15023.2368,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          15023.2368,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          29965.5176
+        ]
+      ]
+    },
+    "M02-07": {
+      "part_id": "M02-07",
+      "name": "Counterweight Structural Box Enclosure",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "HOLLOW_BOX",
+      "step_path": "cad/step/M02-07_Counterweight_Structural_Box_Enclosu.step",
+      "stl_path": "cad/mesh/M02-07_Counterweight_Structural_Box_Enclosu.stl",
+      "glb_node_name": "M02-07_Counterweight_Structural_Box_Enclosu",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 2.762899,
+      "cad_mass_kg": 21688.757,
+      "bom_mass_kg": 21688.76,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -9340.0,
+        "ymin": -4150.0,
+        "zmin": 2425.0,
+        "xmax": -6940.0,
+        "ymax": 4150.0,
+        "zmax": 4675.0
+      },
+      "cg_mm": [
+        -8140.0,
+        0.0,
+        3550.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          170588.7828,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          35710.5191,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          172377.679
+        ]
+      ]
+    },
+    "M02-08": {
+      "part_id": "M02-08",
+      "name": "Counterweight Ballast Slabs (135 t OEM)",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 10,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M02-08_Counterweight_Ballast_Slabs_135_t_OE.step",
+      "stl_path": "cad/mesh/M02-08_Counterweight_Ballast_Slabs_135_t_OE.stl",
+      "glb_node_name": "M02-08_Counterweight_Ballast_Slabs_135_t_OE",
+      "material_id": "MAT_BALLAST_FE_CONC",
+      "density_kg_m3": 5000.0,
+      "volume_m3": 27.0,
+      "cad_mass_kg": 135000.0,
+      "bom_mass_kg": 135000.0,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -9140.0,
+        "ymin": -3950.0,
+        "zmin": 2620.0,
+        "xmax": -7140.0,
+        "ymax": 3950.0,
+        "zmax": 4480.0
+      },
+      "cg_mm": [
+        -8140.0,
+        0.0,
+        3550.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          756729.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          85216.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          761512.5
+        ]
+      ]
+    },
+    "M02-09": {
+      "part_id": "M02-09",
+      "name": "Machinery House Steel Enclosure & Roof",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "HOLLOW_BOX",
+      "step_path": "cad/step/M02-09_Machinery_House_Steel_Enclosure_Roof.step",
+      "stl_path": "cad/mesh/M02-09_Machinery_House_Steel_Enclosure_Roof.stl",
+      "glb_node_name": "M02-09_Machinery_House_Steel_Enclosure_Roof",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.890745,
+      "cad_mass_kg": 14842.348,
+      "bom_mass_kg": 14842.35,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -6900.0,
+        "ymin": -4265.0,
+        "zmin": 3250.0,
+        "xmax": 2900.0,
+        "ymax": 4265.0,
+        "zmax": 7300.0
+      },
+      "cg_mm": [
+        -2000.0,
+        0.0,
+        5275.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          176712.7742,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          212218.5793,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          305605.8292
+        ]
+      ]
+    },
+    "M02-10": {
+      "part_id": "M02-10",
+      "name": "Machinery House Structural Frame Columns/Trusses",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 16,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M02-10_Machinery_House_Structural_Frame_Col.step",
+      "stl_path": "cad/mesh/M02-10_Machinery_House_Structural_Frame_Col.stl",
+      "glb_node_name": "M02-10_Machinery_House_Structural_Frame_Col",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.719846,
+      "cad_mass_kg": 5650.794,
+      "bom_mass_kg": 5650.72,
+      "mass_error_pct": 0.0013,
+      "bbox_mm": {
+        "xmin": -6610.0,
+        "ymin": -4210.0,
+        "zmin": 3325.0,
+        "xmax": 2610.0,
+        "ymax": 4210.0,
+        "zmax": 7225.0
+      },
+      "cg_mm": [
+        -2000.0,
+        0.0,
+        5275.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          102192.3837,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          56243.3539,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          144110.9742
+        ]
+      ]
+    },
+    "M02-11": {
+      "part_id": "M02-11",
+      "name": "Operator Cab & Elevated Pedestal (Starboard -Y)",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "HOLLOW_BOX",
+      "step_path": "cad/step/M02-11_Operator_Cab_Elevated_Pedestal_Starb.step",
+      "stl_path": "cad/mesh/M02-11_Operator_Cab_Elevated_Pedestal_Starb.stl",
+      "glb_node_name": "M02-11_Operator_Cab_Elevated_Pedestal_Starb",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.449205,
+      "cad_mass_kg": 3526.259,
+      "bom_mass_kg": 3526.26,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 1425.0,
+        "ymin": -4525.0,
+        "zmin": 7125.0,
+        "xmax": 4175.0,
+        "ymax": -2375.0,
+        "zmax": 9775.0
+      },
+      "cg_mm": [
+        2800.0,
+        -3450.0,
+        8450.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          5704.2676,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          6854.9256,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          5910.7367
+        ]
+      ]
+    },
+    "M02-12": {
+      "part_id": "M02-12",
+      "name": "Access Stairs, Catwalks & Safety Handrails",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M02-12_Access_Stairs_Catwalks_Safety_Handra.step",
+      "stl_path": "cad/mesh/M02-12_Access_Stairs_Catwalks_Safety_Handra.stl",
+      "glb_node_name": "M02-12_Access_Stairs_Catwalks_Safety_Handra",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.428064,
+      "cad_mass_kg": 3360.302,
+      "bom_mass_kg": 3360.3,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": -9000.0,
+        "ymin": -5000.0,
+        "zmin": 4690.0,
+        "xmax": 5000.0,
+        "ymax": -4100.0,
+        "zmax": 4910.0
+      },
+      "cg_mm": [
+        -2000.0,
+        -4550.0,
+        4800.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          334.1395,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          54916.1809,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          55187.8371
+        ]
+      ]
+    },
+    "M02-13": {
+      "part_id": "M02-13",
+      "name": "Main Power Transformer (2000 kVA 6.6kV/690V)",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M02-13_Main_Power_Transformer_2000_kVA_6_6k.step",
+      "stl_path": "cad/mesh/M02-13_Main_Power_Transformer_2000_kVA_6_6k.stl",
+      "glb_node_name": "M02-13_Main_Power_Transformer_2000_kVA_6_6k",
+      "material_id": "MAT_TRANSFORMER_DRY",
+      "density_kg_m3": 3600.0,
+      "volume_m3": 2.7225,
+      "cad_mass_kg": 9801.0,
+      "bom_mass_kg": 9801.0,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -6425.0,
+        "ymin": 1950.0,
+        "zmin": 3250.0,
+        "xmax": -4775.0,
+        "ymax": 3050.0,
+        "zmax": 4750.0
+      },
+      "cg_mm": [
+        -5600.0,
+        2500.0,
+        4000.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          2825.955,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4061.2894,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          3211.8694
+        ]
+      ]
+    },
+    "M02-14": {
+      "part_id": "M02-14",
+      "name": "Aux Dry-Type Transformer (ZLSC-300/6.6, 2350 kg)",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M02-14_Aux_Dry_Type_Transformer_ZLSC_300_6_.step",
+      "stl_path": "cad/mesh/M02-14_Aux_Dry_Type_Transformer_ZLSC_300_6_.stl",
+      "glb_node_name": "M02-14_Aux_Dry_Type_Transformer_ZLSC_300_6_",
+      "material_id": "MAT_TRANSFORMER_DRY",
+      "density_kg_m3": 3600.0,
+      "volume_m3": 0.652791,
+      "cad_mass_kg": 2350.046,
+      "bom_mass_kg": 2350.05,
+      "mass_error_pct": 0.0002,
+      "bbox_mm": {
+        "xmin": -4975.0,
+        "ymin": 2320.0,
+        "zmin": 3251.55,
+        "xmax": -3825.0,
+        "ymax": 3080.0,
+        "zmax": 3998.45
+      },
+      "cg_mm": [
+        -4400.0,
+        2700.0,
+        3625.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          222.3652,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          368.2443,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          372.1102
+        ]
+      ]
+    },
+    "M02-15": {
+      "part_id": "M02-15",
+      "name": "Siemens S120 VFD & S7-300 PLC Cabinet Bays",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 6,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M02-15_Siemens_S120_VFD_S7_300_PLC_Cabinet_.step",
+      "stl_path": "cad/mesh/M02-15_Siemens_S120_VFD_S7_300_PLC_Cabinet_.stl",
+      "glb_node_name": "M02-15_Siemens_S120_VFD_S7_300_PLC_Cabinet_",
+      "material_id": "MAT_VFD_CABINET_ASSY",
+      "density_kg_m3": 850.0,
+      "volume_m3": 9.072,
+      "cad_mass_kg": 7711.2,
+      "bom_mass_kg": 7711.2,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -5900.0,
+        "ymin": 2300.0,
+        "zmin": 3250.0,
+        "xmax": -500.0,
+        "ymax": 3100.0,
+        "zmax": 5350.0
+      },
+      "cg_mm": [
+        -3200.0,
+        2700.0,
+        4300.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          3245.13,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          21572.082,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          19149.48
+        ]
+      ]
+    },
+    "M02-16": {
+      "part_id": "M02-16",
+      "name": "Air Compressor Skid (Ingersoll Rand UP5-18-14)",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M02-16_Air_Compressor_Skid_Ingersoll_Rand_U.step",
+      "stl_path": "cad/mesh/M02-16_Air_Compressor_Skid_Ingersoll_Rand_U.stl",
+      "glb_node_name": "M02-16_Air_Compressor_Skid_Ingersoll_Rand_U",
+      "material_id": "MAT_AUX_MACH_SKID",
+      "density_kg_m3": 650.0,
+      "volume_m3": 1.8525,
+      "cad_mass_kg": 1204.125,
+      "bom_mass_kg": 1204.12,
+      "mass_error_pct": 0.0004,
+      "bbox_mm": {
+        "xmin": -6150.0,
+        "ymin": -2975.0,
+        "zmin": 3250.0,
+        "xmax": -4650.0,
+        "ymax": -2025.0,
+        "zmax": 4550.0
+      },
+      "cg_mm": [
+        -5400.0,
+        -2500.0,
+        3900.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          260.1412,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          395.3544,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          316.3337
+        ]
+      ]
+    },
+    "M02-17": {
+      "part_id": "M02-17",
+      "name": "Lincoln/SKF Dual-Line Auto Lubrication Station",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M02-17_Lincoln_SKF_Dual_Line_Auto_Lubricati.step",
+      "stl_path": "cad/mesh/M02-17_Lincoln_SKF_Dual_Line_Auto_Lubricati.stl",
+      "glb_node_name": "M02-17_Lincoln_SKF_Dual_Line_Auto_Lubricati",
+      "material_id": "MAT_AUX_MACH_SKID",
+      "density_kg_m3": 650.0,
+      "volume_m3": 1.4625,
+      "cad_mass_kg": 950.625,
+      "bom_mass_kg": 950.63,
+      "mass_error_pct": 0.0005,
+      "bbox_mm": {
+        "xmin": -4650.0,
+        "ymin": -2950.0,
+        "zmin": 3250.0,
+        "xmax": -3350.0,
+        "ymax": -2050.0,
+        "zmax": 4500.0
+      },
+      "cg_mm": [
+        -4000.0,
+        -2500.0,
+        3875.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          187.9465,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          257.659,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          198.0469
+        ]
+      ]
+    },
+    "M02-18": {
+      "part_id": "M02-18",
+      "name": "Pressurized Dust-Filtered Ventilation & HVAC Unit",
+      "subsystem": "M02_revolving_frame_house",
+      "qty": 1,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M02-18_Pressurized_Dust_Filtered_Ventilatio.step",
+      "stl_path": "cad/mesh/M02-18_Pressurized_Dust_Filtered_Ventilatio.stl",
+      "glb_node_name": "M02-18_Pressurized_Dust_Filtered_Ventilatio",
+      "material_id": "MAT_AUX_MACH_SKID",
+      "density_kg_m3": 650.0,
+      "volume_m3": 2.112,
+      "cad_mass_kg": 1372.8,
+      "bom_mass_kg": 1372.8,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -6900.0,
+        "ymin": -2350.0,
+        "zmin": 5200.0,
+        "xmax": -5300.0,
+        "ymax": -1250.0,
+        "zmax": 6400.0
+      },
+      "cg_mm": [
+        -6100.0,
+        -1800.0,
+        5800.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          303.16,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          457.6,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          431.288
+        ]
+      ]
+    },
+    "M03-01": {
+      "part_id": "M03-01",
+      "name": "Gantry Front Compression Legs (L & R)",
+      "subsystem": "M03_gantry",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M03-01_Gantry_Front_Compression_Legs_L_R.step",
+      "stl_path": "cad/mesh/M03-01_Gantry_Front_Compression_Legs_L_R.stl",
+      "glb_node_name": "M03-01_Gantry_Front_Compression_Legs_L_R",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.997594,
+      "cad_mass_kg": 7831.11,
+      "bom_mass_kg": 7831.1,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 1644.138,
+        "ymin": -2829.526,
+        "zmin": 3209.825,
+        "xmax": 3355.862,
+        "ymax": 2829.526,
+        "zmax": 11040.175
+      },
+      "cg_mm": [
+        2500.0,
+        -0.0,
+        7125.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          81028.4375,
+          -0.0,
+          5010.9598
+        ],
+        [
+          -0.0,
+          40215.4517,
+          0.0
+        ],
+        [
+          5010.9598,
+          0.0,
+          42826.6534
+        ]
+      ]
+    },
+    "M03-02": {
+      "part_id": "M03-02",
+      "name": "Gantry Rear Tension Backstay Legs (L & R)",
+      "subsystem": "M03_gantry",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M03-02_Gantry_Rear_Tension_Backstay_Legs_L_.step",
+      "stl_path": "cad/mesh/M03-02_Gantry_Rear_Tension_Backstay_Legs_L_.stl",
+      "glb_node_name": "M03-02_Gantry_Rear_Tension_Backstay_Legs_L_",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.058891,
+      "cad_mass_kg": 8312.291,
+      "bom_mass_kg": 8312.3,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": -6972.24,
+        "ymin": -2615.506,
+        "zmin": 3062.332,
+        "xmax": 2172.24,
+        "ymax": 2615.506,
+        "zmax": 11187.668
+      },
+      "cg_mm": [
+        -2400.0,
+        0.0,
+        7125.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          84141.7957,
+          -0.0,
+          -47093.9993
+        ],
+        [
+          -0.0,
+          95545.0176,
+          0.0
+        ],
+        [
+          -47093.9993,
+          0.0,
+          96141.3597
+        ]
+      ]
+    },
+    "M03-03": {
+      "part_id": "M03-03",
+      "name": "Gantry Apex Crossbeam & Equalizer Hitch",
+      "subsystem": "M03_gantry",
+      "qty": 1,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M03-03_Gantry_Apex_Crossbeam_Equalizer_Hitc.step",
+      "stl_path": "cad/mesh/M03-03_Gantry_Apex_Crossbeam_Equalizer_Hitc.stl",
+      "glb_node_name": "M03-03_Gantry_Apex_Crossbeam_Equalizer_Hitc",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.500045,
+      "cad_mass_kg": 3925.352,
+      "bom_mass_kg": 3925.35,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 1575.0,
+        "ymin": -2400.0,
+        "zmin": 10625.0,
+        "xmax": 2425.0,
+        "ymax": 2400.0,
+        "zmax": 11375.0
+      },
+      "cg_mm": [
+        2000.0,
+        -0.0,
+        11000.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          7883.7456,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          769.2538,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          7958.8587
+        ]
+      ]
+    },
+    "M03-04": {
+      "part_id": "M03-04",
+      "name": "Gantry Equalizer Guide Sheaves (2x)",
+      "subsystem": "M03_gantry",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M03-04_Gantry_Equalizer_Guide_Sheaves_2x.step",
+      "stl_path": "cad/mesh/M03-04_Gantry_Equalizer_Guide_Sheaves_2x.stl",
+      "glb_node_name": "M03-04_Gantry_Equalizer_Guide_Sheaves_2x",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.079847,
+      "cad_mass_kg": 626.8,
+      "bom_mass_kg": 626.8,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 1550.0,
+        "ymin": -1325.0,
+        "zmin": 10550.0,
+        "xmax": 2450.0,
+        "ymax": 1325.0,
+        "zmax": 11450.0
+      },
+      "cg_mm": [
+        2000.0,
+        0.0,
+        11000.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1020.5567,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          80.5777,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          1020.5567
+        ]
+      ]
+    },
+    "M03-05": {
+      "part_id": "M03-05",
+      "name": "Gantry Foot & Apex Pins / Bronze Bushings",
+      "subsystem": "M03_gantry",
+      "qty": 6,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M03-05_Gantry_Foot_Apex_Pins_Bronze_Bushing.step",
+      "stl_path": "cad/mesh/M03-05_Gantry_Foot_Apex_Pins_Bronze_Bushing.stl",
+      "glb_node_name": "M03-05_Gantry_Foot_Apex_Pins_Bronze_Bushing",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.148252,
+      "cad_mass_kg": 1163.776,
+      "bom_mass_kg": 1163.76,
+      "mass_error_pct": 0.0014,
+      "bbox_mm": {
+        "xmin": -6910.0,
+        "ymin": -2825.0,
+        "zmin": 3140.0,
+        "xmax": 3110.0,
+        "ymax": 2825.0,
+        "zmax": 11110.0
+      },
+      "cg_mm": [
+        -600.0,
+        0.0,
+        5833.333
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          21947.4115,
+          0.0,
+          -7816.6974
+        ],
+        [
+          0.0,
+          38101.9648,
+          0.0
+        ],
+        [
+          -7816.6974,
+          0.0,
+          28975.9737
+        ]
+      ]
+    },
+    "M04-01": {
+      "part_id": "M04-01",
+      "name": "Main Single-Box Welded Boom (15.50 m @ 45 deg)",
+      "subsystem": "M04_boom",
+      "qty": 1,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M04-01_Main_Single_Box_Welded_Boom_15_50_m_.step",
+      "stl_path": "cad/mesh/M04-01_Main_Single_Box_Welded_Boom_15_50_m_.stl",
+      "glb_node_name": "M04-01_Main_Single_Box_Welded_Boom_15_50_m_",
+      "material_id": "MAT_Q550D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 3.233261,
+      "cad_mass_kg": 25381.097,
+      "bom_mass_kg": 25381.1,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 4475.41,
+        "ymin": -700.0,
+        "zmin": 5015.41,
+        "xmax": 14940.59,
+        "ymax": 700.0,
+        "zmax": 15480.59
+      },
+      "cg_mm": [
+        9708.0,
+        -0.0,
+        10248.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          197304.5419,
+          -0.0,
+          -179304.8769
+        ],
+        [
+          -0.0,
+          378457.3112,
+          -0.0
+        ],
+        [
+          -179304.8769,
+          -0.0,
+          197304.5419
+        ]
+      ]
+    },
+    "M04-02": {
+      "part_id": "M04-02",
+      "name": "Boom Forked Foot Transition Arms (L & R)",
+      "subsystem": "M04_boom",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M04-02_Boom_Forked_Foot_Transition_Arms_L_R.step",
+      "stl_path": "cad/mesh/M04-02_Boom_Forked_Foot_Transition_Arms_L_R.stl",
+      "glb_node_name": "M04-02_Boom_Forked_Foot_Transition_Arms_L_R",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.686246,
+      "cad_mass_kg": 5387.034,
+      "bom_mass_kg": 5387.04,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 2920.261,
+        "ymin": -1477.146,
+        "zmin": 3500.538,
+        "xmax": 5535.739,
+        "ymax": 1477.146,
+        "zmax": 6035.462
+      },
+      "cg_mm": [
+        4228.0,
+        0.0,
+        4768.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          6472.5795,
+          -0.0,
+          -605.6737
+        ],
+        [
+          -0.0,
+          3417.2981,
+          0.0
+        ],
+        [
+          -605.6737,
+          0.0,
+          6424.9639
+        ]
+      ]
+    },
+    "M04-03": {
+      "part_id": "M04-03",
+      "name": "Boom Internal Transverse Diaphragm Plates",
+      "subsystem": "M04_boom",
+      "qty": 11,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M04-03_Boom_Internal_Transverse_Diaphragm_P.step",
+      "stl_path": "cad/mesh/M04-03_Boom_Internal_Transverse_Diaphragm_P.stl",
+      "glb_node_name": "M04-03_Boom_Internal_Transverse_Diaphragm_P",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.790042,
+      "cad_mass_kg": 6201.831,
+      "bom_mass_kg": 6201.8,
+      "mass_error_pct": 0.0005,
+      "bbox_mm": {
+        "xmin": 4916.644,
+        "ymin": -658.0,
+        "zmin": 5456.644,
+        "xmax": 14499.356,
+        "ymax": 658.0,
+        "zmax": 15039.356
+      },
+      "cg_mm": [
+        9708.0,
+        -0.0,
+        10248.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          46142.4667,
+          0.0,
+          -44059.6272
+        ],
+        [
+          0.0,
+          90494.8203,
+          0.0
+        ],
+        [
+          -44059.6272,
+          0.0,
+          46142.4667
+        ]
+      ]
+    },
+    "M04-04": {
+      "part_id": "M04-04",
+      "name": "Boom Foot Hinge Pins (L & R)",
+      "subsystem": "M04_boom",
+      "qty": 2,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M04-04_Boom_Foot_Hinge_Pins_L_R.step",
+      "stl_path": "cad/mesh/M04-04_Boom_Foot_Hinge_Pins_L_R.stl",
+      "glb_node_name": "M04-04_Boom_Foot_Hinge_Pins_L_R",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.092363,
+      "cad_mass_kg": 725.048,
+      "bom_mass_kg": 725.04,
+      "mass_error_pct": 0.0011,
+      "bbox_mm": {
+        "xmin": 3275.0,
+        "ymin": -1475.0,
+        "zmin": 3815.0,
+        "xmax": 3555.0,
+        "ymax": 1475.0,
+        "zmax": 4095.0
+      },
+      "cg_mm": [
+        3415.0,
+        0.0,
+        3955.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          914.8477,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          7.1055,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          914.8477
+        ]
+      ]
+    },
+    "M04-05": {
+      "part_id": "M04-05",
+      "name": "Boom Foot Aluminum-Bronze Bushings",
+      "subsystem": "M04_boom",
+      "qty": 4,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M04-05_Boom_Foot_Aluminum_Bronze_Bushings.step",
+      "stl_path": "cad/mesh/M04-05_Boom_Foot_Aluminum_Bronze_Bushings.stl",
+      "glb_node_name": "M04-05_Boom_Foot_Aluminum_Bronze_Bushings",
+      "material_id": "MAT_ZCUAL10FE3",
+      "density_kg_m3": 7600.0,
+      "volume_m3": 0.028048,
+      "cad_mass_kg": 213.166,
+      "bom_mass_kg": 213.16,
+      "mass_error_pct": 0.0027,
+      "bbox_mm": {
+        "xmin": 3245.0,
+        "ymin": -1420.0,
+        "zmin": 3785.0,
+        "xmax": 3585.0,
+        "ymax": 1420.0,
+        "zmax": 4125.0
+      },
+      "cg_mm": [
+        3415.0,
+        0.0,
+        3955.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          270.0652,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          5.1693,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          270.0652
+        ]
+      ]
+    },
+    "M04-06": {
+      "part_id": "M04-06",
+      "name": "Shipper Shaft Side Bearing Housings (L & R)",
+      "subsystem": "M04_boom",
+      "qty": 2,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M04-06_Shipper_Shaft_Side_Bearing_Housings_.step",
+      "stl_path": "cad/mesh/M04-06_Shipper_Shaft_Side_Bearing_Housings_.stl",
+      "glb_node_name": "M04-06_Shipper_Shaft_Side_Bearing_Housings_",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.21956,
+      "cad_mass_kg": 1723.543,
+      "bom_mass_kg": 1723.54,
+      "mass_error_pct": 0.0002,
+      "bbox_mm": {
+        "xmin": 8025.0,
+        "ymin": -1260.0,
+        "zmin": 8565.0,
+        "xmax": 8705.0,
+        "ymax": 1260.0,
+        "zmax": 9245.0
+      },
+      "cg_mm": [
+        8365.0,
+        -0.0,
+        8905.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1989.3134,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          127.5422,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          1989.3134
+        ]
+      ]
+    },
+    "M04-07": {
+      "part_id": "M04-07",
+      "name": "Boom Point Sheave Clevis & Cheek Plates",
+      "subsystem": "M04_boom",
+      "qty": 2,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M04-07_Boom_Point_Sheave_Clevis_Cheek_Plate.step",
+      "stl_path": "cad/mesh/M04-07_Boom_Point_Sheave_Clevis_Cheek_Plate.stl",
+      "glb_node_name": "M04-07_Boom_Point_Sheave_Clevis_Cheek_Plate",
+      "material_id": "MAT_Q690D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.3888,
+      "cad_mass_kg": 3052.08,
+      "bom_mass_kg": 3052.08,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 13475.0,
+        "ymin": -740.0,
+        "zmin": 14240.0,
+        "xmax": 15275.0,
+        "ymax": 740.0,
+        "zmax": 15590.0
+      },
+      "cg_mm": [
+        14375.0,
+        0.0,
+        14915.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1960.6816,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          1287.5963,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          2321.2086
+        ]
+      ]
+    },
+    "M04-08": {
+      "part_id": "M04-08",
+      "name": "Boom Service Ladder, Handrails & Bumper Pads",
+      "subsystem": "M04_boom",
+      "qty": 1,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M04-08_Boom_Service_Ladder_Handrails_Bumper.step",
+      "stl_path": "cad/mesh/M04-08_Boom_Service_Ladder_Handrails_Bumper.stl",
+      "glb_node_name": "M04-08_Boom_Service_Ladder_Handrails_Bumper",
+      "material_id": "MAT_Q345D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.181888,
+      "cad_mass_kg": 1427.821,
+      "bom_mass_kg": 1427.82,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 4140.087,
+        "ymin": -275.0,
+        "zmin": 5285.087,
+        "xmax": 14569.913,
+        "ymax": 275.0,
+        "zmax": 15714.913
+      },
+      "cg_mm": [
+        9355.0,
+        -0.0,
+        10500.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          12573.1629,
+          -0.0,
+          -12499.9975
+        ],
+        [
+          -0.0,
+          25033.2255,
+          -0.0
+        ],
+        [
+          -12499.9975,
+          -0.0,
+          12573.1629
+        ]
+      ]
+    },
+    "M05-01": {
+      "part_id": "M05-01",
+      "name": "Twin-Beam Variable-Section Handle Arms (L & R)",
+      "subsystem": "M05_dipper_handle",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M05-01_Twin_Beam_Variable_Section_Handle_Ar.step",
+      "stl_path": "cad/mesh/M05-01_Twin_Beam_Variable_Section_Handle_Ar.stl",
+      "glb_node_name": "M05-01_Twin_Beam_Variable_Section_Handle_Ar",
+      "material_id": "MAT_Q550D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.486118,
+      "cad_mass_kg": 11666.029,
+      "bom_mass_kg": 11666.02,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 3415.0,
+        "ymin": -1270.0,
+        "zmin": 8475.0,
+        "xmax": 14865.0,
+        "ymax": 1270.0,
+        "zmax": 9335.0
+      },
+      "cg_mm": [
+        9140.0,
+        0.0,
+        8905.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          14378.5835,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          128580.1671,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          140706.0205
+        ]
+      ]
+    },
+    "M05-02": {
+      "part_id": "M05-02",
+      "name": "Handle Front Cross-Tie & Rear Upper Arch Yoke",
+      "subsystem": "M05_dipper_handle",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M05-02_Handle_Front_Cross_Tie_Rear_Upper_Ar.step",
+      "stl_path": "cad/mesh/M05-02_Handle_Front_Cross_Tie_Rear_Upper_Ar.stl",
+      "glb_node_name": "M05-02_Handle_Front_Cross_Tie_Rear_Upper_Ar",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.145336,
+      "cad_mass_kg": 1140.89,
+      "bom_mass_kg": 1140.9,
+      "mass_error_pct": 0.0009,
+      "bbox_mm": {
+        "xmin": 4270.0,
+        "ymin": -830.0,
+        "zmin": 8928.0,
+        "xmax": 13830.0,
+        "ymax": 830.0,
+        "zmax": 9428.0
+      },
+      "cg_mm": [
+        9050.0,
+        0.0,
+        9178.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          304.2366,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          23698.574,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          23918.3102
+        ]
+      ]
+    },
+    "M05-03": {
+      "part_id": "M05-03",
+      "name": "Integral Cast ZGMn13 Crowd Rack Segments (L & R)",
+      "subsystem": "M05_dipper_handle",
+      "qty": 2,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M05-03_Integral_Cast_ZGMn13_Crowd_Rack_Segm.step",
+      "stl_path": "cad/mesh/M05-03_Integral_Cast_ZGMn13_Crowd_Rack_Segm.stl",
+      "glb_node_name": "M05-03_Integral_Cast_ZGMn13_Crowd_Rack_Segm",
+      "material_id": "MAT_ZGMN13",
+      "density_kg_m3": 7880.0,
+      "volume_m3": 0.50255,
+      "cad_mass_kg": 3960.094,
+      "bom_mass_kg": 3960.1,
+      "mass_error_pct": 0.0002,
+      "bbox_mm": {
+        "xmin": 4865.0,
+        "ymin": -1165.0,
+        "zmin": 8362.5,
+        "xmax": 14365.0,
+        "ymax": 1165.0,
+        "zmax": 8477.5
+      },
+      "cg_mm": [
+        9615.0,
+        0.0,
+        8420.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          4387.8254,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          29787.5713,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          34166.668
+        ]
+      ]
+    },
+    "M05-04": {
+      "part_id": "M05-04",
+      "name": "Handle Front Dipper Clevis Lugs & Pins",
+      "subsystem": "M05_dipper_handle",
+      "qty": 2,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M05-04_Handle_Front_Dipper_Clevis_Lugs_Pins.step",
+      "stl_path": "cad/mesh/M05-04_Handle_Front_Dipper_Clevis_Lugs_Pins.stl",
+      "glb_node_name": "M05-04_Handle_Front_Dipper_Clevis_Lugs_Pins",
+      "material_id": "MAT_Q690D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.168,
+      "cad_mass_kg": 1318.8,
+      "bom_mass_kg": 1318.8,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 14465.0,
+        "ymin": -1125.0,
+        "zmin": 8555.0,
+        "xmax": 15265.0,
+        "ymax": 1125.0,
+        "zmax": 9255.0
+      },
+      "cg_mm": [
+        14865.0,
+        0.0,
+        8905.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1510.3008,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          124.187,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1526.7858
+        ]
+      ]
+    },
+    "M05-05": {
+      "part_id": "M05-05",
+      "name": "Saddle Block Cast Sleeve Housings (L & R)",
+      "subsystem": "M05_dipper_handle",
+      "qty": 2,
+      "shape_type": "HOLLOW_BOX",
+      "step_path": "cad/step/M05-05_Saddle_Block_Cast_Sleeve_Housings_L_.step",
+      "stl_path": "cad/mesh/M05-05_Saddle_Block_Cast_Sleeve_Housings_L_.stl",
+      "glb_node_name": "M05-05_Saddle_Block_Cast_Sleeve_Housings_L_",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.516906,
+      "cad_mass_kg": 4057.712,
+      "bom_mass_kg": 4057.72,
+      "mass_error_pct": 0.0002,
+      "bbox_mm": {
+        "xmin": 7565.0,
+        "ymin": -1340.0,
+        "zmin": 8395.0,
+        "xmax": 9165.0,
+        "ymax": 1340.0,
+        "zmax": 9415.0
+      },
+      "cg_mm": [
+        8365.0,
+        0.0,
+        8905.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          5183.8767,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1627.4334,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          5791.7069
+        ]
+      ]
+    },
+    "M05-06": {
+      "part_id": "M05-06",
+      "name": "Saddle Block Tin-Bronze Wear Liners",
+      "subsystem": "M05_dipper_handle",
+      "qty": 4,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M05-06_Saddle_Block_Tin_Bronze_Wear_Liners.step",
+      "stl_path": "cad/mesh/M05-06_Saddle_Block_Tin_Bronze_Wear_Liners.stl",
+      "glb_node_name": "M05-06_Saddle_Block_Tin_Bronze_Wear_Liners",
+      "material_id": "MAT_ZCUSN10P1",
+      "density_kg_m3": 8900.0,
+      "volume_m3": 0.0744,
+      "cad_mass_kg": 662.16,
+      "bom_mass_kg": 662.16,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 7590.0,
+        "ymin": -1250.0,
+        "zmin": 8470.0,
+        "xmax": 9140.0,
+        "ymax": 1250.0,
+        "zmax": 9340.0
+      },
+      "cg_mm": [
+        8365.0,
+        0.0,
+        8905.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          855.7149,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          249.4246,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          871.4302
+        ]
+      ]
+    },
+    "M05-07": {
+      "part_id": "M05-07",
+      "name": "Shipper Shaft (42CrMo)",
+      "subsystem": "M05_dipper_handle",
+      "qty": 1,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M05-07_Shipper_Shaft_42CrMo.step",
+      "stl_path": "cad/mesh/M05-07_Shipper_Shaft_42CrMo.stl",
+      "glb_node_name": "M05-07_Shipper_Shaft_42CrMo",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.235207,
+      "cad_mass_kg": 1846.376,
+      "bom_mass_kg": 1846.38,
+      "mass_error_pct": 0.0002,
+      "bbox_mm": {
+        "xmin": 8200.0,
+        "ymin": -1375.0,
+        "zmin": 8740.0,
+        "xmax": 8530.0,
+        "ymax": 1375.0,
+        "zmax": 9070.0
+      },
+      "cg_mm": [
+        8365.0,
+        0.0,
+        8905.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1176.1683,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          25.1338,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1176.1683
+        ]
+      ]
+    },
+    "M05-08": {
+      "part_id": "M05-08",
+      "name": "Shipper Shaft Twin Crowd Pinions (20CrMnTi)",
+      "subsystem": "M05_dipper_handle",
+      "qty": 2,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M05-08_Shipper_Shaft_Twin_Crowd_Pinions_20C.step",
+      "stl_path": "cad/mesh/M05-08_Shipper_Shaft_Twin_Crowd_Pinions_20C.stl",
+      "glb_node_name": "M05-08_Shipper_Shaft_Twin_Crowd_Pinions_20C",
+      "material_id": "MAT_20CRMNTI",
+      "density_kg_m3": 7800.0,
+      "volume_m3": 0.155644,
+      "cad_mass_kg": 1214.023,
+      "bom_mass_kg": 1214.02,
+      "mass_error_pct": 0.0002,
+      "bbox_mm": {
+        "xmin": 8015.0,
+        "ymin": -1180.0,
+        "zmin": 8555.0,
+        "xmax": 8715.0,
+        "ymax": 1180.0,
+        "zmax": 9255.0
+      },
+      "cg_mm": [
+        8365.0,
+        -0.0,
+        8905.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1390.7413,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.8848,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1390.7413
+        ]
+      ]
+    },
+    "M05-09": {
+      "part_id": "M05-09",
+      "name": "Handle Rear Bumper Stop Blocks (L & R)",
+      "subsystem": "M05_dipper_handle",
+      "qty": 2,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M05-09_Handle_Rear_Bumper_Stop_Blocks_L_R.step",
+      "stl_path": "cad/mesh/M05-09_Handle_Rear_Bumper_Stop_Blocks_L_R.stl",
+      "glb_node_name": "M05-09_Handle_Rear_Bumper_Stop_Blocks_L_R",
+      "material_id": "MAT_Q460D",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.073568,
+      "cad_mass_kg": 577.509,
+      "bom_mass_kg": 577.5,
+      "mass_error_pct": 0.0015,
+      "bbox_mm": {
+        "xmin": 3225.0,
+        "ymin": -1270.0,
+        "zmin": 8795.0,
+        "xmax": 3605.0,
+        "ymax": 1270.0,
+        "zmax": 9015.0
+      },
+      "cg_mm": [
+        3415.0,
+        0.0,
+        8905.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          648.3499,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          9.2786,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          652.9699
+        ]
+      ]
+    },
+    "M06-01": {
+      "part_id": "M06-01",
+      "name": "Dipper Side Cheek Plates (L & R)",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 2,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M06-01_Dipper_Side_Cheek_Plates_L_R.step",
+      "stl_path": "cad/mesh/M06-01_Dipper_Side_Cheek_Plates_L_R.stl",
+      "glb_node_name": "M06-01_Dipper_Side_Cheek_Plates_L_R",
+      "material_id": "MAT_NM400",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.8742,
+      "cad_mass_kg": 6862.47,
+      "bom_mass_kg": 6862.48,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 14750.0,
+        "ymin": -1800.0,
+        "zmin": 7675.0,
+        "xmax": 17750.0,
+        "ymax": 1800.0,
+        "zmax": 10025.0
+      },
+      "cg_mm": [
+        16250.0,
+        0.0,
+        8850.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          24635.5101,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          8305.0184,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          26624.1968
+        ]
+      ]
+    },
+    "M06-02": {
+      "part_id": "M06-02",
+      "name": "Dipper Back Wall & Upper Frame Plate",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 1,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M06-02_Dipper_Back_Wall_Upper_Frame_Plate.step",
+      "stl_path": "cad/mesh/M06-02_Dipper_Back_Wall_Upper_Frame_Plate.stl",
+      "glb_node_name": "M06-02_Dipper_Back_Wall_Upper_Frame_Plate",
+      "material_id": "MAT_NM400",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.57528,
+      "cad_mass_kg": 4515.948,
+      "bom_mass_kg": 4515.95,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 14866.0,
+        "ymin": -1800.0,
+        "zmin": 7675.0,
+        "xmax": 14934.0,
+        "ymax": 1800.0,
+        "zmax": 10025.0
+      },
+      "cg_mm": [
+        14900.0,
+        -0.0,
+        8850.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          6955.5007,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          2080.017,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          4878.964
+        ]
+      ]
+    },
+    "M06-03": {
+      "part_id": "M06-03",
+      "name": "Dipper Curved Heel & Bottom Wear Plate",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 1,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M06-03_Dipper_Curved_Heel_Bottom_Wear_Plate.step",
+      "stl_path": "cad/mesh/M06-03_Dipper_Curved_Heel_Bottom_Wear_Plate.stl",
+      "glb_node_name": "M06-03_Dipper_Curved_Heel_Bottom_Wear_Plate",
+      "material_id": "MAT_NM450",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.7695,
+      "cad_mass_kg": 6040.575,
+      "bom_mass_kg": 6040.57,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 14775.0,
+        "ymin": -1800.0,
+        "zmin": 7682.5,
+        "xmax": 17625.0,
+        "ymax": 1800.0,
+        "zmax": 7757.5
+      },
+      "cg_mm": [
+        16200.0,
+        0.0,
+        7720.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          6526.6525,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4091.5457,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          10612.5352
+        ]
+      ]
+    },
+    "M06-04": {
+      "part_id": "M06-04",
+      "name": "Dipper Internal Wear Liner Plate Kit",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 1,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M06-04_Dipper_Internal_Wear_Liner_Plate_Kit.step",
+      "stl_path": "cad/mesh/M06-04_Dipper_Internal_Wear_Liner_Plate_Kit.stl",
+      "glb_node_name": "M06-04_Dipper_Internal_Wear_Liner_Plate_Kit",
+      "material_id": "MAT_NM450",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.3094,
+      "cad_mass_kg": 2428.79,
+      "bom_mass_kg": 2428.79,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 14850.0,
+        "ymin": -1700.0,
+        "zmin": 7802.5,
+        "xmax": 17450.0,
+        "ymax": 1700.0,
+        "zmax": 7837.5
+      },
+      "cg_mm": [
+        16150.0,
+        0.0,
+        7820.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          2339.9823,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1368.4663,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          3707.9527
+        ]
+      ]
+    },
+    "M06-05": {
+      "part_id": "M06-05",
+      "name": "Cast ZGMn13Cr2 Cutting Lip (3.60 m OEM)",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 1,
+      "shape_type": "SHROUD_WEDGE",
+      "step_path": "cad/step/M06-05_Cast_ZGMn13Cr2_Cutting_Lip_3_60_m_OE.step",
+      "stl_path": "cad/mesh/M06-05_Cast_ZGMn13Cr2_Cutting_Lip_3_60_m_OE.stl",
+      "glb_node_name": "M06-05_Cast_ZGMn13Cr2_Cutting_Lip_3_60_m_OE",
+      "material_id": "MAT_ZGMN13CR2",
+      "density_kg_m3": 7880.0,
+      "volume_m3": 0.465005,
+      "cad_mass_kg": 3664.238,
+      "bom_mass_kg": 3664.24,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 16449.444,
+        "ymin": -1800.0,
+        "zmin": 7690.0,
+        "xmax": 17829.444,
+        "ymax": 1800.0,
+        "zmax": 7820.0
+      },
+      "cg_mm": [
+        17050.0,
+        0.0,
+        7755.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          3960.4566,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          555.2793,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          4509.5764
+        ]
+      ]
+    },
+    "M06-06": {
+      "part_id": "M06-06",
+      "name": "Dipper Teeth (6x @ ~680 mm pitch)",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 6,
+      "shape_type": "SHROUD_WEDGE",
+      "step_path": "cad/step/M06-06_Dipper_Teeth_6x_680_mm_pitch.step",
+      "stl_path": "cad/mesh/M06-06_Dipper_Teeth_6x_680_mm_pitch.stl",
+      "glb_node_name": "M06-06_Dipper_Teeth_6x_680_mm_pitch",
+      "material_id": "MAT_ZGMN13CR2",
+      "density_kg_m3": 7880.0,
+      "volume_m3": 0.148055,
+      "cad_mass_kg": 1166.674,
+      "bom_mass_kg": 1166.7,
+      "mass_error_pct": 0.0023,
+      "bbox_mm": {
+        "xmin": 17254.074,
+        "ymin": -1620.0,
+        "zmin": 7650.0,
+        "xmax": 17934.074,
+        "ymax": 1620.0,
+        "zmax": 7860.0
+      },
+      "cg_mm": [
+        17550.0,
+        -0.0,
+        7755.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1233.1662,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          45.2483,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1273.297
+        ]
+      ]
+    },
+    "M06-07": {
+      "part_id": "M06-07",
+      "name": "Welded Tooth Adapters (6x)",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 6,
+      "shape_type": "SHROUD_WEDGE",
+      "step_path": "cad/step/M06-07_Welded_Tooth_Adapters_6x.step",
+      "stl_path": "cad/mesh/M06-07_Welded_Tooth_Adapters_6x.stl",
+      "glb_node_name": "M06-07_Welded_Tooth_Adapters_6x",
+      "material_id": "MAT_ZGMN13CR2",
+      "density_kg_m3": 7880.0,
+      "volume_m3": 0.12474,
+      "cad_mass_kg": 982.951,
+      "bom_mass_kg": 982.98,
+      "mass_error_pct": 0.0029,
+      "bbox_mm": {
+        "xmin": 17010.648,
+        "ymin": -1625.0,
+        "zmin": 7650.0,
+        "xmax": 17560.648,
+        "ymax": 1625.0,
+        "zmax": 7860.0
+      },
+      "cg_mm": [
+        17250.0,
+        -0.0,
+        7755.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1039.3741,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          25.6853,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1060.7477
+        ]
+      ]
+    },
+    "M06-08": {
+      "part_id": "M06-08",
+      "name": "Inter-Tooth Lip Shrouds (5x)",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 5,
+      "shape_type": "SHROUD_WEDGE",
+      "step_path": "cad/step/M06-08_Inter_Tooth_Lip_Shrouds_5x.step",
+      "stl_path": "cad/mesh/M06-08_Inter_Tooth_Lip_Shrouds_5x.stl",
+      "glb_node_name": "M06-08_Inter_Tooth_Lip_Shrouds_5x",
+      "material_id": "MAT_ZGMN13CR2",
+      "density_kg_m3": 7880.0,
+      "volume_m3": 0.07182,
+      "cad_mass_kg": 565.942,
+      "bom_mass_kg": 565.95,
+      "mass_error_pct": 0.0015,
+      "bbox_mm": {
+        "xmin": 16967.222,
+        "ymin": -1390.0,
+        "zmin": 7762.5,
+        "xmax": 17387.222,
+        "ymax": 1390.0,
+        "zmax": 7887.5
+      },
+      "cg_mm": [
+        17150.0,
+        0.0,
+        7825.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          414.7279,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          8.3397,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          422.1881
+        ]
+      ]
+    },
+    "M06-09": {
+      "part_id": "M06-09",
+      "name": "Side Wing Shrouds (L & R, 2x)",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 2,
+      "shape_type": "SHROUD_WEDGE",
+      "step_path": "cad/step/M06-09_Side_Wing_Shrouds_L_R_2x.step",
+      "stl_path": "cad/mesh/M06-09_Side_Wing_Shrouds_L_R_2x.stl",
+      "glb_node_name": "M06-09_Side_Wing_Shrouds_L_R_2x",
+      "material_id": "MAT_ZGMN13CR2",
+      "density_kg_m3": 7880.0,
+      "volume_m3": 0.070794,
+      "cad_mass_kg": 557.857,
+      "bom_mass_kg": 557.86,
+      "mass_error_pct": 0.0006,
+      "bbox_mm": {
+        "xmin": 16586.574,
+        "ymin": -1837.5,
+        "zmin": 8025.0,
+        "xmax": 17536.574,
+        "ymax": 1837.5,
+        "zmax": 8475.0
+      },
+      "cg_mm": [
+        17000.0,
+        0.0,
+        8250.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1773.7462,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          45.4586,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1807.9685
+        ]
+      ]
+    },
+    "M06-10": {
+      "part_id": "M06-10",
+      "name": "Dipper Bail Arch & Padlock Attachment Lug",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 1,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M06-10_Dipper_Bail_Arch_Padlock_Attachment_.step",
+      "stl_path": "cad/mesh/M06-10_Dipper_Bail_Arch_Padlock_Attachment_.stl",
+      "glb_node_name": "M06-10_Dipper_Bail_Arch_Padlock_Attachment_",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.246015,
+      "cad_mass_kg": 1931.218,
+      "bom_mass_kg": 1931.22,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 15400.0,
+        "ymin": -1925.0,
+        "zmin": 9750.0,
+        "xmax": 15800.0,
+        "ymax": 1925.0,
+        "zmax": 10150.0
+      },
+      "cg_mm": [
+        15600.0,
+        -0.0,
+        9950.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          2426.6717,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          82.4308,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2426.6717
+        ]
+      ]
+    },
+    "M06-11": {
+      "part_id": "M06-11",
+      "name": "Dipper Handle Pitch Brace Struts (L & R)",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 2,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M06-11_Dipper_Handle_Pitch_Brace_Struts_L_R.step",
+      "stl_path": "cad/mesh/M06-11_Dipper_Handle_Pitch_Brace_Struts_L_R.stl",
+      "glb_node_name": "M06-11_Dipper_Handle_Pitch_Brace_Struts_L_R",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.143351,
+      "cad_mass_kg": 1125.304,
+      "bom_mass_kg": 1125.3,
+      "mass_error_pct": 0.0004,
+      "bbox_mm": {
+        "xmin": 14012.182,
+        "ymin": -1397.5,
+        "zmin": 8964.368,
+        "xmax": 16387.818,
+        "ymax": 1397.5,
+        "zmax": 9735.632
+      },
+      "cg_mm": [
+        15200.0,
+        -0.0,
+        9350.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1938.7291,
+          -0.0,
+          126.4639
+        ],
+        [
+          -0.0,
+          542.8204,
+          0.0
+        ],
+        [
+          126.4639,
+          0.0,
+          2412.9688
+        ]
+      ]
+    },
+    "M06-12": {
+      "part_id": "M06-12",
+      "name": "Bottom Dump Door Weldment & Hinges",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 1,
+      "shape_type": "PLATE",
+      "step_path": "cad/step/M06-12_Bottom_Dump_Door_Weldment_Hinges.step",
+      "stl_path": "cad/mesh/M06-12_Bottom_Dump_Door_Weldment_Hinges.stl",
+      "glb_node_name": "M06-12_Bottom_Dump_Door_Weldment_Hinges",
+      "material_id": "MAT_NM450",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.799425,
+      "cad_mass_kg": 6275.486,
+      "bom_mass_kg": 6275.49,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 14775.0,
+        "ymin": -1710.0,
+        "zmin": 7577.5,
+        "xmax": 17525.0,
+        "ymax": 1710.0,
+        "zmax": 7662.5
+      },
+      "cg_mm": [
+        16150.0,
+        -0.0,
+        7620.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          6120.4948,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          3958.6421,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          10071.5802
+        ]
+      ]
+    },
+    "M06-13": {
+      "part_id": "M06-13",
+      "name": "Door Latch Keeper Bar & Release Lever",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 1,
+      "shape_type": "BOX",
+      "step_path": "cad/step/M06-13_Door_Latch_Keeper_Bar_Release_Lever.step",
+      "stl_path": "cad/mesh/M06-13_Door_Latch_Keeper_Bar_Release_Lever.stl",
+      "glb_node_name": "M06-13_Door_Latch_Keeper_Bar_Release_Lever",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.08448,
+      "cad_mass_kg": 663.168,
+      "bom_mass_kg": 663.17,
+      "mass_error_pct": 0.0003,
+      "bbox_mm": {
+        "xmin": 14350.0,
+        "ymin": -160.0,
+        "zmin": 7580.0,
+        "xmax": 15450.0,
+        "ymax": 160.0,
+        "zmax": 7820.0
+      },
+      "cg_mm": [
+        14900.0,
+        0.0,
+        7700.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          8.8422,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          70.0526,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          72.5285
+        ]
+      ]
+    },
+    "M06-14": {
+      "part_id": "M06-14",
+      "name": "Dual Friction-Disc Snubber Dampers & Pins",
+      "subsystem": "M06_dipper_bucket",
+      "qty": 2,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M06-14_Dual_Friction_Disc_Snubber_Dampers_P.step",
+      "stl_path": "cad/mesh/M06-14_Dual_Friction_Disc_Snubber_Dampers_P.stl",
+      "glb_node_name": "M06-14_Dual_Friction_Disc_Snubber_Dampers_P",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.108573,
+      "cad_mass_kg": 852.302,
+      "bom_mass_kg": 852.3,
+      "mass_error_pct": 0.0002,
+      "bbox_mm": {
+        "xmin": 14710.0,
+        "ymin": -1550.0,
+        "zmin": 7710.0,
+        "xmax": 15190.0,
+        "ymax": 1550.0,
+        "zmax": 8190.0
+      },
+      "cg_mm": [
+        14950.0,
+        0.0,
+        7950.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1689.1764,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          24.5463,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1689.1764
+        ]
+      ]
+    },
+    "M07-01": {
+      "part_id": "M07-01",
+      "name": "Hoist Motors (2x600 kW YJ56B1, 4850 kg OEM)",
+      "subsystem": "M07_machinery_drives",
+      "qty": 2,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M07-01_Hoist_Motors_2x600_kW_YJ56B1_4850_kg.step",
+      "stl_path": "cad/mesh/M07-01_Hoist_Motors_2x600_kW_YJ56B1_4850_kg.stl",
+      "glb_node_name": "M07-01_Hoist_Motors_2x600_kW_YJ56B1_4850_kg",
+      "material_id": "MAT_MOTOR_AC_CORE",
+      "density_kg_m3": 4500.0,
+      "volume_m3": 2.155779,
+      "cad_mass_kg": 9701.006,
+      "bom_mass_kg": 9701.0,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": -4090.0,
+        "ymin": -2214.5,
+        "zmin": 3810.0,
+        "xmax": -3110.0,
+        "ymax": 2214.5,
+        "zmax": 4790.0
+      },
+      "cg_mm": [
+        -3600.0,
+        0.0,
+        4300.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          24060.3873,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1164.6058,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          24060.3873
+        ]
+      ]
+    },
+    "M07-02": {
+      "part_id": "M07-02",
+      "name": "Hoist Double-Reduction Gearbox Housing",
+      "subsystem": "M07_machinery_drives",
+      "qty": 1,
+      "shape_type": "HOLLOW_BOX",
+      "step_path": "cad/step/M07-02_Hoist_Double_Reduction_Gearbox_Housi.step",
+      "stl_path": "cad/mesh/M07-02_Hoist_Double_Reduction_Gearbox_Housi.stl",
+      "glb_node_name": "M07-02_Hoist_Double_Reduction_Gearbox_Housi",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.287954,
+      "cad_mass_kg": 10110.439,
+      "bom_mass_kg": 10110.44,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -4000.0,
+        "ymin": -1100.0,
+        "zmin": 3425.0,
+        "xmax": -1200.0,
+        "ymax": 1100.0,
+        "zmax": 5175.0
+      },
+      "cg_mm": [
+        -2600.0,
+        -0.0,
+        4300.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          10972.4226,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          14170.6453,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          16171.2139
+        ]
+      ]
+    },
+    "M07-03": {
+      "part_id": "M07-03",
+      "name": "Hoist Helical Bull Gear & Shaft Set",
+      "subsystem": "M07_machinery_drives",
+      "qty": 1,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M07-03_Hoist_Helical_Bull_Gear_Shaft_Set.step",
+      "stl_path": "cad/mesh/M07-03_Hoist_Helical_Bull_Gear_Shaft_Set.stl",
+      "glb_node_name": "M07-03_Hoist_Helical_Bull_Gear_Shaft_Set",
+      "material_id": "MAT_ZG30CRNIMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.082214,
+      "cad_mass_kg": 8495.382,
+      "bom_mass_kg": 8495.38,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -3175.0,
+        "ymin": -190.0,
+        "zmin": 3325.0,
+        "xmax": -1225.0,
+        "ymax": 190.0,
+        "zmax": 5275.0
+      },
+      "cg_mm": [
+        -2200.0,
+        -0.0,
+        4300.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          2214.87,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4225.2844,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          2214.87
+        ]
+      ]
+    },
+    "M07-04": {
+      "part_id": "M07-04",
+      "name": "Hoist Pinion & Intermediate Gear Shafts",
+      "subsystem": "M07_machinery_drives",
+      "qty": 2,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M07-04_Hoist_Pinion_Intermediate_Gear_Shaft.step",
+      "stl_path": "cad/mesh/M07-04_Hoist_Pinion_Intermediate_Gear_Shaft.stl",
+      "glb_node_name": "M07-04_Hoist_Pinion_Intermediate_Gear_Shaft",
+      "material_id": "MAT_20CRMNTI",
+      "density_kg_m3": 7800.0,
+      "volume_m3": 0.498571,
+      "cad_mass_kg": 3888.852,
+      "bom_mass_kg": 3888.86,
+      "mass_error_pct": 0.0002,
+      "bbox_mm": {
+        "xmin": -3130.0,
+        "ymin": -1650.0,
+        "zmin": 4070.0,
+        "xmax": -2670.0,
+        "ymax": 1650.0,
+        "zmax": 4530.0
+      },
+      "cg_mm": [
+        -2900.0,
+        0.0,
+        4300.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          3930.5598,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          102.8601,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          3930.5598
+        ]
+      ]
+    },
+    "M07-05": {
+      "part_id": "M07-05",
+      "name": "Single Grooved Hoist Winch Drum",
+      "subsystem": "M07_machinery_drives",
+      "qty": 1,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M07-05_Single_Grooved_Hoist_Winch_Drum.step",
+      "stl_path": "cad/mesh/M07-05_Single_Grooved_Hoist_Winch_Drum.stl",
+      "glb_node_name": "M07-05_Single_Grooved_Hoist_Winch_Drum",
+      "material_id": "MAT_ZG35SIMN",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 1.187915,
+      "cad_mass_kg": 9325.131,
+      "bom_mass_kg": 9325.13,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -2750.0,
+        "ymin": -1100.0,
+        "zmin": 3550.0,
+        "xmax": -1250.0,
+        "ymax": 1100.0,
+        "zmax": 5050.0
+      },
+      "cg_mm": [
+        -2000.0,
+        -0.0,
+        4300.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          5983.1398,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          4444.0075,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          5983.1398
+        ]
+      ]
+    },
+    "M07-06": {
+      "part_id": "M07-06",
+      "name": "Hoist Drum Main Shaft & Pedestal Bearings",
+      "subsystem": "M07_machinery_drives",
+      "qty": 1,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M07-06_Hoist_Drum_Main_Shaft_Pedestal_Beari.step",
+      "stl_path": "cad/mesh/M07-06_Hoist_Drum_Main_Shaft_Pedestal_Beari.stl",
+      "glb_node_name": "M07-06_Hoist_Drum_Main_Shaft_Pedestal_Beari",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.452389,
+      "cad_mass_kg": 3551.256,
+      "bom_mass_kg": 3551.26,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": -2200.0,
+        "ymin": -1800.0,
+        "zmin": 4100.0,
+        "xmax": -1800.0,
+        "ymax": 1800.0,
+        "zmax": 4500.0
+      },
+      "cg_mm": [
+        -2000.0,
+        0.0,
+        4300.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          3870.8694,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          71.0251,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          3870.8694
+        ]
+      ]
+    },
+    "M07-07": {
+      "part_id": "M07-07",
+      "name": "Hoist Air-Release Spring Disc Brakes",
+      "subsystem": "M07_machinery_drives",
+      "qty": 2,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M07-07_Hoist_Air_Release_Spring_Disc_Brakes.step",
+      "stl_path": "cad/mesh/M07-07_Hoist_Air_Release_Spring_Disc_Brakes.stl",
+      "glb_node_name": "M07-07_Hoist_Air_Release_Spring_Disc_Brakes",
+      "material_id": "MAT_HT250",
+      "density_kg_m3": 7200.0,
+      "volume_m3": 0.417555,
+      "cad_mass_kg": 3006.399,
+      "bom_mass_kg": 3006.4,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -4150.0,
+        "ymin": -1620.0,
+        "zmin": 3750.0,
+        "xmax": -3050.0,
+        "ymax": 1620.0,
+        "zmax": 4850.0
+      },
+      "cg_mm": [
+        -3600.0,
+        0.0,
+        4300.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          7025.4274,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          493.1997,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          7025.4274
+        ]
+      ]
+    },
+    "M07-08": {
+      "part_id": "M07-08",
+      "name": "Crowd Motor (1x350 kW CRRC Yongji 690V)",
+      "subsystem": "M07_machinery_drives",
+      "qty": 1,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M07-08_Crowd_Motor_1x350_kW_CRRC_Yongji_690.step",
+      "stl_path": "cad/mesh/M07-08_Crowd_Motor_1x350_kW_CRRC_Yongji_690.stl",
+      "glb_node_name": "M07-08_Crowd_Motor_1x350_kW_CRRC_Yongji_690",
+      "material_id": "MAT_MOTOR_AC_CORE",
+      "density_kg_m3": 4500.0,
+      "volume_m3": 0.660127,
+      "cad_mass_kg": 2970.572,
+      "bom_mass_kg": 2970.57,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 6990.0,
+        "ymin": -625.0,
+        "zmin": 8040.0,
+        "xmax": 7810.0,
+        "ymax": 625.0,
+        "zmax": 8860.0
+      },
+      "cg_mm": [
+        7400.0,
+        0.0,
+        8450.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          511.6316,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          249.6766,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          511.6316
+        ]
+      ]
+    },
+    "M07-09": {
+      "part_id": "M07-09",
+      "name": "Crowd Reduction Gearbox Housing & Clutch",
+      "subsystem": "M07_machinery_drives",
+      "qty": 1,
+      "shape_type": "HOLLOW_BOX",
+      "step_path": "cad/step/M07-09_Crowd_Reduction_Gearbox_Housing_Clut.step",
+      "stl_path": "cad/mesh/M07-09_Crowd_Reduction_Gearbox_Housing_Clut.stl",
+      "glb_node_name": "M07-09_Crowd_Reduction_Gearbox_Housing_Clut",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.436162,
+      "cad_mass_kg": 3423.873,
+      "bom_mass_kg": 3423.87,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 6950.0,
+        "ymin": -650.0,
+        "zmin": 8050.0,
+        "xmax": 8750.0,
+        "ymax": 650.0,
+        "zmax": 9250.0
+      },
+      "cg_mm": [
+        7850.0,
+        -0.0,
+        8650.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          1464.7358,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          2024.9059,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          2119.8206
+        ]
+      ]
+    },
+    "M07-10": {
+      "part_id": "M07-10",
+      "name": "Crowd Gearbox Internal Gears & Clutch Shaft",
+      "subsystem": "M07_machinery_drives",
+      "qty": 1,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M07-10_Crowd_Gearbox_Internal_Gears_Clutch_.step",
+      "stl_path": "cad/mesh/M07-10_Crowd_Gearbox_Internal_Gears_Clutch_.stl",
+      "glb_node_name": "M07-10_Crowd_Gearbox_Internal_Gears_Clutch_",
+      "material_id": "MAT_20CRMNTI",
+      "density_kg_m3": 7800.0,
+      "volume_m3": 0.290629,
+      "cad_mass_kg": 2266.904,
+      "bom_mass_kg": 2266.9,
+      "mass_error_pct": 0.0002,
+      "bbox_mm": {
+        "xmin": 7560.0,
+        "ymin": -550.0,
+        "zmin": 8360.0,
+        "xmax": 8140.0,
+        "ymax": 550.0,
+        "zmax": 8940.0
+      },
+      "cg_mm": [
+        7850.0,
+        0.0,
+        8650.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          276.2412,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          95.3233,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          276.2412
+        ]
+      ]
+    },
+    "M07-11": {
+      "part_id": "M07-11",
+      "name": "Swing Motors (2x260 kW YJ80A1, 1955 kg OEM)",
+      "subsystem": "M07_machinery_drives",
+      "qty": 2,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M07-11_Swing_Motors_2x260_kW_YJ80A1_1955_kg.step",
+      "stl_path": "cad/mesh/M07-11_Swing_Motors_2x260_kW_YJ80A1_1955_kg.stl",
+      "glb_node_name": "M07-11_Swing_Motors_2x260_kW_YJ80A1_1955_kg",
+      "material_id": "MAT_MOTOR_AC_CORE",
+      "density_kg_m3": 4500.0,
+      "volume_m3": 0.868859,
+      "cad_mass_kg": 3909.865,
+      "bom_mass_kg": 3909.86,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": -2160.0,
+        "ymin": -2160.0,
+        "zmin": 4446.5,
+        "xmax": -1440.0,
+        "ymax": 2160.0,
+        "zmax": 5513.5
+      },
+      "cg_mm": [
+        -1800.0,
+        0.0,
+        4980.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          13165.5883,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          497.6245,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          12921.3231
+        ]
+      ]
+    },
+    "M07-12": {
+      "part_id": "M07-12",
+      "name": "Vertical Coaxial Swing Gearboxes (L & R)",
+      "subsystem": "M07_machinery_drives",
+      "qty": 2,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M07-12_Vertical_Coaxial_Swing_Gearboxes_L_R.step",
+      "stl_path": "cad/mesh/M07-12_Vertical_Coaxial_Swing_Gearboxes_L_R.stl",
+      "glb_node_name": "M07-12_Vertical_Coaxial_Swing_Gearboxes_L_R",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.710754,
+      "cad_mass_kg": 5579.418,
+      "bom_mass_kg": 5579.42,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": -2340.0,
+        "ymin": -2340.0,
+        "zmin": 2850.0,
+        "xmax": -1260.0,
+        "ymax": 2340.0,
+        "zmax": 4450.0
+      },
+      "cg_mm": [
+        -1800.0,
+        -0.0,
+        3650.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          19982.4541,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1905.1389,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          19507.0412
+        ]
+      ]
+    },
+    "M07-13": {
+      "part_id": "M07-13",
+      "name": "Swing Output Pinions & Disc Brakes (L & R)",
+      "subsystem": "M07_machinery_drives",
+      "qty": 2,
+      "shape_type": "HOLLOW_CYLINDER",
+      "step_path": "cad/step/M07-13_Swing_Output_Pinions_Disc_Brakes_L_R.step",
+      "stl_path": "cad/mesh/M07-13_Swing_Output_Pinions_Disc_Brakes_L_R.stl",
+      "glb_node_name": "M07-13_Swing_Output_Pinions_Disc_Brakes_L_R",
+      "material_id": "MAT_20CRMNTI",
+      "density_kg_m3": 7800.0,
+      "volume_m3": 0.16085,
+      "cad_mass_kg": 1254.626,
+      "bom_mass_kg": 1254.62,
+      "mass_error_pct": 0.0005,
+      "bbox_mm": {
+        "xmin": -2080.0,
+        "ymin": -2080.0,
+        "zmin": 2050.0,
+        "xmax": -1520.0,
+        "ymax": 2080.0,
+        "zmax": 2450.0
+      },
+      "cg_mm": [
+        -1800.0,
+        -0.0,
+        2250.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          4110.8254,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          45.8357,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          4123.2043
+        ]
+      ]
+    },
+    "M07-14": {
+      "part_id": "M07-14",
+      "name": "Dipper Trip Motor, Drum & Brake (11 kW)",
+      "subsystem": "M07_machinery_drives",
+      "qty": 1,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M07-14_Dipper_Trip_Motor_Drum_Brake_11_kW.step",
+      "stl_path": "cad/mesh/M07-14_Dipper_Trip_Motor_Drum_Brake_11_kW.stl",
+      "glb_node_name": "M07-14_Dipper_Trip_Motor_Drum_Brake_11_kW",
+      "material_id": "MAT_MOTOR_AC_CORE",
+      "density_kg_m3": 4500.0,
+      "volume_m3": 0.201753,
+      "cad_mass_kg": 907.889,
+      "bom_mass_kg": 907.89,
+      "mass_error_pct": 0.0001,
+      "bbox_mm": {
+        "xmin": 1940.0,
+        "ymin": 925.0,
+        "zmin": 3540.0,
+        "xmax": 2460.0,
+        "ymax": 1875.0,
+        "zmax": 4060.0
+      },
+      "cg_mm": [
+        2200.0,
+        1400.0,
+        3800.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          83.6241,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          30.6866,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          83.6241
+        ]
+      ]
+    },
+    "M08-01": {
+      "part_id": "M08-01",
+      "name": "Boom Point Twin-Grooved Sheaves (2170 mm OEM)",
+      "subsystem": "M08_sheaves_ropes",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M08-01_Boom_Point_Twin_Grooved_Sheaves_2170.step",
+      "stl_path": "cad/mesh/M08-01_Boom_Point_Twin_Grooved_Sheaves_2170.stl",
+      "glb_node_name": "M08-01_Boom_Point_Twin_Grooved_Sheaves_2170",
+      "material_id": "MAT_ZG35SIMN",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.811037,
+      "cad_mass_kg": 6366.64,
+      "bom_mass_kg": 6366.64,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 13290.0,
+        "ymin": -365.0,
+        "zmin": 13830.0,
+        "xmax": 15460.0,
+        "ymax": 365.0,
+        "zmax": 16000.0
+      },
+      "cg_mm": [
+        14375.0,
+        0.0,
+        14915.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          2922.633,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          5158.2904,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          2922.633
+        ]
+      ]
+    },
+    "M08-02": {
+      "part_id": "M08-02",
+      "name": "Boom Point Sheave Shaft & Bronze Bushings",
+      "subsystem": "M08_sheaves_ropes",
+      "qty": 1,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M08-02_Boom_Point_Sheave_Shaft_Bronze_Bushi.step",
+      "stl_path": "cad/mesh/M08-02_Boom_Point_Sheave_Shaft_Bronze_Bushi.stl",
+      "glb_node_name": "M08-02_Boom_Point_Sheave_Shaft_Bronze_Bushi",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.088357,
+      "cad_mass_kg": 693.605,
+      "bom_mass_kg": 693.6,
+      "mass_error_pct": 0.0007,
+      "bbox_mm": {
+        "xmin": 14225.0,
+        "ymin": -625.0,
+        "zmin": 14765.0,
+        "xmax": 14525.0,
+        "ymax": 625.0,
+        "zmax": 15065.0
+      },
+      "cg_mm": [
+        14375.0,
+        0.0,
+        14915.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          94.2146,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          7.8031,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          94.2146
+        ]
+      ]
+    },
+    "M08-03": {
+      "part_id": "M08-03",
+      "name": "Padlock Equalizer Sheaves (2x 1160 mm)",
+      "subsystem": "M08_sheaves_ropes",
+      "qty": 2,
+      "shape_type": "CUSTOM_EXTRUSION",
+      "step_path": "cad/step/M08-03_Padlock_Equalizer_Sheaves_2x_1160_mm.step",
+      "stl_path": "cad/mesh/M08-03_Padlock_Equalizer_Sheaves_2x_1160_mm.stl",
+      "glb_node_name": "M08-03_Padlock_Equalizer_Sheaves_2x_1160_mm",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.144611,
+      "cad_mass_kg": 1135.2,
+      "bom_mass_kg": 1135.2,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 15185.0,
+        "ymin": -232.5,
+        "zmin": 9775.0,
+        "xmax": 16345.0,
+        "ymax": 232.5,
+        "zmax": 10935.0
+      },
+      "cg_mm": [
+        15765.0,
+        -0.0,
+        10355.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          150.1766,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          245.363,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          150.1766
+        ]
+      ]
+    },
+    "M08-04": {
+      "part_id": "M08-04",
+      "name": "Padlock Equalizer Clevis Housing & Bail Pin",
+      "subsystem": "M08_sheaves_ropes",
+      "qty": 1,
+      "shape_type": "HOLLOW_BOX",
+      "step_path": "cad/step/M08-04_Padlock_Equalizer_Clevis_Housing_Bai.step",
+      "stl_path": "cad/mesh/M08-04_Padlock_Equalizer_Clevis_Housing_Bai.stl",
+      "glb_node_name": "M08-04_Padlock_Equalizer_Clevis_Housing_Bai",
+      "material_id": "MAT_ZG35CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.175094,
+      "cad_mass_kg": 1374.49,
+      "bom_mass_kg": 1374.49,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 15340.0,
+        "ymin": -350.0,
+        "zmin": 9805.0,
+        "xmax": 16190.0,
+        "ymax": 350.0,
+        "zmax": 10905.0
+      },
+      "cg_mm": [
+        15765.0,
+        0.0,
+        10355.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          285.1298,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          319.6636,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          216.1195
+        ]
+      ]
+    },
+    "M08-05": {
+      "part_id": "M08-05",
+      "name": "Twin Hoist Wire Ropes (58 mm 6x36SW+IWR-1770)",
+      "subsystem": "M08_sheaves_ropes",
+      "qty": 2,
+      "shape_type": "COMPOUND_ROPE",
+      "step_path": "cad/step/M08-05_Twin_Hoist_Wire_Ropes_58_mm_6x36SW_I.step",
+      "stl_path": "cad/mesh/M08-05_Twin_Hoist_Wire_Ropes_58_mm_6x36SW_I.stl",
+      "glb_node_name": "M08-05_Twin_Hoist_Wire_Ropes_58_mm_6x36SW_I",
+      "material_id": "MAT_ROPE_6X36_58_1770",
+      "density_kg_m3": 5204.0,
+      "volume_m3": 0.25364,
+      "cad_mass_kg": 1319.941,
+      "bom_mass_kg": 1319.94,
+      "mass_error_pct": 0.0,
+      "bbox_mm": {
+        "xmin": 14309.971,
+        "ymin": -379.0,
+        "zmin": 10330.832,
+        "xmax": 15830.029,
+        "ymax": 379.0,
+        "zmax": 14939.168
+      },
+      "cg_mm": [
+        15070.0,
+        0.0,
+        12635.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          2394.1651,
+          0.0,
+          706.7575
+        ],
+        [
+          0.0,
+          2535.9577,
+          0.0
+        ],
+        [
+          706.7575,
+          0.0,
+          292.4249
+        ]
+      ]
+    },
+    "M08-06": {
+      "part_id": "M08-06",
+      "name": "Boom Suspension Bridge Strands (4x 76 mm)",
+      "subsystem": "M08_sheaves_ropes",
+      "qty": 4,
+      "shape_type": "COMPOUND_ROPE",
+      "step_path": "cad/step/M08-06_Boom_Suspension_Bridge_Strands_4x_76.step",
+      "stl_path": "cad/mesh/M08-06_Boom_Suspension_Bridge_Strands_4x_76.stl",
+      "glb_node_name": "M08-06_Boom_Suspension_Bridge_Strands_4x_76",
+      "material_id": "MAT_STRAND_GALV_ASTM_A586",
+      "density_kg_m3": 5966.0,
+      "volume_m3": 0.21775,
+      "cad_mass_kg": 1299.097,
+      "bom_mass_kg": 1299.08,
+      "mass_error_pct": 0.0013,
+      "bbox_mm": {
+        "xmin": 1956.05,
+        "ymin": -1388.0,
+        "zmin": 10954.183,
+        "xmax": 13571.95,
+        "ymax": 1388.0,
+        "zmax": 14113.817
+      },
+      "cg_mm": [
+        7764.0,
+        -0.0,
+        12534.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          3074.8492,
+          -0.0,
+          -3874.2848
+        ],
+        [
+          -0.0,
+          15589.632,
+          -0.0
+        ],
+        [
+          -3874.2848,
+          -0.0,
+          16601.3805
+        ]
+      ]
+    },
+    "M08-07": {
+      "part_id": "M08-07",
+      "name": "Suspension Strand Anchor Sockets & Pins",
+      "subsystem": "M08_sheaves_ropes",
+      "qty": 8,
+      "shape_type": "CYLINDER",
+      "step_path": "cad/step/M08-07_Suspension_Strand_Anchor_Sockets_Pin.step",
+      "stl_path": "cad/mesh/M08-07_Suspension_Strand_Anchor_Sockets_Pin.stl",
+      "glb_node_name": "M08-07_Suspension_Strand_Anchor_Sockets_Pin",
+      "material_id": "MAT_42CRMO",
+      "density_kg_m3": 7850.0,
+      "volume_m3": 0.10006,
+      "cad_mass_kg": 785.469,
+      "bom_mass_kg": 785.44,
+      "mass_error_pct": 0.0037,
+      "bbox_mm": {
+        "xmin": 1726.242,
+        "ymin": -1437.5,
+        "zmin": 10848.576,
+        "xmax": 13801.758,
+        "ymax": 1437.5,
+        "zmax": 14219.424
+      },
+      "cg_mm": [
+        7764.0,
+        0.0,
+        12534.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          3087.5586,
+          -0.0,
+          -6949.1219
+        ],
+        [
+          -0.0,
+          27963.7117,
+          -0.0
+        ],
+        [
+          -6949.1219,
+          -0.0,
+          27349.4595
+        ]
+      ]
+    },
+    "M08-08": {
+      "part_id": "M08-08",
+      "name": "Dipper Trip Wire Rope (16 mm)",
+      "subsystem": "M08_sheaves_ropes",
+      "qty": 1,
+      "shape_type": "COMPOUND_ROPE",
+      "step_path": "cad/step/M08-08_Dipper_Trip_Wire_Rope_16_mm.step",
+      "stl_path": "cad/mesh/M08-08_Dipper_Trip_Wire_Rope_16_mm.stl",
+      "glb_node_name": "M08-08_Dipper_Trip_Wire_Rope_16_mm",
+      "material_id": "MAT_ROPE_6X19_16_1770",
+      "density_kg_m3": 5100.0,
+      "volume_m3": 0.004423,
+      "cad_mass_kg": 22.559,
+      "bom_mass_kg": 22.56,
+      "mass_error_pct": 0.0038,
+      "bbox_mm": {
+        "xmin": 3339.944,
+        "ymin": 967.0,
+        "zmin": 4577.883,
+        "xmax": 13860.056,
+        "ymax": 1033.0,
+        "zmax": 7822.117
+      },
+      "cg_mm": [
+        8600.0,
+        1000.0,
+        6200.0
+      ],
+      "inertia_tensor_kg_m2": [
+        [
+          19.615,
+          0.0,
+          -63.8303
+        ],
+        [
+          0.0,
+          227.4718,
+          0.0
+        ],
+        [
+          -63.8303,
+          0.0,
+          207.8857
+        ]
+      ]
+    }
+  }
+}

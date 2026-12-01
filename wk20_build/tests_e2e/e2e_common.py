@@ -365,7 +365,7 @@ def get_spec_val(spec: dict[str, Any], paths: list[str] | tuple[str, ...], fallb
 def _material_allows_null_yield(mat_dict: dict[str, Any]) -> bool:
     txt = " ".join(
         str(mat_dict.get(k, "")).lower()
-        for k in ("category", "grade", "standard", "sw_material_name", "notes", "charpy_J")
+        for k in ("category", "grade", "standard", "sw_material_name")
     )
     markers = (
         "brittle", "grey cast iron", "cast iron", "ht200", "ht250",
@@ -470,9 +470,15 @@ def get_spec_drives(spec: dict[str, Any]) -> dict[str, Any]:
 
     if "crowd_drive" in raw and isinstance(raw["crowd_drive"], dict):
         cd = raw["crowd_drive"]
-        cnt = _extract_num(cd.get("motor_count")) or 1.0
-        out.setdefault("crowd_power_kw", cnt * (_extract_num(cd.get("rated_power_kW")) or 0.0))
-        out.setdefault("crowd_peak_kw", cnt * (_extract_num(cd.get("peak_power_kW")) or 0.0))
+        cnt = _extract_num(cd.get("motor_count"))
+        if cnt is None:
+            raise KeyError("Master spec 'crowd_drive' missing 'motor_count'")
+        r_kw = _extract_num(cd.get("rated_power_kW"))
+        pk_kw = _extract_num(cd.get("peak_power_kW"))
+        if r_kw is None or pk_kw is None:
+            raise KeyError("Master spec 'crowd_drive' missing 'rated_power_kW' or 'peak_power_kW'")
+        out.setdefault("crowd_power_kw", cnt * r_kw)
+        out.setdefault("crowd_peak_kw", cnt * pk_kw)
     elif "crowd_power_kw" in raw:
         out["crowd_power_kw"] = _extract_num(raw.get("crowd_power_kw"))
         out["crowd_peak_kw"] = _extract_num(raw.get("crowd_peak_kw"))
@@ -691,6 +697,31 @@ def scan_quarantine_violations(obj_or_text: Any, context: str = "artifact") -> l
     Explicit quarantine-exclusion subtrees and explicit exclusion lines in text are skipped.
     """
     violations: list[str] = []
+    _excl_markers = ("quarantin", "rejected", "excluded", "forbidden", "must not", "do not use", "not used", "replaced")
+
+    def _scan_text_line(line: str, loc_label: str) -> None:
+        low = line.lower()
+        if any(marker in low for marker in _excl_markers):
+            return
+        for pat in QUARANTINED_FILE_PATTERNS:
+            if re.search(pat, line, re.IGNORECASE):
+                violations.append(f"[{loc_label}] Q12 quarantined reference '{pat}': {line.strip()[:120]}")
+        if "zlsc-800" in low:
+            violations.append(f"[{loc_label}] Q11 quarantined ZLSC-800/6.6")
+        if re.search(r"\b62(?:\.0)?\s*(?:deg|°)\b", low) and ("drum" in low or "rope" in low):
+            violations.append(f"[{loc_label}] Q5 quarantined 62 deg drum angle")
+        if (
+            re.search(r"(?:20\.50?|21\.50?)\s*m\b[^.\n]{0,35}\bboom\b|\bboom\b[^.\n]{0,35}(?:20\.50?|21\.50?)\s*m\b", low)
+            and "wk-20c" not in low
+            and not re.search(r"\bdig(?:ging)?\s+(?:radius|reach|depth)\b", low)
+        ):
+            violations.append(f"[{loc_label}] Q1 quarantined boom length in text: {line.strip()[:120]}")
+        if re.search(r"\b(?:52|72)\s*mm\b[^.\n]{0,35}(?:hoist|wire)\s*rope|(?:hoist|wire)\s*rope[^.\n]{0,35}\b(?:52|72)\s*mm\b", low):
+            violations.append(f"[{loc_label}] Q7 quarantined hoist rope diameter in text: {line.strip()[:120]}")
+        if re.search(r"2\s*[x×]\s*700\s*kw|700\s*kw[^.\n]{0,25}hoist", low):
+            violations.append(f"[{loc_label}] WK-35 700 kW hoist motor in text: {line.strip()[:120]}")
+        if re.search(r"(?:40\s*[-–]\s*45|45)\s*t\b[^.\n]{0,25}payload", low) and not any(k in low for k in ("wk-20c", "wk-20a", "2300xpc", "7295")):
+            violations.append(f"[{loc_label}] Quarantined 40-45 t standard WK-20 payload in text: {line.strip()[:120]}")
 
     if isinstance(obj_or_text, (dict, list)):
         def _walk(node: Any, path: str) -> None:
@@ -734,11 +765,8 @@ def scan_quarantine_violations(obj_or_text: Any, context: str = "artifact") -> l
                         if kl in {"kt", "k_t", "kappa_y_b", "kappa_z_b"} and _approx_in(num, QUARANTINED_KT_VALS | {0.45, 0.35}, 1e-3):
                             violations.append(f"[{context}] Q6 quarantined Kt/shear factor {num} at {path}.{k}")
                     if isinstance(v, str):
-                        for pat in QUARANTINED_FILE_PATTERNS:
-                            if re.search(pat, v, re.IGNORECASE):
-                                violations.append(f"[{context}] Q12 quarantined file reference '{pat}' at {path}.{k}")
-                        if "zlsc-800" in v.lower():
-                            violations.append(f"[{context}] Q11 quarantined ZLSC-800/6.6 at {path}.{k}")
+                        for subline in v.splitlines():
+                            _scan_text_line(subline, f"{context}:{path}.{k}")
                     _walk(v, f"{path}.{k}")
             elif isinstance(node, list):
                 for i, item in enumerate(node):
@@ -772,23 +800,7 @@ def scan_quarantine_violations(obj_or_text: Any, context: str = "artifact") -> l
             in_quarantine_block = False
         if in_quarantine_block:
             continue
-        if any(marker in low for marker in ("quarantin", "rejected", "excluded", "forbidden", "must not", "do not use", "not used", "replaced")):
-            continue
-        for pat in QUARANTINED_FILE_PATTERNS:
-            if re.search(pat, line, re.IGNORECASE):
-                violations.append(f"[{context}:{lineno}] Q12 quarantined reference '{pat}': {line.strip()[:120]}")
-        if "zlsc-800" in low:
-            violations.append(f"[{context}:{lineno}] Q11 quarantined ZLSC-800/6.6")
-        if re.search(r"\b62(?:\.0)?\s*(?:deg|°)\b", low) and ("drum" in low or "rope" in low):
-            violations.append(f"[{context}:{lineno}] Q5 quarantined 62 deg drum angle")
-        if re.search(r"(?:20\.50?|21\.50?)\s*m\b[^.\n]{0,35}\bboom\b|\bboom\b[^.\n]{0,35}(?:20\.50?|21\.50?)\s*m\b", low) and "wk-20c" not in low and "dig" not in low:
-            violations.append(f"[{context}:{lineno}] Q1 quarantined boom length in text: {line.strip()[:120]}")
-        if re.search(r"\b(?:52|72)\s*mm\b[^.\n]{0,35}(?:hoist|wire)\s*rope|(?:hoist|wire)\s*rope[^.\n]{0,35}\b(?:52|72)\s*mm\b", low):
-            violations.append(f"[{context}:{lineno}] Q7 quarantined hoist rope diameter in text: {line.strip()[:120]}")
-        if re.search(r"2\s*[x×]\s*700\s*kw|700\s*kw[^.\n]{0,25}hoist", low):
-            violations.append(f"[{context}:{lineno}] WK-35 700 kW hoist motor in text: {line.strip()[:120]}")
-        if re.search(r"(?:40\s*[-–]\s*45|45)\s*t\b[^.\n]{0,25}payload", low) and not any(k in low for k in ("wk-20c", "wk-20a", "2300xpc", "7295")):
-            violations.append(f"[{context}:{lineno}] Quarantined 40-45 t standard WK-20 payload in text: {line.strip()[:120]}")
+        _scan_text_line(line, f"{context}:{lineno}")
     return violations
 
 
@@ -1134,6 +1146,9 @@ def inspect_glb(glb_path: Path | str) -> dict[str, Any]:
 
     scene_idx = g.scene if g.scene is not None else 0
     root_nodes = g.scenes[scene_idx].nodes if (0 <= scene_idx < len(g.scenes) and g.scenes[scene_idx].nodes) else []
+    if not root_nodes and g.nodes:
+        child_set = {c for n in g.nodes if n.children for c in n.children}
+        root_nodes = [idx for idx in range(len(g.nodes)) if idx not in child_set]
     for rn in root_nodes:
         _visit_node(rn, np.eye(4, dtype=np.float64))
 
@@ -1163,7 +1178,10 @@ def inspect_dxf(dxf_path: Path | str) -> dict[str, Any]:
     p = Path(dxf_path)
     doc = ezdxf.readfile(str(p))
     msp = doc.modelspace()
-    ext = ezbbox.extents(msp)
+    try:
+        ext = ezbbox.extents(msp)
+    except Exception:
+        ext = ezbbox.extents(msp, fast=True)
     layers = sorted(layer.dxf.name for layer in doc.layers)
     dims = list(msp.query("DIMENSION"))
     texts: list[str] = []
@@ -1247,9 +1265,10 @@ def inspect_pdf(pdf_path: Path | str) -> dict[str, Any]:
     if b"%%EOF" not in raw[-1024:]:
         raise ValueError(f"Missing %%EOF trailer in {p}")
 
-    streams = re.findall(rb"stream\r?\n(.*?)\r?\nendstream", raw, re.S)
+    streams = re.findall(rb"stream\r?\n(.*?)(?:\r?\n)?endstream", raw, re.S)
     decompressed_bytes: list[bytes] = []
     decompressed_str: list[str] = []
+    uncompressed_str: list[str] = []
     for s in streams:
         dec: bytes | None = None
         for candidate in (s, s.strip()):
@@ -1261,24 +1280,23 @@ def inspect_pdf(pdf_path: Path | str) -> dict[str, Any]:
         if dec is not None:
             decompressed_bytes.append(dec)
             decompressed_str.append(dec.decode("latin1", errors="ignore"))
+        elif re.search(rb"\bBT\b|\bET\b|\bre\b|\bm\b|\bl\b|\bTj\b|\bTJ\b", s):
+            uncompressed_str.append(s.decode("latin1", errors="ignore"))
 
-    # Count /Type /Page both in raw PDF and decompressed /ObjStm streams
-    pages = len(re.findall(rb"/Type\s*/Page\b(?!s)", raw))
+    raw_no_streams = re.sub(rb"stream\r?\n.*?(?:\r?\n)?endstream", b"stream\nendstream", raw, flags=re.S)
+
+    # Count /Type /Page across both raw PDF objects and compressed /ObjStm streams (hybrid PDFs)
+    pages = len(re.findall(rb"/Type\s*/Page\b(?!s)", raw_no_streams))
+    for db in decompressed_bytes:
+        pages += len(re.findall(rb"/Type\s*/Page\b(?!s)", db))
     if pages == 0:
-        for db in decompressed_bytes:
-            pages += len(re.findall(rb"/Type\s*/Page\b(?!s)", db))
-    if pages == 0:
-        # Fallback to /Pages /Count N
-        pages_dict_counts = [
-            int(m)
-            for m in re.findall(rb"/Type\s*/Pages\b[^>]*?/Count\s+(\d+)", raw, re.S)
-        ]
-        if not pages_dict_counts:
-            for db in decompressed_bytes:
-                pages_dict_counts.extend(
-                    int(m)
-                    for m in re.findall(rb"/Type\s*/Pages\b[^>]*?/Count\s+(\d+)", db, re.S)
-                )
+        # Fallback to /Pages /Count N (either attribute ordering inside <<...>>)
+        pages_dict_counts: list[int] = []
+        for blob_b in [raw_no_streams] + decompressed_bytes:
+            for m in re.finditer(rb"<<[^<>]*?(?:/Type\s*/Pages\b[^<>]*?/Count\s+(\d+)|/Count\s+(\d+)[^<>]*?/Type\s*/Pages\b)", blob_b, re.S):
+                cnt_tok = m.group(1) or m.group(2)
+                if cnt_tok:
+                    pages_dict_counts.append(int(cnt_tok))
         if pages_dict_counts:
             pages = max(pages_dict_counts)
 
@@ -1289,11 +1307,11 @@ def inspect_pdf(pdf_path: Path | str) -> dict[str, Any]:
 
     if pages < 1:
         raise ValueError(f"PDF has 0 pages: {p}")
-    if not decompressed_str and not re.search(rb"\bBT\b|\bre\b|\bm\b|\bl\b", raw):
+    all_stream_strs = decompressed_str + uncompressed_str
+    if not all_stream_strs and not re.search(rb"\bBT\b|\bre\b|\bm\b|\bl\b", raw):
         raise ValueError(f"PDF has no valid content streams: {p}")
 
-    raw_no_streams = re.sub(rb"stream\r?\n.*?\r?\nendstream", b"stream\nendstream", raw, flags=re.S)
-    text_blob = "\n".join(decompressed_str) + "\n" + raw_no_streams.decode("latin1", errors="ignore")
+    text_blob = "\n".join(all_stream_strs) + "\n" + raw_no_streams.decode("latin1", errors="ignore")
     has_text_ops = bool(re.search(r"\bBT\b.*?\bET\b", text_blob, re.S)) or bool(
         re.search(r"\([^\)]{1,120}\)\s*Tj|\[[^\]]{1,200}\]\s*TJ", text_blob)
     )
@@ -1303,7 +1321,7 @@ def inspect_pdf(pdf_path: Path | str) -> dict[str, Any]:
         "page_count": pages,
         "mediaboxes": mediaboxes,
         "stream_count": len(streams),
-        "streams_ok": len(decompressed_str),
+        "streams_ok": len(all_stream_strs),
         "has_text_ops": has_text_ops,
         "text_blob": text_blob,
         "size_bytes": len(raw),
@@ -1614,12 +1632,12 @@ def compute_kinematic_envelope(spec: dict[str, Any]) -> dict[str, Any]:
     q3_min_deg = float(wr["q3_min_deg"])
     q3_max_deg = float(wr["q3_max_deg"])
 
-    x_tip = float(wr.get("dipper_tooth_offset_x_rel_m", 2.903))
-    z_tip = float(wr.get("dipper_tooth_offset_z_rel_m", -1.150))
-    x_bail = float(wr.get("dipper_bail_offset_x_rel_m", 0.900))
-    z_bail = float(wr.get("dipper_bail_offset_z_rel_m", 1.450))
-    x_dump = float(wr.get("dipper_dump_offset_x_rel_m", 0.375))
-    z_door = float(wr.get("dipper_door_drop_z_rel_m", -2.679))
+    x_tip = float(wr["dipper_tooth_offset_x_rel_m"])
+    z_tip = float(wr["dipper_tooth_offset_z_rel_m"])
+    x_bail = float(wr["dipper_bail_offset_x_rel_m"])
+    z_bail = float(wr["dipper_bail_offset_z_rel_m"])
+    x_dump = float(wr["dipper_dump_offset_x_rel_m"])
+    z_door = float(wr["dipper_door_drop_z_rel_m"])
 
     q3_grid = np.linspace(math.radians(q3_min_deg), math.radians(q3_max_deg), 401)
     d4_grid = np.linspace(d4_min, d4_max, 121)
@@ -1754,7 +1772,15 @@ def compute_mass_cg_pressure(bom_rows: list[dict[str, str]], spec: dict[str, Any
 
     payload_kg = float(wr["payload_kg"])
     r_max_dig = float(wr["max_dig_radius_m"])
-    dipper_cavity_x_m = 16.25
+    m06_rows = [
+        r for r in bom_rows
+        if r.get("shape_type", "").strip().upper() != "ASSEMBLY"
+        and normalize_subsystem_id(r["subsystem_group"]) == "M06"
+    ]
+    if not m06_rows:
+        raise AssertionError("No M06 dipper rows in BOM to compute loaded payload CG")
+    m06_mass = sum(float(r["total_mass_kg"]) for r in m06_rows)
+    dipper_cavity_x_m = sum(float(r["total_mass_kg"]) * (float(r["cg_x_mm"]) / 1000.0) for r in m06_rows) / m06_mass
     m_loaded = total_mass + payload_kg
     cg_loaded_x = (mx + payload_kg * dipper_cavity_x_m) / m_loaded
     cg_loaded_max_reach_x = (mx + payload_kg * r_max_dig) / m_loaded
@@ -1762,7 +1788,9 @@ def compute_mass_cg_pressure(bom_rows: list[dict[str, str]], spec: dict[str, Any
 
     l_contact = float(wr["contact_length_m"])
     p_1321_kpa = (total_mass * G_ACCEL) / (2.0 * 1.321 * l_contact) / 1000.0
-    delta_1778 = float(ms.get("shoe_1778_mass_delta_kg") or 13000.0)
+    if "shoe_1778_mass_delta_kg" not in ms or ms["shoe_1778_mass_delta_kg"] is None:
+        raise KeyError("Master spec mass_summary missing 'shoe_1778_mass_delta_kg'")
+    delta_1778 = float(ms["shoe_1778_mass_delta_kg"])
     mass_1778 = total_mass + (delta_1778 if abs(total_mass - 779000.0) < abs(total_mass - 792000.0) else 0.0)
     p_1778_kpa = (mass_1778 * G_ACCEL) / (2.0 * 1.778 * l_contact) / 1000.0
 
