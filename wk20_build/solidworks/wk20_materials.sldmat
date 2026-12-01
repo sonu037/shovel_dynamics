@@ -1,114 +1,373 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mstns:materials xmlns:mstns="http://www.solidworks.com/sldmaterials" version="2024.1.0">
-  <classification name="WK20_Mining_Shovel_Materials">
-    <material name="WK20_Q345E" description="GB/T 1591-2018 Q345E structural steel — carbody, deck, house, cab, counterweight">
-      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
-      <swatchcolor RGB="808080" />
-      <physicalproperties>
-        <EX value="206000" units="N/mm^2" />
-        <NUXY value="0.30" />
-        <DENS value="7850" units="kg/m^3" />
-        <SIGYLD value="345" units="N/mm^2" />
-        <SIGXT value="490" units="N/mm^2" />
-      </physicalproperties>
-    </material>
-    <material name="WK20_Q460D" description="GB/T 1591-2018 Q460D HSLA — boom box, gantry legs">
+<mstns:materials xmlns:mstns="http://www.solidworks.com/sldmaterials" version="2026.0.0">
+  <classification name="WK20_Materials">
+    <material name="TYHI_Q345B" description="GB/T 1591-2018 (Q355B eq.) Q345B (HSLA Structural Steel) - MAT_Q345B">
       <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
       <swatchcolor RGB="6080A0" />
       <physicalproperties>
-        <EX value="206000" units="N/mm^2" />
-        <NUXY value="0.30" />
-        <DENS value="7850" units="kg/m^3" />
-        <SIGYLD value="460" units="N/mm^2" />
-        <SIGXT value="550" units="N/mm^2" />
+        <EX value="2.060000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="3.450000e+08" units="N/m^2" />
+        <SIGXT value="5.100000e+08" units="N/m^2" />
       </physicalproperties>
     </material>
-    <material name="WK20_Q690D" description="GB/T 16270-2009 Q690D — dipper handle twin beams">
-      <shading ambient="0.3" diffuse="0.5" specular="0.5" shininess="0.4" transparency="0.0" />
-      <swatchcolor RGB="405070" />
-      <physicalproperties>
-        <EX value="206000" units="N/mm^2" />
-        <NUXY value="0.30" />
-        <DENS value="7850" units="kg/m^3" />
-        <SIGYLD value="690" units="N/mm^2" />
-        <SIGXT value="770" units="N/mm^2" />
-      </physicalproperties>
-    </material>
-    <material name="WK20_NM400" description="GB/T 24186-2022 NM400 wear plate — dipper body, door">
-      <shading ambient="0.3" diffuse="0.5" specular="0.5" shininess="0.4" transparency="0.0" />
-      <swatchcolor RGB="905030" />
-      <physicalproperties>
-        <EX value="206000" units="N/mm^2" />
-        <NUXY value="0.30" />
-        <DENS value="7850" units="kg/m^3" />
-        <SIGYLD value="1000" units="N/mm^2" />
-        <SIGXT value="1250" units="N/mm^2" />
-      </physicalproperties>
-    </material>
-    <material name="WK20_ZGMn13" description="GB/T 5680-2010 ZGMn13-4 Hadfield manganese steel — crawler shoes, lip, teeth, shrouds, crowd rack">
-      <shading ambient="0.3" diffuse="0.5" specular="0.3" shininess="0.2" transparency="0.0" />
-      <swatchcolor RGB="B09060" />
-      <physicalproperties>
-        <EX value="195000" units="N/mm^2" />
-        <NUXY value="0.30" />
-        <DENS value="7880" units="kg/m^3" />
-        <SIGYLD value="390" units="N/mm^2" />
-        <SIGXT value="735" units="N/mm^2" />
-      </physicalproperties>
-    </material>
-    <material name="WK20_42CrMo" description="GB/T 3077-2015 42CrMo alloy steel — shafts, motor housings, hoist/propel drive">
-      <shading ambient="0.3" diffuse="0.5" specular="0.5" shininess="0.4" transparency="0.0" />
-      <swatchcolor RGB="606060" />
-      <physicalproperties>
-        <EX value="210000" units="N/mm^2" />
-        <NUXY value="0.29" />
-        <DENS value="7850" units="kg/m^3" />
-        <SIGYLD value="930" units="N/mm^2" />
-        <SIGXT value="1080" units="N/mm^2" />
-      </physicalproperties>
-    </material>
-    <material name="WK20_20CrMnTi" description="GB/T 3077-2015 20CrMnTi case-hardening steel — gears, roller circle">
-      <shading ambient="0.3" diffuse="0.5" specular="0.5" shininess="0.4" transparency="0.0" />
-      <swatchcolor RGB="707070" />
-      <physicalproperties>
-        <EX value="207000" units="N/mm^2" />
-        <NUXY value="0.29" />
-        <DENS value="7850" units="kg/m^3" />
-        <SIGYLD value="835" units="N/mm^2" />
-        <SIGXT value="1080" units="N/mm^2" />
-      </physicalproperties>
-    </material>
-    <material name="WK20_ZG35CrMo" description="JB/T 6402-2018 ZG35CrMo cast alloy steel — sheaves, drum, bail, saddle mount">
+    <material name="TYHI_Q345D" description="GB/T 1591-2018 (Q355D eq.) Q345D (HSLA Structural Steel) - MAT_Q345D">
       <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
-      <swatchcolor RGB="808090" />
+      <swatchcolor RGB="6080A0" />
       <physicalproperties>
-        <EX value="206000" units="N/mm^2" />
-        <NUXY value="0.30" />
-        <DENS value="7850" units="kg/m^3" />
-        <SIGYLD value="540" units="N/mm^2" />
-        <SIGXT value="735" units="N/mm^2" />
+        <EX value="2.060000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="3.450000e+08" units="N/m^2" />
+        <SIGXT value="5.100000e+08" units="N/m^2" />
       </physicalproperties>
     </material>
-    <material name="WK20_ZCuSn10P1" description="GB/T 1176-2013 ZCuSn10P1 phosphor bronze — bushings, thrust washers">
-      <shading ambient="0.4" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
-      <swatchcolor RGB="C09040" />
+    <material name="TYHI_Q345E" description="GB/T 1591-2018 (Q355E eq.) Q345E (Low-Temp HSLA Structural Steel) - MAT_Q345E">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
       <physicalproperties>
-        <EX value="110000" units="N/mm^2" />
-        <NUXY value="0.34" />
-        <DENS value="8800" units="kg/m^3" />
-        <SIGYLD value="180" units="N/mm^2" />
-        <SIGXT value="330" units="N/mm^2" />
+        <EX value="2.060000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="3.450000e+08" units="N/m^2" />
+        <SIGXT value="5.100000e+08" units="N/m^2" />
       </physicalproperties>
     </material>
-    <material name="WK20_ROPE_1770" description="GB/T 20118-2017 6x36SW+IWR-58-1770 wire rope — hoist ropes, suspension strands">
-      <shading ambient="0.3" diffuse="0.4" specular="0.6" shininess="0.5" transparency="0.0" />
-      <swatchcolor RGB="A0A0A0" />
+    <material name="TYHI_Q460D" description="GB/T 16270-2009 / GB/T 1591-2018 Q460D (High-Strength Structural Steel) - MAT_Q460D">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
       <physicalproperties>
-        <EX value="110000" units="N/mm^2" />
-        <NUXY value="0.30" />
-        <DENS value="7850" units="kg/m^3" />
-        <SIGYLD value="1350" units="N/mm^2" />
-        <SIGXT value="1770" units="N/mm^2" />
+        <EX value="2.060000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="4.600000e+08" units="N/m^2" />
+        <SIGXT value="6.100000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_Q550D" description="GB/T 16270-2009 Q550D (Quenched &amp; Tempered Structural Steel) - MAT_Q550D">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.060000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="5.500000e+08" units="N/m^2" />
+        <SIGXT value="7.000000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_Q690D" description="GB/T 16270-2009 Q690D (Ultra-High-Strength Structural Steel) - MAT_Q690D">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.060000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="6.900000e+08" units="N/m^2" />
+        <SIGXT value="8.200000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_NM400" description="GB/T 24186-2009 NM400 (Abrasion-Resistant Steel Plate) - MAT_NM400">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.050000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="1.000000e+09" units="N/m^2" />
+        <SIGXT value="1.250000e+09" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_NM450" description="GB/T 24186-2009 NM450 (High-Hardness Abrasion-Resistant Plate) - MAT_NM450">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.050000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="1.100000e+09" units="N/m^2" />
+        <SIGXT value="1.350000e+09" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_ZGMn13" description="GB/T 5680-2010 ZGMn13 (High-Manganese Austenitic Cast Steel) - MAT_ZGMN13">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.900000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7880.00" units="kg/m^3" />
+        <SIGYLD value="3.500000e+08" units="N/m^2" />
+        <SIGXT value="6.500000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_ZGMn13Cr2" description="GB/T 5680-2010 / JB/T 6404 ZGMn13Cr2 (Cr-Alloyed High-Manganese Cast Steel) - MAT_ZGMN13CR2">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.900000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7880.00" units="kg/m^3" />
+        <SIGYLD value="4.100000e+08" units="N/m^2" />
+        <SIGXT value="7.350000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_42CrMo" description="GB/T 3077-2015 42CrMo (Quenched &amp; Tempered Alloy Steel) - MAT_42CRMO">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="506075" />
+      <physicalproperties>
+        <EX value="2.100000e+11" units="N/m^2" />
+        <NUXY value="0.2900" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="9.300000e+08" units="N/m^2" />
+        <SIGXT value="1.080000e+09" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_40Cr" description="GB/T 3077-2015 40Cr (Medium-Carbon Alloy Structural Steel) - MAT_40CR">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.080000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="7.850000e+08" units="N/m^2" />
+        <SIGXT value="9.800000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_20CrMnTi" description="GB/T 3077-2015 20CrMnTi (Case-Hardened Carburizing Alloy Steel) - MAT_20CRMNTI">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.060000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7800.00" units="kg/m^3" />
+        <SIGYLD value="7.850000e+08" units="N/m^2" />
+        <SIGXT value="1.080000e+09" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_ZG35CrMo" description="JB/T 6402-2018 ZG35CrMo (Low-Alloy Cast Steel) - MAT_ZG35CRMO">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.050000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="5.100000e+08" units="N/m^2" />
+        <SIGXT value="7.350000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_ZG30CrNiMo" description="JB/T 6402-2018 ZG30CrNiMo (High-Toughness Ni-Cr-Mo Cast Steel) - MAT_ZG30CRNIMO">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.050000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="6.500000e+08" units="N/m^2" />
+        <SIGXT value="8.500000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_ZG35SiMn" description="JB/T 6402-2018 ZG35SiMn (Wear-Resistant Si-Mn Cast Steel) - MAT_ZG35SIMN">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.050000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="4.150000e+08" units="N/m^2" />
+        <SIGXT value="6.500000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_ZG40Mn2" description="JB/T 6402-2018 ZG40Mn2 (Manganese Cast Steel) - MAT_ZG40MN2">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.050000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="3.750000e+08" units="N/m^2" />
+        <SIGXT value="6.500000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_ZCuSn10P1" description="GB/T 1176-2013 ZCuSn10P1 (Cast Tin-Phosphor Bronze) - MAT_ZCUSN10P1">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.100000e+11" units="N/m^2" />
+        <NUXY value="0.3400" />
+        <DENS value="8900.00" units="kg/m^3" />
+        <SIGYLD value="1.500000e+08" units="N/m^2" />
+        <SIGXT value="2.900000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_ZCuAl10Fe3" description="GB/T 1176-2013 ZCuAl10Fe3 (Cast Aluminum Bronze) - MAT_ZCUAL10FE3">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.080000e+11" units="N/m^2" />
+        <NUXY value="0.3400" />
+        <DENS value="7600.00" units="kg/m^3" />
+        <SIGYLD value="1.900000e+08" units="N/m^2" />
+        <SIGXT value="5.200000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_SAE660" description="ASTM B505 SAE 660 (C93200) (Leaded Tin Bronze) - MAT_SAE660">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.000000e+11" units="N/m^2" />
+        <NUXY value="0.3400" />
+        <DENS value="8930.00" units="kg/m^3" />
+        <SIGYLD value="1.400000e+08" units="N/m^2" />
+        <SIGXT value="2.400000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_WireRope_58_1770" description="GB/T 20118-2017 / ISO 2408 6x36SW+IWR-58-1770 (Wire Rope (Effective Continuum)) - MAT_ROPE_6X36_58_1770">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.100000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="5204.00" units="kg/m^3" />
+        <SIGYLD value="1.380000e+09" units="N/m^2" />
+        <SIGXT value="1.770000e+09" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_BridgeStrand_A586" description="ASTM A586 / GB/T 20118 Galv Bridge Strand Gr.1 (Structural Bridge Strand (Effective Continuum)) - MAT_STRAND_GALV_ASTM_A586">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.650000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="5966.00" units="kg/m^3" />
+        <SIGYLD value="1.240000e+09" units="N/m^2" />
+        <SIGXT value="1.570000e+09" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_TripRope_16_1770" description="GB/T 20118-2017 6x19S+IWR-16-1770 (Dipper Trip Wire Rope (Effective Continuum)) - MAT_ROPE_6X19_16_1770">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.050000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="5100.00" units="kg/m^3" />
+        <SIGYLD value="1.380000e+09" units="N/m^2" />
+        <SIGXT value="1.770000e+09" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_Cu_T2" description="GB/T 5231-2022 T2 Copper (C11000) (Electrolytic Tough-Pitch Copper) - MAT_CU_T2">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.120000e+11" units="N/m^2" />
+        <NUXY value="0.3400" />
+        <DENS value="8900.00" units="kg/m^3" />
+        <SIGYLD value="1.500000e+08" units="N/m^2" />
+        <SIGXT value="2.450000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_FR4_Epoxy" description="IPC-4101 / NEMA LI 1 FR-4 Glass-Epoxy (Electrical Insulation Laminate) - MAT_FR4_INSULATION">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="2.200000e+10" units="N/m^2" />
+        <NUXY value="0.1400" />
+        <DENS value="1900.00" units="kg/m^3" />
+        <SIGXT value="3.100000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_Q235B" description="GB/T 700-2006 Q235B (Carbon Structural Steel) - MAT_Q235B_CABINET">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="808080" />
+      <physicalproperties>
+        <EX value="2.000000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="7850.00" units="kg/m^3" />
+        <SIGYLD value="2.350000e+08" units="N/m^2" />
+        <SIGXT value="4.200000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_HT250" description="GB/T 9439-2010 HT250 (Pearlitic Grey Cast Iron) - MAT_HT250">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.150000e+11" units="N/m^2" />
+        <NUXY value="0.2600" />
+        <DENS value="7200.00" units="kg/m^3" />
+        <SIGXT value="2.500000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_Ballast_HT200" description="GB/T 9439-2010 HT200 Grey Cast Iron (Grey Cast Iron Ballast) - MAT_BALLAST_HT200">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.000000e+11" units="N/m^2" />
+        <NUXY value="0.2600" />
+        <DENS value="7200.00" units="kg/m^3" />
+        <SIGXT value="2.000000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_Ballast_HeavyConc" description="GB/T 50010 (C30 + Fe3O4) Heavy Ballast Concrete (Heavy Magnetite Concrete) - MAT_BALLAST_HEAVY_CONCRETE">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="3.200000e+10" units="N/m^2" />
+        <NUXY value="0.2000" />
+        <DENS value="3800.00" units="kg/m^3" />
+        <SIGXT value="3.000000e+06" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_Motor_AC_Core" description="JB/T / CRRC Yongji Composite AC Induction Motor Assembly (Cu+Fe+Frame) (composite_equipment) - MAT_MOTOR_AC_CORE">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="1.600000e+11" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="4500.00" units="kg/m^3" />
+        <SIGYLD value="2.350000e+08" units="N/m^2" />
+        <SIGXT value="4.000000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_Transformer_Dry" description="GB 1094.11 / GB/T 10228 Composite Cast-Resin Dry Transformer Assembly (composite_equipment) - MAT_TRANSFORMER_DRY">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="9.500000e+10" units="N/m^2" />
+        <NUXY value="0.2800" />
+        <DENS value="3600.00" units="kg/m^3" />
+        <SIGYLD value="1.500000e+08" units="N/m^2" />
+        <SIGXT value="2.500000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_VFD_Cabinet_Assy" description="IEC 61439 / Siemens S120 Composite S120 VFD &amp; PLC Switchgear Cabinet Assembly (composite_equipment) - MAT_VFD_CABINET_ASSY">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="6.000000e+10" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="850.00" units="kg/m^3" />
+        <SIGYLD value="2.350000e+08" units="N/m^2" />
+        <SIGXT value="4.000000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_Aux_Mach_Skid" description="Industrial Skid Composite Packaged Auxiliary Machinery Skid (composite_equipment) - MAT_AUX_MACH_SKID">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="8.000000e+10" units="N/m^2" />
+        <NUXY value="0.3000" />
+        <DENS value="650.00" units="kg/m^3" />
+        <SIGYLD value="2.350000e+08" units="N/m^2" />
+        <SIGXT value="4.000000e+08" units="N/m^2" />
+      </physicalproperties>
+    </material>
+    <material name="TYHI_Ballast_Fe_Conc" description="GB/T 50010 / High-Density Ballast Mix Steel-Punching + Cast-Iron Concrete Ballast (composite_ballast) - MAT_BALLAST_FE_CONC">
+      <shading ambient="0.3" diffuse="0.5" specular="0.4" shininess="0.3" transparency="0.0" />
+      <swatchcolor RGB="70757A" />
+      <physicalproperties>
+        <EX value="4.500000e+10" units="N/m^2" />
+        <NUXY value="0.2200" />
+        <DENS value="5000.00" units="kg/m^3" />
+        <SIGXT value="1.200000e+07" units="N/m^2" />
       </physicalproperties>
     </material>
   </classification>

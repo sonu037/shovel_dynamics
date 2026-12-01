@@ -1,67 +1,192 @@
 {
-  "schema_version": "1.0.0",
-  "document_id": "WK20-SW-HIERARCHY-001",
+  "schema_version": "2.0.0",
+  "document_id": "WK20-SW-HIERARCHY-92-V1",
   "unit": "mm",
   "top_assembly": {
     "id": "WK20_TOP_ASM",
-    "description": "TYHI WK-20 Electric Rope Shovel Full Assembly",
+    "description": "TYHI WK-20 Electric Mining Rope Shovel (92 Canonical BOM Parts)",
     "frame": "{0}",
+    "step_file": "cad/step/wk20_full_assembly.step",
     "children": [
       {
         "id": "M01_ASM",
-        "subsystem_group": "M01",
+        "subsystem_group": "M01_undercarriage_crawlers",
         "description": "Undercarriage & Crawlers",
         "frame": "{0}",
-        "parts": ["M01_CARBODY", "M01_SIDE_FRAME_L", "M01_SIDE_FRAME_R", "M01_SHOES_L", "M01_SHOES_R", "M01_TUMBLERS", "M01_PROPEL_DRIVE"]
+        "step_file": "cad/step/M01_undercarriage_crawlers.step",
+        "part_count": 16,
+        "total_mass_kg": 224515.91,
+        "parts": [
+          "M01-01",
+          "M01-02",
+          "M01-03",
+          "M01-04",
+          "M01-05",
+          "M01-06",
+          "M01-07",
+          "M01-08",
+          "M01-09",
+          "M01-10",
+          "M01-11",
+          "M01-12",
+          "M01-13",
+          "M01-14",
+          "M01-15",
+          "M01-16"
+        ]
       },
       {
         "id": "M02_ASM",
-        "subsystem_group": "M02",
+        "subsystem_group": "M02_revolving_frame_house",
         "description": "Revolving Frame & Machinery House",
         "frame": "{1}",
-        "parts": ["M02_SLEW_RING", "M02_DECK", "M02_HOUSE", "M02_CAB", "M02_CWT", "M02_VFD_XFMR"]
+        "step_file": "cad/step/M02_revolving_frame_house.step",
+        "part_count": 18,
+        "total_mass_kg": 343036.44,
+        "parts": [
+          "M02-01",
+          "M02-02",
+          "M02-03",
+          "M02-04",
+          "M02-05",
+          "M02-06",
+          "M02-07",
+          "M02-08",
+          "M02-09",
+          "M02-10",
+          "M02-11",
+          "M02-12",
+          "M02-13",
+          "M02-14",
+          "M02-15",
+          "M02-16",
+          "M02-17",
+          "M02-18"
+        ]
       },
       {
         "id": "M03_ASM",
-        "subsystem_group": "M03",
-        "description": "Gantry / A-Frame",
-        "frame": "{1}",
-        "parts": ["M03_FRONT_LEG_L", "M03_FRONT_LEG_R", "M03_REAR_LEG_L", "M03_REAR_LEG_R", "M03_APEX"]
+        "subsystem_group": "M03_gantry",
+        "description": "Gantry / A-Frame & Equalizer",
+        "frame": "{3}",
+        "step_file": "cad/step/M03_gantry.step",
+        "part_count": 5,
+        "total_mass_kg": 21859.31,
+        "parts": [
+          "M03-01",
+          "M03-02",
+          "M03-03",
+          "M03-04",
+          "M03-05"
+        ]
       },
       {
         "id": "M04_ASM",
-        "subsystem_group": "M04",
-        "description": "Single-Box Boom 15.50 m",
+        "subsystem_group": "M04_boom",
+        "description": "Single-Box Boom (15.50 m @ 45 deg)",
         "frame": "{2}",
-        "parts": ["M04_BOOM_BOX", "M04_DIAPHRAGMS", "M04_SADDLE_MOUNT"]
+        "step_file": "cad/step/M04_boom.step",
+        "part_count": 8,
+        "total_mass_kg": 44111.58,
+        "parts": [
+          "M04-01",
+          "M04-02",
+          "M04-03",
+          "M04-04",
+          "M04-05",
+          "M04-06",
+          "M04-07",
+          "M04-08"
+        ]
       },
       {
         "id": "M05_ASM",
-        "subsystem_group": "M05",
-        "description": "Twin-Beam Dipper Handle 9.70 m",
+        "subsystem_group": "M05_dipper_handle",
+        "description": "Twin-Beam Dipper Handle (9.70/11.45 m)",
         "frame": "{4}",
-        "parts": ["M05_BEAM_L", "M05_BEAM_R", "M05_RACK"]
+        "step_file": "cad/step/M05_dipper_handle.step",
+        "part_count": 9,
+        "total_mass_kg": 26443.6,
+        "parts": [
+          "M05-01",
+          "M05-02",
+          "M05-03",
+          "M05-04",
+          "M05-05",
+          "M05-06",
+          "M05-07",
+          "M05-08",
+          "M05-09"
+        ]
       },
       {
         "id": "M06_ASM",
-        "subsystem_group": "M06",
-        "description": "Dipper / Bucket 20 m³",
+        "subsystem_group": "M06_dipper_bucket",
+        "description": "Dipper / Bucket (20 m3 / 36 t)",
         "frame": "{6}",
-        "parts": ["M06_BODY", "M06_LIP", "M06_TEETH", "M06_LIP_SHROUD", "M06_WING_SHROUD", "M06_BAIL", "M06_DOOR_SNUBBERS"]
+        "step_file": "cad/step/M06_dipper_bucket.step",
+        "part_count": 14,
+        "total_mass_kg": 37633.0,
+        "parts": [
+          "M06-01",
+          "M06-02",
+          "M06-03",
+          "M06-04",
+          "M06-05",
+          "M06-06",
+          "M06-07",
+          "M06-08",
+          "M06-09",
+          "M06-10",
+          "M06-11",
+          "M06-12",
+          "M06-13",
+          "M06-14"
+        ]
       },
       {
         "id": "M07_ASM",
-        "subsystem_group": "M07",
-        "description": "Hoist/Crowd/Swing Machinery",
-        "frame": "{7}",
-        "parts": ["M07_HOIST_MOTORS", "M07_HOIST_DRUM", "M07_CROWD_DRIVE", "M07_SWING_DRIVES", "M07_BRAKES_BUSHINGS"]
+        "subsystem_group": "M07_machinery_drives",
+        "description": "Hoist / Crowd / Swing AC VFD Machinery",
+        "frame": "{7a}",
+        "step_file": "cad/step/M07_machinery_drives.step",
+        "part_count": 14,
+        "total_mass_kg": 68391.6,
+        "parts": [
+          "M07-01",
+          "M07-02",
+          "M07-03",
+          "M07-04",
+          "M07-05",
+          "M07-06",
+          "M07-07",
+          "M07-08",
+          "M07-09",
+          "M07-10",
+          "M07-11",
+          "M07-12",
+          "M07-13",
+          "M07-14"
+        ]
       },
       {
         "id": "M08_ASM",
-        "subsystem_group": "M08",
-        "description": "Sheaves & Wire Ropes",
+        "subsystem_group": "M08_sheaves_ropes",
+        "description": "Sheaves, Hoist Ropes & Suspension Strands",
         "frame": "{5}",
-        "parts": ["M08_POINT_SHEAVES", "M08_HOIST_ROPES", "M08_SUSP_STRANDS"]
+        "step_file": "cad/step/M08_sheaves_ropes.step",
+        "part_count": 8,
+        "total_mass_kg": 12996.95,
+        "parts": [
+          "M08-01",
+          "M08-02",
+          "M08-03",
+          "M08-04",
+          "M08-05",
+          "M08-06",
+          "M08-07",
+          "M08-08"
+        ]
       }
     ]
   }

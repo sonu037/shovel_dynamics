@@ -1,119 +1,282 @@
 {
-  "schema_version": "1.0.0",
-  "document_id": "WK20-SW-MATES-001",
+  "schema_version": "2.0.0",
+  "document_id": "WK20-SW-MATES-92-V1",
   "unit": "mm_deg",
-  "coordinate_convention": "{0} Ground Center, +X forward, +Y port/left, +Z up",
+  "coordinate_convention": "Right-handed Cartesian: +X forward (boom azimuth at slew q1=0), +Y port (left), +Z vertically upward. Origin {0} at ground plane on swing axis.",
+  "canonical_frames": [
+    "{0}",
+    "{1}",
+    "{2}",
+    "{3}",
+    "{4}",
+    "{5}",
+    "{6}",
+    "{7a}",
+    "{7b}"
+  ],
   "mates": [
     {
-      "mate_id": "J_SLEW",
-      "description": "Swing bearing revolute – lower works to upper works",
+      "mate_id": "J_GROUND_ORIGIN",
+      "description": "Fix M01-01 Carbody Weldment at Ground Center {0}",
+      "frame": "{0}",
+      "parent_part_id": "M01-01",
+      "child_part_id": "M01-01",
+      "type": "fixed_origin",
+      "axis": "Z",
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "PROJECT.md canonical global frame {0} at ground swing axis"
+    },
+    {
+      "mate_id": "J_CRAWLER_SIDEFRAME_MOUNT",
+      "description": "Carbody Outrigger Axles M01-03 rigidly mated to Crawler Side Frames M01-05",
+      "frame": "{0}",
+      "parent_part_id": "M01-03",
+      "child_part_id": "M01-05",
+      "type": "concentric_coincident_rigid",
+      "axis": "Y",
+      "origin_mm": [
+        0.0,
+        3696.0,
+        980.0
+      ],
+      "source": "spec M01 track centerline gauge 7.392 m"
+    },
+    {
+      "mate_id": "J_SLEW_RING",
+      "description": "Turntable swing bearing revolute q1 (360 deg continuous) M01-04 -> M02-06 / M02-05 Kingpin",
       "frame": "{1}",
-      "parent_part_id": "M01_CARBODY",
-      "child_part_id": "M02_SLEW_RING",
+      "parent_part_id": "M01-04",
+      "child_part_id": "M02-06",
       "type": "concentric_coincident_revolute",
       "axis": "Z",
-      "origin_mm": [0.0, 0.0, 2200.0],
-      "limits_deg": [0.0, 360.0],
-      "source": "[V] Amlohri WK-20 Spec"
+      "origin_mm": [
+        0.0,
+        0.0,
+        2250.0
+      ],
+      "clearance_gap_mm": 5.0,
+      "limits_deg": [
+        -180.0,
+        180.0
+      ],
+      "source": "Z_swing_plane=2.250 m from IMG20261008124825.jpg photogrammetry & 495HR scaling"
     },
     {
-      "mate_id": "J_GANTRY_BASE_L",
-      "description": "Gantry front left leg base to revolving deck",
+      "mate_id": "J_UPPER_DECK_KINGPIN",
+      "description": "Revolving Deck Weldment M02-01 coaxial on Center Kingpin M02-05",
       "frame": "{1}",
-      "parent_part_id": "M02_DECK",
-      "child_part_id": "M03_FRONT_LEG_L",
-      "type": "concentric_coincident",
-      "origin_mm": [-800.0, 1200.0, 7800.0],
-      "source": "[ASSUMED] assumed gantry base from P&H 2300XPC geometry"
-    },
-    {
-      "mate_id": "J_GANTRY_BASE_R",
-      "description": "Gantry front right leg base to revolving deck",
-      "frame": "{1}",
-      "parent_part_id": "M02_DECK",
-      "child_part_id": "M03_FRONT_LEG_R",
-      "type": "concentric_coincident",
-      "origin_mm": [-800.0, -1200.0, 7800.0],
-      "source": "[ASSUMED] assumed gantry base from P&H 2300XPC geometry"
+      "parent_part_id": "M02-05",
+      "child_part_id": "M02-01",
+      "type": "concentric_coincident_rigid",
+      "axis": "Z",
+      "origin_mm": [
+        0.0,
+        0.0,
+        2700.0
+      ],
+      "source": "BOM M02-01 / M02-05 coaxial turntable axis"
     },
     {
       "mate_id": "J_BOOM_FOOT",
-      "description": "Boom foot pin – revolving frame to boom",
+      "description": "Boom Foot Pin M04-04 connecting Revolving Deck M02-01 to Boom Box M04-01 @ 45.0 deg",
       "frame": "{2}",
-      "parent_part_id": "M02_DECK",
-      "child_part_id": "M04_BOOM_BOX",
-      "type": "revolute_fixed",
+      "parent_part_id": "M02-01",
+      "child_part_id": "M04-01",
+      "type": "revolute_fixed_angle",
       "axis": "Y",
-      "origin_mm": [3415.0, 0.0, 3955.0],
+      "pin_part_id": "M04-04",
+      "origin_mm": [
+        3415.0,
+        0.0,
+        3955.0
+      ],
       "fixed_angle_deg": 45.0,
-      "source": "[V] Amlohri WK-20 boom angle 45 deg"
+      "source": "X_bf = 15.46 - 1.085 - 15.50*cos(45)=3.4148 m; Z_bf = 16.00 - 1.085 - 15.50*sin(45)=3.9548 m from [WS-1]"
     },
     {
-      "mate_id": "J_SADDLE",
-      "description": "Shipper shaft / saddle block – boom to dipper handle",
-      "frame": "{4}",
-      "parent_part_id": "M04_BOOM_BOX",
-      "child_part_id": "M05_BEAM_L",
-      "type": "revolute",
+      "mate_id": "J_GANTRY_APEX_EQUALIZER",
+      "description": "Gantry Front Compression Legs M03-01 & Rear Tension Backstays M03-02 pinned to Apex Equalizer M03-03",
+      "frame": "{3}",
+      "parent_part_id": "M03-01",
+      "child_part_id": "M03-03",
+      "secondary_part_id": "M03-02",
+      "type": "concentric_clevis_pin",
       "axis": "Y",
-      "origin_mm": [7304.0, 0.0, 7844.0],
-      "limits_deg": [-50.5, 25.0],
-      "source": "[V] Amlohri WK-20 Spec + K1606.00SM"
+      "pin_part_id": "M03-05",
+      "origin_mm": [
+        2000.0,
+        0.0,
+        11000.0
+      ],
+      "source": "Photogrammetry of IMG20261008125059.jpg (~3.7 m above 7.30 m house roof)"
     },
     {
-      "mate_id": "J_CROWD",
-      "description": "Crowd prismatic – dipper handle to dipper body",
+      "mate_id": "J_SHIPPER_SADDLE_PIVOT",
+      "description": "1R Shipper Shaft M05-07 & Saddle Block M05-05 pitch revolute q3 on Boom Box M04-01",
       "frame": "{4}",
-      "parent_part_id": "M05_BEAM_L",
-      "child_part_id": "M06_BODY",
-      "type": "prismatic",
-      "axis": "handle_axis",
-      "limits_mm": [2000.0, 7600.0],
-      "source": "[V] Amlohri WK-20 crowd stroke"
-    },
-    {
-      "mate_id": "J_HOIST_DRUM",
-      "description": "Hoist drum revolute on revolving frame",
-      "frame": "{7}",
-      "parent_part_id": "M02_DECK",
-      "child_part_id": "M07_HOIST_DRUM",
-      "type": "revolute",
+      "parent_part_id": "M04-01",
+      "child_part_id": "M05-05",
+      "shaft_part_id": "M05-07",
+      "type": "concentric_revolute",
       "axis": "Y",
-      "origin_mm": [-2500.0, 0.0, 3800.0],
-      "limits_deg": [0.0, 36000.0],
-      "source": "[V] Amlohri WK-20 drum axis"
+      "origin_mm": [
+        8365.0,
+        0.0,
+        8905.0
+      ],
+      "limits_deg": [
+        -45.0,
+        50.0
+      ],
+      "source": "F2 + 7.000*[cos(45), 0, sin(45)] = [8.3646, 0, 8.9046] m"
     },
     {
-      "mate_id": "J_SWING_PINION",
-      "description": "Swing gear mesh – swing motors to roller circle",
-      "frame": "{1}",
-      "parent_part_id": "M02_SLEW_RING",
-      "child_part_id": "M07_SWING_DRIVES",
-      "type": "gear_mesh",
-      "origin_mm": [0.0, 1800.0, 2300.0],
-      "source": "[V] Amlohri WK-20 swing drive"
+      "mate_id": "J_CROWD_PRISMATIC",
+      "description": "1P Linear Crowd Translation d4 of Twin Dipper Handle Arms M05-01 inside Saddle M05-05 (Anti-Two-Block guarded)",
+      "frame": "{4}",
+      "parent_part_id": "M05-05",
+      "child_part_id": "M05-01",
+      "rack_part_id": "M05-03",
+      "pinion_part_id": "M05-08",
+      "type": "prismatic_rack_pinion",
+      "axis": "handle_x4",
+      "origin_mm": [
+        8365.0,
+        0.0,
+        8905.0
+      ],
+      "limits_mm": [
+        3000.0,
+        7650.0
+      ],
+      "anti_two_blocking": {
+        "rule": "L_56(q3, d4) = hypot(X_5 - X_6(q3,d4), Z_5 - Z_6(q3,d4)) >= 1.851 m (hoist rope free span L_rope = sqrt(L_56^2 - r_5^2) >= 1.500 m, strictly exceeding point sheave radius 1.085 m + padlock radius 0.580 m = 1.665 m; excludes box corner q3=+26.7 deg, d4=7.15 m where L_56=1.219 m)",
+        "min_L56_mm": 1851.0,
+        "min_L_rope_mm": 1500.0
+      },
+      "source": "Shipper shaft / saddle block pivot axis along boom at L_b1=7.000 m (1R-1P joint: pitch q3, crowd d4)."
     },
     {
-      "mate_id": "J_BOOM_SHEAVE",
-      "description": "Boom point sheave revolute at boom tip",
+      "mate_id": "J_BOOM_POINT_SHEAVE",
+      "description": "Twin Boom Point Sheaves M08-01 revolute on Point Axle M08-02 at Boom Tip",
       "frame": "{5}",
-      "parent_part_id": "M04_BOOM_BOX",
-      "child_part_id": "M08_POINT_SHEAVES",
-      "type": "revolute",
+      "parent_part_id": "M04-01",
+      "child_part_id": "M08-01",
+      "axle_part_id": "M08-02",
+      "type": "concentric_revolute",
       "axis": "Y",
-      "origin_mm": [14375.0, 0.0, 14915.0],
-      "source": "[V] Amlohri WK-20 sheave axis"
+      "origin_mm": [
+        14375.0,
+        0.0,
+        14915.0
+      ],
+      "source": "Outer-rim clearances (15.46, 16.00) m minus R_sheave=1.085 m from [WS-1]"
     },
     {
-      "mate_id": "J_BAIL",
-      "description": "Hoist rope attachment – bail to dipper body",
+      "mate_id": "J_DIPPER_WRIST_MOUNT",
+      "description": "20 m3 Cast-Lip Dipper Cheek Plates M06-01 pinned to Dipper Handle Front Lugs M05-04",
       "frame": "{6}",
-      "parent_part_id": "M06_BODY",
-      "child_part_id": "M06_BAIL",
-      "type": "revolute",
+      "parent_part_id": "M05-04",
+      "child_part_id": "M06-01",
+      "pitch_brace_part_id": "M06-11",
+      "type": "concentric_fixed_pitch",
       "axis": "Y",
-      "origin_mm": [14900.0, 0.0, 8400.0],
-      "source": "[ASSUMED] assumed bail geometry from P&H 2300XPC"
+      "origin_mm": [
+        15765.0,
+        0.0,
+        10355.0
+      ],
+      "source": "At nominal q3=0, d4=6.500 m: [8.365+6.500+0.900, 0, 8.905+1.450] m"
+    },
+    {
+      "mate_id": "J_DIPPER_BOTTOM_DOOR",
+      "description": "Bottom Dump Door Weldment M06-12 hinged on Dipper Heel M06-03 with Snubbers M06-14",
+      "frame": "{6}",
+      "parent_part_id": "M06-03",
+      "child_part_id": "M06-12",
+      "type": "hinge_revolute",
+      "axis": "Y",
+      "origin_mm": [
+        15100.0,
+        0.0,
+        7700.0
+      ],
+      "limits_deg": [
+        0.0,
+        82.0
+      ],
+      "source": "BOM M06-03 / M06-12 / M06-14 dipper dump kinematics"
+    },
+    {
+      "mate_id": "J_HOIST_DRUM_DRIVE",
+      "description": "Single Grooved Hoist Winch Drum M07-05 driven by Twin 600 kW YJ56B1 Motors M07-01 via Bull Gear M07-03",
+      "frame": "{7a}",
+      "parent_part_id": "M02-01",
+      "child_part_id": "M07-05",
+      "motor_part_id": "M07-01",
+      "type": "concentric_revolute",
+      "axis": "Y",
+      "origin_mm": [
+        -2000.0,
+        0.0,
+        4300.0
+      ],
+      "source": "Machinery house interior layout IMG20261009111014.jpg & 32.95 deg rope lead to {5}"
+    },
+    {
+      "mate_id": "J_SWING_PINIONS_DRIVE",
+      "description": "Twin Vertical Coaxial Swing Drives M07-11/12/13 meshing with Carbody Bull Gear M01-04",
+      "frame": "{7b}",
+      "parent_part_id": "M02-01",
+      "child_part_id": "M07-13",
+      "motor_part_id": "M07-11",
+      "type": "gear_mesh_revolute",
+      "axis": "Z",
+      "origin_port_mm": [
+        -1800.0,
+        1800.0,
+        2250.0
+      ],
+      "origin_stbd_mm": [
+        -1800.0,
+        -1800.0,
+        2250.0
+      ],
+      "source": "Vertical coaxial swing pinion port axis at R=2.546 m"
+    },
+    {
+      "mate_id": "J_HOIST_ROPE_REEVING",
+      "description": "Twin 58 mm Hoist Ropes M08-05 reeved over Point Sheaves M08-01 to Padlock M08-03",
+      "frame": "{5}",
+      "parent_part_id": "M08-01",
+      "child_part_id": "M08-05",
+      "padlock_part_id": "M08-03",
+      "type": "tangent_cable_constraint",
+      "origin_mm": [
+        14375.0,
+        0.0,
+        14915.0
+      ],
+      "source": "BOM M08-01 / M08-03 / M08-05 hoist reeving path"
+    },
+    {
+      "mate_id": "J_BOOM_SUSPENSION_GUY",
+      "description": "4x 76 mm Locked-Coil Suspension Strands M08-06 between Gantry Apex M03-03 and Boom M04-07",
+      "frame": "{3}",
+      "parent_part_id": "M03-03",
+      "child_part_id": "M08-06",
+      "socket_part_id": "M08-07",
+      "type": "tension_link_pin",
+      "origin_mm": [
+        2000.0,
+        0.0,
+        11000.0
+      ],
+      "source": "BOM M03-03 / M08-06 / M08-07 gantry-to-boom suspension span"
     }
   ]
 }

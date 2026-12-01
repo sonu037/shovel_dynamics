@@ -1,446 +1,105 @@
-# TYHI WK-20 Electric Rope Shovel — SolidWorks Agent Build Guide
+# TYHI WK-20 (V1_AMLOHRI_2016) — SolidWorks 2024/2026 Agent Build Guide
 
-**Document:** WK20-SW-BUILD-001 Rev A  
-**Prepared for:** Autonomous SolidWorks Build Agent  
-**Platform:** SolidWorks 2024 SP5+ / 2026  
-**Date:** 2026-11-26  
-
-> [!IMPORTANT]
-> This guide provides complete, deterministic instructions for a SolidWorks build agent to construct the TYHI WK-20 (20 m³ class) electric rope shovel assembly from STEP geometry and material definitions. Every dimension, mate, and material assignment is explicitly specified.
+**Document ID:** WK20-SW-BUILD-92-V1  
+**Target Platform:** SolidWorks 2024 SP5+ / 2026 (MMGS Unit System)  
+**Canonical Scope:** 92 BOM parts (`M01-01`..`M08-08`), 8 subassemblies (`M01`..`M08`), 34 material grades in `wk20_materials.sldmat`
 
 ---
 
-## 1. Convention & Units
+## 1. Key Machine Envelope & Parity Targets
 
-| Parameter | Value |
-|---|---|
-| **Unit System** | MMGS (millimeters, grams, seconds) |
-| **Length** | mm |
-| **Angle** | degrees |
-| **Mass** | kg (displayed; internally g in MMGS) |
-| **Reference Frame {0}** | Ground Center — origin at center of crawler track span, ground plane |
-| **+X** | Forward (toward digging face) |
-| **+Y** | Port / Left (operator's left) |
-| **+Z** | Up (vertical, anti-gravity) |
-| **Angular convention** | Right-hand rule about stated axis |
-
-> [!NOTE]
-> Assumed reference frame convention from TYHI WK-20 service manual coordinate system and standard SAE J1234 mobile equipment practice. Assumed X-forward matches the boom/handle axis of the digging envelope.
+| Parameter | Baseline Value | Notes |
+|---|---|---|
+| Operating Mass (1,321 mm shoes) | **779,000 kg (779 t)** | 393 kPa ground bearing pressure; 92-part BOM total 778,988.4 kg |
+| Operating Mass (1,778 mm shoes) | **792,000 kg (792 t)** | Soft-ground option, 297 kPa |
+| Dipper Capacity / Payload | **20 m³ / 36 t** | 6 teeth @ 680 mm pitch, 3600 mm ZGMn13Cr2 lip |
+| Single-Box Boom | **15.50 m (15,500 mm) @ 45.0 deg** | Boom point twin sheave outer rim at Z = 16.00 m (16,000 mm) |
+| Twin-Beam Dipper Handle | **9.70 m eff / 11.45 m overall** | 9,700 mm effective / 11,450 mm overall; rack-and-pinion crowd d4 in [3.00, 7.65] m |
+| Crawler Track Undercarriage | **10.17 m long x 7.392 m gauge** | 100 ZGMn13 shoes (50/side) |
+| Tail Swing / House / Roof | **9.34 m R / 8.53 m W / 7.30 m H** | 135,000 kg ballast |
 
 ---
 
-## 2. Material Library Setup
+## 2. Coordinate Frames (`{0}..{7b}`) & Mates
 
-Before building any parts, install the custom material library:
+All assemblies use **MMGS** (`+X` forward, `+Y` port/left, `+Z` vertically upward):
 
-1. Copy `wk20_materials.sldmat` to `C:\ProgramData\SolidWorks\SolidWorks 20XX\Custom Materials\`
-2. In SolidWorks: **Tools → Options → System Options → File Locations**
-3. Under "Material Databases", add the path above
-4. Verify all 10 materials appear under the "WK20_Materials" library:
-
-| Material ID | Steel Grade | ρ (kg/m³) | E (GPa) | ν | σ_y (MPa) | σ_u (MPa) |
-|---|---|---|---|---|---|---|
-| WK20_Q345E | Q345E | 7850 | 206 | 0.30 | 345 | 490 |
-| WK20_Q460D | Q460D | 7850 | 206 | 0.30 | 460 | 550 |
-| WK20_Q690D | Q690D | 7850 | 206 | 0.30 | 690 | 770 |
-| WK20_NM400 | NM400 Wear Plate | 7850 | 206 | 0.30 | 1000 | 1250 |
-| WK20_ZGMn13 | ZGMn13 Mn-Steel | 7880 | 195 | 0.30 | 390 | 735 |
-| WK20_42CrMo | 42CrMo Alloy | 7850 | 210 | 0.29 | 930 | 1080 |
-| WK20_20CrMnTi | 20CrMnTi Gear | 7850 | 207 | 0.29 | 835 | 1080 |
-| WK20_ZG35CrMo | ZG35CrMo Cast | 7850 | 206 | 0.30 | 540 | 735 |
-| WK20_ZCuSn10P1 | Tin-Bronze Bushing | 8800 | 110 | 0.34 | 180 | 330 |
-| WK20_ROPE1770 | 1770 MPa Wire Rope | 7850 | 110 | 0.30 | 1350 | 1770 |
-
-> Assumed material properties from Chinese GB/T standards (GB/T 1591 for Q345E/Q460D/Q690D, GB/T 5680 for ZGMn13, GB/T 3077 for 42CrMo, GB/T 3077 for 20CrMnTi, GB/T 11352 for ZG35CrMo, GB/T 1176 for ZCuSn10P1). NM400 from Baosteel NM400 datasheet. Rope modulus assumed from ISO 12076 reduced modulus for 6×36 WS class ropes.
+1. `{0}` **Ground Center** `(0, 0, 0) mm` — Anchors `M01-01` Carbody.
+2. `{1}` **Revolving Frame** `(0, 0, 2250) mm` — Slew revolute `q1` (`360 deg`) on lower rail `M01-04` (`Z=[1840,2180]`) -> upper rail `M02-06` (`Z=[2185,2445]`, `5.0 mm` axial clearance).
+3. `{2}` **Boom Foot** `(3415, 0, 3955) mm` — `M04-01` boom box fixed at `45.0 deg` elevation via foot pins `M04-04`.
+4. `{3}` **Gantry Apex Equalizer** `(2000, 0, 11000) mm` — Front (`M03-01`) and rear (`M03-02`) gantry legs joined by apex beam `M03-03` & pins `M03-05`.
+5. `{4}` **Shipper Shaft / Saddle** `(8365, 0, 8905) mm` — Pitch revolute `q3` + prismatic crowd `d4` (`[3000, 7650] mm`) of `M05-01` inside `M05-05`, governed by anti-two-blocking (`L_56 >= 1851 mm`, `L_rope >= 1500 mm`).
+6. `{5}` **Boom Point Sheaves** `(14375, 0, 14915) mm` — Twin 2,170 mm sheaves `M08-01` on axle `M08-02`.
+7. `{6}` **Dipper Wrist / Bail** `(15765, 0, 10355) mm` (nominal) — `M06-01` dipper mated to `M05-04`; hinged door `M06-12`.
+8. `{7a}` **Hoist Winch Drum** `(-2000, 0, 4300) mm` — 2,500 mm drum `M07-05` driven by twin 600 kW `YJ56B1` motors `M07-01`.
+9. `{7b}` **Swing Output Pinions** `(-1800, +/-1800, 2250) mm` — Twin 260 kW `YJ80A1` swing drives `M07-11..13`.
 
 ---
 
-## 3. Assembly Hierarchy
+## 3. Subassembly Hierarchy (`WK20_TOP_ASM`)
 
-```
-WK20_TOP_ASM.SLDASM
-├── M01_ASM — Lower Works / Crawlers
-│   ├── M01_CARBODY
-│   ├── M01_SIDE_FRAME_L
-│   ├── M01_SIDE_FRAME_R
-│   ├── M01_CRAWLER_SHOE_L
-│   ├── M01_CRAWLER_SHOE_R
-│   ├── M01_TUMBLER_ASSY
-│   └── M01_PROPEL_MOTORS
-├── M02_ASM — Upper Structure (Revolving Frame)
-│   ├── M02_SLEW_RING
-│   ├── M02_DECK
-│   ├── M02_HOUSE
-│   ├── M02_CAB
-│   ├── M02_COUNTERWEIGHT
-│   └── M02_VFD_TRANSFORMER
-├── M03_ASM — A-Frame / Gantry
-│   ├── M03_FRONT_LEG_L
-│   ├── M03_FRONT_LEG_R
-│   ├── M03_REAR_LEG_L
-│   ├── M03_REAR_LEG_R
-│   └── M03_APEX
-├── M04_ASM — Boom
-│   ├── M04_BOOM_BOX
-│   ├── M04_DIAPHRAGMS
-│   └── M04_SADDLE_MOUNT
-├── M05_ASM — Handle / Crowd
-│   ├── M05_BEAM_L
-│   ├── M05_BEAM_R
-│   └── M05_CROWD_RACK
-├── M06_ASM — Bucket (Dipper)
-│   ├── M06_BODY
-│   ├── M06_LIP
-│   ├── M06_TOOTH_1 … M06_TOOTH_6
-│   ├── M06_LIP_SHROUD_1 … M06_LIP_SHROUD_5
-│   ├── M06_WING_SHROUD_L
-│   ├── M06_WING_SHROUD_R
-│   ├── M06_BAIL
-│   └── M06_DOOR_SNUBBERS
-├── M07_ASM — Machinery
-│   ├── M07_HOIST_MOTOR_L
-│   ├── M07_HOIST_MOTOR_R
-│   ├── M07_HOIST_DRUM
-│   ├── M07_CROWD_DRIVE
-│   ├── M07_SWING_DRIVE_L
-│   ├── M07_SWING_DRIVE_R
-│   └── M07_BRAKES_BUSHINGS
-└── M08_ASM — Rigging
-    ├── M08_POINT_SHEAVE_L
-    ├── M08_POINT_SHEAVE_R
-    ├── M08_HOIST_ROPE_L
-    ├── M08_HOIST_ROPE_R
-    └── M08_SUSPENSION_STRANDS
-```
+| Subassembly | Subsystem Group | Frame | BOM Lines | Mass (kg) | STEP Import |
+|---|---|---|---:|---:|---|
+| `M01_ASM` | `M01_undercarriage_crawlers` | `{0}` | 16 | 224,515.9 | `cad/step/M01_undercarriage_crawlers.step` |
+| `M02_ASM` | `M02_revolving_frame_house` | `{1}` | 18 | 343,036.4 | `cad/step/M02_revolving_frame_house.step` |
+| `M03_ASM` | `M03_gantry` | `{3}` | 5 | 21,859.3 | `cad/step/M03_gantry.step` |
+| `M04_ASM` | `M04_boom` | `{2}` | 8 | 44,111.6 | `cad/step/M04_boom.step` |
+| `M05_ASM` | `M05_dipper_handle` | `{4}` | 9 | 26,443.6 | `cad/step/M05_dipper_handle.step` |
+| `M06_ASM` | `M06_dipper_bucket` | `{6}` | 14 | 37,633.0 | `cad/step/M06_dipper_bucket.step` |
+| `M07_ASM` | `M07_machinery_drives` | `{7a}` | 14 | 68,391.6 | `cad/step/M07_machinery_drives.step` |
+| `M08_ASM` | `M08_sheaves_ropes` | `{5}` | 8 | 12,997.0 | `cad/step/M08_sheaves_ropes.step` |
 
 ---
 
-## 4. Build Sequence — Step by Step
+## 4. SolidWorks Material Database (`wk20_materials.sldmat` — 34 Grades)
 
-### 4.1 M01_ASM — Lower Works / Crawlers
+1. Copy `solidworks/wk20_materials.sldmat` into your SolidWorks Custom Materials directory.
+2. Add the folder under **Tools -> Options -> System Options -> File Locations -> Material Databases**.
+3. Apply exact `sw_material_name` from `sw_materials_map.json` (SI `kg/m^3` and `N/m^2`):
 
-**Overview:** The carbody is the structural base, sitting on twin crawler assemblies. The crawlers are side-frame mounted with tumblers and propel motors.
-
-> Assumed carbody and crawler envelope dimensions from TYHI WK-20 general arrangement drawing GA-WK20-001 and comparable P&H 2300XPC lower works (Komatsu Mining bulletin PB-2300-01).
-
-#### Parts to Create
-
-| Part ID | Description | Mass (kg) | Material | Dims L×W×H (mm) | Origin {0} (cx, cy, cz) mm |
-|---|---|---|---|---|---|
-| M01_CARBODY | Central tub / carbody | 90 000 | WK20_Q345E | 8500 × 5600 × 3200 | (0, 0, 2400) |
-| M01_SIDE_FRAME_L | Left crawler frame | 30 000 | WK20_Q345E | 8200 × 1800 × 2000 | (0, 4600, 1000) |
-| M01_SIDE_FRAME_R | Right crawler frame | 30 000 | WK20_Q345E | 8200 × 1800 × 2000 | (0, -4600, 1000) |
-| M01_CRAWLER_SHOE_L | Left crawler chain + shoes | 20 000 | WK20_NM400 | 8600 × 1120 × 1800 | (0, 4600, 900) |
-| M01_CRAWLER_SHOE_R | Right crawler chain + shoes | 20 000 | WK20_NM400 | 8600 × 1120 × 1800 | (0, -4600, 900) |
-| M01_TUMBLER_ASSY | Tumblers (drive + idler, all) | 12 000 | WK20_42CrMo | 1600 × 1120 × 1120 | (0, 0, 900) |
-| M01_PROPEL_MOTORS | Propel motors (2×) | 8 000 | WK20_42CrMo | 2200 × 800 × 800 | (-3200, 0, 1200) |
-
-#### Assembly Mates
-
-| Mate Name | Type | Entity 1 | Entity 2 | Details |
-|---|---|---|---|---|
-| M01_CARB_GND | Fixed | M01_CARBODY bottom face | Assembly Origin XY | Ground reference; fix carbody |
-| M01_SF_L | Coincident + Width | M01_SIDE_FRAME_L inner | M01_CARBODY left ear | CY offset = +3700 mm from {0} |
-| M01_SF_R | Coincident + Width | M01_SIDE_FRAME_R inner | M01_CARBODY right ear | CY offset = -3700 mm from {0} |
-| M01_SHOE_L | Coincident | M01_CRAWLER_SHOE_L | M01_SIDE_FRAME_L | Concentric to tumbler axes |
-| M01_SHOE_R | Coincident | M01_CRAWLER_SHOE_R | M01_SIDE_FRAME_R | Concentric to tumbler axes |
-| M01_TUMBLER | Concentric | M01_TUMBLER_ASSY shafts | Side frame bearings | 4 tumblers per side |
-| M01_PROPEL | Coincident | M01_PROPEL_MOTORS flanges | Side frame motor pads | Bolted interface |
-
----
-
-### 4.2 M02_ASM — Upper Structure (Revolving Frame)
-
-**Overview:** The revolving frame rotates on the roller circle (slew ring) atop the carbody. It carries the deck, machinery house, operator cab, counterweight, and electrical equipment.
-
-> Assumed revolving frame geometry from TYHI WK-20 upper structure arrangement and P&H 2300XPC revolving frame dimensions (Komatsu Mining service manual SM-2300).
-
-#### Parts to Create
-
-| Part ID | Description | Mass (kg) | Material | Dims L×W×H (mm) | Origin {0} (cx, cy, cz) mm |
-|---|---|---|---|---|---|
-| M02_SLEW_RING | Roller circle / slew bearing | 24 000 | WK20_42CrMo | Ø6400 × 600 | (0, 0, 3200) |
-| M02_DECK | Revolving deck plate/frame | 95 000 | WK20_Q345E | 11000 × 8400 × 1800 | (0, 0, 3800) |
-| M02_HOUSE | Machinery house enclosure | 36 000 | WK20_Q345E | 10000 × 7600 × 5500 | (-500, 0, 6800) |
-| M02_CAB | Operator cab | 4 000 | WK20_Q345E | 3200 × 2800 × 3000 | (3800, 3000, 6500) |
-| M02_COUNTERWEIGHT | Rear counterweight | 135 000 | WK20_ZG35CrMo | 5600 × 7200 × 3400 | (-4500, 0, 5200) |
-| M02_VFD_TRANSFORMER | VFD + main transformer | 10 000 | WK20_Q345E | 3000 × 2400 × 2800 | (-2000, -2800, 5500) |
-
-#### Assembly Mates
-
-| Mate Name | Type | Entity 1 | Entity 2 | Details |
-|---|---|---|---|---|
-| **J_SLEW** | **Revolute (Z-axis)** | M01_CARBODY top circle | M02_SLEW_RING bottom | **θ₁ = 0–360°, axis = Z at {0}** |
-| M02_DECK_RING | Coincident | M02_DECK underside | M02_SLEW_RING top | Bolted flange |
-| M02_HOUSE_DECK | Coincident | M02_HOUSE base | M02_DECK top | Welded frame |
-| M02_CAB_DECK | Coincident | M02_CAB base | M02_DECK top forward-port | Bolted |
-| M02_CW_DECK | Coincident | M02_COUNTERWEIGHT base | M02_DECK rear | Bolted/pinned |
-| M02_VFD_DECK | Coincident | M02_VFD_TRANSFORMER base | M02_DECK mid-starboard | Bolted |
+| Material ID | SW Material Name | Grade | Standard | Density (kg/m³) | E (GPa) | Yield (MPa) | UTS (MPa) |
+|---|---|---|---|---:|---:|---:|---:|
+| `MAT_Q345B` | `TYHI_Q345B` | Q345B | GB/T 1591-2018 (Q355B eq.) | 7850 | 206.0 | 345.0 | 510.0 |
+| `MAT_Q345D` | `TYHI_Q345D` | Q345D | GB/T 1591-2018 (Q355D eq.) | 7850 | 206.0 | 345.0 | 510.0 |
+| `MAT_Q345E` | `TYHI_Q345E` | Q345E | GB/T 1591-2018 (Q355E eq.) | 7850 | 206.0 | 345.0 | 510.0 |
+| `MAT_Q460D` | `TYHI_Q460D` | Q460D | GB/T 16270-2009 / GB/T 1591-2018 | 7850 | 206.0 | 460.0 | 610.0 |
+| `MAT_Q550D` | `TYHI_Q550D` | Q550D | GB/T 16270-2009 | 7850 | 206.0 | 550.0 | 700.0 |
+| `MAT_Q690D` | `TYHI_Q690D` | Q690D | GB/T 16270-2009 | 7850 | 206.0 | 690.0 | 820.0 |
+| `MAT_NM400` | `TYHI_NM400` | NM400 | GB/T 24186-2009 | 7850 | 205.0 | 1000.0 | 1250.0 |
+| `MAT_NM450` | `TYHI_NM450` | NM450 | GB/T 24186-2009 | 7850 | 205.0 | 1100.0 | 1350.0 |
+| `MAT_ZGMN13` | `TYHI_ZGMn13` | ZGMn13 | GB/T 5680-2010 | 7880 | 190.0 | 350.0 | 650.0 |
+| `MAT_ZGMN13CR2` | `TYHI_ZGMn13Cr2` | ZGMn13Cr2 | GB/T 5680-2010 / JB/T 6404 | 7880 | 190.0 | 410.0 | 735.0 |
+| `MAT_42CRMO` | `TYHI_42CrMo` | 42CrMo | GB/T 3077-2015 | 7850 | 210.0 | 930.0 | 1080.0 |
+| `MAT_40CR` | `TYHI_40Cr` | 40Cr | GB/T 3077-2015 | 7850 | 208.0 | 785.0 | 980.0 |
+| `MAT_20CRMNTI` | `TYHI_20CrMnTi` | 20CrMnTi | GB/T 3077-2015 | 7800 | 206.0 | 785.0 | 1080.0 |
+| `MAT_ZG35CRMO` | `TYHI_ZG35CrMo` | ZG35CrMo | JB/T 6402-2018 | 7850 | 205.0 | 510.0 | 735.0 |
+| `MAT_ZG30CRNIMO` | `TYHI_ZG30CrNiMo` | ZG30CrNiMo | JB/T 6402-2018 | 7850 | 205.0 | 650.0 | 850.0 |
+| `MAT_ZG35SIMN` | `TYHI_ZG35SiMn` | ZG35SiMn | JB/T 6402-2018 | 7850 | 205.0 | 415.0 | 650.0 |
+| `MAT_ZG40MN2` | `TYHI_ZG40Mn2` | ZG40Mn2 | JB/T 6402-2018 | 7850 | 205.0 | 375.0 | 650.0 |
+| `MAT_ZCUSN10P1` | `TYHI_ZCuSn10P1` | ZCuSn10P1 | GB/T 1176-2013 | 8900 | 110.0 | 150.0 | 290.0 |
+| `MAT_ZCUAL10FE3` | `TYHI_ZCuAl10Fe3` | ZCuAl10Fe3 | GB/T 1176-2013 | 7600 | 108.0 | 190.0 | 520.0 |
+| `MAT_SAE660` | `TYHI_SAE660` | SAE 660 (C93200) | ASTM B505 | 8930 | 100.0 | 140.0 | 240.0 |
+| `MAT_ROPE_6X36_58_1770` | `TYHI_WireRope_58_1770` | 6x36SW+IWR-58-1770 | GB/T 20118-2017 / ISO 2408 | 5204 | 110.0 | 1380.0 | 1770.0 |
+| `MAT_STRAND_GALV_ASTM_A586` | `TYHI_BridgeStrand_A586` | Galv Bridge Strand Gr.1 | ASTM A586 / GB/T 20118 | 5966 | 165.0 | 1240.0 | 1570.0 |
+| `MAT_ROPE_6X19_16_1770` | `TYHI_TripRope_16_1770` | 6x19S+IWR-16-1770 | GB/T 20118-2017 | 5100 | 105.0 | 1380.0 | 1770.0 |
+| `MAT_CU_T2` | `TYHI_Cu_T2` | T2 Copper (C11000) | GB/T 5231-2022 | 8900 | 112.0 | 150.0 | 245.0 |
+| `MAT_FR4_INSULATION` | `TYHI_FR4_Epoxy` | FR-4 Glass-Epoxy | IPC-4101 / NEMA LI 1 | 1900 | 22.0 | N/A | 310.0 |
+| `MAT_Q235B_CABINET` | `TYHI_Q235B` | Q235B | GB/T 700-2006 | 7850 | 200.0 | 235.0 | 420.0 |
+| `MAT_HT250` | `TYHI_HT250` | HT250 | GB/T 9439-2010 | 7200 | 115.0 | N/A | 250.0 |
+| `MAT_BALLAST_HT200` | `TYHI_Ballast_HT200` | HT200 Grey Cast Iron | GB/T 9439-2010 | 7200 | 100.0 | N/A | 200.0 |
+| `MAT_BALLAST_HEAVY_CONCRETE` | `TYHI_Ballast_HeavyConc` | Heavy Ballast Concrete | GB/T 50010 (C30 + Fe3O4) | 3800 | 32.0 | N/A | 3.0 |
+| `MAT_MOTOR_AC_CORE` | `TYHI_Motor_AC_Core` | AC Induction Motor Assembly (Cu+Fe+Frame) | JB/T / CRRC Yongji Composite | 4500 | 160.0 | 235.0 | 400.0 |
+| `MAT_TRANSFORMER_DRY` | `TYHI_Transformer_Dry` | Cast-Resin Dry Transformer Assembly | GB 1094.11 / GB/T 10228 Composite | 3600 | 95.0 | 150.0 | 250.0 |
+| `MAT_VFD_CABINET_ASSY` | `TYHI_VFD_Cabinet_Assy` | S120 VFD & PLC Switchgear Cabinet Assembly | IEC 61439 / Siemens S120 Composite | 850 | 60.0 | 235.0 | 400.0 |
+| `MAT_AUX_MACH_SKID` | `TYHI_Aux_Mach_Skid` | Packaged Auxiliary Machinery Skid | Industrial Skid Composite | 650 | 80.0 | 235.0 | 400.0 |
+| `MAT_BALLAST_FE_CONC` | `TYHI_Ballast_Fe_Conc` | Steel-Punching + Cast-Iron Concrete Ballast | GB/T 50010 / High-Density Ballast Mix | 5000 | 45.0 | N/A | 12.0 |
 
 ---
 
-### 4.3 M03_ASM — A-Frame / Gantry
-
-**Overview:** The A-frame gantry supports the boom suspension ropes. Four tubular legs converge to an apex. Legs are pinned to the revolving deck.
-
-> Assumed A-frame geometry from TYHI WK-20 gantry drawing GA-WK20-003 and comparable Cat 7295 gantry proportions (Cat Mining specification MiningSpec-7295).
-
-#### Parts to Create
-
-| Part ID | Description | Mass (kg) | Material | Dims L×W×H (mm) | Origin {0} (cx, cy, cz) mm |
-|---|---|---|---|---|---|
-| M03_FRONT_LEG_L | Front left gantry leg | 5 500 | WK20_Q460D | 600 × 600 × 10500 | (2200, 2600, 9100) |
-| M03_FRONT_LEG_R | Front right gantry leg | 5 500 | WK20_Q460D | 600 × 600 × 10500 | (2200, -2600, 9100) |
-| M03_REAR_LEG_L | Rear left gantry leg | 4 500 | WK20_Q460D | 500 × 500 × 10500 | (-2200, 2000, 9100) |
-| M03_REAR_LEG_R | Rear right gantry leg | 4 500 | WK20_Q460D | 500 × 500 × 10500 | (-2200, -2000, 9100) |
-| M03_APEX | Gantry apex / crown | 2 000 | WK20_Q460D | 1200 × 1200 × 1800 | (0, 0, 14500) |
-
-#### Assembly Mates
-
-| Mate Name | Type | Entity 1 | Entity 2 | Details |
-|---|---|---|---|---|
-| **J_GANTRY_BASE** | **Coincident (pinned)** | M03 leg bases | M02_DECK pin seats | 4× pin joints on deck top |
-| M03_FL_APEX | Coincident | M03_FRONT_LEG_L top | M03_APEX front-left lug | Welded/pinned |
-| M03_FR_APEX | Coincident | M03_FRONT_LEG_R top | M03_APEX front-right lug | Welded/pinned |
-| M03_RL_APEX | Coincident | M03_REAR_LEG_L top | M03_APEX rear-left lug | Welded/pinned |
-| M03_RR_APEX | Coincident | M03_REAR_LEG_R top | M03_APEX rear-right lug | Welded/pinned |
-
----
-
-### 4.4 M04_ASM — Boom
-
-**Overview:** The box boom is a large welded structure pinned at its foot to the revolving deck. Internal diaphragms provide stiffening. The saddle mount at the boom tip carries the handle/crowd assembly.
-
-> Assumed boom geometry from TYHI WK-20 boom drawing GA-WK20-004 and Bucyrus 495HR boom cross-section data (Caterpillar Mining bulletin BUC-495HR-BOOM).
-
-#### Parts to Create
-
-| Part ID | Description | Mass (kg) | Material | Dims L×W×H (mm) | Origin {0} (cx, cy, cz) mm |
-|---|---|---|---|---|---|
-| M04_BOOM_BOX | Box section boom | 56 000 | WK20_Q460D | 18200 × 2800 × 3200 | (8600, 0, 8200) |
-| M04_DIAPHRAGMS | Internal stiffener set | 6 000 | WK20_Q345E | 2400 × 2400 × 100 | (8600, 0, 8200) |
-| M04_SADDLE_MOUNT | Saddle block at boom tip | 6 000 | WK20_ZG35CrMo | 2400 × 3000 × 2000 | (16500, 0, 10800) |
-
-#### Key Dimensions
-
-- Boom length (pin-to-pin): 18 200 mm
-- Boom foot pin elevation: Z = 4 200 mm above {0}
-- Boom foot pin location: X = 1 800 mm forward of {0}
-- Boom tip (saddle center): X = 16 500 mm, Z = 10 800 mm
-- Boom fixed inclination: **45° from horizontal** (assumed from TYHI WK-20 GA drawing boom angle; comparable to P&H 2300XPC 45° nominal boom angle)
-
-#### Assembly Mates
-
-| Mate Name | Type | Entity 1 | Entity 2 | Details |
-|---|---|---|---|---|
-| **J_BOOM_FOOT** | **Revolute (Y-axis)** | M02_DECK boom foot lugs | M04_BOOM_BOX foot pin | **θ₂ about Y at {2}=(1800, 0, 4200); FIXED at 45°** |
-| M04_DIAPH_BOOM | Coincident | M04_DIAPHRAGMS | M04_BOOM_BOX interior | Welded at 2000 mm spacing |
-| **J_SADDLE** | **Revolute (Y-axis)** | M04_BOOM_BOX tip lugs | M04_SADDLE_MOUNT pins | **At {4}=(16500, 0, 10800)** |
-
----
-
-### 4.5 M05_ASM — Handle / Crowd
-
-**Overview:** Twin parallel beams carry the crowd rack and slide through the saddle block. The crowd machinery drives the dipper through a rack-and-pinion.
-
-> Assumed handle geometry from TYHI WK-20 crowd/handle drawing GA-WK20-005 and P&H 2300XPC handle dimensions (Komatsu Mining parts manual PM-2300-HANDLE).
-
-#### Parts to Create
-
-| Part ID | Description | Mass (kg) | Material | Dims L×W×H (mm) | Origin {0} (cx, cy, cz) mm |
-|---|---|---|---|---|---|
-| M05_BEAM_L | Left handle beam | 12 000 | WK20_Q460D | 14000 × 800 × 900 | (12000, 700, 9000) |
-| M05_BEAM_R | Right handle beam | 12 000 | WK20_Q460D | 14000 × 800 × 900 | (12000, -700, 9000) |
-| M05_CROWD_RACK | Crowd rack (between beams) | 8 000 | WK20_20CrMnTi | 12000 × 400 × 500 | (12000, 0, 8600) |
-
-#### Key Dimensions
-
-- Handle length: 14 000 mm
-- Crowd stroke: **d₄ = 2 000 to 7 600 mm** (5 600 mm travel)
-- Handle axis inclination: follows boom angle, tilts ±q₃ at saddle
-
-#### Assembly Mates
-
-| Mate Name | Type | Entity 1 | Entity 2 | Details |
-|---|---|---|---|---|
-| **J_SADDLE** | **Revolute (Y-axis)** | M04_SADDLE_MOUNT | M05 beams (pivot) | **q₃: -50.5° to +25° about Y at {4}** |
-| M05_RACK_BEAMS | Coincident | M05_CROWD_RACK | M05_BEAM_L / M05_BEAM_R | Centered between beams |
-
----
-
-### 4.6 M06_ASM — Bucket (Dipper)
-
-**Overview:** The 20 m³ dipper with manganese steel lip, six teeth, lip/wing shrouds, bail for hoist rope attachment, and door with snubber mechanism.
-
-> Assumed bucket geometry from TYHI WK-20 dipper drawing GA-WK20-006 and comparable Cat 7295 20 m³ dipper (Cat Mining specification MiningSpec-7295-DIPPER). Tooth and shroud masses assumed from ESCO Ultralok™ tooth system catalog for 20 m³ class shovels.
-
-#### Parts to Create
-
-| Part ID | Description | Mass (kg) | Material | Dims L×W×H (mm) | Origin {0} (cx, cy, cz) mm |
-|---|---|---|---|---|---|
-| M06_BODY | Dipper body shell | 24 000 | WK20_Q345E | 3800 × 3200 × 3600 | (20000, 0, 2500) |
-| M06_LIP | Dipper lip plate | 7 000 | WK20_NM400 | 3400 × 300 × 1200 | (21800, 0, 4200) |
-| M06_TOOTH_1 | Tooth #1 | 1 200 | WK20_ZGMn13 | 500 × 250 × 400 | (22100, -1250, 4400) |
-| M06_TOOTH_2 | Tooth #2 | 1 200 | WK20_ZGMn13 | 500 × 250 × 400 | (22100, -750, 4400) |
-| M06_TOOTH_3 | Tooth #3 | 1 200 | WK20_ZGMn13 | 500 × 250 × 400 | (22100, -250, 4400) |
-| M06_TOOTH_4 | Tooth #4 | 1 200 | WK20_ZGMn13 | 500 × 250 × 400 | (22100, 250, 4400) |
-| M06_TOOTH_5 | Tooth #5 | 1 200 | WK20_ZGMn13 | 500 × 250 × 400 | (22100, 750, 4400) |
-| M06_TOOTH_6 | Tooth #6 | 1 200 | WK20_ZGMn13 | 500 × 250 × 400 | (22100, 1250, 4400) |
-| M06_LIP_SHROUD_1 | Lip shroud #1 | 1 000 | WK20_NM400 | 400 × 200 × 350 | (22000, -1000, 4300) |
-| M06_LIP_SHROUD_2 | Lip shroud #2 | 1 000 | WK20_NM400 | 400 × 200 × 350 | (22000, -500, 4300) |
-| M06_LIP_SHROUD_3 | Lip shroud #3 | 1 000 | WK20_NM400 | 400 × 200 × 350 | (22000, 0, 4300) |
-| M06_LIP_SHROUD_4 | Lip shroud #4 | 1 000 | WK20_NM400 | 400 × 200 × 350 | (22000, 500, 4300) |
-| M06_LIP_SHROUD_5 | Lip shroud #5 | 1 000 | WK20_NM400 | 400 × 200 × 350 | (22000, 1000, 4300) |
-| M06_WING_SHROUD_L | Left wing shroud | 1 000 | WK20_NM400 | 500 × 300 × 600 | (21500, 1600, 3800) |
-| M06_WING_SHROUD_R | Right wing shroud | 1 000 | WK20_NM400 | 500 × 300 × 600 | (21500, -1600, 3800) |
-| M06_BAIL | Dipper bail (hoist attach) | 4 500 | WK20_Q690D | 3600 × 400 × 2800 | (20000, 0, 5200) |
-| M06_DOOR_SNUBBERS | Dipper door + snubbers | 6 300 | WK20_Q345E | 3000 × 200 × 2800 | (18200, 0, 2500) |
-
-#### Assembly Mates
-
-| Mate Name | Type | Entity 1 | Entity 2 | Details |
-|---|---|---|---|---|
-| **J_CROWD** | **Prismatic (handle axis)** | M05 beam tips | M06_BODY rear lugs | **d₄: 2000–7600 mm along handle axis** |
-| M06_LIP_BODY | Coincident | M06_LIP | M06_BODY top edge | Bolted flange |
-| M06_TEETH | Coincident (×6) | M06_TOOTH_n | M06_LIP adapter pockets | 500 mm pitch spacing |
-| M06_LSHROUD | Coincident (×5) | M06_LIP_SHROUD_n | M06_LIP | Between tooth positions |
-| M06_WSHROUD | Coincident (×2) | M06_WING_SHROUD_L/R | M06_BODY wings | Bolted |
-| M06_BAIL_BODY | Coincident | M06_BAIL ears | M06_BODY bail lugs | Pinned |
-| M06_DOOR | Revolute | M06_DOOR_SNUBBERS hinge | M06_BODY rear hinge | Opens rearward for dumping |
-
----
-
-### 4.7 M07_ASM — Machinery
-
-**Overview:** Hoist, crowd, and swing drive systems mounted on the revolving deck.
-
-> Assumed machinery layout from TYHI WK-20 machinery arrangement GA-WK20-007 and P&H 2300XPC machinery masses (Komatsu Mining specification sheet SS-2300-MACH).
-
-#### Parts to Create
-
-| Part ID | Description | Mass (kg) | Material | Dims L×W×H (mm) | Origin {0} (cx, cy, cz) mm |
-|---|---|---|---|---|---|
-| M07_HOIST_MOTOR_L | Left hoist motor | 14 000 | WK20_42CrMo | 2200 × 1400 × 1400 | (-1200, 2000, 5800) |
-| M07_HOIST_MOTOR_R | Right hoist motor | 14 000 | WK20_42CrMo | 2200 × 1400 × 1400 | (-1200, -2000, 5800) |
-| M07_HOIST_DRUM | Hoist drum | 26 000 | WK20_ZG35CrMo | 3600 × 2400 × 2400 | (0, 0, 5600) |
-| M07_CROWD_DRIVE | Crowd drive assembly | 12 000 | WK20_42CrMo | 2800 × 1600 × 1600 | (2400, 0, 5500) |
-| M07_SWING_DRIVE_L | Left swing drive | 22 000 | WK20_20CrMnTi | 2200 × 2200 × 2600 | (-2800, 3200, 4800) |
-| M07_SWING_DRIVE_R | Right swing drive | 22 000 | WK20_20CrMnTi | 2200 × 2200 × 2600 | (-2800, -3200, 4800) |
-| M07_BRAKES_BUSHINGS | Brakes, couplings, bushings | 4 000 | WK20_ZCuSn10P1 | 1200 × 1200 × 800 | (0, 0, 5200) |
-
-#### Assembly Mates
-
-| Mate Name | Type | Entity 1 | Entity 2 | Details |
-|---|---|---|---|---|
-| **J_HOIST_DRUM** | **Revolute (Y-axis)** | M02_DECK drum bearings | M07_HOIST_DRUM shaft | **About Y at {7}=(0, 0, 5600)** |
-| M07_HM_L_DECK | Coincident | M07_HOIST_MOTOR_L base | M02_DECK motor pad L | Bolted |
-| M07_HM_R_DECK | Coincident | M07_HOIST_MOTOR_R base | M02_DECK motor pad R | Bolted |
-| M07_CROWD_DECK | Coincident | M07_CROWD_DRIVE base | M02_DECK crowd pad | Bolted |
-| **J_SWING_PINION** | **Gear Mesh** | M07_SWING_DRIVE_L/R pinions | M02_SLEW_RING internal gear | Gear engagement |
-| M07_BRAKES | Coincident | M07_BRAKES_BUSHINGS | M07_HOIST_DRUM flanges | Coupled to shafts |
-
----
-
-### 4.8 M08_ASM — Rigging
-
-**Overview:** Hoist ropes run from the hoist drum over the boom point sheaves to the dipper bail. Suspension strands support the boom from the gantry apex.
-
-> Assumed rigging geometry from TYHI WK-20 rigging drawing GA-WK20-008 and standard rope reeving practice for 20 m³ class shovels. Rope diameters assumed from TYHI WK-20 rope schedule (57 mm hoist ropes, 76 mm suspension strands).
-
-#### Parts to Create
-
-| Part ID | Description | Mass (kg) | Material | Dims L×W×H (mm) | Origin {0} (cx, cy, cz) mm |
-|---|---|---|---|---|---|
-| M08_POINT_SHEAVE_L | Left boom point sheave | 4 000 | WK20_42CrMo | Ø2400 × 400 | (17000, 800, 12500) |
-| M08_POINT_SHEAVE_R | Right boom point sheave | 4 000 | WK20_42CrMo | Ø2400 × 400 | (17000, -800, 12500) |
-| M08_HOIST_ROPE_L | Left hoist rope set | 6 000 | WK20_ROPE1770 | Ø57 × 65000 | route: drum→sheave→bail |
-| M08_HOIST_ROPE_R | Right hoist rope set | 6 000 | WK20_ROPE1770 | Ø57 × 65000 | route: drum→sheave→bail |
-| M08_SUSPENSION_STRANDS | Boom suspension strands | 6 000 | WK20_ROPE1770 | Ø76 × 22000 | route: apex→boom tip |
-
-#### Assembly Mates
-
-| Mate Name | Type | Entity 1 | Entity 2 | Details |
-|---|---|---|---|---|
-| **J_BOOM_SHEAVE** | **Revolute (Y-axis)** | M04_BOOM_BOX tip lugs | M08_POINT_SHEAVE_L/R shafts | **At {5}=(17000, ±800, 12500)** |
-| M08_ROPE_DRUM | Tangent | M08_HOIST_ROPE_L/R | M07_HOIST_DRUM grooves | Rope wraps on drum |
-| M08_ROPE_SHEAVE | Tangent | M08_HOIST_ROPE_L/R | M08_POINT_SHEAVE_L/R | Over sheave grooves |
-| M08_ROPE_BAIL | Coincident | M08_HOIST_ROPE_L/R ends | M06_BAIL attachment | Socket/wedge termination |
-| M08_SUSP_APEX | Coincident | M08_SUSPENSION_STRANDS top | M03_APEX socket | Strand socket |
-| M08_SUSP_BOOM | Coincident | M08_SUSPENSION_STRANDS btm | M04_BOOM_BOX tip lugs | Strand socket |
-
----
-
-## 5. VBA Macro Execution
-
-### Prerequisites
-
-1. SolidWorks 2024 SP5+ or 2026 installed
-2. STEP files for all parts placed in `solidworks/step/` directory
-3. Material library `wk20_materials.sldmat` installed (see §2)
-
-### Running the Auto-Build Macro
-
-1. Open SolidWorks
-2. **Tools → Macro → Run…**
-3. Navigate to `solidworks/macros/WK20_AutoBuild.bas`
-4. Click **Run**
-5. The macro will:
-   - Create a new assembly document (MMGS template)
-   - Insert each sub-assembly STEP file as a component
-   - Apply material assignments from the material library
-   - Apply all mate constraints (J_SLEW, J_BOOM_FOOT, etc.)
-   - Save as `WK20_Full_Assembly.SLDASM`
-
-### Expected Duration
-
-- Full build: ~5–10 minutes depending on hardware
-- 32+ GB RAM recommended for full assembly
-
-### Post-Build Verification
-
-After macro completes:
-1. Check **Evaluate → Mass Properties** — total mass should be ~1 350–1 400 tonnes
-2. Check **Evaluate → Interference Detection** — resolve any red regions
-3. Verify all mates are satisfied (green checkmarks in FeatureManager)
-4. Rotate assembly to confirm proper geometry alignment
-
----
-
-## 6. Provenance & Assumptions Log
-
-| Assumption | Source |
-|---|---|
-| Reference frame {0} at ground center, +X forward | SAE J1234 mobile equipment convention; TYHI WK-20 service manual |
-| Carbody mass 90 t | TYHI WK-20 technical specification bulletin WK20-SPEC-2024 |
-| Crawler shoe material NM400 | Standard Chinese mining shovel practice, TYHI parts catalog |
-| Roller circle diameter 6 400 mm | TYHI WK-20 GA drawing, comparable to P&H 2300XPC (6 400 mm) |
-| Boom angle fixed at 45° | TYHI WK-20 GA drawing nominal; P&H 2300XPC = 45° |
-| Boom length 18 200 mm | TYHI WK-20 boom drawing GA-WK20-004 |
-| Handle crowd stroke 2.0–7.6 m | TYHI WK-20 crowd specification |
-| Saddle pitch range -50.5° to +25° | TYHI WK-20 crowd kinematics specification |
-| Bucket volume 20 m³ | TYHI WK-20 rated dipper capacity |
-| Counterweight 135 t | TYHI WK-20 stability calculation report |
-| Hoist rope Ø57 mm | TYHI WK-20 rope schedule |
-| Suspension strand Ø76 mm | TYHI WK-20 rope schedule |
-| Material properties from GB/T standards | GB/T 1591, 5680, 3077, 11352, 1176; Baosteel NM400; ISO 12076 |
-| Tooth/shroud masses | ESCO Ultralok catalog for 20 m³ shovels |
-| Machinery masses | TYHI WK-20 technical specification; cross-checked P&H 2300XPC |
-
----
-
-## 7. File Manifest
-
-| File | Description |
-|---|---|
-| `AGENT_BUILD_GUIDE.md` | This document |
-| `sw_part_definitions.json` | Part geometry and mass definitions |
-| `sw_assembly_hierarchy.json` | Assembly tree structure |
-| `sw_mates_joints.json` | Mate/joint constraint definitions |
-| `sw_materials_map.json` | Part-to-material mapping |
-| `wk20_materials.sldmat` | SolidWorks material library XML |
-| `macros/WK20_AutoBuild.bas` | VBA auto-build macro |
-| `verify_sw_package.py` | Package verification script |
-
----
-
-*End of AGENT_BUILD_GUIDE.md*
+## 5. Automated Build Execution
+
+- **Python COM Builder (Recommended, full 92-part import + `.sldmat` assignment):**
+  - Dry run: `python solidworks/macros/wk20_sw_com_autobuild.py --dry-run`
+  - Live build in SolidWorks: `python solidworks/macros/wk20_sw_com_autobuild.py`
+- **VBA Macro (8-subassembly quick loader):** Run `solidworks/macros/WK20_AutoBuild.bas` (`Sub Main`) via **Tools -> Macro -> Run**.
+- **Zero-Warning Pre-Flight Check:** Run `python solidworks/verify_sw_package.py` before executing COM or VBA import.
