@@ -1,0 +1,15 @@
+MS02P01 rev2  02-Dec-2026 18:58:31
+MATLAB 25.2.0.3177638 (R2025b) Update 5
+G0 commit 523a944981e2d74219e35a3f6cf49dc2a66dec8a
+G0 PASS: repository clean
+G1 MD5 M2_LoadInjection = f17dcb99da107e28bae416fc79d4f5ec
+G1 MD5 M2_LoadInjection_ExactDamping = 571cf954b3c76445b9fd5c36b7ced60c
+G1 receipt matches both: PASS
+G2 damping A "66.322512", B "3800*pi/180"; other revolute parameters equal: 1  -> PASS
+A  max|e3| 1.999550e-06 (archive 1.999550e-06)  max|e4| 2.910383e-10 (archive 2.910383e-10) -> A1 PASS
+A  corr(e3,pred) 0.99999992  max|e3-pred| 2.099e-09 N m -> A2 PASS
+B  max|e3| 1.862645e-09 N m (rms 5.099e-10; 1074x below A) -> B1 PASS
+B  corr(e3,pred) 0.0208 -> B2 PASS
+B  max|e4| 2.910383e-10 N (A 2.910383e-10) -> B3 PASS
+B  relative q3 floor 6.555e-16 (A 7.037e-13)
+SUMMARY G1 PASS G2 PASS | A1 PASS A2 PASS | B1 PASS B2 PASS B3 PASS

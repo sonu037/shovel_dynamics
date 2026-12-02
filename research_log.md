@@ -2670,6 +2670,27 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-12-02 (evening) — M2 audit started; MS02P01 rev2: the zero-force floor is the damping rounding
+
+**What was done:**
+- M2 audit (user: experiment by experiment, same method as M1). Found that the independent M2 audit of 2026-11-19 (branch claude/m2-audit-findings-305062, commits 6fac79a and 0cdf5c6) was never merged: its corrections (P07 leakage sign, P06 L_n = 2.80 m unsourced, Test2 from uncommitted code with a first FAIL, P08A max NRMSE 9.71e-10 %, P04 8.46e-05) are not in this branch. Its recompute script, re-run today read-only (job 050, output in tempdir), reproduces every finding.
+- MS02P01 discussed. User decision: both A (keep the original model, record the cause) and B (measure the floor with the exact damping), following the M1 method.
+- Model copy `M2/model/M2_LoadInjection_ExactDamping.slx` built by `build_M2_LoadInjection_ExactDamping.m` (only change: revolute damping 66.322512 -> 3800*pi/180 N m/(deg/s); source unchanged, MD5 f17dcb99...; copy MD5 571cf954...). Smoke check (job 061) disclosed in the spec. Spec frozen in 523a944; run `run_MS02P01_rev2.m` from clean 523a944 (job 071, 18:58).
+
+**Key result:**
+- G0-G2 PASS; A1, A2, B1, B2, B3 all PASS.
+- A (original): max e_tau3 1.999550e-06 N m and max e_f4 2.910383e-10 N, identical to M2_null.mat; corr(e_tau3, 4.24e-7 x qdot3[deg/s]) = 0.99999992, max difference 2.1e-09 N m.
+- B (exact damping): max e_tau3 1.862645e-09 N m (relative 6.56e-16, 1074x lower), uncorrelated with qdot3 (0.02); e_f4 unchanged.
+- So the M2 "numerical floor" on q3 (P01) and the "~2.00e-06 N m finite-precision round-off" (P03) are the damping rounding, a tiny deterministic model error proportional to qdot3. The d4 floor is round-off. No M2 conclusion changes. claims.md row added; M2_README annotated in place.
+
+**Decisions & why:**
+- Original model and all archives kept as they are (bit-reproducible, consistent with frozen M1); the exact value lives only in the built copy.
+
+**Next step:**
+- MS02P02 (known load) discussion; decide how to bring in the 2026-11-19 audit corrections.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
