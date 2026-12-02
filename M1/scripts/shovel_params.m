@@ -1,5 +1,16 @@
-function P = shovel_params()
+function P = shovel_params(variant)
 %SHOVEL_PARAMS  Single source of truth for the 2-DOF cable-shovel model.
+%
+%  P = shovel_params()        -> same as shovel_params("M1")
+%  P = shovel_params("M1")    -> frozen M1 model ShovelSimulatorr2025b.slx
+%                                (no Coulomb friction in the plant; July 2026
+%                                Stage-1 results were produced in this state)
+%  P = shovel_params("M1C")   -> M1C model ShovelSimulatorr2025b_M1C.slx
+%                                (M1 + Coulomb friction on both joints)
+%
+%  The two variants share every parameter VALUE. They differ only in the
+%  flags that say which friction terms the plant contains, so one file
+%  describes both models without either overwriting the other (2026-12-02).
 %
 %  Every consumer reads THIS file:
 %   1) ShovelSimulator_v4.slx  -> Model Properties > Callbacks > InitFcn:
@@ -17,6 +28,11 @@ function P = shovel_params()
 %  All values traceable to Rasuli, Tafazoli & Dunford (IEEE 2014), Table II
 %  (dynamic identification case), except geometry offsets which are the v4
 %  planar-model construction.
+
+arguments
+    variant (1,1) string {mustBeMember(variant, ["M1", "M1C"])} = "M1"
+end
+P.variant  = char(variant);
 
 % ---- Gravity ----------------------------------------------------------
 P.g        = 9.80665;      % m/s^2
@@ -42,12 +58,25 @@ P.fv3      = 3800;         % N*m*s/rad  revolute (saddle) viscous
 P.fv3_degs = P.fv3*pi/180; % = 66.3225 N*m/(deg/s), the unit the Simscape
                            %   Revolute Joint dialog expects (VERIFIED in
                            %   .slx: DampingCoefficient = 66.322512)
-P.fc3      = 340;          % N*m        revolute Coulomb  (WIRED in M1C: -340*tanh(w/0.0003))
-P.fv4      = 1473;         % N*s/m      prismatic (crowd) viscous (in model)
-P.fc4      = 480;          % N          prismatic Coulomb (WIRED in M1C: -480*tanh(v/0.002))
+P.fc3      = 340;          % N*m        revolute Coulomb  (M1: not in plant; M1C: -340*tanh(w/0.0003))
+P.fv4      = 1473;         % N*s/m      prismatic (crowd) viscous (in both models)
+P.fc4      = 480;          % N          prismatic Coulomb (M1: not in plant; M1C: -480*tanh(v/0.002))
+P.eps3     = 0.0003;       % rad/s      tanh width of the M1C revolute Coulomb block
+P.eps4     = 0.002;        % m/s        tanh width of the M1C prismatic Coulomb block
+                           %   NOTE: the M1C MATLAB Function blocks hold their
+                           %   own copies of 340, 480, 0.0003 and 0.002; keep
+                           %   these four values equal to them.
 
 % ---- Flags describing what the .slx actually contains -----------------
-P.model_has_coulomb_rev  = true;  % revolute Coulomb fc3 (WIRED in M1C via External Force/Torque)
-P.model_has_coulomb_pris = true;  % prismatic Coulomb fc4 (WIRED in M1C via External Force/Torque1)
-P.model_has_coulomb      = true;  % true when BOTH joints have Coulomb friction
+switch P.variant
+    case 'M1'    % ShovelSimulatorr2025b.slx: viscous friction only
+        P.model_file             = 'ShovelSimulatorr2025b';
+        P.model_has_coulomb_rev  = false;
+        P.model_has_coulomb_pris = false;
+    case 'M1C'   % ShovelSimulatorr2025b_M1C.slx: viscous + Coulomb on both joints
+        P.model_file             = 'ShovelSimulatorr2025b_M1C';
+        P.model_has_coulomb_rev  = true;  % via External Force and Torque  (SID 65)
+        P.model_has_coulomb_pris = true;  % via External Force and Torque1 (SID 74)
+end
+P.model_has_coulomb = P.model_has_coulomb_rev && P.model_has_coulomb_pris; % legacy flag
 end

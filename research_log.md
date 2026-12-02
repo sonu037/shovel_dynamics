@@ -2631,6 +2631,30 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-12-02 — M1 and M1C separated in the shared scripts (shovel_params variants)
+
+**What was done** (user: M1 review; chose Option 1):
+- M1 audit from the files: the frozen M1 evidence (2026-07-07 and 2026-07-15 experiments, ShovelSimulatorr2025b.slx, ShovelSimulator.slx, make_stage1_figures.m) is unchanged since the freeze commit 267acb2. M1C (ShovelSimulatorr2025b_M1C.slx) is a separate model: block-by-block it equals the frozen M1 model plus the two Coulomb friction paths and the Fc_4 log; solver ode15s instead of VariableStepAuto.
+- The M1C work (0727f67, fc749e2) had edited the two scripts M1 and M1C share: shovel_params.m (Coulomb flags set to true; no parameter value changed) and validate_and_identify.m (adds the Coulomb terms to the prediction when the flags are true). The frozen M1 run therefore no longer reproduced at HEAD.
+- `shovel_params(variant)`: "M1" (default; flags false, model ShovelSimulatorr2025b) or "M1C" (flags true, model ShovelSimulatorr2025b_M1C). Values identical in both; P.eps3 = 0.0003 rad/s and P.eps4 = 0.002 m/s added. `validate_and_identify` v5.2: options Variant (default "M1") and SaveTo; records variant and model file in the results. `verify_m1c_clean.m` now calls the "M1C" variant.
+- Check run in the scratch folder (MATLAB R2025b, models loaded from the worktree, never saved; run records not added to the repository).
+
+**Key result:**
+- M1 at HEAD reproduces the archived run: N = 365, saddle RMSE 1.3516e-06 N m, crowd RMSE 8.1639e-11 N, m, c, Izz, fv3 recovered, fc3 = 0, scaled cond 82.2392 — the same values as M1/scripts/stage1_results.mat (2026-07-30, v5.1). (The 2026-07-07 archive has crowd RMSE 8.2262e-11 N; it predates v5.1.)
+- M1C forward validation: saddle RMSE 1.4673e-06 N m, crowd RMSE 7.8246e-11 N (the same as the 2026-11-16 receipt). First M1C identification: m 54,300.1 kg, c −1.32002 m, Izz 287,954 kg m2 (+0.02 %), fv3 3,808.9 N m s/rad (+0.23 %), fc3 339.4 N m (−0.18 %), scaled cond 88.7, from only 57 samples (ode15s logs 80 points in 30 s).
+- Rerun (user request, live in the MATLAB desktop with Mechanics Explorer): M1C given M1's 374 output times in memory (OutputOption SpecifiedOutputTimes; model not saved), so N = 365 for both. M1 again identical to the archive. M1C forward RMSE 1.3516e-06 N m / 7.9507e-11 N; identification m −0.001 %, c −0.006 %, Izz −0.15 % (287,470), fv3 +3.63 % (3,937.8), fc3 −2.53 % (331.4), scaled cond 87.2. More samples made fv3 and fc3 worse, not better: the error is the sign(q̇) regressor column against the tanh(q̇/0.0003) plant (samples near velocity reversals), not the sample count. Run records: scratch folder only.
+- Fix (user: "use tanh"): validate_and_identify [H10] uses tanh(q̇/eps3) as the Coulomb regressor column when the plant has revolute Coulomb (M1C); M1 keeps sign(q̇). Rerun in the user's MATLAB desktop through the job runner (C:\Users\IIT KGP\claude_matlab_runner, job 010_m1_m1c_tanh, 18:04-18:05): M1 unchanged (identical to the archive); M1C N = 365, forward RMSE 1.3516e-06 N m / 7.9507e-11 N, identification m 54,300.0, c −1.3200, Izz 287,900, fv3 3,800.0, fc3 340.0 — all errors 0.0000 %, scaled cond 87.2. The earlier fv3/fc3 errors were entirely the sign/tanh mismatch.
+
+**Decisions & why:**
+- Option 1 (one script set, a variant per model) over copying the scripts per model, so the two cannot drift apart. Default "M1" keeps every existing caller (M2–M4 set their own flags; the audit scripts read values only) on the frozen behaviour.
+- The M1C identification is not exact, unlike M1: the regressor uses sign(q̇) while the M1C plant uses tanh(q̇/0.0003), and the sparse ode15s output gives few samples. Recorded, not changed.
+
+**Next step:**
+- Run M1C from a clean commit and archive its identification result in M1/experiments (frozen spec first).
+- Open items for the user: verify_m1c_clean.m line 76 expects TorqueResolutionFrame 'World' while the model has the (correct) 'AttachedFrame'; its line 1 cds to the main checkout; the M1C friction blocks hold their own copies of 340, 480 and the tanh widths; whether M1C should log on a fixed time grid.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

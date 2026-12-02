@@ -7,7 +7,7 @@ fprintf('=======================================================================
 mdl = 'ShovelSimulatorr2025b_M1C';
 fprintf('Loading model: %s...\n', mdl);
 load_system(fullfile(pwd, 'M1', 'model', mdl));
-P = shovel_params();
+P = shovel_params("M1C");   % M1C flag set (2026-12-02)
 
 % 1. Inspect Stateflow Friction Function Blocks
 fprintf('\n--- 1. AUDITING MATLAB FRICTION FUNCTION BLOCKS ---\n');
@@ -173,7 +173,7 @@ fprintf('>>> Sensed tau_3 correctly reflects injected +340 Nm Coulomb friction o
 
 % 7. Run Comprehensive Forward Validation and Parameter Identification
 fprintf('\n--- 7. EXECUTING VALIDATE_AND_IDENTIFY PROTOCOL ---\n');
-results = validate_and_identify(simOut);
+results = validate_and_identify(simOut, Variant="M1C");
 fprintf('>>> validate_and_identify completed successfully. PASS.\n');
 
 close_system(mdl, 0);

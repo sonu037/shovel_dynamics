@@ -12,9 +12,9 @@ Status: V = verified against the source document by me · U = unverified/inherit
 |COG offset L\_COG\_Offset (thesis: L\_COGO)|2.82 m|Rasuli 2014 Table II / thesis Table 6. Thesis nomenclature verbatim: "the fixed perpendicular distance from the center of the gravity of the dipper and the dipper handle to the dipper bail" — used along-handle: eq. 56 gives r\_cd = d4 − L\_COGO, identical in form to our r = d4 + c|V|
 |Rotational inertia Izz3|287,900 kg·m²|Rasuli 2014 Table II / thesis Table 6. OPEN ITEM CLOSED 2026-07-23: table value is about-COM Izz3; the parameter vector Φ carries the composite (Izz3 + Md·L²\_COG\_Offset) separately — no double-counting in our parallel-axis usage|V|
 |Revolute viscous fv3|3,800 N·m·s/rad = 66.322512 N·m/(deg/s)|Rasuli 2014, Table II. NOTE: initially misread as 340 (column swap); corrected 2026-07-06|V|
-|Revolute Coulomb fc3|340 N·m|Rasuli 2014, Table II. NOT yet in the Simscape model|V|
+|Revolute Coulomb fc3|340 N·m|Rasuli 2014, Table II. Not in the frozen M1 model (ShovelSimulatorr2025b.slx); wired in M1C (ShovelSimulatorr2025b\_M1C.slx) as −340·tanh(q̇₃/0.0003) since 2026-11-16. Select with shovel\_params("M1") / ("M1C") (2026-12-02)|V|
 |Prismatic viscous fv4|1,473 N·s/m|Rasuli 2014, Table II|V|
-|Prismatic Coulomb fc4|480 N|Rasuli 2014, Table II. NOT yet in model|V|
+|Prismatic Coulomb fc4|480 N|Rasuli 2014, Table II. Not in the frozen M1 model; wired in M1C as −480·tanh(ḋ₄/0.002) along the slide (Z) since 2026-11-16 (the 2026-11-13 version applied it along X, across the slide). Select with shovel\_params("M1") / ("M1C") (2026-12-02)|V|
 |Hoist motor const K\_H|1,940 N/A (dynamic) / 1,715 N/A (static)|Rasuli 2014, Tables II / I. Varies with field current (30 A vs 70 A regimes) — field log required for real data|V|
 |Crowd motor const K\_C|3,950 N/A (dynamic) / 4,418 N/A (static)|Rasuli 2014, Tables II / I|V|
 |Static-case Md, L|56,900 kg (thesis Table 5: 56,960 kg), 3.27 m|Rasuli 2014 Table I vs thesis Table 5 — DISCREPANCY between the two documents, logged. Separate static experiment; we use the dynamic set, identical in both|V (with discrepancy)|

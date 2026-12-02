@@ -59,14 +59,23 @@ function results = validate_and_identify(out, opts)
 %    validate_and_identify(out, ForceGradient=true)           % C1 reproduction
 %    validate_and_identify(out, T_TRIM=0)                     % ablation run
 %    r = validate_and_identify(out, T_TRIM=0, ForceGradient=true)  % 2x2 corner
+%    validate_and_identify(out, Variant="M1C")                % M1C model (with Coulomb)
+%    validate_and_identify(out, SaveTo="C:/tmp/run.mat")      % save somewhere else
 arguments
     out                                     % Simulink.SimulationOutput
     opts.T_TRIM        (1,1) double  = 0.5  % s; 10*tau_filter startup trim
     opts.ForceGradient (1,1) logical = false % true = differentiate velocities
+    opts.Variant       (1,1) string  = "M1" % "M1" (frozen, no Coulomb) or "M1C"   [H9]
+    opts.SaveTo        (1,1) string  = "stage1_results.mat"  % run-record path  [H9]
 end
-SCRIPT_VERSION = 'v5.1 (2026-07-15)';
+%  [H9] (v5.2, 2026-12-02) Variant selects the shovel_params flag set, so
+%       one script predicts the right friction for each model: M1 (frozen
+%       July pipeline, flags false) or M1C (Coulomb on both joints).
+%       SaveTo lets check runs write somewhere other than the archive.
+SCRIPT_VERSION = 'v5.2 (2026-12-02)';
 close all
-P = shovel_params();                                    % [G1]
+P = shovel_params(opts.Variant);                        % [G1][H9]
+fprintf('[i] Model variant: %s (%s.slx)\n', P.variant, P.model_file);
 
 %% 0b. Run configuration - declared, printed, saved with results   [H1]
 T_TRIM         = opts.T_TRIM;
@@ -131,9 +140,9 @@ tau_pred = (P.Izz + P.m.*r.^2).*q_dd ...        % inertia (parallel axis)
          + 2*P.m.*r.*d_d.*q_d ...               % Coriolis
          + P.m*P.g.*r.*cos(q) ...               % gravity
          + P.fv3.*q_d;                          % viscous [G3]
-has_coulomb_rev = (isfield(P, 'model_has_coulomb_rev') && P.model_has_coulomb_rev) || P.model_has_coulomb;
+has_coulomb_rev = P.model_has_coulomb_rev;
 if has_coulomb_rev
-    tau_pred = tau_pred + P.fc3*tanh(q_d / 0.0003);
+    tau_pred = tau_pred + P.fc3*tanh(q_d / P.eps3);
 end
 
 [R2_f, RMSE_f, NRMSE_f] = local_fit_metrics(tau, tau_pred);
@@ -155,11 +164,19 @@ fprintf('  R^2 = %.6f   RMSE = %.0f Nm   NRMSE = %.2f %%\n', R2_f, RMSE_f, NRMSE
 
 %% 5. IDENTIFICATION (Rasuli-style tau = Y*theta) + uncertainty   [G6]
 %  theta1=m  theta2=m*c  theta3=m*c^2+Izz  theta4=fv3  theta5=fc3
+%  [H10] (2026-12-02) Coulomb column matches the plant's friction law:
+%        tanh(q_d/eps3) when the plant has revolute Coulomb (M1C), else
+%        sign(q_d) as in the frozen July pipeline (M1; fc3 = 0 there).
+if has_coulomb_rev
+    coul_col = tanh(q_d / P.eps3);
+else
+    coul_col = sign(q_d);
+end
 Y = [ d.^2.*q_dd + 2*d.*d_d.*q_d + P.g*d.*cos(q), ...  % m
       2*d.*q_dd  + 2*d_d.*q_d    + P.g*cos(q),    ...  % m*c
       q_dd, ...                                        % m*c^2 + Izz
       q_d,  ...                                        % fv3 (viscous)
-      sign(q_d) ];                                     % fc3 (Coulomb)
+      coul_col ];                                      % fc3 (Coulomb) [H10]
 p = size(Y,2);
 if N <= p                                              % [H7]
     error('N = %d samples <= p = %d parameters: covariance undefined.', N, p);
@@ -202,7 +219,6 @@ fprintf('  %-12s %14.1f %14.1f %14g\n','m [kg]',      m_hat,   1.96*seT(1), P.m)
 fprintf('  %-12s %14.4f %14.4f %14g\n','c [m]',       c_hat,   1.96*se_c,   P.c);
 fprintf('  %-12s %14.0f %14.0f %14g\n','Izz [kgm^2]', Izz_hat, 1.96*se_I,   P.Izz);
 fprintf('  %-12s %14.1f %14.1f %14g\n','fv3 [Nms/rad]',fv3_hat, ci95(4),    P.fv3);   % [G7]
-has_coulomb_rev = (isfield(P, 'model_has_coulomb_rev') && P.model_has_coulomb_rev) || P.model_has_coulomb;
 fprintf('  %-12s %14.1f %14.1f %14s\n','fc3 [Nm]',    fc3_hat, ci95(5), ...
         local_tern(has_coulomb_rev, num2str(P.fc3), '0 (not in model)'));
 fprintf(['\n  Read the CIs, not the point estimates: a CI spanning the truth\n' ...
@@ -224,9 +240,9 @@ F4_pred = P.m.*d_dd ...                         % linear inertia
         - P.m.*r.*q_d.^2 ...                    % centrifugal
         + P.m*P.g.*sin(q) ...                   % gravity along slide
         + P.fv4.*d_d;                           % viscous (1473 N*s/m, in model)
-has_coulomb_pris = (isfield(P, 'model_has_coulomb_pris') && P.model_has_coulomb_pris) || P.model_has_coulomb;
+has_coulomb_pris = P.model_has_coulomb_pris;
 if has_coulomb_pris
-    F4_pred = F4_pred + P.fc4*tanh(d_d / 0.002);
+    F4_pred = F4_pred + P.fc4*tanh(d_d / P.eps4);
 end
 
 % Sign-convention check: detect a flipped sensing convention explicitly.
@@ -255,7 +271,7 @@ fprintf('  R^2 = %.6f   RMSE = %.0f N   NRMSE = %.2f %%\n', R2_c, RMSE_c, NRMSE_
 
 %% 8. Save the run record for the thesis   [G9][H4][H5]
 results = struct('date',char(datetime("now")), ...
-    'script_version',SCRIPT_VERSION, ...
+    'script_version',SCRIPT_VERSION, 'variant',P.variant, 'model_file',P.model_file, ...
     'T_TRIM',T_TRIM, 'FORCE_GRADIENT',FORCE_GRADIENT, ...
     'accel_source_q',accel_src_q, 'accel_source_d',accel_src_d, 'N',N, ...
     'fwd_revolute',struct('R2',R2_f,'RMSE',RMSE_f,'NRMSE_pct',NRMSE_f), ...
@@ -265,9 +281,9 @@ results = struct('date',char(datetime("now")), ...
         'se_c',se_c,'se_Izz',se_I,'R2',R2_id, ...
         'condY_raw',condY_raw,'condY_scaled',condY_scaled), ...
     'params_used',P);
-save('stage1_results.mat','results');
-fprintf('\n[i] Run record saved to stage1_results.mat (%s | T_TRIM=%.2f | FG=%d)\n', ...
-        SCRIPT_VERSION, T_TRIM, FORCE_GRADIENT);
+save(opts.SaveTo,'results');
+fprintf('\n[i] Run record saved to %s (%s | %s | T_TRIM=%.2f | FG=%d)\n', ...
+        opts.SaveTo, SCRIPT_VERSION, P.variant, T_TRIM, FORCE_GRADIENT);
 end   % ===== closes function validate_and_identify =====
 
 %% ----------------------------------------------------------------------
