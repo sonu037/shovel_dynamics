@@ -2691,6 +2691,30 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-12-02 (evening) — MS02P02 rev2: the horizontal force had never been applied; now verified
+
+**What was done:**
+- User decisions: bring in the 2026-11-19 audit corrections per experiment (P04, P06, P07, P08 when reached); P02 option 1 (full); every MATLAB run uses the script's own settings (30 s etc.), smoke checks included.
+- Smoke check (job 080, recover_load defaults) found that Fx0 has no effect: in M2_LoadInjection.slx F0_x is a model-workspace variable that no block uses; the External Force and Torque block (SID 62) has only EnableForceY; outF logs Fy only; recover_load then sets Fx = 0. So the Fx terms of J'F were never exercised in M2 (all archives are Fx = 0, as their rows say).
+- Built `M2_LoadInjection_Fxy.slx` with `build_M2_LoadInjection_Fxy.m` (source unchanged): exact damping; Sine Wave Fx (F0_x, omega_F) and Sine Wave2 into one World-frame force vector [Fx; Fy; 0] through the existing converter; outF = [Fx Fy]. First two builder attempts stopped at a block-type check (library path has a line break; then no 'SourceType' parameter); fixed to check the block's own force parameters; nothing else changed.
+- Spec frozen in f3353b4; `run_MS02P02_rev2.m` from clean f3353b4 (job 090, 19:06).
+
+**Key result:**
+- G0-G2 PASS; A1, B1, B'1, C1, D1, D2 all PASS.
+- A: original model reproduces the 2026-08-25 archive in slope, intercept, 1-R^2, max error and NRMSE on both channels, to all digits.
+- B (exact damping, Fy): slope -1, max error 1.98e-09 N m. B' (FXY copy, Fx = 0): bit-identical to B.
+- C (Fx only, 100 kN): slope -1.0000000 both channels, max error 1.98e-09 N m / 3.27e-10 N. D (Fx + Fy): slope -1.0000000, 2.33e-09 N m / 4.08e-10 N.
+- D2 control: with Fx dropped from J'F, q3 slope 0.108 and 1-R^2 0.925, so the test has power.
+- claims.md row added; M2_README annotated in place.
+
+**Decisions & why:**
+- Fx wired in a built copy so the original model and every archive stay reproducible; the copy is proven equivalent at Fx = 0 (B').
+
+**Next step:**
+- MS02P03 (amplitude sweep) discussion.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

@@ -1,0 +1,31 @@
+MS02P02 rev2  02-Dec-2026 19:06:09
+MATLAB 25.2.0.3177638 (R2025b) Update 5
+G0 commit f3353b41505ad83b0da14433c5ea4d761ff40b35
+G0 PASS: repository clean
+G1 MD5 M2_LoadInjection = f17dcb99da107e28bae416fc79d4f5ec
+G1 MD5 M2_LoadInjection_ExactDamping = 571cf954b3c76445b9fd5c36b7ced60c
+G1 MD5 M2_LoadInjection_Fxy = 0f2f8a8b9ac527bfa58c28401acdb829
+G1 receipts match: PASS
+G2 A  applied max|Fx| 0.0000 kN, max|Fy| 100.0000 kN (requested 0 / 100) -> PASS
+G2 B  applied max|Fx| 0.0000 kN, max|Fy| 100.0000 kN (requested 0 / 100) -> PASS
+G2 Bp applied max|Fx| 0.0000 kN, max|Fy| 100.0000 kN (requested 0 / 100) -> PASS
+G2 C  applied max|Fx| 100.0000 kN, max|Fy| 0.0000 kN (requested 100 / 0) -> PASS
+G2 D  applied max|Fx| 100.0000 kN, max|Fy| 100.0000 kN (requested 100 / 100) -> PASS
+A  q3 slope      -1.0000000000e+00  archive -1.0000000000e+00  PASS
+A  q3 intercept  -2.4637584443e-07  archive -2.4637584443e-07  PASS
+A  q3 oneMinusR2 7.6733893735e-24  archive 7.6733893735e-24  PASS
+A  q3 maxAbsErr  1.9997823983e-06  archive 1.9997823983e-06  PASS
+A  q3 NRMSE_pct  9.7065911730e-11  archive 9.7065911730e-11  PASS
+A  d4 slope      -1.0000000000e+00  archive -1.0000000000e+00  PASS
+A  d4 intercept  4.7672565903e-11  archive 4.7672565903e-11  PASS
+A  d4 oneMinusR2 1.8528855528e-30  archive 1.8528855528e-30  PASS
+A  d4 maxAbsErr  3.3469405025e-10  archive 3.3469405025e-10  PASS
+A  d4 NRMSE_pct  5.0687316989e-14  archive 5.0687316989e-14  PASS
+A1 -> PASS
+B  slope -1.0000000 -1.0000000 | 1-R2 1.232e-30 1.853e-30 | max err 1.979e-09 N m 3.347e-10 N | max err/peak 2.695e-15 3.868e-15
+Bp slope -1.0000000 -1.0000000 | 1-R2 1.232e-30 1.853e-30 | max err 1.979e-09 N m 3.347e-10 N | max err/peak 2.695e-15 3.868e-15
+C  slope -1.0000000 -1.0000000 | 1-R2 8.302e-31 1.879e-30 | max err 1.979e-09 N m 3.274e-10 N | max err/peak 1.869e-15 3.792e-15
+D  slope -1.0000000 -1.0000000 | 1-R2 7.316e-30 5.041e-31 | max err 2.328e-09 N m 4.075e-10 N | max err/peak 5.223e-15 2.881e-15
+B1 PASS | Bp1 (identical to B: tau3 1 e3 1 q3 1) PASS | C1 PASS | D1 PASS
+D2 control (Fx dropped): q3 slope 0.1080, 1-R2 9.2491e-01 -> PASS
+SUMMARY G1 PASS G2 PASS | A1 PASS B1 PASS Bp1 PASS C1 PASS D1 PASS D2 PASS
