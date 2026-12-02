@@ -47,6 +47,7 @@ GREEN_P = RGBColor(0xE4, 0xF3, 0xE6)
 PEACH_P = RGBColor(0xFD, 0xEB, 0xDD)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 DARK = RGBColor(0x0A, 0x1E, 0x4A)
+INK2 = RGBColor(0x26, 0x32, 0x38)
 STATE = {
     "closed": (RGBColor(0x2E, 0x7D, 0x32), "Closed"),
     "in_audit": (ORANGE, "In audit"),
@@ -374,7 +375,7 @@ def reset_notes_master(prs):
 
 def numbers_note(e):
     lines = ["EVERY NUMBER ON THESE SLIDES AND WHERE IT COMES FROM"]
-    for k, r in enumerate(e["results"]):
+    for r in e["results"]:
         lines.append(f"- {plain(r[0])}: {plain(r[1])}")
     lines.append("Automatically checked against the archive before this deck was built:")
     for c in e["checks"]:
@@ -388,6 +389,106 @@ def qa_note(e):
     return "\n".join(["LIKELY QUESTIONS"] + [f"Q: {plain(q)}\nA: {plain(a)}" for q, a in e["qa"]])
 
 
+# ---------------------------------------------------------------- infographic cards
+# Card language: outlined frame, filled inner card, darker number disc, white text,
+# small connector rings between cards, dotted foot. Palette below; CMPDI frame kept.
+PAL = [RGBColor(0x3D, 0x6A, 0x96), RGBColor(0x8A, 0x1C, 0x5C), RGBColor(0xE0, 0x9A, 0x2E), RGBColor(0xB3, 0x3B, 0x2E),
+       RGBColor(0x2E, 0x7D, 0x6E), RGBColor(0x5A, 0x4E, 0x8C)]
+SCOL = {"closed": RGBColor(0x2E, 0x7D, 0x32), "in_audit": RGBColor(0xE0, 0x9A, 0x2E),
+        "not_reaudited": RGBColor(0x3D, 0x6A, 0x96), "draft": RGBColor(0x8A, 0x1C, 0x5C),
+        "planned": RGBColor(0x7F, 0x8C, 0x99), "blocked": RGBColor(0xB3, 0x3B, 0x2E)}
+
+
+def shade(c, f=0.72):
+    return RGBColor(int(c[0] * f), int(c[1] * f), int(c[2] * f))
+
+
+def rrect(slide, x, y, w, h, fill=None, line=None, lw=1.5, radius=0.1):
+    s = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    s.adjustments[0] = radius
+    if fill is None:
+        s.fill.background()
+    else:
+        s.fill.solid(); s.fill.fore_color.rgb = fill
+    if line is None:
+        s.line.fill.background()
+    else:
+        s.line.color.rgb = line; s.line.width = Pt(lw)
+    s.shadow.inherit = False
+    return s
+
+
+def disc(slide, cx, cy, d, fill, text, size=16, line=None):
+    s = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx - d / 2), Inches(cy - d / 2), Inches(d), Inches(d))
+    s.fill.solid(); s.fill.fore_color.rgb = fill
+    if line is None:
+        s.line.fill.background()
+    else:
+        s.line.color.rgb = line; s.line.width = Pt(1.5)
+    s.shadow.inherit = False
+    if text:
+        textbox(slide, cx - d / 2, cy - d / 2, d, d, [{"t": text, "size": size, "bold": True, "color": WHITE,
+                                                      "align": PP_ALIGN.CENTER}], anchor=MSO_ANCHOR.MIDDLE, margin=0)
+    return s
+
+
+def ring(slide, cx, cy, color, d=0.13):
+    disc(slide, cx, cy, d, WHITE, None, line=color)
+
+
+def hline(slide, x1, x2, y, color, w=1.5):
+    ln = slide.shapes.add_connector(1, Inches(x1), Inches(y), Inches(x2), Inches(y))
+    ln.line.color.rgb = color; ln.line.width = Pt(w)
+    return ln
+
+
+def card(slide, x, y, w, h, color, num, head, body, hsize=15, bsize=12, align=PP_ALIGN.CENTER, dd=0.58):
+    """Collidu-style card: outline frame, filled inner card, number disc, white text."""
+    rrect(slide, x, y, w, h, WHITE, color, 1.5, 0.12)
+    rrect(slide, x + 0.1, y + 0.1, w - 0.2, h - 0.32, color, None, radius=0.1)
+    disc(slide, x + w / 2, y + 0.18 + dd / 2, dd, shade(color), num, size=17 if dd > 0.5 else 14)
+    paras = []
+    if head:
+        paras.append({"t": head, "size": hsize, "bold": True, "color": WHITE, "align": align, "after": 4})
+    if body:
+        for b in (body if isinstance(body, list) else [body]):
+            paras.append({"t": b, "size": bsize, "color": WHITE, "align": align, "after": 3})
+    textbox(slide, x + 0.16, y + 0.27 + dd, w - 0.32, h - 0.55 - dd, paras)
+    for k in range(5):  # dotted foot
+        disc(slide, x + w / 2 + (k - 2) * 0.16, y + h - 0.11, 0.045, color, None)
+
+
+def card_row(slide, items, x, y, w, h, gap=0.32, colors=None, **kw):
+    """items: [(num, head, body)]; cards joined by connector rings like the reference."""
+    n = len(items)
+    cw = (w - gap * (n - 1)) / n
+    for i, (num, head, body) in enumerate(items):
+        col = (colors or PAL)[i % len(colors or PAL)]
+        cx = x + i * (cw + gap)
+        card(slide, cx, y, cw, h, col, num, head, body, **kw)
+        if i < n - 1:
+            nxt = (colors or PAL)[(i + 1) % len(colors or PAL)]
+            ym = y + h / 2
+            hline(slide, cx + cw, cx + cw + gap / 2, ym, col)
+            hline(slide, cx + cw + gap / 2, cx + cw + gap, ym, nxt)
+            ring(slide, cx + cw + 0.02, ym, col)
+            ring(slide, cx + cw + gap - 0.02, ym, nxt)
+
+
+def tab_row(slide, x, y, w, h, color, label, body, lsize=13, bsize=13, lw=1.75):
+    """Horizontal result card: coloured label tab with disc, outlined body."""
+    rrect(slide, x, y, w, h, WHITE, color, 1.5, 0.18)
+    rrect(slide, x, y, lw, h, color, None, radius=0.18)
+    textbox(slide, x + 0.08, y, lw - 0.12, h, [{"t": label, "size": lsize, "bold": True, "color": WHITE}],
+            anchor=MSO_ANCHOR.MIDDLE)
+    textbox(slide, x + lw + 0.08, y, w - lw - 0.14, h, [{"t": body, "size": bsize}], anchor=MSO_ANCHOR.MIDDLE)
+
+
+def subtitle_line(slide, t):
+    textbox(slide, 0.4, 1.22, 12.4, 0.35, [{"t": t, "size": 15, "color": RGBColor(0x59, 0x59, 0x59)}], margin=0.02)
+
+
+# ---------------------------------------------------------------- build
 def build(reg, commit):
     d = reg["deck"]
     prs = Presentation(DECK / d["template"])
@@ -400,47 +501,38 @@ def build(reg, commit):
                          "every number on a result slide was checked against the archived run files before the file was written.")
     n = 1
 
-    def new(t):
+    def new(t, sub=None):
         nonlocal n
         s = prs.slides.add_slide(M)
         n += 1
         title(s, t)
+        if sub:
+            subtitle_line(s, sub)
         slide_no(s, n)
         return s
 
     # 2 project and contribution
     pj = reg["project"]
-    s = new(pj["title"])
-    panel(s, 0.4, 1.45, 6.1, 4.95, BLUE_P)
-    textbox(s, 0.52, 1.53, 5.86, 4.8, [{"t": pj["left_head"], "size": 20, "bold": True, "color": NAVY}] +
-            [{"t": x, "size": 17, "bullet": True, "after": 6} for x in pj["left"]])
-    panel(s, 6.8, 1.45, 6.1, 4.95, GREEN_P)
-    textbox(s, 6.92, 1.53, 5.86, 4.8, [{"t": pj["right_head"], "size": 20, "bold": True, "color": NAVY}] +
-            [{"t": x, "size": 17, "bullet": True, "after": 6} for x in pj["right"]])
+    s = new(pj["title"], "What MT-189 is, and which part of it is mine")
+    for k, (head, items, col) in enumerate(((pj["left_head"], pj["left"], PAL[0]), (pj["right_head"], pj["right"], PAL[1]))):
+        x = 0.4 + k * 6.4
+        rrect(s, x, 1.7, 6.1, 4.7, WHITE, col, 1.5, 0.06)
+        rrect(s, x + 0.1, 1.8, 5.9, 0.62, col, None, radius=0.2)
+        disc(s, x + 0.45, 2.11, 0.48, shade(col), f"0{k + 1}", size=14)
+        textbox(s, x + 0.8, 1.8, 5.1, 0.62, [{"t": head, "size": 19, "bold": True, "color": WHITE}], anchor=MSO_ANCHOR.MIDDLE)
+        textbox(s, x + 0.2, 2.55, 5.7, 3.8, [{"t": t, "size": 16, "bullet": True, "after": 7} for t in items])
     source_strip(s, pj["source"])
     notes(s, plain(pj["notes"]))
 
     # 3 method
-    s = new("How each result is produced and checked")
-    steps = [("1", "Frozen spec", "question, gates and predictions committed before the run"),
-             ("2", "Clean-commit run", "script refuses a dirty repository; logs commit, MATLAB version, model MD5"),
-             ("3", "Gates + predictions", "pass/fail written in advance; failures reported, not re-run"),
-             ("4", "Archive + claims", "run files, log, claims.md row; only then onto these slides")]
-    for i, (k, h, t) in enumerate(steps):
-        x = 0.4 + i * 3.17
-        panel(s, x, 1.5, 2.95, 2.3, WHITE)
-        circ = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + 0.15), Inches(1.65), Inches(0.55), Inches(0.55))
-        circ.fill.solid(); circ.fill.fore_color.rgb = ORANGE; circ.line.fill.background(); circ.shadow.inherit = False
-        textbox(s, x + 0.15, 1.65, 0.55, 0.55, [{"t": k, "size": 18, "bold": True, "color": WHITE, "align": PP_ALIGN.CENTER}],
-                anchor=MSO_ANCHOR.MIDDLE, margin=0)
-        textbox(s, x + 0.8, 1.65, 2.1, 0.55, [{"t": h, "size": 16, "bold": True, "color": NAVY}], anchor=MSO_ANCHOR.MIDDLE)
-        textbox(s, x + 0.15, 2.35, 2.7, 1.4, [{"t": t, "size": 14}])
-        if i < 3:
-            a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(x + 2.98), Inches(2.5), Inches(0.17), Inches(0.3))
-            a.fill.solid(); a.fill.fore_color.rgb = ORANGE; a.line.fill.background(); a.shadow.inherit = False
-    panel(s, 0.4, 4.05, 12.5, 2.35, GREEN_P)
-    textbox(s, 0.52, 4.13, 12.26, 2.2, [{"t": "Rules every result on the following slides obeys", "size": 16, "bold": True, "color": NAVY}] +
-            [{"t": x, "size": 14, "bullet": True} for x in reg["method"]])
+    s = new("How each result is produced and checked", "Four steps every number on the result slides has passed")
+    card_row(s, [("01", "Frozen spec", "Question, gates and predictions committed to git before the run"),
+                 ("02", "Clean-commit run", "Script refuses a dirty repository; logs commit, MATLAB version and model MD5"),
+                 ("03", "Gates + predictions", "Pass/fail written in advance; failures reported, not re-run"),
+                 ("04", "Archive + claims", "Run files, log and claims.md row; only then onto these slides")],
+             0.5, 1.75, 12.3, 2.75, hsize=17, bsize=13)
+    rrect(s, 0.4, 4.7, 12.5, 1.7, WHITE, NAVY, 1.0, 0.08)
+    textbox(s, 0.55, 4.76, 12.2, 1.6, [{"t": x, "size": 14, "bullet": True, "after": 3} for x in reg["method"]])
     source_strip(s, "Procedure: deck/README.md and each experiment's SPEC.md. Numbers on result slides are checked "
                     "automatically against the archived summary files before this deck is written.")
     notes(s, "Why this slide: it answers ‘how do I know these numbers are real?’ before anyone asks. "
@@ -449,45 +541,53 @@ def build(reg, commit):
              "Failed predictions are kept and reported (e.g. the two M1 closure attempts that stopped at gate G0 are logged). "
              "Verification vs validation: everything so far is verification in simulation; no real-machine validation is claimed.")
 
-    # 4 roadmap
-    s = new("Milestones M1–M9: where each one stands")
-    rows = []
-    for m in reg["roadmap"]:
-        col, lab = STATE[m["state"]]
-        rows.append([m["id"], m["name"], (lab, col), m["audit"]])
-    table(s, 0.4, 1.45, 12.5, rows, [0.75, 4.6, 1.75, 5.4], head=["", "Milestone", "Status", "Audit note"], size=14, rowh=0.5)
+    # 4 roadmap: nine milestone cards coloured by status
+    s = new("Milestones M1–M9: where each one stands", "Colour = status after the re-audit of 2 December 2026")
+    rm = reg["roadmap"]
+    rows = [rm[:5], rm[5:]]
+    for r, row in enumerate(rows):
+        cw, gap = 2.3, 0.25
+        x0 = 0.4 + (12.5 - (len(row) * cw + (len(row) - 1) * gap)) / 2
+        y = 1.72 + r * 2.38
+        for i, m in enumerate(row):
+            col = SCOL[m["state"]]
+            x = x0 + i * (cw + gap)
+            rrect(s, x, y, cw, 2.2, WHITE, col, 1.5, 0.1)
+            rrect(s, x + 0.08, y + 0.08, cw - 0.16, 0.62, col, None, radius=0.25)
+            textbox(s, x + 0.1, y + 0.08, 0.9, 0.62, [{"t": m["id"], "size": 20, "bold": True, "color": WHITE}],
+                    anchor=MSO_ANCHOR.MIDDLE)
+            textbox(s, x + 0.85, y + 0.08, cw - 0.95, 0.62, [{"t": STATE[m["state"]][1], "size": 12, "bold": True,
+                                                             "color": WHITE, "align": PP_ALIGN.RIGHT}], anchor=MSO_ANCHOR.MIDDLE)
+            textbox(s, x + 0.08, y + 0.75, cw - 0.16, 1.4, [{"t": m["name"], "size": 13, "bold": True, "color": INK2, "after": 3},
+                                                            {"t": m["audit"], "size": 10.5}])
+            if i < len(row) - 1:
+                ring(s, x + cw + gap / 2, y + 1.1, col, 0.1)
     source_strip(s, "Source: claims.md roadmap table; audits of 18–19 Nov 2026 and 2 Dec 2026. "
                     "‘Not re-audited’ = earlier results stand as recorded but have not been re-run in this round.")
     notes(s, "Only M1 is closed after the re-audit; M2 is being re-audited experiment by experiment (P01 and P02 done). "
              "M3 and M4 have earlier results that have not been re-run in this round, so they are not shown as results here. "
              "M5 and M6 are frozen model drafts; their results were not verified in the 18 Nov audit. M8 waits for NCL telemetry and weighbridge data.")
 
-    # result slides: (a) question, why, model, setup, limits; (b) results and figure
+    # result slides
     for e in reg["entries"]:
         status = "Verified in simulation" if e["status"] == "VERIFICATION" else e["status"]
         s = new(e["title"])
         chip(s, 0.4, 1.4, 4.2, "Status", status, STATE["closed"][0])
         chip(s, 4.8, 1.4, 3.0, "Closed", e["closed"], NAVY)
         chip(s, 8.0, 1.4, 4.9, "Evidence", "backup slides, " + e.get("short", e["id"]), NAVY)
-        panel(s, 0.4, 1.95, 12.5, 0.75, BLUE_P)
-        textbox(s, 0.52, 1.95, 12.26, 0.75, [{"t": "Question:  " + e["question"], "size": 16, "bold": True, "color": NAVY}],
+        rrect(s, 0.4, 1.92, 12.5, 0.66, BLUE_P, NAVY, 1.0, 0.15)
+        textbox(s, 0.55, 1.92, 12.2, 0.66, [{"t": "Question:  " + e["question"], "size": 16, "bold": True, "color": NAVY}],
                 anchor=MSO_ANCHOR.MIDDLE)
-        y = 2.85
+        y = 2.68
         for k, tex in enumerate(e.get("equations", [])):
-            panel(s, 0.4, y, 12.5, 0.85, WHITE)
-            textbox(s, 0.52, y + 0.02, 12.2, 0.3, [{"t": e.get("eq_label", "Model"), "size": 12, "bold": True, "color": NAVY}])
-            picture_fit(s, equation(tex, f"{e['id']}_{k}"), 0.7, y + 0.28, 11.9, 0.5)
-            y += 1.0
-        panel(s, 0.4, y, 7.6, 6.4 - y, GREEN_P)
-        textbox(s, 0.52, y + 0.08, 7.36, 6.25 - y, [{"t": "Setup", "size": 16, "bold": True, "color": NAVY}] +
-                [{"t": x, "size": 14, "bullet": True, "after": 5} for x in e["setup"]])
-        h2 = (6.4 - y - 0.15) / 2
-        panel(s, 8.2, y, 4.7, h2, BLUE_P)
-        textbox(s, 8.32, y + 0.05, 4.46, h2 - 0.1, [{"t": "Why", "size": 16, "bold": True, "color": NAVY},
-                                                   {"t": e["why"], "size": 13}])
-        panel(s, 8.2, y + h2 + 0.15, 4.7, h2, PEACH_P)
-        textbox(s, 8.32, y + h2 + 0.2, 4.46, h2 - 0.1, [{"t": "Limits", "size": 16, "bold": True, "color": NAVY},
-                                                       {"t": e["limits"], "size": 13}])
+            rrect(s, 0.4, y, 12.5, 0.82, WHITE, NAVY, 1.0, 0.1)
+            textbox(s, 0.55, y + 0.02, 12.2, 0.3, [{"t": e.get("eq_label", "Model"), "size": 12, "bold": True, "color": NAVY}])
+            picture_fit(s, equation(tex, f"{e['id']}_{k}"), 0.7, y + 0.28, 11.9, 0.48)
+            y += 0.92
+        items = [(f"0{i + 1}", None, t) for i, t in enumerate(e["setup"])]
+        items += [("?", "Why", e["why"]), ("!", "Limits", e["limits"])]
+        card_row(s, items, 0.45, y + 0.05, 12.4, 6.42 - y - 0.05, gap=0.22,
+                 colors=[PAL[0], PAL[0], PAL[0], PAL[4], PAL[3]], bsize=12, hsize=14, dd=0.44)
         source_strip(s, "Source: " + e["sources"])
         notes(s, "SAY\n" + plain(e["say"]) + "\n\nWHY THIS EXPERIMENT\n" + plain(e["why"]) +
               "\n\nLIMITS (say them before anyone asks)\n" + plain(e["limits"]) + "\n\n" + qa_note(e))
@@ -495,60 +595,65 @@ def build(reg, commit):
         s = new(e["title"] + ": results")
         chip(s, 0.4, 1.4, 4.2, "Status", status, STATE["closed"][0])
         chip(s, 4.8, 1.4, 3.0, "Closed", e["closed"], NAVY)
-        table(s, 0.4, 1.95, 5.3, [list(r) for r in e["results"]], [1.6, 3.7],
-              head=["Case", "Result"], size=13, rowh=0.62)
-        picture_fit(s, DECK / e["figure"], 5.9, 1.95, 7.0, 4.5)
+        k = len(e["results"])
+        rh, rg = min(1.0, (4.45 - 0.15 * (k - 1)) / k), 0.15
+        for i, (lab, body) in enumerate(e["results"]):
+            tab_row(s, 0.4, 1.98 + i * (rh + rg), 5.5, rh, PAL[i % 4], lab, body, lsize=12, bsize=12, lw=1.55)
+        picture_fit(s, DECK / e["figure"], 6.1, 1.95, 6.8, 4.5)
         source_strip(s, "Source: " + e["sources"] + ".  Figure drawn from the archived run files by deck/make_deck_figures.m.")
         notes(s, numbers_note(e) + "\n\n" + qa_note(e))
 
     # open items
-    s = new("Open items and next steps")
-    hh = 0.5 + 0.55 * len(reg["open_items"])
-    panel(s, 0.4, 1.45, 12.5, hh, BLUE_P)
-    textbox(s, 0.52, 1.6, 12.26, hh - 0.2, [{"t": x, "size": 18, "bullet": True, "after": 10} for x in reg["open_items"]])
+    s = new("Open items and next steps", "What is still open, in the order it will be done")
+    oi = reg["open_items"]
+    card_row(s, [(f"0{i + 1}", None, t) for i, t in enumerate(oi)], 0.5, 1.8, 12.3, 3.2, hsize=15, bsize=14)
     source_strip(s, f"Deck generated from the repository (commit {commit[:7]}) on {built}; "
                     "each closed milestone or sub-part adds its slides in the same commit.")
     notes(s, "Each item is recorded in the repository (claims.md, M1/M1_CLOSURE.md, M2_README.md). "
              "The 19 Nov audit corrections are brought in experiment by experiment as each M2 protocol is re-run.")
 
-    # backup: evidence trail and likely questions per result
+    # backup divider
     s = prs.slides.add_slide(M); n += 1
     slide_no(s, n)
-    panel(s, 0.4, 2.6, 12.5, 2.0, BLUE_P)
-    textbox(s, 0.6, 2.7, 12.1, 1.8, [
-        {"t": "BACKUP: EVIDENCE TRAIL AND LIKELY QUESTIONS", "size": 34, "bold": True, "color": ORANGE, "font": NARROW},
-        {"t": "For each result: every gate and prediction as frozen before the run, the measured value, the files and the commit; "
-              "then the questions a reviewer is likely to ask, with sourced answers.", "size": 16}], anchor=MSO_ANCHOR.MIDDLE)
+    card_row(s, [("A", "Evidence trail", "Every gate and prediction as frozen before the run, the measured value, the files and the commit"),
+                 ("B", "Likely questions", "The questions a reviewer is likely to ask, with answers from the experiment's own records")],
+             2.4, 2.75, 8.5, 2.6, gap=0.5, colors=[PAL[0], PAL[1]], hsize=18, bsize=14)
+    textbox(s, 0.4, 1.0, 12.5, 1.2, [{"t": "BACKUP: EVIDENCE TRAIL AND LIKELY QUESTIONS", "size": 34, "bold": True,
+                                      "color": ORANGE, "font": NARROW, "align": PP_ALIGN.CENTER}], anchor=MSO_ANCHOR.MIDDLE)
     notes(s, "Use these slides when asked how a number was obtained or why a choice was made.")
 
     for e in reg["entries"]:
-        s = new(e.get("short", e["id"]) + " evidence trail: gates and predictions")
+        sh = e.get("short", e["id"])
+        s = new(sh + " evidence trail: gates and predictions", "Written before the run, then measured")
         rows = [[g[0], g[1], g[2], (g[3], STATE["closed"][0] if g[3] == "PASS" else STATE["blocked"][0])]
                 for g in e["gates"] + e["predictions"]]
-        rh = min(0.42, 4.95 / (len(rows) + 1))
-        table(s, 0.4, 1.45, 8.3, rows, [0.6, 3.85, 3.0, 0.85],
+        rh = min(0.42, 4.75 / (len(rows) + 1))
+        table(s, 0.4, 1.7, 8.3, rows, [0.6, 3.85, 3.0, 0.85],
               head=["", "Written before the run", "Measured", "Result"], size=12, rowh=rh)
-        panel(s, 8.9, 1.45, 4.0, 4.95, GREEN_P)
-        textbox(s, 9.0, 1.52, 3.8, 4.8, [{"t": "Files and identity", "size": 15, "bold": True, "color": NAVY}] +
-                [{"t": x, "size": 11, "bullet": True, "after": 4} for x in e["files"]])
-        source_strip(s, "Gates G0–G2 run before any case. Each result row is copied from the run log; the deck build re-checks the key "
+        rrect(s, 8.9, 1.7, 4.0, 4.7, WHITE, PAL[4], 1.5, 0.06)
+        rrect(s, 9.0, 1.8, 3.8, 0.5, PAL[4], None, radius=0.25)
+        textbox(s, 9.0, 1.8, 3.8, 0.5, [{"t": "Files and identity", "size": 15, "bold": True, "color": WHITE,
+                                         "align": PP_ALIGN.CENTER}], anchor=MSO_ANCHOR.MIDDLE)
+        textbox(s, 9.0, 2.4, 3.8, 3.95, [{"t": x, "size": 11, "bullet": True, "after": 4} for x in e["files"]])
+        source_strip(s, "Gates G0–G2 run before any case. Each row is copied from the run log; the deck build re-checks the key "
                         "numbers against the archived summary file.")
         notes(s, numbers_note(e))
 
-        s = new(e.get("short", e["id"]) + ": likely questions")
+        s = new(sh + ": likely questions", "Answers from this experiment's own records")
         qa = e["qa"]
-        half = (len(qa) + 1) // 2
-        for col, items in enumerate((qa[:half], qa[half:])):
-            if not items:
-                continue
-            x = 0.4 + col * 6.35
-            panel(s, x, 1.45, 6.15, 4.95, BLUE_P if col == 0 else GREEN_P)
-            paras = []
-            for q, a in items:
-                paras += [{"t": q, "size": 16, "bold": True, "color": NAVY, "after": 3},
-                          {"t": a, "size": 14, "after": 12}]
-            textbox(s, x + 0.1, 1.52, 5.95, 4.8, paras)
-        source_strip(s, "Answers use only this experiment's frozen spec, run log, closure note and claims.md row, and the Stage-1 report (model geometry and parameters).")
+        ncol = 2
+        nrow = (len(qa) + 1) // 2
+        ch = (4.65 - 0.15 * (nrow - 1)) / nrow
+        for i, (q, a) in enumerate(qa):
+            col, row = i % ncol, i // ncol
+            x, y = 0.4 + col * 6.35, 1.72 + row * (ch + 0.15)
+            c = PAL[i % 4]
+            rrect(s, x, y, 6.15, ch, WHITE, c, 1.5, 0.08)
+            disc(s, x + 0.38, y + 0.38, 0.5, c, f"Q{i + 1}", size=13)
+            textbox(s, x + 0.72, y + 0.08, 5.35, ch - 0.12, [{"t": q, "size": 14, "bold": True, "color": shade(c, 0.9), "after": 3},
+                                                             {"t": a, "size": 12}])
+        source_strip(s, "Answers use only this experiment's frozen spec, run log, closure note and claims.md row, "
+                        "and the Stage-1 report (model geometry and parameters).")
         notes(s, qa_note(e))
 
     prs.save(OUT)
