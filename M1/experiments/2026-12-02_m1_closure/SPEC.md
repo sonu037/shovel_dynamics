@@ -52,6 +52,15 @@ the archived value.
 `run_A_M1.mat`, `run_B_M1_gradient.mat`, `run_C_M1C_tanh.mat`,
 `run_D_M1C_sign.mat`, `M1_closure_summary.mat`, `M1_closure_log.txt`.
 
+## Amendment 1 (2026-12-02, before any simulation ran)
+
+Attempt 1 (commit c734595, 18:24) stopped at G0: the script opened
+`M1_closure_log.txt` before checking the repository, so its own new log made
+the repository dirty. No model was simulated and no case ran. The script now
+checks G0 before writing any file. The attempt-1 log is kept as
+`M1_closure_log_attempt1_G0fail.txt`. Cases, predictions and settings are
+unchanged.
+
 ## Limits
 
 Noise-free, motion-prescribed (inverse-dynamics) simulation with the same

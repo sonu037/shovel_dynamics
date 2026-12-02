@@ -10,21 +10,22 @@ addpath(fullfile(repo,'M1','model'));
 cache = fullfile(tempdir,'m1_closure_slcache');
 Simulink.fileGenControl('set','CacheFolder',cache,'CodeGenFolder',cache,'createDir',true);
 
+%% G0 clean repository - checked BEFORE any file is written
+%  (amendment 1, 2026-12-02: attempt 1 opened the log first, so the log
+%  itself made the repository dirty and G0 failed; see SPEC.md).
+[~, dirty] = system(sprintf('git -C "%s" status --porcelain', repo));
+[~, head]  = system(sprintf('git -C "%s" rev-parse HEAD', repo));
+head = strtrim(head);
+if ~isempty(strtrim(dirty))
+    fprintf(2, 'G0 FAIL: repository has uncommitted changes:\n%s\n', dirty);
+    error('run_M1_closure:dirty', 'Repository not clean; commit first.');
+end
+
 logf = fopen(fullfile(outdir,'M1_closure_log.txt'),'w');
 say = @(varargin) local_say(logf, varargin{:});
 say('M1 CLOSURE RUN  %s\n', char(datetime("now")));
 say('MATLAB %s\n', version);
-
-%% G0 clean repository
-[~, dirty] = system(sprintf('git -C "%s" status --porcelain', repo));
-[~, head]  = system(sprintf('git -C "%s" rev-parse HEAD', repo));
-head = strtrim(head);
 say('G0 commit %s\n', head);
-if ~isempty(strtrim(dirty))
-    say('G0 FAIL: repository has uncommitted changes:\n%s\n', dirty);
-    fclose(logf);
-    error('run_M1_closure:dirty', 'Repository not clean; commit first (see log).');
-end
 say('G0 PASS: repository clean\n');
 
 %% G1 model MD5
