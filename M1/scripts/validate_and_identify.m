@@ -67,12 +67,17 @@ arguments
     opts.ForceGradient (1,1) logical = false % true = differentiate velocities
     opts.Variant       (1,1) string  = "M1" % "M1" (frozen, no Coulomb) or "M1C"   [H9]
     opts.SaveTo        (1,1) string  = "stage1_results.mat"  % run-record path  [H9]
+    opts.CoulombColumn (1,1) string {mustBeMember(opts.CoulombColumn, ["auto","sign","tanh"])} = "auto"  % [H11]
 end
+%  [H11] (2026-12-02) CoulombColumn forces the identification friction
+%        column: "auto" = tanh if the plant has revolute Coulomb, else sign
+%        ([H10]); "sign"/"tanh" force one form (used for the M1C sign-vs-tanh
+%        ablation in the M1 closure run).
 %  [H9] (v5.2, 2026-12-02) Variant selects the shovel_params flag set, so
 %       one script predicts the right friction for each model: M1 (frozen
 %       July pipeline, flags false) or M1C (Coulomb on both joints).
 %       SaveTo lets check runs write somewhere other than the archive.
-SCRIPT_VERSION = 'v5.2 (2026-12-02)';
+SCRIPT_VERSION = 'v5.3 (2026-12-02)';
 close all
 P = shovel_params(opts.Variant);                        % [G1][H9]
 fprintf('[i] Model variant: %s (%s.slx)\n', P.variant, P.model_file);
@@ -167,11 +172,17 @@ fprintf('  R^2 = %.6f   RMSE = %.0f Nm   NRMSE = %.2f %%\n', R2_f, RMSE_f, NRMSE
 %  [H10] (2026-12-02) Coulomb column matches the plant's friction law:
 %        tanh(q_d/eps3) when the plant has revolute Coulomb (M1C), else
 %        sign(q_d) as in the frozen July pipeline (M1; fc3 = 0 there).
-if has_coulomb_rev
+coul_form = opts.CoulombColumn;                        % [H11]
+if coul_form == "auto"
+    if has_coulomb_rev, coul_form = "tanh"; else, coul_form = "sign"; end
+end
+if coul_form == "tanh"
     coul_col = tanh(q_d / P.eps3);
 else
     coul_col = sign(q_d);
 end
+fprintf('[i] Coulomb regressor column: %s(q_d%s)\n', coul_form, ...
+        local_tern(coul_form == "tanh", sprintf('/%.4g', P.eps3), ''));
 Y = [ d.^2.*q_dd + 2*d.*d_d.*q_d + P.g*d.*cos(q), ...  % m
       2*d.*q_dd  + 2*d_d.*q_d    + P.g*cos(q),    ...  % m*c
       q_dd, ...                                        % m*c^2 + Izz
@@ -272,6 +283,7 @@ fprintf('  R^2 = %.6f   RMSE = %.0f N   NRMSE = %.2f %%\n', R2_c, RMSE_c, NRMSE_
 %% 8. Save the run record for the thesis   [G9][H4][H5]
 results = struct('date',char(datetime("now")), ...
     'script_version',SCRIPT_VERSION, 'variant',P.variant, 'model_file',P.model_file, ...
+    'coulomb_column',char(coul_form), ...
     'T_TRIM',T_TRIM, 'FORCE_GRADIENT',FORCE_GRADIENT, ...
     'accel_source_q',accel_src_q, 'accel_source_d',accel_src_d, 'N',N, ...
     'fwd_revolute',struct('R2',R2_f,'RMSE',RMSE_f,'NRMSE_pct',NRMSE_f), ...

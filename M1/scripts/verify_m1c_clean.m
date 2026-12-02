@@ -1,4 +1,7 @@
-cd('c:/Users/IIT KGP/MATLAB Drive/shovel-dynamics');
+% 2026-12-02: repo root taken from this file's location (was a hard-coded
+% cd to the main checkout, which ran the wrong copy from a worktree).
+repo_root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
+cd(repo_root);
 addpath(fullfile(pwd, 'M1', 'scripts'));
 fprintf('========================================================================\n');
 fprintf('  M1C CROWD & SADDLE COULOMB FRICTION VERIFICATION AUDIT (DEF-01)\n');
@@ -73,8 +76,11 @@ et_z = get_param(b65, 'EnableTorqueZ');
 trf  = get_param(b65, 'TorqueResolutionFrame');
 fprintf('SID 65: EnableTorqueZ = %s, TorqueResolutionFrame = %s\n', et_z, trf);
 assert(strcmp(et_z, 'on'), 'DEF-01 FAIL: SID 65 EnableTorqueZ must be "on"');
-assert(strcmp(trf, 'World'), 'DEF-01 FAIL: SID 65 TorqueResolutionFrame must be "World"');
-fprintf('>>> SID 65 Revolute Saddle Coulomb torque configured along World +Z axis. PASS.\n');
+% 2026-12-02: was 'World'. Every committed M1C version has 'AttachedFrame';
+% SID 65 is attached to the revolute follower frame, whose +Z is the joint
+% axis, so AttachedFrame +Z is the physically correct choice.
+assert(strcmp(trf, 'AttachedFrame'), 'DEF-01 FAIL: SID 65 TorqueResolutionFrame must be "AttachedFrame"');
+fprintf('>>> SID 65 Revolute Saddle Coulomb torque configured along the joint +Z axis (attached frame). PASS.\n');
 
 % 3. Check Solver Settings
 fprintf('\n--- 3. AUDITING SOLVER SETTINGS ---\n');
@@ -169,15 +175,16 @@ fprintf('  RMSE with Coulomb Term    : %.2f Nm (R^2 = %.6f)\n', rmse_tau3_coulom
 fprintf('  RMSE without Coulomb Term : %.2f Nm\n', rmse_tau3_nocoulomb);
 assert(rmse_tau3_coulomb < 250.0, 'Sensed tau_3 deviates from analytical model with Coulomb friction!');
 assert(rmse_tau3_nocoulomb > 300.0, 'Sensed tau_3 did not reflect Coulomb friction injection!');
-fprintf('>>> Sensed tau_3 correctly reflects injected +340 Nm Coulomb friction on World +Z. PASS.\n');
+fprintf('>>> Sensed tau_3 correctly reflects injected +340 Nm Coulomb friction on the joint +Z axis. PASS.\n');
 
 % 7. Run Comprehensive Forward Validation and Parameter Identification
 fprintf('\n--- 7. EXECUTING VALIDATE_AND_IDENTIFY PROTOCOL ---\n');
-results = validate_and_identify(simOut, Variant="M1C");
+results = validate_and_identify(simOut, Variant="M1C", ...
+    SaveTo=fullfile(tempdir, 'verify_m1c_stage1_results.mat'));   % not into the repo root
 fprintf('>>> validate_and_identify completed successfully. PASS.\n');
 
 close_system(mdl, 0);
 fprintf('\n========================================================================\n');
 fprintf('  ALL VERIFICATION GATES PASSED (100%% COMPLIANT WITH M1C SPECIFICATION)\n');
 fprintf('========================================================================\n');
-exit(0);
+% 2026-12-02: exit(0) removed - it closed the whole MATLAB session.
