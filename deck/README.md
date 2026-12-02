@@ -35,8 +35,8 @@ speaker notes: what to say, where each number comes from, and the Q&A.
 
 ## Typesetting rules (ISO 80000-2, as in journals)
 Register text: `$...$` is inline math. Inside it Latin and lower-case Greek letters are italic
-(quantity symbols: `$q_3$`, `$	au$`, `$F_x$`), and digits, `\mathrm{...}` labels (`$f_{\mathrm{v}3}$`,
-`$	au_{\mathrm{meas}}$`), function names (`\cos`, `	anh`), `\pi`, upper-case Greek (`\Delta`) and
+(quantity symbols: `$q_3$`, `$\tau$`, `$F_x$`), and digits, `\mathrm{...}` labels (`$f_{\mathrm{v}3}$`,
+`$\tau_{\mathrm{meas}}$`), function names (`\cos`, `\tanh`), `\pi`, upper-case Greek (`\Delta`) and
 the transpose (`$J^{\mathrm{T}}$`) are upright; `-` becomes a true minus. Outside `$...$`, `x_{..}`
 and `x^{..}` are upright sub/superscripts for units and powers of ten (`10^{−9}`, `kg·m^{2}`).
 Write numbers as `2.0 × 10^{−9} N·m`, with a space before units and `%`.
