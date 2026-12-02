@@ -1,0 +1,48 @@
+
+==== 267acb27a2fb1089e97ab5e05024fa97098d61b9
+Author: sonu037
+AuthorDate: 2026-08-21T16:10:37+05:30
+CommitDate: 2026-08-21T16:10:37+05:30
+
+    Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root
+
+---
+ .../experiments}/2026-07-15_trim_ablation/run_notrim.mat    | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/experiments/2026-07-15_trim_ablation/run_notrim.mat b/M1/experiments/2026-07-15_trim_ablation/run_notrim.mat
+similarity index 100%
+rename from experiments/2026-07-15_trim_ablation/run_notrim.mat
+rename to M1/experiments/2026-07-15_trim_ablation/run_notrim.mat
+
+==== 4dcf4de16ba9da6f8a7f7fb2c1f282a032b82731
+Author: sonu037
+AuthorDate: 2026-07-22T18:35:10+05:30
+CommitDate: 2026-07-22T18:35:10+05:30
+
+    Fix: ablation folder to repo root; canonical results restored to T_TRIM=0.50
+
+---
+ .../2026-07-15_trim_ablation/run_notrim.mat                 | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/experiments/2026-07-15_trim_ablation/run_notrim.mat b/experiments/2026-07-15_trim_ablation/run_notrim.mat
+similarity index 100%
+rename from scripts/experiments/2026-07-15_trim_ablation/run_notrim.mat
+rename to experiments/2026-07-15_trim_ablation/run_notrim.mat
+
+==== f9cffffbc5f5e05d0e33a65ae785fb4001f4da27
+Author: sonu037
+AuthorDate: 2026-07-22T18:33:57+05:30
+CommitDate: 2026-07-22T18:33:57+05:30
+
+    Trim ablation archived: no effect at Stage 1, cond improves untrimmed
+
+---
+ .../experiments/2026-07-15_trim_ablation/run_notrim.mat  | Bin 0 -> 1102 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/experiments/2026-07-15_trim_ablation/run_notrim.mat b/scripts/experiments/2026-07-15_trim_ablation/run_notrim.mat
+new file mode 100644
+index 0000000..4a4855a
+Binary files /dev/null and b/scripts/experiments/2026-07-15_trim_ablation/run_notrim.mat differ

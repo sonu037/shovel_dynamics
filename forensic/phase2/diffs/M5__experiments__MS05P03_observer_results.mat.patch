@@ -1,0 +1,31 @@
+
+==== 1277cd879c372747598b3a48465756a6cb273949
+Author: sonu037
+AuthorDate: 2026-11-16T20:39:29+05:30
+CommitDate: 2026-11-16T20:39:29+05:30
+
+    feat(m5): complete MS05P04 integrated verification suite and electromechanical report
+
+---
+ M5/experiments/MS05P03_observer_results.mat | Bin 133558 -> 133558 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M5/experiments/MS05P03_observer_results.mat b/M5/experiments/MS05P03_observer_results.mat
+index 75b55b1..30091bb 100644
+Binary files a/M5/experiments/MS05P03_observer_results.mat and b/M5/experiments/MS05P03_observer_results.mat differ
+
+==== 8e4cd616b22c770dce1ce77f097b9db2eaed03a3
+Author: sonu037
+AuthorDate: 2026-11-16T20:19:10+05:30
+CommitDate: 2026-11-16T20:19:10+05:30
+
+    feat(m5): implement MS05P03 Spong electromechanical GMO with rank-1 Coriolis compensation
+
+---
+ M5/experiments/MS05P03_observer_results.mat | Bin 0 -> 133558 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M5/experiments/MS05P03_observer_results.mat b/M5/experiments/MS05P03_observer_results.mat
+new file mode 100644
+index 0000000..75b55b1
+Binary files /dev/null and b/M5/experiments/MS05P03_observer_results.mat differ

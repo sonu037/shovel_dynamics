@@ -1,0 +1,34 @@
+
+==== e296fec435e18ecd87df082ffac645fc33134b1c
+Author: sonu037
+AuthorDate: 2026-09-05T20:28:03+05:30
+CommitDate: 2026-09-05T20:28:03+05:30
+
+    MS02P04 frequency sweep: 2x5 stroke-by-frequency matrix, omega_traj parameterised and distinguished from omega_F. Common-frequency excitation insufficient - s_in and s_co both scale as omega^2 so their 18.4 ratio is invariant. Wide stroke degrades 231x, narrow improves 10x. Bi et al. verified against the PDF: crowd limits exact, but 9.50-10.04 m is rho_0 (initial polar diameter), not a crowd band - three duplicate rows merged and corrected. Nomenclature: s, s_grav, s_in, s_co, s_dyn, s_full, omega_traj, omega_F, R_dyn, rho/c/L collisions.
+
+---
+ .../M2_04n_w0.314.mat}                             | Bin 479936 -> 479773 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat b/M2/experiments/04_frequency_sweep/M2_04n_w0.314.mat
+similarity index 82%
+copy from M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat
+copy to M2/experiments/04_frequency_sweep/M2_04n_w0.314.mat
+index 7cbe344..6ba66c2 100644
+Binary files a/M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat and b/M2/experiments/04_frequency_sweep/M2_04n_w0.314.mat differ
+
+==== 4fe0621cadcbcc8cd8c2579399ccb0102a4cb911
+Author: sonu037
+AuthorDate: 2026-08-28T18:33:12+05:30
+CommitDate: 2026-08-28T18:33:43+05:30
+
+    M2 rev 24 + Bi-band identifiability run: correct s_dm to full derivative, split rho_station/rho_LM; station confounding at 1-R2=3.00e-05 within Bi operational band, 89.8x below wide stroke
+
+---
+ .../06_identifiability/M2_wrongstation_bi_band.mat     | Bin 0 -> 479936 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat b/M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat
+new file mode 100644
+index 0000000..7cbe344
+Binary files /dev/null and b/M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat differ

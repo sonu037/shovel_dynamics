@@ -1,0 +1,16 @@
+
+==== 4fe0621cadcbcc8cd8c2579399ccb0102a4cb911
+Author: sonu037
+AuthorDate: 2026-08-28T18:33:12+05:30
+CommitDate: 2026-08-28T18:33:43+05:30
+
+    M2 rev 24 + Bi-band identifiability run: correct s_dm to full derivative, split rho_station/rho_LM; station confounding at 1-R2=3.00e-05 within Bi operational band, 89.8x below wide stroke
+
+---
+ .../06_identifiability/M2_wrongstation_bi_band.mat     | Bin 0 -> 479936 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat b/M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat
+new file mode 100644
+index 0000000..7cbe344
+Binary files /dev/null and b/M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat differ

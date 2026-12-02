@@ -1,0 +1,281 @@
+
+==== 4038576b52d239e83e40cfef491f461b0484f652
+Author: sonu037
+AuthorDate: 2026-11-17T20:24:01+05:30
+CommitDate: 2026-11-17T20:24:01+05:30
+
+    feat(m3): decouple Machine A and Machine B in 30 Hz discrete observer and update claims
+
+---
+ M3/model/M3_DiscreteObserver_30Hz.slx | Bin 187833 -> 198263 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M3/model/M3_DiscreteObserver_30Hz.slx b/M3/model/M3_DiscreteObserver_30Hz.slx
+index d29e5a2..f0d3c5c 100644
+Binary files a/M3/model/M3_DiscreteObserver_30Hz.slx and b/M3/model/M3_DiscreteObserver_30Hz.slx differ
+
+==== fc749e207d92d7a2782933ce674b9b9f19ad3273
+Author: sonu037
+AuthorDate: 2026-11-16T15:41:36+05:30
+CommitDate: 2026-11-16T15:41:36+05:30
+
+    fix(forensic-audit): resolve DEF-01 through DEF-07 with 7/7 passing gates
+
+---
+ .../model/M3_DiscreteObserver_30Hz.slx             | Bin 185145 -> 187833 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_LoadInjection.slx b/M3/model/M3_DiscreteObserver_30Hz.slx
+similarity index 77%
+copy from M2/model/M2_LoadInjection.slx
+copy to M3/model/M3_DiscreteObserver_30Hz.slx
+index 161ef07..d29e5a2 100644
+Binary files a/M2/model/M2_LoadInjection.slx and b/M3/model/M3_DiscreteObserver_30Hz.slx differ
+
+==== 2422da4c2ee7c09a1917b2c9cd589f7c5b70123f
+Author: sonu037
+AuthorDate: 2026-09-07T15:34:19+05:30
+CommitDate: 2026-09-07T15:34:19+05:30
+
+    M2: parameterize crowd Sine Wave amplitude and bias
+
+---
+ M2/model/M2_LoadInjection.slx | Bin 184681 -> 185145 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_LoadInjection.slx b/M2/model/M2_LoadInjection.slx
+index d70e42b..161ef07 100644
+Binary files a/M2/model/M2_LoadInjection.slx and b/M2/model/M2_LoadInjection.slx differ
+
+==== e296fec435e18ecd87df082ffac645fc33134b1c
+Author: sonu037
+AuthorDate: 2026-09-05T20:28:03+05:30
+CommitDate: 2026-09-05T20:28:03+05:30
+
+    MS02P04 frequency sweep: 2x5 stroke-by-frequency matrix, omega_traj parameterised and distinguished from omega_F. Common-frequency excitation insufficient - s_in and s_co both scale as omega^2 so their 18.4 ratio is invariant. Wide stroke degrades 231x, narrow improves 10x. Bi et al. verified against the PDF: crowd limits exact, but 9.50-10.04 m is rho_0 (initial polar diameter), not a crowd band - three duplicate rows merged and corrected. Nomenclature: s, s_grav, s_in, s_co, s_dyn, s_full, omega_traj, omega_F, R_dyn, rho/c/L collisions.
+
+---
+ M2/model/M2_LoadInjection.slx | Bin 183262 -> 184681 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_LoadInjection.slx b/M2/model/M2_LoadInjection.slx
+index 08526f2..d70e42b 100644
+Binary files a/M2/model/M2_LoadInjection.slx and b/M2/model/M2_LoadInjection.slx differ
+
+==== d0044add6f42848e55856cfe00b70757319d9a29
+Author: sonu037
+AuthorDate: 2026-09-02T12:18:45+05:30
+CommitDate: 2026-09-02T12:18:45+05:30
+
+    M2: record V24 full mass sensitivity and V25 identifiability test
+
+---
+ M2/model/M2_LoadInjection.slx | Bin 183594 -> 183262 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_LoadInjection.slx b/M2/model/M2_LoadInjection.slx
+index d19c0ce..08526f2 100644
+Binary files a/M2/model/M2_LoadInjection.slx and b/M2/model/M2_LoadInjection.slx differ
+
+==== 4fe0621cadcbcc8cd8c2579399ccb0102a4cb911
+Author: sonu037
+AuthorDate: 2026-08-28T18:33:12+05:30
+CommitDate: 2026-08-28T18:33:43+05:30
+
+    M2 rev 24 + Bi-band identifiability run: correct s_dm to full derivative, split rho_station/rho_LM; station confounding at 1-R2=3.00e-05 within Bi operational band, 89.8x below wide stroke
+
+---
+ M2/model/M2_LoadInjection.slx | Bin 182881 -> 183594 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_LoadInjection.slx b/M2/model/M2_LoadInjection.slx
+index d6d8b03..d19c0ce 100644
+Binary files a/M2/model/M2_LoadInjection.slx and b/M2/model/M2_LoadInjection.slx differ
+
+==== 01c2a44866ff62cf7cef063c616eb8b2abe3858e
+Author: sonu037
+AuthorDate: 2026-08-25T18:59:25+05:30
+CommitDate: 2026-08-25T18:59:25+05:30
+
+    M2: report 1-R^2 directly from ssRes/ssTot; re-run all cases; collapse ratio 57.3301 with full precision
+
+---
+ M2/model/M2_LoadInjection.slx | Bin 183796 -> 182881 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_LoadInjection.slx b/M2/model/M2_LoadInjection.slx
+index 8d55288..d6d8b03 100644
+Binary files a/M2/model/M2_LoadInjection.slx and b/M2/model/M2_LoadInjection.slx differ
+
+==== 33fb3bfb0021383d20fbbecfbd31ee6b3c0ce0b0
+Author: sonu037
+AuthorDate: 2026-08-25T16:22:15+05:30
+CommitDate: 2026-08-25T16:22:15+05:30
+
+    M2 module 06: station confounding collapses from R2=0.9973 to 0.99995 when crowd stroke narrows to the operational band
+
+---
+ M2/model/M2_LoadInjection.slx | Bin 183801 -> 183796 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_LoadInjection.slx b/M2/model/M2_LoadInjection.slx
+index 30a9d2d..8d55288 100644
+Binary files a/M2/model/M2_LoadInjection.slx and b/M2/model/M2_LoadInjection.slx differ
+
+==== 04328fdcd53f2e6cd991f2e14ea89bd536658683
+Author: sonu037
+AuthorDate: 2026-08-25T16:18:10+05:30
+CommitDate: 2026-08-25T16:18:10+05:30
+
+    M2: log applied force as outF, pin output times; clean module 01 floor and module 02 recovery runs
+
+---
+ M2/model/M2_LoadInjection.slx | Bin 181687 -> 183801 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_LoadInjection.slx b/M2/model/M2_LoadInjection.slx
+index d8a67e2..30a9d2d 100644
+Binary files a/M2/model/M2_LoadInjection.slx and b/M2/model/M2_LoadInjection.slx differ
+
+==== ac4f4600bb1c889e07021caf8d43572707221bc4
+Author: sonu037
+AuthorDate: 2026-08-25T15:57:07+05:30
+CommitDate: 2026-08-25T15:57:07+05:30
+
+    M2: add recover_load.m; parameterise force source; disable Converter2 filtering; pin log sample times; module 01 floor and corrected module 02 run
+
+---
+ M2/model/M2_LoadInjection.slx | Bin 180783 -> 181687 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_LoadInjection.slx b/M2/model/M2_LoadInjection.slx
+index 1951b2f..d8a67e2 100644
+Binary files a/M2/model/M2_LoadInjection.slx and b/M2/model/M2_LoadInjection.slx differ
+
+==== 43f08bf95bbe56295f329c252a53b34293b24ae1
+Author: sonu037
+AuthorDate: 2026-08-25T10:47:54+05:30
+CommitDate: 2026-08-25T10:47:54+05:30
+
+    Literature findings filed: M2 design implications, later-milestone parking, claims rows from Bi 2020, Feng 2022, Fu 2022, Raza 2017
+
+---
+ .../model/M2_LoadInjection.slx                     | Bin 180077 -> 180783 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M1/model/ShovelSimulatorr2025b.slx b/M2/model/M2_LoadInjection.slx
+similarity index 79%
+copy from M1/model/ShovelSimulatorr2025b.slx
+copy to M2/model/M2_LoadInjection.slx
+index cf05dcd..1951b2f 100644
+Binary files a/M1/model/ShovelSimulatorr2025b.slx and b/M2/model/M2_LoadInjection.slx differ
+
+==== 267acb27a2fb1089e97ab5e05024fa97098d61b9
+Author: sonu037
+AuthorDate: 2026-08-21T16:10:37+05:30
+CommitDate: 2026-08-21T16:10:37+05:30
+
+    Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root
+
+---
+ {model => M1/model}/ShovelSimulatorr2025b.slx | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulatorr2025b.slx b/M1/model/ShovelSimulatorr2025b.slx
+similarity index 100%
+rename from model/ShovelSimulatorr2025b.slx
+rename to M1/model/ShovelSimulatorr2025b.slx
+
+==== f9cffffbc5f5e05d0e33a65ae785fb4001f4da27
+Author: sonu037
+AuthorDate: 2026-07-22T18:33:57+05:30
+CommitDate: 2026-07-22T18:33:57+05:30
+
+    Trim ablation archived: no effect at Stage 1, cond improves untrimmed
+
+---
+ model/ShovelSimulatorr2025b.slx | Bin 180122 -> 180077 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulatorr2025b.slx b/model/ShovelSimulatorr2025b.slx
+index 12ec840..cf05dcd 100644
+Binary files a/model/ShovelSimulatorr2025b.slx and b/model/ShovelSimulatorr2025b.slx differ
+
+==== 88c9894fbd087b5d0cc51c61af3d1c1e2020c6eb
+Author: sonu037
+AuthorDate: 2026-07-22T17:51:49+05:30
+CommitDate: 2026-07-22T17:51:49+05:30
+
+    shipdayModel verified state + answered doubt register filed
+
+---
+ model/ShovelSimulatorr2025b.slx | Bin 176968 -> 180122 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulatorr2025b.slx b/model/ShovelSimulatorr2025b.slx
+index 9710245..12ec840 100644
+Binary files a/model/ShovelSimulatorr2025b.slx and b/model/ShovelSimulatorr2025b.slx differ
+
+==== 8a683a1547e28944438e77a06392b26a4117dbe2
+Author: sonu037
+AuthorDate: 2026-07-15T19:04:31+05:30
+CommitDate: 2026-07-15T19:04:31+05:30
+
+    v5.1 script (H1-H8, trim fix); authoritative model ShovelSimulatorr2025b.slx (see CHANGELOG v5); week's log entries; today's figures+results; M1 report, doubt register, LEARNING filed
+
+---
+ ...ovelSimulator.slx => ShovelSimulatorr2025b.slx} | Bin 148127 -> 176968 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulator.slx b/model/ShovelSimulatorr2025b.slx
+similarity index 58%
+copy from model/ShovelSimulator.slx
+copy to model/ShovelSimulatorr2025b.slx
+index fa13f9d..9710245 100644
+Binary files a/model/ShovelSimulator.slx and b/model/ShovelSimulatorr2025b.slx differ
+
+==== 92073abf4d09f6e7c471e1ed509318955e9301a8
+Author: sonu037
+AuthorDate: 2026-07-14T12:30:39+05:30
+CommitDate: 2026-07-14T12:30:39+05:30
+
+    add comms pipeline (equations, report skeleton, PI export)
+
+---
+ model/ShovelSimulator.slx | Bin 140626 -> 148127 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulator.slx b/model/ShovelSimulator.slx
+index bca2e1a..fa13f9d 100644
+Binary files a/model/ShovelSimulator.slx and b/model/ShovelSimulator.slx differ
+
+==== 751f558865905a0159657cb321a8996dd5821706
+Author: sonu037
+AuthorDate: 2026-07-08T13:47:09+05:30
+CommitDate: 2026-07-08T13:47:09+05:30
+
+    wired v4 model + renamed signals (tau_3, F_4); stage1 results archived in experiment folder
+
+---
+ model/ShovelSimulator.slx | Bin 53995 -> 140626 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulator.slx b/model/ShovelSimulator.slx
+index f76da63..bca2e1a 100644
+Binary files a/model/ShovelSimulator.slx and b/model/ShovelSimulator.slx differ
+
+==== 67680e68f53cc053aa098da5ad4dfa845e553d0e
+Author: sonu037
+AuthorDate: 2026-07-08T12:13:47+05:30
+CommitDate: 2026-07-08T12:13:47+05:30
+
+    Stage 1 complete: 2-DOF model validated, all parameters identified exactly
+
+---
+ model/ShovelSimulator.slx | Bin 0 -> 53995 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulator.slx b/model/ShovelSimulator.slx
+new file mode 100644
+index 0000000..f76da63
+Binary files /dev/null and b/model/ShovelSimulator.slx differ

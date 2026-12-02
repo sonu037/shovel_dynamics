@@ -1,0 +1,46 @@
+
+==== 202ce39f38dd3dfe9de2d83dcc48594a8272ea65
+Author: sonu037
+AuthorDate: 2026-11-18T23:56:08+05:30
+CommitDate: 2026-11-18T23:56:08+05:30
+
+    feat(backlog): complete Batch 0, Batch 1 (Tests 1-2), Batch 2 (Tests 3-10), and 160-test E2E verification suite
+
+---
+ M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat | Bin 1682 -> 18744 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat b/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat
+index f435177..007de76 100644
+Binary files a/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat and b/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat differ
+
+==== ff450a4004961180fbb271f2ce49dfeb8b25a3ee
+Author: sonu037
+AuthorDate: 2026-11-11T11:52:09+05:30
+CommitDate: 2026-11-11T11:52:09+05:30
+
+    Scientific audit reconciliation: resolve Issues A, B, C, D in M4 and Paper 1
+
+---
+ M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat | Bin 1385 -> 1682 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat b/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat
+index 7f0ec42..f435177 100644
+Binary files a/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat and b/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat differ
+
+==== cdb6b2e95a70c65bbd9bc9f078875e26bf7ca3d3
+Author: sonu037
+AuthorDate: 2026-11-10T20:16:09+05:30
+CommitDate: 2026-11-10T20:16:09+05:30
+
+    Milestone 4 complete suite execution, Master Synthesis, and Study Notebook Volumes I & II
+
+---
+ M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat | Bin 0 -> 1385 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat b/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat
+new file mode 100644
+index 0000000..7f0ec42
+Binary files /dev/null and b/M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat differ

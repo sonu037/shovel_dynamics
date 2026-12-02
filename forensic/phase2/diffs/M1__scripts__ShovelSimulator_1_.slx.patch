@@ -1,0 +1,80 @@
+
+==== 267acb27a2fb1089e97ab5e05024fa97098d61b9
+Author: sonu037
+AuthorDate: 2026-08-21T16:10:37+05:30
+CommitDate: 2026-08-21T16:10:37+05:30
+
+    Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root
+
+---
+ {scripts => M1/scripts}/ShovelSimulator_1_.slx | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/ShovelSimulator_1_.slx b/M1/scripts/ShovelSimulator_1_.slx
+similarity index 100%
+rename from scripts/ShovelSimulator_1_.slx
+rename to M1/scripts/ShovelSimulator_1_.slx
+
+==== 8a683a1547e28944438e77a06392b26a4117dbe2
+Author: sonu037
+AuthorDate: 2026-07-15T19:04:31+05:30
+CommitDate: 2026-07-15T19:04:31+05:30
+
+    v5.1 script (H1-H8, trim fix); authoritative model ShovelSimulatorr2025b.slx (see CHANGELOG v5); week's log entries; today's figures+results; M1 report, doubt register, LEARNING filed
+
+---
+ .../ShovelSimulator_1_.slx                         | Bin 148127 -> 177414 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulator.slx b/scripts/ShovelSimulator_1_.slx
+similarity index 58%
+copy from model/ShovelSimulator.slx
+copy to scripts/ShovelSimulator_1_.slx
+index fa13f9d..42fcb2d 100644
+Binary files a/model/ShovelSimulator.slx and b/scripts/ShovelSimulator_1_.slx differ
+
+==== 92073abf4d09f6e7c471e1ed509318955e9301a8
+Author: sonu037
+AuthorDate: 2026-07-14T12:30:39+05:30
+CommitDate: 2026-07-14T12:30:39+05:30
+
+    add comms pipeline (equations, report skeleton, PI export)
+
+---
+ model/ShovelSimulator.slx | Bin 140626 -> 148127 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulator.slx b/model/ShovelSimulator.slx
+index bca2e1a..fa13f9d 100644
+Binary files a/model/ShovelSimulator.slx and b/model/ShovelSimulator.slx differ
+
+==== 751f558865905a0159657cb321a8996dd5821706
+Author: sonu037
+AuthorDate: 2026-07-08T13:47:09+05:30
+CommitDate: 2026-07-08T13:47:09+05:30
+
+    wired v4 model + renamed signals (tau_3, F_4); stage1 results archived in experiment folder
+
+---
+ model/ShovelSimulator.slx | Bin 53995 -> 140626 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulator.slx b/model/ShovelSimulator.slx
+index f76da63..bca2e1a 100644
+Binary files a/model/ShovelSimulator.slx and b/model/ShovelSimulator.slx differ
+
+==== 67680e68f53cc053aa098da5ad4dfa845e553d0e
+Author: sonu037
+AuthorDate: 2026-07-08T12:13:47+05:30
+CommitDate: 2026-07-08T12:13:47+05:30
+
+    Stage 1 complete: 2-DOF model validated, all parameters identified exactly
+
+---
+ model/ShovelSimulator.slx | Bin 0 -> 53995 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/ShovelSimulator.slx b/model/ShovelSimulator.slx
+new file mode 100644
+index 0000000..f76da63
+Binary files /dev/null and b/model/ShovelSimulator.slx differ

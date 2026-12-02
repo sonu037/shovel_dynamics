@@ -1,0 +1,16 @@
+
+==== d5d4c7abbd8d1ed6ddb7894c6df5df31c2c3fcbd
+Author: sonu037
+AuthorDate: 2026-11-16T20:01:26+05:30
+CommitDate: 2026-11-16T20:01:26+05:30
+
+    feat(m5): implement MS05P01 CRRC Yongji AC induction motor and Siemens S120 FOC verification
+
+---
+ M5/experiments/MS05P01_motor_foc_results.mat | Bin 0 -> 1989663 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M5/experiments/MS05P01_motor_foc_results.mat b/M5/experiments/MS05P01_motor_foc_results.mat
+new file mode 100644
+index 0000000..809716e
+Binary files /dev/null and b/M5/experiments/MS05P01_motor_foc_results.mat differ

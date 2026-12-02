@@ -1,0 +1,47 @@
+
+==== fc749e207d92d7a2782933ce674b9b9f19ad3273
+Author: sonu037
+AuthorDate: 2026-11-16T15:41:36+05:30
+CommitDate: 2026-11-16T15:41:36+05:30
+
+    fix(forensic-audit): resolve DEF-01 through DEF-07 with 7/7 passing gates
+
+---
+ M3/experiments/M3_discrete_30Hz_verification.mat | Bin 2037 -> 261320 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M3/experiments/M3_discrete_30Hz_verification.mat b/M3/experiments/M3_discrete_30Hz_verification.mat
+index 07703ec..e95d5fc 100644
+Binary files a/M3/experiments/M3_discrete_30Hz_verification.mat and b/M3/experiments/M3_discrete_30Hz_verification.mat differ
+
+==== 18e6c88e1cae75a5897c4e4089263375fa681fbc
+Author: sonu037
+AuthorDate: 2026-11-14T18:58:00+05:30
+CommitDate: 2026-11-14T18:58:00+05:30
+
+    chore(M3): organize M3 into standardized subdirectories (scripts, experiments, reports, audit_registers, m2_audit_archive)
+
+---
+ .../M3_discrete_30Hz_verification.mat                       | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat b/M3/experiments/M3_discrete_30Hz_verification.mat
+similarity index 100%
+rename from M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat
+rename to M3/experiments/M3_discrete_30Hz_verification.mat
+
+==== cdb6b2e95a70c65bbd9bc9f078875e26bf7ca3d3
+Author: sonu037
+AuthorDate: 2026-11-10T20:16:09+05:30
+CommitDate: 2026-11-10T20:16:09+05:30
+
+    Milestone 4 complete suite execution, Master Synthesis, and Study Notebook Volumes I & II
+
+---
+ M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat | Bin 0 -> 2037 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat b/M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat
+new file mode 100644
+index 0000000..07703ec
+Binary files /dev/null and b/M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat differ

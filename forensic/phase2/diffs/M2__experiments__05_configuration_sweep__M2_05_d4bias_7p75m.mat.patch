@@ -1,0 +1,16 @@
+
+==== cdb6b2e95a70c65bbd9bc9f078875e26bf7ca3d3
+Author: sonu037
+AuthorDate: 2026-11-10T20:16:09+05:30
+CommitDate: 2026-11-10T20:16:09+05:30
+
+    Milestone 4 complete suite execution, Master Synthesis, and Study Notebook Volumes I & II
+
+---
+ .../05_configuration_sweep/M2_05_d4bias_7p75m.mat      | Bin 0 -> 483199 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/05_configuration_sweep/M2_05_d4bias_7p75m.mat b/M2/experiments/05_configuration_sweep/M2_05_d4bias_7p75m.mat
+new file mode 100644
+index 0000000..b48ea7b
+Binary files /dev/null and b/M2/experiments/05_configuration_sweep/M2_05_d4bias_7p75m.mat differ

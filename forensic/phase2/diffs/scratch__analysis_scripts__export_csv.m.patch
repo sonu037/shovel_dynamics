@@ -1,0 +1,25 @@
+
+==== 7e892f39736b1a2b0209324ddae5f05d4fa89bea
+Author: sonu037
+AuthorDate: 2026-11-14T18:50:06+05:30
+CommitDate: 2026-11-14T18:50:06+05:30
+
+    chore(repo): organize scratch scripts and M1 troubleshooting files into dedicated subdirectories
+
+---
+ scratch/analysis_scripts/export_csv.m | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/scratch/analysis_scripts/export_csv.m b/scratch/analysis_scripts/export_csv.m
+new file mode 100644
+index 0000000..08e693b
+--- /dev/null
++++ b/scratch/analysis_scripts/export_csv.m
+@@ -0,0 +1,7 @@
++cd('c:/Users/IIT KGP/MATLAB Drive/shovel-dynamics');
++load('M1/experiments/coulomb_friction_verification_data.mat');
++csv_path = fullfile(pwd, 'M1', 'experiments', 'coulomb_verification_data.csv');
++T = table(t, v, fc, fc_theoretical, 'VariableNames', {'time_s', 'velocity_mps', 'fc_simulated_N', 'fc_theoretical_N'});
++writetable(T, csv_path);
++fprintf('Exported %d rows to %s\n', height(T), csv_path);
++exit;

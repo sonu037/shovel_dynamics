@@ -1,0 +1,109 @@
+date,sha,on_main,n_files,code(.m/.py),models(.slx),data(.mat/.csv),results_txt,docs(.md),other,milestones,subject
+2026-07-08T12:13,67680e6,yes,14,2,1,0,2,6,3,,"Stage 1 complete: 2-DOF model validated, all parameters identified exactly"
+2026-07-08T13:15,554b078,yes,1,0,0,0,0,0,1,,chore: ignore MATLAB Drive sync tags; remove junk folder
+2026-07-08T13:47,751f558,yes,4,1,1,2,0,0,0,,"wired v4 model + renamed signals (tau_3, F_4); stage1 results archived in experiment folder"
+2026-07-08T13:49,253b32b,yes,1,0,0,1,0,0,0,,remove duplicate stage1_results.mat (canonical copy lives in experiment folder)
+2026-07-08T13:50,bdd5ce7,yes,2,0,0,0,2,0,0,,chore: remove placeholder files
+2026-07-08T20:08,698167a,yes,9,1,0,0,0,0,8,,stage1 thesis figures + figure script + fishbone
+2026-07-14T12:30,92073ab,yes,2,0,1,1,0,0,0,,"add comms pipeline (equations, report skeleton, PI export)"
+2026-07-15T19:04,8a683a1,yes,15,2,4,1,0,2,6,,"v5.1 script (H1-H8, trim fix); authoritative model ShovelSimulatorr2025b.slx (see CHANGELOG v5); week's log en"
+2026-07-16T13:55,1ebe3a1,yes,3,0,0,0,0,1,2,,comms/report created: M1 report + doubt register filed; LEARNING.md at root (corrects overselling messages 920
+2026-07-16T14:04,365e578,yes,34,2,0,0,0,2,30,,"comms pipeline actually filed: equations master+renderer, deck content map, figure register, architecture figu"
+2026-07-22T17:51,88c9894,yes,24,0,1,1,0,0,22,,shipdayModel verified state + answered doubt register filed
+2026-07-22T17:59,8ace957,yes,22,0,0,0,0,0,22,,Cleanup: untrack sync junk; file answered doubt register
+2026-07-22T18:04,94e1b3c,yes,1,0,0,0,0,0,1,,v
+2026-07-22T18:33,f9cffff,yes,7,0,1,3,0,1,2,,"Trim ablation archived: no effect at Stage 1, cond improves untrimmed"
+2026-07-22T18:35,4dcf4de,yes,6,0,0,3,0,1,2,,Fix: ablation folder to repo root; canonical results restored to T_TRIM=0.50
+2026-07-23T14:58,c9d42e1,yes,17,0,0,1,0,2,14,,Papers library filed (incl. Rasuli thesis); FIG-B4 archived + registered; log entry
+2026-07-23T15:31,4a05cb3,yes,2,0,0,0,0,1,1,,Report v2 + claims register update
+2026-07-27T12:37,08eda0b,yes,15,4,0,0,0,1,10,,"Organise M1: Figure 1 rebuilt from source (anatomy + abstraction, shapely layout engine + role palette); figur"
+2026-07-27T16:45,ecba138,yes,1,0,0,0,0,1,0,,Register: FIG-003 split to 003a/003b (final from source); fix FIG-B4 format; add skeleton rows as draft
+2026-07-27T16:49,928ce86,yes,2,0,0,0,0,0,2,,Add NCL data-requirements doc and EKATWA electrical-dept report; report v2 edits: <what you changed>
+2026-07-27T16:50,aaf41a8,yes,1,0,0,0,0,0,1,,Report v2: <the actual edit>
+2026-07-28T13:28,3d508d5,yes,4,0,0,0,0,0,4,,"Add assets/ for official logos, letterhead, templates; ignore __pycache__"
+2026-07-28T13:34,55e3ab8,yes,1,0,0,0,0,1,0,,Add assets README with provenance rules
+2026-07-28T13:46,8b62fbf,yes,2,0,0,0,0,0,2,,Add IIT KGP logo to assets
+2026-07-28T17:24,84af018,yes,1,0,0,0,0,1,0,,"Trim ablation: complete README file key (A crowd, B saddle, C no-trim saddle)"
+2026-07-30T11:37,fdc6bb6,yes,11,2,0,1,0,0,8,,"Report v3 filed; Figure 1 sources and outputs updated (F4 label, teeth callout); logos filed in assets"
+2026-07-30T11:53,6c308ee,yes,2,0,0,1,0,0,1,,"Canonical stage1_results.mat re-verified (T_TRIM=0.5, exact recovery, cond 82.2); remove superseded low-res lo"
+2026-08-21T15:57,38f5c86,yes,3,0,0,0,0,2,1,,"Add 11 estimation-theory papers (momentum observer, excitation design); ranking by relevance and venue"
+2026-08-21T16:10,267acb2,yes,112,9,4,4,0,8,87,M1 M2,"Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root"
+2026-08-22T14:47,38740b7,yes,2,0,0,0,0,2,0,M2,M2 design rationale: 23-revision evolution record and nomenclature
+2026-08-25T10:47,43f08bf,yes,7,0,1,1,0,2,3,M2,"Literature findings filed: M2 design implications, later-milestone parking, claims rows from Bi 2020, Feng 202"
+2026-08-25T15:57,ac4f460,yes,4,1,1,2,0,0,0,M2,M2: add recover_load.m; parameterise force source; disable Converter2 filtering; pin log sample times; module 
+2026-08-25T16:18,04328fd,yes,4,0,1,3,0,0,0,M2,"M2: log applied force as outF, pin output times; clean module 01 floor and module 02 recovery runs"
+2026-08-25T16:22,33fb3bf,yes,5,0,1,4,0,0,0,M2,M2 module 06: station confounding collapses from R2=0.9973 to 0.99995 when crowd stroke narrows to the operati
+2026-08-25T16:32,5b3861b,yes,3,0,0,0,0,3,0,,"Log M2 session: module 01 floor, module 02 exact recovery, converter filter defect and diagnosis, module 06 st"
+2026-08-25T18:59,01c2a44,yes,28,2,1,4,0,0,21,M2,M2: report 1-R^2 directly from ssRes/ssTot; re-run all cases; collapse ratio 57.3301 with full precision
+2026-08-28T18:33,4fe0621,yes,9,0,1,2,0,6,0,M2,"M2 rev 24 + Bi-band identifiability run: correct s_dm to full derivative, split rho_station/rho_LM; station co"
+2026-08-29T14:30,5b01568,yes,6,1,0,1,0,4,0,M2,"M2 load-vs-mass sensitivity diagnostic: reproducible script and artifact; r(load,full)=0.99999 Bi band vs 0.82"
+2026-08-29T14:32,461497f,yes,1,1,0,0,0,0,0,M2,"M2 load-vs-mass sensitivity diagnostic: reproducible script and artifact; r(load,full)=0.99999 Bi band vs 0.82"
+2026-08-29T14:40,90bad39,yes,11,0,0,0,0,1,10,M2,Preserve Case 01 working figures under M2/figures/working with provenance README; ignore Simulink build artifa
+2026-08-29T14:44,e0c4d25,yes,1,0,0,0,0,1,0,M2,M2 README: current status and results; bail-station naming note; metric notes on 1-R^2 precision and Pearson v
+2026-09-02T12:18,d0044ad,yes,4,0,1,0,0,3,0,M2,M2: record V24 full mass sensitivity and V25 identifiability test
+2026-09-02T12:54,163f76f,yes,2,1,0,0,0,1,0,M1,Clarify Izz resolution and research log
+2026-09-02T15:25,074fac6,yes,1,0,0,0,0,1,0,M2,M2: fill and freeze module 03; freeze module 06 method (not executed); align trilemma Mechanism B status with 
+2026-09-02T16:10,93ca6e3,yes,8,1,0,6,0,1,0,M2,M2 module 03 CLOSED: amplitude sweep 10-1000 kN valid after fixing model-workspace override; slope -1.000000 b
+2026-09-03T16:18,cba3bcb,yes,4,0,0,0,0,4,0,M2,claims: receipt module 03 verified from .mat artifacts; correct 89.8x to 89.77x; Bi-band station row at full p
+2026-09-05T20:28,e296fec,yes,22,0,1,13,0,8,0,M2,"MS02P04 frequency sweep: 2x5 stroke-by-frequency matrix, omega_traj parameterised and distinguished from omega"
+2026-09-05T21:41,372ea81,yes,1,0,0,0,0,1,0,,"RESEARCH_PROTOCOL: document relationship to LEARNING.md, spec and claims.md; log folder origin in research_log"
+2026-09-05T21:43,5b367de,yes,1,0,0,0,0,1,0,,"RESEARCH_PROTOCOL README: document relationship to LEARNING.md, M2 spec and claims.md"
+2026-09-05T21:58,f63c33a,yes,1,0,0,0,0,1,0,M2,"M2 spec: fill module 04 fields retroactively, marked as such; process defect recorded"
+2026-09-07T15:34,2422da4,yes,1,0,1,0,0,0,0,M2,M2: parameterize crowd Sine Wave amplitude and bias
+2026-09-07T19:58,49ef5f7,yes,3,1,0,0,0,2,0,M2,M2 nomenclature: distinguish e_tau3/e_f4 (measured residuals) from Qq3_pred/Qd4_pred (predicted from injected 
+2026-09-07T20:33,9fac71c,yes,4,1,0,0,0,3,0,M2,M2 crowd stroke: A_d4/B_d4 verified inert at baseline and live under change; motion-input filter identified
+2026-09-07T20:49,460d872,yes,2,0,0,2,0,0,0,M2,claims.md: split the crowd parameterisation row from the MS02P04 stroke row; commit the two crowd-parameterisa
+2026-11-10T20:16,cdb6b2e,yes,124,22,1,16,6,15,64,M1 M2 M3 M4,"Milestone 4 complete suite execution, Master Synthesis, and Study Notebook Volumes I & II"
+2026-11-11T11:29,d196a75,yes,10,2,0,2,2,1,3,M4,"Audit reconciliation: resolve acceptance gate inconsistencies, align WK-20 priors, and update Paper 1 draft cl"
+2026-11-11T11:52,ff450a4,yes,11,2,0,2,2,1,4,M4,"Scientific audit reconciliation: resolve Issues A, B, C, D in M4 and Paper 1"
+2026-11-11T16:51,dc33508,yes,1,0,1,0,0,0,0,M1,"M1C Simscape Model: add missing Prismatic Translational Friction block (fc4 = 480 N, brkwy = 480 N)"
+2026-11-12T19:38,1cac241,yes,33,9,0,0,2,2,20,,feat(meetings): finalize v5.0 research presentation deck and organize version archives
+2026-11-13T18:38,2053bd1,yes,6,1,1,1,1,1,1,M1 M4,feat(M1C/M5): wire prismatic Coulomb friction on canvas and resolve MS04P06 boulder impact phase lag
+2026-11-13T19:40,c9af369,yes,6,2,1,2,0,0,1,M1,feat(M1C): complete and verify prismatic Coulomb friction simulation in 30s run
+2026-11-13T19:53,0727f67,yes,2,2,0,0,0,0,0,M1,fix(M1): decouple revolute and prismatic Coulomb friction flags and use continuous tanh
+2026-11-13T20:05,1319d2a,yes,4,0,0,0,0,1,3,,feat(deliverables): update PPTX presentation slides 41/48 and draft IEEE TMECH Section V-D on M5 Adaptive Obse
+2026-11-14T18:50,7e892f3,yes,29,20,0,0,6,0,3,,chore(repo): organize scratch scripts and M1 troubleshooting files into dedicated subdirectories
+2026-11-14T18:58,18e6c88,yes,24,5,0,2,0,1,16,M3,"chore(M3): organize M3 into standardized subdirectories (scripts, experiments, reports, audit_registers, m2_au"
+2026-11-14T19:07,e841d16,yes,3,0,0,0,0,1,2,M4,chore(M4): move final verification reports into M4/reports/ subdirectory
+2026-11-14T19:13,2998cf3,yes,6,6,0,0,0,0,0,M4,chore(M4): move headless execution drivers into M4/scripts/drivers/ subdirectory
+2026-11-16T15:41,fc749e2,yes,35,12,3,8,1,0,11,M1 M2 M3 M4,fix(forensic-audit): resolve DEF-01 through DEF-07 with 7/7 passing gates
+2026-11-16T15:50,d9d2e3a,yes,1,0,0,0,0,0,1,,"chore(git): ignore large reference zips, media directories, and transient outputs"
+2026-11-16T19:30,a9ff55b,yes,1,0,0,0,0,1,0,,docs(reference): add master media asset utilization plan for Milestones 5-8 and Papers 2-3
+2026-11-16T19:59,eeb29b0,yes,1,1,0,0,0,0,0,M1,feat(params): update WK-20 with verified YJ56B1/YJ80A1 motor nameplates and Table II gearing
+2026-11-16T20:01,d5d4c7a,yes,3,1,0,1,0,1,0,M5,feat(m5): implement MS05P01 CRRC Yongji AC induction motor and Siemens S120 FOC verification
+2026-11-16T20:04,f5b66d9,yes,2,1,0,1,0,0,0,M5,"feat(m5): implement MS05P02 drivetrain transmission, smooth directional efficiency, and reeving verification"
+2026-11-16T20:19,8e4cd61,yes,2,1,0,1,0,0,0,M5,feat(m5): implement MS05P03 Spong electromechanical GMO with rank-1 Coriolis compensation
+2026-11-16T20:39,1277cd8,yes,5,2,0,2,0,1,0,M5,feat(m5): complete MS05P04 integrated verification suite and electromechanical report
+2026-11-17T12:21,da8c4e4,yes,25,8,1,4,2,2,8,M5 M6,"feat(m6): complete 3D 4-DOF dynamics, hoist compliance, and dual-layer observer suite"
+2026-11-17T14:08,e6c4cfe,yes,2,1,1,0,0,0,0,M6,fix(m6): lock SimMechanicsOpenEditorOnUpdate to off in FourDOFShovelSimulator_M6
+2026-11-17T14:38,75746d3,yes,11,3,1,1,1,1,4,M6,"feat(m6): integrate 4-DOF Simscape model, export publication figures, and finalize verification report"
+2026-11-17T19:20,2dd61f7,yes,3,1,0,0,0,2,0,M1 M2,docs(spec): freeze M2 P05 configuration sweep specification and establish research integrity rules
+2026-11-17T20:06,929e4b9,yes,5,1,0,0,0,4,0,M2 M4,"docs(m2): realign M2 scope to load torque, decouple machine classes, and audit envelope provenance"
+2026-11-17T20:24,4038576,yes,4,1,1,0,0,2,0,M3,feat(m3): decouple Machine A and Machine B in 30 Hz discrete observer and update claims
+2026-11-17T20:29,b7fb357,yes,2,0,0,0,0,2,0,M2,"docs(m2): update M2_README and claims with full P07 leakage table, matched P06 conditioning, and P05 status"
+2026-11-17T20:39,6d3f1e3,yes,3,0,0,0,0,3,0,M4,"docs(m4): add audited M4 claims, M4_README, and research log entry under non-deletion protocol"
+2026-11-17T21:02,4a2ecca,yes,6,2,0,1,0,3,0,M1 M2,"docs(m2): reconcile M2 audit items, add claims supersessions, verify Rasuli PDF, and source s_bar sensitivity "
+2026-11-17T21:19,eaba173,yes,4,1,0,0,0,3,0,M2,"docs(m2): refine script header, relative links, and precise trajectory descriptions per audit feedback"
+2026-11-18T10:56,b830d54,yes,6,2,0,0,0,4,0,M3 M4,"docs(m3-m4): reconcile M3/M4 claims to code-check status, track read-only audit script, and document algorithm"
+2026-11-18T12:20,6d86cc9,yes,8,5,0,0,0,3,0,M2,feat(m2): freeze MS02P08B rev2 closed-loop Simscape validation spec and scripts under parameter mismatch
+2026-11-18T12:33,83f29c2,yes,3,0,1,0,1,0,1,M2,feat(m2): commit built M2_TorqueDriven_Validation.slx model and receipt
+2026-11-18T13:07,fd17e2c,yes,5,1,1,0,1,2,0,M2,"fix(m2): MS02P08B amendment 1 - RefineOutputTimes in builder, rebuilt model and receipt, logged before first r"
+2026-11-18T13:09,f433c76,yes,3,1,0,0,0,2,0,M2,"fix(m2): MS02P08B amendment 2 - clean check before log file opens, logged before first full run"
+2026-11-18T13:18,581d494,yes,4,0,0,1,1,2,0,M2,feat(m2): record MS02P08B rev2 clean execution results - all gates G0-G5 pass
+2026-11-18T14:40,b1bef3b,yes,8,2,0,0,2,4,0,M5 M6,"audit: split P08B rev1/rev2 claims rows, correct log wording, mark M5 model-only, withdraw M6 Case 3-4 results"
+2026-11-18T14:57,15d918e,yes,6,2,1,0,1,2,0,M2,"feat(m2): MS02P05 amendment 1 - model copy builder, run script, spec amendment, logged before first run"
+2026-11-18T15:05,d28d698,yes,21,0,0,13,1,3,4,M2,"results(m2): MS02P05 run 20261118_145954 - acceptance (a)-(d) pass, M2 configuration module closed"
+2026-11-18T16:07,6f6ed82,yes,4,2,0,0,0,2,0,M3,"feat(m3): MS03-IND1 spec and scripts - M3 observer on MS02P08B Simscape data, frozen before run"
+2026-11-18T16:12,0dd6fa9,yes,6,0,0,1,1,3,1,M3,"results(m3): MS03-IND1 run 20261118_160926 - G1 G2 pass, P1-P3 hold"
+2026-11-18T16:30,1afd1e3,yes,3,1,0,0,0,2,0,M4,MS04-IND1: freeze spec and script (sensor noise and encoder steps on P08B data)
+2026-11-18T16:44,2fd00f4,yes,3,0,0,1,1,0,1,M4,MS04-IND1: results
+2026-11-18T17:20,558b95e,yes,3,0,0,0,0,3,0,M4,"docs(m4): MS04-IND1 results recorded in claims, M4 README and research log"
+2026-11-18T18:24,833bd04,yes,1,0,0,0,0,0,1,,chore: ignore matlab_pref/ and run_matlab.bat helper files
+2026-11-18T18:39,f718a48,yes,1,0,0,0,0,0,1,,"Revert ""chore: ignore matlab_pref/ and run_matlab.bat helper files"""
+2026-11-18T18:42,30e0688,yes,8,0,0,2,2,2,2,M4,record(m4): MS04-IND1 unplanned DIRTY reruns 182422/182450 kept as reproducibility record; official run stays 
+2026-11-18T19:18,7f3e81a,yes,13,9,0,0,0,4,0,M5 M6,"audit(m5,m6): second audit findings recorded; M5 and M6 frozen as model drafts (option A), comments only"
+2026-11-18T20:10,887fb8b,yes,1,0,0,0,0,1,0,,docs(claims): freeze official M1-M9 roadmap table and reconcile cross-references
+2026-11-18T23:56,202ce39,yes,64,29,0,10,17,5,3,M2 M3 M4 M5 M6,"feat(backlog): complete Batch 0, Batch 1 (Tests 1-2), Batch 2 (Tests 3-10), and 160-test E2E verification suit"
+2026-11-19T14:03,6e66b6d,NO,1,0,0,0,0,1,0,,"audit: start M1-M6 audit register, M1 findings"
+2026-11-19T14:36,6fac79a,NO,6,2,0,1,2,1,0,,audit: M2 findings and recompute check
+2026-11-19T14:42,0cdf5c6,NO,9,6,0,0,0,3,0,M2 M3,"record(m2): apply M2 audit corrections to claims, README, log and scripts"

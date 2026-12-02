@@ -1,0 +1,31 @@
+
+==== fc749e207d92d7a2782933ce674b9b9f19ad3273
+Author: sonu037
+AuthorDate: 2026-11-16T15:41:36+05:30
+CommitDate: 2026-11-16T15:41:36+05:30
+
+    fix(forensic-audit): resolve DEF-01 through DEF-07 with 7/7 passing gates
+
+---
+ .../08_held_out/M2_p08_torque_driven_results.mat   | Bin 2541 -> 24739217 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/08_held_out/M2_p08_torque_driven_results.mat b/M2/experiments/08_held_out/M2_p08_torque_driven_results.mat
+index 79d3182..0040e8a 100644
+Binary files a/M2/experiments/08_held_out/M2_p08_torque_driven_results.mat and b/M2/experiments/08_held_out/M2_p08_torque_driven_results.mat differ
+
+==== cdb6b2e95a70c65bbd9bc9f078875e26bf7ca3d3
+Author: sonu037
+AuthorDate: 2026-11-10T20:16:09+05:30
+CommitDate: 2026-11-10T20:16:09+05:30
+
+    Milestone 4 complete suite execution, Master Synthesis, and Study Notebook Volumes I & II
+
+---
+ .../08_held_out/M2_p08_torque_driven_results.mat         | Bin 0 -> 2541 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/08_held_out/M2_p08_torque_driven_results.mat b/M2/experiments/08_held_out/M2_p08_torque_driven_results.mat
+new file mode 100644
+index 0000000..79d3182
+Binary files /dev/null and b/M2/experiments/08_held_out/M2_p08_torque_driven_results.mat differ

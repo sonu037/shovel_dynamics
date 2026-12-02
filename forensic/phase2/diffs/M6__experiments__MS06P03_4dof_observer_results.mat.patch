@@ -1,0 +1,16 @@
+
+==== da8c4e42ee8ae0dbd0380e6868fe0a87bfa9814f
+Author: sonu037
+AuthorDate: 2026-11-17T12:21:52+05:30
+CommitDate: 2026-11-17T12:21:52+05:30
+
+    feat(m6): complete 3D 4-DOF dynamics, hoist compliance, and dual-layer observer suite
+
+---
+ M6/experiments/MS06P03_4dof_observer_results.mat | Bin 0 -> 440 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M6/experiments/MS06P03_4dof_observer_results.mat b/M6/experiments/MS06P03_4dof_observer_results.mat
+new file mode 100644
+index 0000000..48b4026
+Binary files /dev/null and b/M6/experiments/MS06P03_4dof_observer_results.mat differ

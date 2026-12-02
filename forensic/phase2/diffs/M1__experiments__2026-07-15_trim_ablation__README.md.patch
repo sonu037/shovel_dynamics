@@ -1,0 +1,83 @@
+
+==== 267acb27a2fb1089e97ab5e05024fa97098d61b9
+Author: sonu037
+AuthorDate: 2026-08-21T16:10:37+05:30
+CommitDate: 2026-08-21T16:10:37+05:30
+
+    Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root
+
+---
+ {experiments => M1/experiments}/2026-07-15_trim_ablation/README.md | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/experiments/2026-07-15_trim_ablation/README.md b/M1/experiments/2026-07-15_trim_ablation/README.md
+similarity index 100%
+rename from experiments/2026-07-15_trim_ablation/README.md
+rename to M1/experiments/2026-07-15_trim_ablation/README.md
+
+==== 84af018fbd47b6c60003edaccfa014947bb3d81f
+Author: sonu037
+AuthorDate: 2026-07-28T17:24:29+05:30
+CommitDate: 2026-07-28T17:24:29+05:30
+
+    Trim ablation: complete README file key (A crowd, B saddle, C no-trim saddle)
+
+---
+ experiments/2026-07-15_trim_ablation/README.md | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/experiments/2026-07-15_trim_ablation/README.md b/experiments/2026-07-15_trim_ablation/README.md
+index 854fe4c..63656d0 100644
+--- a/experiments/2026-07-15_trim_ablation/README.md
++++ b/experiments/2026-07-15_trim_ablation/README.md
+@@ -3,3 +3,10 @@ Varied: T_TRIM = 0 vs 0.5 s; same simulation output, same script v5.1, all else
+ Verdict: No effect at Stage 1 - both conditions recover all parameters exactly (R2=1.000000, RMSE=0 both equations). No-trim keeps 373/374 and improves conditioning (13.4 vs 82.2): startup accelerations enrich excitation. Trim retained as hygiene for noisy/differentiated data (field phase).
+ Date: 2026-07-22 (rerun of the 2026-07-14 observation)
+ Script: validate_and_identify v5.1 (2026-07-15)
++
++Files:
++  fig_A.png      - crowd (prismatic) validation, trim run
++  fig_B.png      - saddle load-torque (revolute) validation, trim run
++  fig_C.pdf      - saddle (revolute) validation, no-trim run (added 2026-07-28)
++  run_trim05.mat - identification record, T_TRIM = 0.5 s
++  run_notrim.mat - identification record, T_TRIM = 0
+\ No newline at end of file
+
+==== 4dcf4de16ba9da6f8a7f7fb2c1f282a032b82731
+Author: sonu037
+AuthorDate: 2026-07-22T18:35:10+05:30
+CommitDate: 2026-07-22T18:35:10+05:30
+
+    Fix: ablation folder to repo root; canonical results restored to T_TRIM=0.50
+
+---
+ {scripts/experiments => experiments}/2026-07-15_trim_ablation/README.md | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/experiments/2026-07-15_trim_ablation/README.md b/experiments/2026-07-15_trim_ablation/README.md
+similarity index 100%
+rename from scripts/experiments/2026-07-15_trim_ablation/README.md
+rename to experiments/2026-07-15_trim_ablation/README.md
+
+==== f9cffffbc5f5e05d0e33a65ae785fb4001f4da27
+Author: sonu037
+AuthorDate: 2026-07-22T18:33:57+05:30
+CommitDate: 2026-07-22T18:33:57+05:30
+
+    Trim ablation archived: no effect at Stage 1, cond improves untrimmed
+
+---
+ scripts/experiments/2026-07-15_trim_ablation/README.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/scripts/experiments/2026-07-15_trim_ablation/README.md b/scripts/experiments/2026-07-15_trim_ablation/README.md
+new file mode 100644
+index 0000000..854fe4c
+--- /dev/null
++++ b/scripts/experiments/2026-07-15_trim_ablation/README.md
+@@ -0,0 +1,5 @@
++Question: does including the first 0.5 s (solver startup) change the identification?
++Varied: T_TRIM = 0 vs 0.5 s; same simulation output, same script v5.1, all else identical.
++Verdict: No effect at Stage 1 - both conditions recover all parameters exactly (R2=1.000000, RMSE=0 both equations). No-trim keeps 373/374 and improves conditioning (13.4 vs 82.2): startup accelerations enrich excitation. Trim retained as hygiene for noisy/differentiated data (field phase).
++Date: 2026-07-22 (rerun of the 2026-07-14 observation)
++Script: validate_and_identify v5.1 (2026-07-15)

@@ -1,0 +1,16 @@
+
+==== f5b66d960fcf4ecb68e8ffcdf25fc577c4d3e26b
+Author: sonu037
+AuthorDate: 2026-11-16T20:04:03+05:30
+CommitDate: 2026-11-16T20:04:03+05:30
+
+    feat(m5): implement MS05P02 drivetrain transmission, smooth directional efficiency, and reeving verification
+
+---
+ M5/experiments/MS05P02_drivetrain_results.mat | Bin 0 -> 6997 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M5/experiments/MS05P02_drivetrain_results.mat b/M5/experiments/MS05P02_drivetrain_results.mat
+new file mode 100644
+index 0000000..468aaba
+Binary files /dev/null and b/M5/experiments/MS05P02_drivetrain_results.mat differ

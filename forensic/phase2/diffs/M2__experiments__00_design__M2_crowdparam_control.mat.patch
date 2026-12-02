@@ -1,0 +1,16 @@
+
+==== 460d872cf40e9af3a63954fca20a6cc50e57862f
+Author: sonu037
+AuthorDate: 2026-09-07T20:49:58+05:30
+CommitDate: 2026-09-07T20:49:58+05:30
+
+    claims.md: split the crowd parameterisation row from the MS02P04 stroke row; commit the two crowd-parameterisation receipts
+
+---
+ M2/experiments/00_design/M2_crowdparam_control.mat | Bin 0 -> 483859 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/00_design/M2_crowdparam_control.mat b/M2/experiments/00_design/M2_crowdparam_control.mat
+new file mode 100644
+index 0000000..f5fe120
+Binary files /dev/null and b/M2/experiments/00_design/M2_crowdparam_control.mat differ

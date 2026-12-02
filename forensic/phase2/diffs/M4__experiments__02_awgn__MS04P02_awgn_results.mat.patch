@@ -1,0 +1,31 @@
+
+==== fc749e207d92d7a2782933ce674b9b9f19ad3273
+Author: sonu037
+AuthorDate: 2026-11-16T15:41:36+05:30
+CommitDate: 2026-11-16T15:41:36+05:30
+
+    fix(forensic-audit): resolve DEF-01 through DEF-07 with 7/7 passing gates
+
+---
+ M4/experiments/02_awgn/MS04P02_awgn_results.mat | Bin 1296 -> 1321 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M4/experiments/02_awgn/MS04P02_awgn_results.mat b/M4/experiments/02_awgn/MS04P02_awgn_results.mat
+index afb82b2..1ea1fc7 100644
+Binary files a/M4/experiments/02_awgn/MS04P02_awgn_results.mat and b/M4/experiments/02_awgn/MS04P02_awgn_results.mat differ
+
+==== cdb6b2e95a70c65bbd9bc9f078875e26bf7ca3d3
+Author: sonu037
+AuthorDate: 2026-11-10T20:16:09+05:30
+CommitDate: 2026-11-10T20:16:09+05:30
+
+    Milestone 4 complete suite execution, Master Synthesis, and Study Notebook Volumes I & II
+
+---
+ M4/experiments/02_awgn/MS04P02_awgn_results.mat | Bin 0 -> 1296 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M4/experiments/02_awgn/MS04P02_awgn_results.mat b/M4/experiments/02_awgn/MS04P02_awgn_results.mat
+new file mode 100644
+index 0000000..afb82b2
+Binary files /dev/null and b/M4/experiments/02_awgn/MS04P02_awgn_results.mat differ

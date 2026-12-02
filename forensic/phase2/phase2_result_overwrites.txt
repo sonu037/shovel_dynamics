@@ -1,0 +1,87 @@
+
+8a683a1 2026-07-15T19:04:31+05:30 v5.1 script (H1-H8, trim fix); authoritative model ShovelSimulator
+   M scripts/stage1_results.mat
+
+88c9894 2026-07-22T17:51:49+05:30 shipdayModel verified state + answered doubt register filed
+   M scripts/stage1_results.mat
+
+f9cffff 2026-07-22T18:33:57+05:30 Trim ablation archived: no effect at Stage 1, cond improves untrim
+   M scripts/stage1_results.mat
+
+4dcf4de 2026-07-22T18:35:10+05:30 Fix: ablation folder to repo root; canonical results restored to T
+   M scripts/stage1_results.mat
+
+c9d42e1 2026-07-23T14:58:06+05:30 Papers library filed (incl. Rasuli thesis); FIG-B4 archived + regi
+   M scripts/stage1_results.mat
+
+fdc6bb6 2026-07-30T11:37:11+05:30 Report v3 filed; Figure 1 sources and outputs updated (F4 label, t
+   M scripts/stage1_results.mat
+
+6c308ee 2026-07-30T11:53:58+05:30 Canonical stage1_results.mat re-verified (T_TRIM=0.5, exact recove
+   M scripts/stage1_results.mat
+
+04328fd 2026-08-25T16:18:10+05:30 M2: log applied force as outF, pin output times; clean module 01 f
+   M M2/experiments/01_zero_force/M2_null.mat
+   M M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+
+33fb3bf 2026-08-25T16:22:15+05:30 M2 module 06: station confounding collapses from R2=0.9973 to 0.99
+   M M2/experiments/01_zero_force/M2_null.mat
+   M M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat
+   M M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+
+01c2a44 2026-08-25T18:59:25+05:30 M2: report 1-R^2 directly from ssRes/ssTot; re-run all cases; coll
+   M M2/experiments/01_zero_force/M2_null.mat
+   M M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat
+   M M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+   M M2/experiments/06_identifiability/M2_wrongstation_narrowband.mat
+
+d196a75 2026-11-11T11:29:37+05:30 Audit reconciliation: resolve acceptance gate inconsistencies, ali
+   M M4/experiments/01_quantization/MS04P01_output.txt
+   M M4/experiments/01_quantization/MS04P01_quantization_results.mat
+   M M4/experiments/06_heldout/MS04P06_heldout_results.mat
+   M M4/experiments/06_heldout/MS04P06_output.txt
+
+ff450a4 2026-11-11T11:52:09+05:30 Scientific audit reconciliation: resolve Issues A, B, C, D in M4 a
+   M M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat
+   M M4/experiments/03_eiv_bias/MS04P03_output.txt
+   M M4/experiments/04_harmonics/MS04P04_harmonics_results.mat
+   M M4/experiments/04_harmonics/MS04P04_output.txt
+
+2053bd1 2026-11-13T18:38:31+05:30 feat(M1C/M5): wire prismatic Coulomb friction on canvas and resolv
+   M M4/experiments/06_heldout/MS04P06_heldout_results.mat
+   M M4/experiments/06_heldout/MS04P06_output.txt
+
+fc749e2 2026-11-16T15:41:36+05:30 fix(forensic-audit): resolve DEF-01 through DEF-07 with 7/7 passin
+   M M2/experiments/08_held_out/M2_p08_torque_driven_results.mat
+   M M2/experiments/08_held_out/M2_p08_wk20_torque_driven_results.mat
+   M M3/experiments/M3_discrete_30Hz_verification.mat
+   M M4/experiments/01_quantization/MS04P01_quantization_results.mat
+   M M4/experiments/02_awgn/MS04P02_awgn_results.mat
+   M M4/experiments/04_harmonics/MS04P04_harmonics_results.mat
+   M M4/experiments/05_ablation/MS04P05_ablation_results.mat
+
+1277cd8 2026-11-16T20:39:29+05:30 feat(m5): complete MS05P04 integrated verification suite and elect
+   M M5/experiments/MS05P03_observer_results.mat
+
+75746d3 2026-11-17T14:38:42+05:30 feat(m6): integrate 4-DOF Simscape model, export publication figur
+   M M6/experiments/MS06P04_swing_payload_summary.mat
+   M M6_FORENSIC_AUDIT_RECEIPT.txt
+
+fd17e2c 2026-11-18T13:07:15+05:30 fix(m2): MS02P08B amendment 1 - RefineOutputTimes in builder, rebu
+   M M2/model/M2_TorqueDriven_Validation_BUILD.txt
+
+b1bef3b 2026-11-18T14:40:10+05:30 audit: split P08B rev1/rev2 claims rows, correct log wording, mark
+   M M5_FORENSIC_AUDIT_RECEIPT.txt
+   M M6_FORENSIC_AUDIT_RECEIPT.txt
+
+202ce39 2026-11-18T23:56:08+05:30 feat(backlog): complete Batch 0, Batch 1 (Tests 1-2), Batch 2 (Tes
+   M M4/experiments/01_quantization/MS04P01_output.txt
+   M M4/experiments/01_quantization/MS04P01_quantization_results.mat
+   M M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat
+   M M4/experiments/03_eiv_bias/MS04P03_output.txt
+   M M4/experiments/04_harmonics/MS04P04_harmonics_results.mat
+   M M4/experiments/04_harmonics/MS04P04_output.txt
+   M M4/experiments/06_heldout/MS04P06_heldout_results.mat
+   M M4/experiments/06_heldout/MS04P06_output.txt
+   M M5_FORENSIC_AUDIT_RECEIPT.txt
+   M M6_FORENSIC_AUDIT_RECEIPT.txt
