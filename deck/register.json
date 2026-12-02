@@ -1,0 +1,122 @@
+{
+  "_rules": [
+    "Only closed, archived results enter this register. Every number is copied from a claims.md row / closure log, and each entry lists checks that build_deck.py verifies against the archived summary .mat before building.",
+    "Add or update an entry in the same 'record' step that closes a milestone or sub-part, then run make_deck_figures.m (MATLAB) and build_deck.py."
+  ],
+  "deck": {
+    "title": "Load-torque estimation and health monitoring for mining electric rope shovels",
+    "subtitle": "Research progress: verified results, milestone by milestone",
+    "author": "Suhail Majeed Sheikh",
+    "affiliation": "IIT Kharagpur | Project IIT/SRIC/R/AEH/2026/104 (CMPDI MT-189)",
+    "synopsis": {
+      "pending": true,
+      "problem": [],
+      "objectives": []
+    }
+  },
+  "method": [
+    "Each experiment: question and predictions written and frozen in git before the run",
+    "Runs only from a clean commit; the run records commit, MATLAB version and model MD5",
+    "Every number traced to an archived run file and a claims.md row; failed predictions are reported, not re-run",
+    "Status words: VERIFICATION = simulation with the same structure as the estimator; VALIDATION = against real-machine data (none yet)"
+  ],
+  "roadmap": [
+    {"id": "M1", "name": "2-DOF planar rigid-body dynamics", "state": "closed", "audit": "Closed 2026-12-02 (re-audited; closure run A-D)"},
+    {"id": "M2", "name": "Known external load recovery (Q = JᵀF)", "state": "in_audit", "audit": "Re-audit in progress: P01, P02 re-verified 2026-12-02; P03-P08B pending"},
+    {"id": "M3", "name": "30 Hz discrete momentum observer", "state": "not_reaudited", "audit": "Roadmap: complete. Not yet re-audited in this round"},
+    {"id": "M4", "name": "Sensor noise and quantization robustness", "state": "not_reaudited", "audit": "Roadmap: in progress. Not yet re-audited in this round"},
+    {"id": "M5", "name": "Electromechanical drive and motor model", "state": "draft", "audit": "Frozen model draft; results not verified (audit 2026-11-18)"},
+    {"id": "M6", "name": "4-DOF dynamics with rope flexibility", "state": "draft", "audit": "Frozen model draft; results not verified (audit 2026-11-18)"},
+    {"id": "M7", "name": "Digging force and soil interaction", "state": "planned", "audit": "Planned"},
+    {"id": "M8", "name": "Field telemetry and weighbridge validation", "state": "blocked", "audit": "Blocked: awaiting NCL telemetry and weighbridge data"},
+    {"id": "M9", "name": "Prognostics and machine health monitoring", "state": "planned", "audit": "Planned"}
+  ],
+  "entries": [
+    {
+      "id": "M1",
+      "title": "M1 | 2-DOF planar model and parameter identification",
+      "closed": "2026-12-02",
+      "status": "VERIFICATION",
+      "question": "Do the derived saddle and crowd equations reproduce the Simscape multibody torques, and can the five parameters be identified from them?",
+      "setup": [
+        "Saddle revolute q3 + crowd prismatic d4; Machine A parameters (Rasuli 2014, Table II); motion-prescribed Simscape model",
+        "Linear-in-parameters identification of m, c, Izz, fv3, fc3; N = 365 samples, column-scaled cond(Y) = 82",
+        "M1C = M1 + Coulomb friction (tanh law); closure run from clean commit 7e26eba, frozen spec"
+      ],
+      "results": [
+        ["A  M1, sensed accelerations", "all four within 6.4e-09 of truth; fc3 = 1.1e-11 N m (truth 0); RMSE 1.35e-06 N m"],
+        ["B  M1, gradient() accelerations", "Izz -56.3 %, fv3 +70.4 %, spurious fc3 = -32 N m: numerical differentiation biases identification"],
+        ["C  M1C, tanh friction column", "all five within 6.4e-09 of truth (fc3 = 340 N m)"],
+        ["D  M1C, sign friction column", "fv3 +3.63 %, fc3 -2.53 %: friction-law mismatch leaks into parameters"]
+      ],
+      "figure": "figures/m1_closure_param_errors.png",
+      "limits": "Noise-free simulation with the same structure as the equations; Boom Base values are unsourced placeholders with no effect on M1.",
+      "sources": "M1/experiments/2026-12-02_m1_closure (SPEC, log, run_A-D); M1/M1_CLOSURE.md; claims.md",
+      "checks": [
+        {"file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat", "var": "S", "field": "Izz_B", "value": 125803.6, "rtol": 1e-6},
+        {"file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat", "var": "S", "field": "errD[3]", "value": 0.0363, "rtol": 0.01},
+        {"file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat", "var": "S", "field": "errD[4]", "value": -0.0253, "rtol": 0.01},
+        {"file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat", "var": "S", "field": "pass", "value": "all", "rtol": 0}
+      ]
+    },
+    {
+      "id": "MS02P01",
+      "title": "M2 P01 | Zero-force residual: what sets the floor",
+      "closed": "2026-12-02",
+      "status": "VERIFICATION",
+      "question": "With no external force, is the residual τ_measured − τ_model zero, and what sets its floor?",
+      "setup": [
+        "M2 load-injection model, wide trajectory q3 = 45 ± 15 deg, d4 = 8.75 ± 2 m; 30 s, RelTol 1e-10",
+        "A: original model (saddle damping typed 66.322512 N m/(deg/s)); B: built copy with exact 3800·π/180",
+        "Frozen spec, run from clean commit 523a944"
+      ],
+      "results": [
+        ["A  original model", "floor 2.0e-06 N m, identical to the Aug 2026 archive; matches 4.24e-7 × q̇₃ (corr 0.99999992)"],
+        ["B  exact damping", "floor 1.86e-09 N m (1074x lower), uncorrelated with q̇₃"],
+        ["Crowd channel", "2.9e-10 N in both: true round-off"],
+        ["Meaning", "the earlier 'numerical floor' was a 4e-7 damping rounding; no conclusion changes"]
+      ],
+      "figure": "figures/ms02p01_floor.png",
+      "limits": "Noise-free, motion-prescribed simulation: verification only.",
+      "sources": "M2/experiments/01_zero_force/rev2 (SPEC, log, A/B/summary); claims.md row MS02P01 rev2",
+      "checks": [
+        {"file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat", "var": "S", "field": "floorA[0]", "value": 1.99955e-06, "rtol": 1e-5},
+        {"file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat", "var": "S", "field": "floorB[0]", "value": 1.862645e-09, "rtol": 1e-5},
+        {"file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat", "var": "S", "field": "corrA", "value": 0.99999992, "rtol": 1e-7},
+        {"file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat", "var": "S", "field": "pass", "value": "all", "rtol": 0}
+      ]
+    },
+    {
+      "id": "MS02P02",
+      "title": "M2 P02 | Known load, vertical and horizontal force",
+      "closed": "2026-12-02",
+      "status": "VERIFICATION",
+      "question": "Does the residual recover −JᵀF exactly when the bail load has a horizontal component, alone and with a vertical one?",
+      "setup": [
+        "Found: the original model never applied Fx (variable F0_x unused by any block); all earlier M2 runs are vertical-force only",
+        "Built copy with Fx and Fy in one World-frame force vector (exact damping); 100 kN, 2π/9 rad/s at the bail",
+        "Frozen spec, run from clean commit f3353b4"
+      ],
+      "results": [
+        ["A  original model, Fy", "identical to the Aug 2026 archive in every metric"],
+        ["C  Fx only", "slope -1.0000000 on both channels; max error 2.0e-09 N m"],
+        ["D  Fx + Fy", "slope -1.0000000 on both channels; max error 2.3e-09 N m"],
+        ["D2 control: Fx left out of JᵀF", "1 − R² = 0.925: the test detects a missing term"]
+      ],
+      "figure": "figures/ms02p02_fxy.png",
+      "limits": "Noise-free, motion-prescribed; one force station; Fx and Fy with the same time shape. Verifies the mapping, not identifiability.",
+      "sources": "M2/experiments/02_known_load/rev2 (SPEC, log, A-D/summary); claims.md row MS02P02 rev2",
+      "checks": [
+        {"file": "M2/experiments/02_known_load/rev2/MS02P02_rev2_summary.mat", "var": "S", "field": "D2_oneMinusR2", "value": 0.925, "rtol": 1e-3},
+        {"file": "M2/experiments/02_known_load/rev2/MS02P02_rev2_summary.mat", "var": "S", "field": "pass", "value": "all", "rtol": 0}
+      ]
+    }
+  ],
+  "open_items": [
+    "M2 P03-P08B re-audit; bring in the 2026-11-19 audit corrections at P04, P06, P07, P08",
+    "Synopsis text (problem, objectives) for slide 2: to be added from the synopsis",
+    "Source the Boom Base mass and inertia before the boom moves (swing, M6)",
+    "M1: cause of the residual spikes near 10 s and 20 s with gradient() accelerations",
+    "Validation against real-machine data needs NCL telemetry (M8)"
+  ]
+}
