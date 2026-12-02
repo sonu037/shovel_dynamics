@@ -25,3 +25,20 @@ archived summary `.mat` before the file is written.
 Slide 2 (problem and objectives) waits for the synopsis text
 (`deck.synopsis` in the register; set `pending` to false when filled).
 An online copy (Google Slides / claude.ai) is published only on request, per version.
+
+## Structure of the deck
+Main story: title, project and contribution, method, M1–M9 status, then two slides per
+closed result (question / model / setup / why / limits, then results and figure), open items.
+Backup: per result, an evidence-trail slide (every gate and prediction as frozen before the
+run, measured value, PASS/FAIL, files, commit) and a likely-questions slide. Every slide has
+speaker notes: what to say, where each number comes from, and the Q&A.
+
+## Typesetting rules (ISO 80000-2, as in journals)
+Register text: `$...$` is inline math. Inside it Latin and lower-case Greek letters are italic
+(quantity symbols: `$q_3$`, `$	au$`, `$F_x$`), and digits, `\mathrm{...}` labels (`$f_{\mathrm{v}3}$`,
+`$	au_{\mathrm{meas}}$`), function names (`\cos`, `	anh`), `\pi`, upper-case Greek (`\Delta`) and
+the transpose (`$J^{\mathrm{T}}$`) are upright; `-` becomes a true minus. Outside `$...$`, `x_{..}`
+and `x^{..}` are upright sub/superscripts for units and powers of ten (`10^{−9}`, `kg·m^{2}`).
+Write numbers as `2.0 × 10^{−9} N·m`, with a space before units and `%`.
+Equations (`equations` in an entry) are full TeX, typeset with matplotlib mathtext (Computer Modern).
+Figures: `{\it q}_3`-style TeX labels in make_deck_figures.m, true minus signs.
