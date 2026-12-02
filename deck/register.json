@@ -12,108 +12,265 @@
       "pending": true,
       "problem": [],
       "objectives": []
-    }
+    },
+    "template": "template/cmpdi_base.pptx",
+    "template_source": "Downloads/CMPDI_Research_Progress_Suhail_Majeed_Sheikh_Nov2026.pptx (slide 1 and master only)",
+    "event": "Research Progress",
+    "footer": "Dynamic Modelling and Digital Twin  |  Research Progress: verified results"
   },
   "method": [
     "Each experiment: question and predictions written and frozen in git before the run",
     "Runs only from a clean commit; the run records commit, MATLAB version and model MD5",
     "Every number traced to an archived run file and a claims.md row; failed predictions are reported, not re-run",
-    "Status words: VERIFICATION = simulation with the same structure as the estimator; VALIDATION = against real-machine data (none yet)"
+    "VERIFICATION = simulation with the same structure as the estimator; VALIDATION = against real-machine data (none yet)"
   ],
   "roadmap": [
-    {"id": "M1", "name": "2-DOF planar rigid-body dynamics", "state": "closed", "audit": "Closed 2026-12-02 (re-audited; closure run A-D)"},
-    {"id": "M2", "name": "Known external load recovery (Q = JᵀF)", "state": "in_audit", "audit": "Re-audit in progress: P01, P02 re-verified 2026-12-02; P03-P08B pending"},
-    {"id": "M3", "name": "30 Hz discrete momentum observer", "state": "not_reaudited", "audit": "Roadmap: complete. Not yet re-audited in this round"},
-    {"id": "M4", "name": "Sensor noise and quantization robustness", "state": "not_reaudited", "audit": "Roadmap: in progress. Not yet re-audited in this round"},
-    {"id": "M5", "name": "Electromechanical drive and motor model", "state": "draft", "audit": "Frozen model draft; results not verified (audit 2026-11-18)"},
-    {"id": "M6", "name": "4-DOF dynamics with rope flexibility", "state": "draft", "audit": "Frozen model draft; results not verified (audit 2026-11-18)"},
-    {"id": "M7", "name": "Digging force and soil interaction", "state": "planned", "audit": "Planned"},
-    {"id": "M8", "name": "Field telemetry and weighbridge validation", "state": "blocked", "audit": "Blocked: awaiting NCL telemetry and weighbridge data"},
-    {"id": "M9", "name": "Prognostics and machine health monitoring", "state": "planned", "audit": "Planned"}
+    {
+      "id": "M1",
+      "name": "2-DOF planar rigid-body dynamics",
+      "state": "closed",
+      "audit": "Closed 2026-12-02 (re-audited; closure run A-D)"
+    },
+    {
+      "id": "M2",
+      "name": "Known external load recovery (Q = J^{T}F)",
+      "state": "in_audit",
+      "audit": "Re-audit in progress: P01, P02 re-verified 2026-12-02; P03-P08B pending"
+    },
+    {
+      "id": "M3",
+      "name": "30 Hz discrete momentum observer",
+      "state": "not_reaudited",
+      "audit": "Roadmap: complete. Not yet re-audited in this round"
+    },
+    {
+      "id": "M4",
+      "name": "Sensor noise and quantization robustness",
+      "state": "not_reaudited",
+      "audit": "Roadmap: in progress. Not yet re-audited in this round"
+    },
+    {
+      "id": "M5",
+      "name": "Electromechanical drive and motor model",
+      "state": "draft",
+      "audit": "Frozen model draft; results not verified (audit 2026-11-18)"
+    },
+    {
+      "id": "M6",
+      "name": "4-DOF dynamics with rope flexibility",
+      "state": "draft",
+      "audit": "Frozen model draft; results not verified (audit 2026-11-18)"
+    },
+    {
+      "id": "M7",
+      "name": "Digging force and soil interaction",
+      "state": "planned",
+      "audit": "Planned"
+    },
+    {
+      "id": "M8",
+      "name": "Field telemetry and weighbridge validation",
+      "state": "blocked",
+      "audit": "Blocked: awaiting NCL telemetry and weighbridge data"
+    },
+    {
+      "id": "M9",
+      "name": "Prognostics and machine health monitoring",
+      "state": "planned",
+      "audit": "Planned"
+    }
   ],
   "entries": [
     {
       "id": "M1",
-      "title": "M1 | 2-DOF planar model and parameter identification",
+      "title": "M1: 2-DOF planar model and parameter identification",
       "closed": "2026-12-02",
       "status": "VERIFICATION",
       "question": "Do the derived saddle and crowd equations reproduce the Simscape multibody torques, and can the five parameters be identified from them?",
       "setup": [
-        "Saddle revolute q3 + crowd prismatic d4; Machine A parameters (Rasuli 2014, Table II); motion-prescribed Simscape model",
-        "Linear-in-parameters identification of m, c, Izz, fv3, fc3; N = 365 samples, column-scaled cond(Y) = 82",
-        "M1C = M1 + Coulomb friction (tanh law); closure run from clean commit 7e26eba, frozen spec"
+        "Saddle revolute q_{3} + crowd prismatic d_{4}; Machine A parameters (Rasuli 2014, Table II); motion-prescribed Simscape model",
+        "Linear-in-parameters identification of m, c, I_{zz}, f_{v3}, f_{c3}; N = 365 samples, column-scaled cond(Y) = 82",
+        "M1C = M1 + Coulomb friction f_{c3} tanh(q̇_{3}/ε); closure run from clean commit 7e26eba, frozen spec"
       ],
       "results": [
-        ["A  M1, sensed accelerations", "all four within 6.4e-09 of truth; fc3 = 1.1e-11 N m (truth 0); RMSE 1.35e-06 N m"],
-        ["B  M1, gradient() accelerations", "Izz -56.3 %, fv3 +70.4 %, spurious fc3 = -32 N m: numerical differentiation biases identification"],
-        ["C  M1C, tanh friction column", "all five within 6.4e-09 of truth (fc3 = 340 N m)"],
-        ["D  M1C, sign friction column", "fv3 +3.63 %, fc3 -2.53 %: friction-law mismatch leaks into parameters"]
+        [
+          "A  M1, sensed accel.",
+          "four parameters within 6.4×10^{−9} of truth; f_{c3} = 1.1×10^{−11} N·m (truth 0); RMSE 1.35×10^{−6} N·m"
+        ],
+        [
+          "B  M1, gradient() accel.",
+          "I_{zz} −56.3 %, f_{v3} +70.4 %, spurious f_{c3} = −32 N·m: numerical differentiation biases identification"
+        ],
+        [
+          "C  M1C, tanh column",
+          "all five within 6.4×10^{−9} of truth (f_{c3} = 340 N·m)"
+        ],
+        [
+          "D  M1C, sign column",
+          "f_{v3} +3.63 %, f_{c3} −2.53 %: friction-law mismatch leaks into parameters"
+        ]
       ],
       "figure": "figures/m1_closure_param_errors.png",
       "limits": "Noise-free simulation with the same structure as the equations; Boom Base values are unsourced placeholders with no effect on M1.",
       "sources": "M1/experiments/2026-12-02_m1_closure (SPEC, log, run_A-D); M1/M1_CLOSURE.md; claims.md",
       "checks": [
-        {"file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat", "var": "S", "field": "Izz_B", "value": 125803.6, "rtol": 1e-6},
-        {"file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat", "var": "S", "field": "errD[3]", "value": 0.0363, "rtol": 0.01},
-        {"file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat", "var": "S", "field": "errD[4]", "value": -0.0253, "rtol": 0.01},
-        {"file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat", "var": "S", "field": "pass", "value": "all", "rtol": 0}
-      ]
+        {
+          "file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat",
+          "var": "S",
+          "field": "Izz_B",
+          "value": 125803.6,
+          "rtol": 1e-06
+        },
+        {
+          "file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat",
+          "var": "S",
+          "field": "errD[3]",
+          "value": 0.0363,
+          "rtol": 0.01
+        },
+        {
+          "file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat",
+          "var": "S",
+          "field": "errD[4]",
+          "value": -0.0253,
+          "rtol": 0.01
+        },
+        {
+          "file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat",
+          "var": "S",
+          "field": "pass",
+          "value": "all",
+          "rtol": 0
+        }
+      ],
+      "equations": [
+        "\\tau_3 = (I_{zz} + M_d\\,r^2)\\,\\ddot{q}_3 + 2M_d\\,r\\,\\dot{d}_4\\,\\dot{q}_3 + M_d\\,g\\,r\\,\\cos q_3 + f_{v3}\\,\\dot{q}_3,\\qquad r = d_4 + c"
+      ],
+      "eq_label": "Saddle joint (Euler–Lagrange), the model being identified"
     },
     {
       "id": "MS02P01",
-      "title": "M2 P01 | Zero-force residual: what sets the floor",
+      "title": "M2 P01: zero-force residual, what sets the floor",
       "closed": "2026-12-02",
       "status": "VERIFICATION",
-      "question": "With no external force, is the residual τ_measured − τ_model zero, and what sets its floor?",
+      "question": "With no external force, is the residual τ_{meas} − τ_{model} zero, and what sets its floor?",
       "setup": [
-        "M2 load-injection model, wide trajectory q3 = 45 ± 15 deg, d4 = 8.75 ± 2 m; 30 s, RelTol 1e-10",
-        "A: original model (saddle damping typed 66.322512 N m/(deg/s)); B: built copy with exact 3800·π/180",
+        "M2 load-injection model, wide trajectory q_{3} = 45 ± 15°, d_{4} = 8.75 ± 2 m; 30 s, RelTol 10^{−10}",
+        "A: original model (saddle damping typed 66.322512 N·m/(deg/s)); B: built copy with exact 3800π/180",
         "Frozen spec, run from clean commit 523a944"
       ],
       "results": [
-        ["A  original model", "floor 2.0e-06 N m, identical to the Aug 2026 archive; matches 4.24e-7 × q̇₃ (corr 0.99999992)"],
-        ["B  exact damping", "floor 1.86e-09 N m (1074x lower), uncorrelated with q̇₃"],
-        ["Crowd channel", "2.9e-10 N in both: true round-off"],
-        ["Meaning", "the earlier 'numerical floor' was a 4e-7 damping rounding; no conclusion changes"]
+        [
+          "A  original model",
+          "floor 2.0×10^{−6} N·m, identical to the Aug 2026 archive; matches Δb·q̇_{3} (corr 0.99999992)"
+        ],
+        [
+          "B  exact damping",
+          "floor 1.86×10^{−9} N·m (1074× lower), uncorrelated with q̇_{3}"
+        ],
+        [
+          "Crowd channel",
+          "2.9×10^{−10} N in both: true round-off"
+        ],
+        [
+          "Meaning",
+          "the earlier ‘numerical floor’ was a 4×10^{−7} damping rounding; no conclusion changes"
+        ]
       ],
       "figure": "figures/ms02p01_floor.png",
       "limits": "Noise-free, motion-prescribed simulation: verification only.",
       "sources": "M2/experiments/01_zero_force/rev2 (SPEC, log, A/B/summary); claims.md row MS02P01 rev2",
       "checks": [
-        {"file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat", "var": "S", "field": "floorA[0]", "value": 1.99955e-06, "rtol": 1e-5},
-        {"file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat", "var": "S", "field": "floorB[0]", "value": 1.862645e-09, "rtol": 1e-5},
-        {"file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat", "var": "S", "field": "corrA", "value": 0.99999992, "rtol": 1e-7},
-        {"file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat", "var": "S", "field": "pass", "value": "all", "rtol": 0}
-      ]
+        {
+          "file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat",
+          "var": "S",
+          "field": "floorA[0]",
+          "value": 1.99955e-06,
+          "rtol": 1e-05
+        },
+        {
+          "file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat",
+          "var": "S",
+          "field": "floorB[0]",
+          "value": 1.862645e-09,
+          "rtol": 1e-05
+        },
+        {
+          "file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat",
+          "var": "S",
+          "field": "corrA",
+          "value": 0.99999992,
+          "rtol": 1e-07
+        },
+        {
+          "file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat",
+          "var": "S",
+          "field": "pass",
+          "value": "all",
+          "rtol": 0
+        }
+      ],
+      "equations": [
+        "e_{\\tau 3} = \\tau_{3,\\mathrm{meas}} - \\tau_{3,\\mathrm{model}} = \\Delta b\\;\\dot{q}_3,\\qquad \\Delta b = 66.322512 - \\frac{3800\\,\\pi}{180} = 4.24\\times10^{-7}\\ \\mathrm{N\\,m/(deg/s)}"
+      ],
+      "eq_label": "Prediction for the original model"
     },
     {
       "id": "MS02P02",
-      "title": "M2 P02 | Known load, vertical and horizontal force",
+      "title": "M2 P02: known load, vertical and horizontal force",
       "closed": "2026-12-02",
       "status": "VERIFICATION",
-      "question": "Does the residual recover −JᵀF exactly when the bail load has a horizontal component, alone and with a vertical one?",
+      "question": "Does the residual recover −J^{T}F exactly when the bail load has a horizontal component, alone and with a vertical one?",
       "setup": [
-        "Found: the original model never applied Fx (variable F0_x unused by any block); all earlier M2 runs are vertical-force only",
-        "Built copy with Fx and Fy in one World-frame force vector (exact damping); 100 kN, 2π/9 rad/s at the bail",
+        "Found: the original model never applied F_{x} (variable F0_x unused by any block); all earlier M2 runs are vertical-force only",
+        "Built copy with F_{x} and F_{y} in one World-frame force vector (exact damping); 100 kN at 2π/9 rad/s at the bail",
         "Frozen spec, run from clean commit f3353b4"
       ],
       "results": [
-        ["A  original model, Fy", "identical to the Aug 2026 archive in every metric"],
-        ["C  Fx only", "slope -1.0000000 on both channels; max error 2.0e-09 N m"],
-        ["D  Fx + Fy", "slope -1.0000000 on both channels; max error 2.3e-09 N m"],
-        ["D2 control: Fx left out of JᵀF", "1 − R² = 0.925: the test detects a missing term"]
+        [
+          "A  original model, F_{y}",
+          "identical to the Aug 2026 archive in every metric"
+        ],
+        [
+          "C  F_{x} only",
+          "slope −1.0000000 on both channels; max error 2.0×10^{−9} N·m"
+        ],
+        [
+          "D  F_{x} + F_{y}",
+          "slope −1.0000000 on both channels; max error 2.3×10^{−9} N·m"
+        ],
+        [
+          "D2 control: F_{x} left out",
+          "1 − R^{2} = 0.925: the test detects a missing term"
+        ]
       ],
       "figure": "figures/ms02p02_fxy.png",
-      "limits": "Noise-free, motion-prescribed; one force station; Fx and Fy with the same time shape. Verifies the mapping, not identifiability.",
+      "limits": "Noise-free, motion-prescribed; one force station; F_{x} and F_{y} with the same time shape. Verifies the mapping, not identifiability.",
       "sources": "M2/experiments/02_known_load/rev2 (SPEC, log, A-D/summary); claims.md row MS02P02 rev2",
       "checks": [
-        {"file": "M2/experiments/02_known_load/rev2/MS02P02_rev2_summary.mat", "var": "S", "field": "D2_oneMinusR2", "value": 0.925, "rtol": 1e-3},
-        {"file": "M2/experiments/02_known_load/rev2/MS02P02_rev2_summary.mat", "var": "S", "field": "pass", "value": "all", "rtol": 0}
-      ]
+        {
+          "file": "M2/experiments/02_known_load/rev2/MS02P02_rev2_summary.mat",
+          "var": "S",
+          "field": "D2_oneMinusR2",
+          "value": 0.925,
+          "rtol": 0.001
+        },
+        {
+          "file": "M2/experiments/02_known_load/rev2/MS02P02_rev2_summary.mat",
+          "var": "S",
+          "field": "pass",
+          "value": "all",
+          "rtol": 0
+        }
+      ],
+      "equations": [
+        "Q_{q3} = s\\,(F_y\\,\\cos q_3 - F_x\\,\\sin q_3),\\qquad Q_{d4} = F_x\\,\\cos q_3 + F_y\\,\\sin q_3,\\qquad s = d_4 + 1.5\\ \\mathrm{m}"
+      ],
+      "eq_label": "Generalised forces of the bail load (residual = −J^{T}F)"
     }
   ],
   "open_items": [
-    "M2 P03-P08B re-audit; bring in the 2026-11-19 audit corrections at P04, P06, P07, P08",
+    "M2 P03–P08B re-audit; bring in the 2026-11-19 audit corrections at P04, P06, P07, P08",
     "Synopsis text (problem, objectives) for slide 2: to be added from the synopsis",
     "Source the Boom Base mass and inertia before the boom moves (swing, M6)",
     "M1: cause of the residual spikes near 10 s and 20 s with gradient() accelerations",
