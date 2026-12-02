@@ -1,0 +1,10 @@
+MS02P02 rev2 model build receipt
+Built:         2026-12-02 19:04:38
+MATLAB:        25.2.0.3177638 (R2025b) Update 5
+Builder:       M2/scripts/build_M2_LoadInjection_Fxy.m
+Source:        M2/model/M2_LoadInjection.slx  MD5 f17dcb99da107e28bae416fc79d4f5ec
+Output:        M2/model/M2_LoadInjection_Fxy.slx  MD5 0f2f8a8b9ac527bfa58c28401acdb829
+Changes:       revolute damping 66.322512 -> 3800*pi/180 N*m/(deg/s);
+               Sine Wave Fx (F0_x, omega_F) + Fz zero -> Force Mux [Fx;Fy;0] -> Converter2;
+               External Force and Torque EnableForceY off, EnableForce on (World);
+               outF <- outF Mux [Fx;Fy]. Nothing else.
