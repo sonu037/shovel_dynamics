@@ -1,0 +1,12 @@
+M1 CLOSURE RUN  02-Dec-2026 18:25:05
+MATLAB 25.2.0.3177638 (R2025b) Update 5
+G0 commit 7e26ebaee9b672e118c4c732be05532654bab9ac
+G0 PASS: repository clean
+G1 MD5 ShovelSimulatorr2025b.slx     = 6d413436914c49c679a0817ab24cda59
+G1 MD5 ShovelSimulatorr2025b_M1C.slx = bb18f3b07a06b3697d110ff5c8c6f626
+G2 blocks: fc3=340 eps3=0.0003 fc4=480 eps4=0.002 | params: 340 0.0003 480 0.002 -> PASS
+A  N=365 RMSE 1.3516e-06 Nm / 8.1639e-11 N | m 54300.000000 c -1.32000000 Izz 287900.0000 fv3 3800.000024 fc3 1.111e-11 | max rel vs 2026-07-30 0.00e+00 -> PASS
+B  Izz 125803.6 (-56.30 % vs truth; -0.00 % vs 125,804) m 54306.4 c -1.3178 fv3 6476.0 fc3 -32.0 fwd NRMSE 0.789 % -> PASS
+C  grid same as A: 1 | N=365 RMSE 1.3516e-06 Nm / 7.9507e-11 N | rel err m 2.2e-15 c 4.9e-15 Izz 9.5e-14 fv3 6.4e-09 fc3 -3.7e-13 -> PASS
+D  rel err m -0.0010% c -0.0056% Izz -0.1494% fv3 +3.6258% fc3 -2.5313% -> PASS
+SUMMARY G2 PASS | A PASS | B PASS | C PASS | D PASS

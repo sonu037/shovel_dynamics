@@ -46,8 +46,11 @@ Status: V = verified against the source document by me · U = unverified/inherit
 |Forward validation, revolute eq. (sensed accel)|R² = 1.000000, RMSE = 0 Nm|experiments/2026-07-07\_stage1\_final/stage1\_results.mat|V|
 |Forward validation, crowd eq. (first-ever check)|R² = 1.000000, RMSE = 0 N|same|V|
 |Blind identification (sensed accel)|m=54,300.0; c=−1.3200; Izz=287,900; fv3=3,800.0; fc3=0.0 — all exact, CIs \~0|same|V|
-|With gradient() accelerations instead|NRMSE 0.79%; Izz biased to 125,804 (truth outside CI)|previous run, same script|V|
-|cond(Y) column-scaled after d4 amplitude fix|82–87 (healthy; >1e3 = excitation-limited)|script printout|V|
+|With gradient() accelerations instead|NRMSE 0.79%; Izz biased to 125,804 (truth outside CI)|previous run, same script. **Archived 2026-12-02:** M1/experiments/2026-12-02\_m1\_closure/run\_B\_M1\_gradient.mat — Izz 125,803.6 (−56.30 %), fwd NRMSE 0.789 %; also fv3 6,476.0 (+70.4 %), fc3 −32.0, m 54,306.4, c −1.3178 (commit 7e26eba)|V|
+|cond(Y) column-scaled after d4 amplitude fix|82–87 (healthy; >1e3 = excitation-limited)|script printout; archived 82.2392 (M1) and 87.2 (M1C) in M1/experiments/2026-12-02\_m1\_closure/|V|
+|M1 reproduced at HEAD (closure case A)|N = 365; RMSE 1.3516e-06 N m / 8.1639e-11 N; all estimates identical to M1/scripts/stage1\_results.mat (2026-07-30), max relative difference 0|M1/experiments/2026-12-02\_m1\_closure/run\_A\_M1.mat, M1\_closure\_log.txt; commit 7e26eba; model MD5 6d413436…|V — verification (motion-prescribed, noise-free)|
+|M1C identification, tanh Coulomb column (case C)|N = 365 on M1's time grid; m, c, Izz, fv3, fc3 within 6.4e-09 relative of truth (fc3 = 340 N m)|run\_C\_M1C\_tanh.mat; model MD5 bb18f3b0…; friction constants in blocks = shovel\_params (gate G2)|V — verification|
+|M1C friction-law mismatch: sign column on a tanh plant (case D)|fv3 +3.63 %, fc3 −2.53 %, Izz −0.15 %, c −0.006 %, m −0.001 %|run\_D\_M1C\_sign.mat|V — verification; quantifies model-structure error leaking into parameters|
 |Trim ablation (T\_TRIM 0 vs 0.5 s, sensed accel)|No effect at Stage 1: both recover all parameters exactly; untrimmed keeps 373/374 and improves scaled cond 82.2 → 13.4|experiments/2026-07-15\_trim\_ablation/ (README + both run records)|V|
 
 ## Metrics precedent (for the methodology chapter)
