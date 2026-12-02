@@ -32,7 +32,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$verFolder = @{ v01 = 'v01_simple_envelope'; v02 = 'v02_shape_details'; v03 = 'v03_full_detail_parts'; v04 = 'v04_machinery_details'; v05 = 'v05_front_end_fit' }[$Version]
+$verFolder = @{ v01 = 'v01_simple_envelope'; v02 = 'v02_shape_details'; v03 = 'v03_full_detail_parts'; v04 = 'v04_machinery_details'; v05 = 'v05_front_end_fit'; v06 = 'v06_continuous_ropes' }[$Version]
 if (-not $verFolder) { $verFolder = $Version }
 $outDir = if ($OutDir) { $OutDir } else { Join-Path (Join-Path $here 'models') $verFolder }   # models/<version folder>/
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
@@ -329,6 +329,252 @@ public static class WK20
         finally { try { File.Delete(tmp); } catch { } }
         return L;
     }
+    // ================= v06 continuous ropes (switch G_rope_cont; user request 2026-12-02: "make hoist rope and trip rope continuous", fixes 1-3) =================
+    // Each hoist rope line and the trip rope is ONE body, swept with a circular profile along its whole path and rebuilt at every pose:
+    // equalizer pin (bell crank eye) -> straight run -> wrap over its sheave -> back fall (back run) -> round the drum through the live turns
+    // (the rope paid in since the longest payout over the working range) and the dead turns -> under its clamp. The clamp is on the drum, so
+    // the drum turns with the rope: the hoist and trip drums (barrel, flanges, shaft, clamps) are their own parts, turned about their axes
+    // at every pose. Winding layout (A values): each hoist line has its own section of the barrel; inner lines are clamped near the centre
+    // (A_hdrum_anchor_in) and wound outwards, outer lines near the flange (A_hdrum_anchor_out) and wound inwards, one groove pitch (rope +
+    // 2 x A_groove_clear) per turn. The trip rope is clamped near one flange of its drum and wound across it.
+    static bool RopeCont() { return RopeSingle() && Joints() && TripMech() && Has("G_rope_cont") && V("G_rope_cont") > 0; }
+    static double HoistPitch() { return V("A_hoist_rope_dia") + 2 * V("A_groove_clear"); }
+    static double TripPitch() { return V("A_trip_dia") + 6; }   // as the v04 dead wraps
+    static double HTurnLen() { return Math.Sqrt(Math.Pow(Math.PI * V("A_hdrum_pitch_dia"), 2) + Math.Pow(HoistPitch(), 2)); }
+    static double TTurnLen() { return Math.Sqrt(Math.Pow(2 * Math.PI * TripDrumR(), 2) + Math.Pow(TripPitch(), 2)); }
+    static double[][] HoistWinding()
+    {   // per hoist line (HoistLats order): {clamp z, direction from the clamp towards the drum departure (+1 / -1)}
+        var lats = HoistLats(); var w = new double[lats.Length][]; double zo = V("A_hdrum_anchor_out"), zi = V("A_hdrum_anchor_in");
+        for (int i = 0; i < lats.Length; i++) { double s = Math.Sign(lats[i]); w[i] = Math.Abs(lats[i]) >= V("A_hoist_lat_out") - 1 ? new[] { s * zo, -s } : new[] { s * zi, s }; }
+        return w;
+    }
+    static double TripAnchorZ() { return Has("A_tw_anchor_z") ? V("A_tw_anchor_z") : -(V("A_tw_drum_len") / 2 - TripRopeR() - 8); }   // trip rope clamp position on its drum; wound towards +z
+    static double RDist(double[] a, double[] b) { return Math.Sqrt(Math.Pow(a[0] - b[0], 2) + Math.Pow(a[1] - b[1], 2)); }
+    class RopeState { public double Lout, run, live, N, th0, sgn, phi; public double[] E, T1, M, T2, D; }
+    static double hLref = 0, tLref = 0, hLmin = 0, tLmin = 0;   // longest and shortest payouts (drum departure to the far end) over the working range (RopeLayout)
+    static string ropeLayoutNote = ""; static double hFleetDeg = 0, tFleetDeg = 0;
+    static RopeState HoistState(double[] Bu)
+    {   // Bu: equalizer pin (upper-works frame)
+        var s = new RopeState(); var Tg = Tangent(Bu); var bf = BackfallLine(); double R = RopeR(), wa = WrapAngle(Tg), a0 = Math.Atan2(Tg[1] - SHV[1], Tg[0] - SHV[0]) + wa / 2;
+        s.E = P2(Bu[0], Bu[1]); s.T1 = Tg; s.M = P2(SHV[0] + R * Math.Cos(a0), SHV[1] + R * Math.Sin(a0)); s.T2 = bf[1]; s.D = bf[0];
+        s.run = RDist(s.E, Tg); s.Lout = s.run + R * wa + RDist(bf[0], bf[1]);
+        Wind(s, DrumC(), V("A_hdrum_pitch_dia") / 2, hLref, HTurnLen(), V("A_drum_wraps"), V("A_rope_live_spare"));
+        return s;
+    }
+    static double TripSpare() { return Vd("A_tw_live_spare", V("A_rope_live_spare")); }
+    static RopeState TripState(double[] eye)
+    {   // eye: bell crank eye (upper-works frame)
+        var s = new RopeState(); var C = TripSheaveC(); double R = TripSheaveR(); var Td = TripDepart(eye); double wa = TripWrapAngle(Td), a0 = Math.Atan2(Td[1] - C[1], Td[0] - C[0]) + wa / 2; var bk = TripBackRun();
+        s.E = P2(eye[0], eye[1]); s.T1 = Td; s.M = P2(C[0] + R * Math.Cos(a0), C[1] + R * Math.Sin(a0)); s.T2 = bk[1]; s.D = bk[0];
+        s.run = RDist(s.E, Td); s.Lout = s.run + R * wa + RDist(bk[0], bk[1]);
+        Wind(s, TripDrumC(), TripDrumR(), tLref, TTurnLen(), V("A_tw_wraps"), TripSpare());
+        return s;
+    }
+    static void Wind(RopeState s, double[] C, double Rd, double Lref, double turn, double nDead, double spare)
+    {   // live turns: the rope paid in since the longest payout; the rope keeps going round the drum the way it arrives. The drum is built with
+        // its clamps at the bottom (-90 deg); phi is the drum turn that brings them to where the rope ends at this pose
+        s.live = Math.Max(0, (Lref - s.Lout) / turn) + spare; s.N = nDead + s.live;
+        s.th0 = Math.Atan2(s.D[1] - C[1], s.D[0] - C[0]);
+        double ux = s.D[0] - s.T2[0], uy = s.D[1] - s.T2[1];
+        s.sgn = (s.D[0] - C[0]) * uy - (s.D[1] - C[1]) * ux >= 0 ? 1 : -1;
+        s.phi = s.th0 + s.sgn * 2 * Math.PI * s.N + Math.PI / 2;
+    }
+    static double ThetaEnd(RopeState s) { return s.th0 + s.sgn * 2 * Math.PI * s.N; }
+    // longest and shortest payouts over the working range (handle QLo..QHi, crowd DLo..DHi; trip rope also with the latch pulled and the door
+    // open), and a check that every hoist line's turns stay on its own part of the barrel and the trip rope's on its drum
+    static void RopeLayout(Func<double, double, double, double, double[]> eyeAt)
+    {
+        double q0 = QLo(), q1 = QHi(), d0 = DLo(), d1 = DHi(), dOpen = V("A_door_open"); var bf = BackfallLine(); double Lbf = RDist(bf[0], bf[1]);
+        double hMin = 1e9, hMax = -1e9, tMin = 1e9, tMax = -1e9;
+        for (int i = 0; i <= 24; i++) for (int j = 0; j <= 12; j++)
+            {
+                double q = q0 + (q1 - q0) * i / 24, d4 = d0 + (d1 - d0) * j / 12, L = RopeLen(q * Math.PI / 180, d4);
+                if (L > 0) { hMin = Math.Min(hMin, L + Lbf); hMax = Math.Max(hMax, L + Lbf); }
+                foreach (var dl in new[] { new[] { 0.0, 0.0 }, new[] { 0.0, 1.0 }, new[] { dOpen, 1.0 } })
+                { double Lt = TripState(eyeAt(q, d4, dl[0], dl[1])).Lout; tMin = Math.Min(tMin, Lt); tMax = Math.Max(tMax, Lt); }
+            }
+        hLref = hMax; hLmin = hMin; tLref = tMax; tLmin = tMin;
+        double sp = V("A_rope_live_spare"), hN0 = V("A_drum_wraps") + sp, hN1 = hN0 + (hMax - hMin) / HTurnLen(), tN0 = V("A_tw_wraps") + TripSpare(), tN1 = tN0 + (tMax - tMin) / TTurnLen();
+        double p = HoistPitch(), r = V("A_hoist_rope_dia") / 2, hl = V("A_hdrum_len") / 2; var lats = HoistLats(); var w = HoistWinding();
+        double gap = 1e9, fleetH = 0; var spans = new List<double[]>();   // per line: {z low, z high} of its turns over the range
+        for (int i = 0; i < lats.Length; i++)
+        {
+            double za = w[i][0], zf = za + w[i][1] * p * hN1, zn = za + w[i][1] * p * hN0; spans.Add(new[] { Math.Min(za, zf) - r, Math.Max(za, zf) + r });
+            fleetH = Math.Max(fleetH, Math.Max(Math.Abs(zf - lats[i]), Math.Abs(zn - lats[i])));
+            if (Math.Max(Math.Abs(za), Math.Abs(zf)) + r > hl - 5) throw new Exception(string.Format("hoist rope line {0}: its turns reach z = {1:0} mm, past the barrel end ({2:0} mm)", i + 1, Math.Max(Math.Abs(za), Math.Abs(zf)) + r, hl));
+        }
+        for (int i = 0; i < spans.Count; i++) for (int j = i + 1; j < spans.Count; j++) gap = Math.Min(gap, Math.Max(spans[i][0], spans[j][0]) - Math.Min(spans[i][1], spans[j][1]));
+        if (gap < 0) throw new Exception(string.Format("hoist drum winding: two rope lines' turns overlap by {0:0} mm (A_hdrum_anchor_in / _out)", -gap));
+        // the clamps (plate +/- (r + 30), bolt heads 1.5 d across at +/- (r + 12)) clear each other at the centre and the flanges
+        double bh = r + 12 + 0.75 * V("A_rope_clamp_bolt_d"), cIn = V("A_hdrum_anchor_in") - Math.Max(r + 30, bh), cOut = V("A_hdrum_anchor_out") + Math.Max(r + 30, bh);
+        if (cIn < 5) throw new Exception(string.Format("hoist drum: the inner clamps reach {0:0} mm from the drum centre (they would meet); raise A_hdrum_anchor_in", cIn));
+        if (cOut > hl - 5) throw new Exception(string.Format("hoist drum: the outer clamps reach z = {0:0} mm, into the flange ({1:0}); lower A_hdrum_anchor_out", cOut, hl));
+        double tp = TripPitch(), tr = TripRopeR(), tl2 = V("A_tw_drum_len") / 2, tzf = TripAnchorZ() + tp * tN1, bk = RDist(TripBackRun()[0], TripBackRun()[1]);
+        if (tzf + tr > tl2 - 5) throw new Exception(string.Format("trip winch drum: the turns reach z = {0:0} mm, past the barrel end ({1:0} mm); lengthen A_tw_drum_len", tzf + tr, tl2));
+        if (Math.Abs(TripAnchorZ()) + tr + 20 > tl2 - 5) throw new Exception(string.Format("trip winch drum: its clamp reaches z = {0:0} mm, into the flange ({1:0})", Math.Abs(TripAnchorZ()) + tr + 20, tl2));
+        double fleetT = Math.Max(Math.Abs(tzf), Math.Abs(TripAnchorZ() + tp * tN0));
+        hFleetDeg = Math.Atan(fleetH / Lbf) * 180 / Math.PI; tFleetDeg = Math.Atan(fleetT / bk) * 180 / Math.PI;
+        ropeLayoutNote = string.Format("hoist rope paid out (drum departure to the equalizer pin) {0:0}-{1:0} mm over the working range, so {2:0.00}-{3:0.00} turns on the drum per line ({4} dead + {5:0.00}-{6:0.00} live); "
+            + "least gap between two lines' turns {7:0} mm; largest fleet angle of a back fall {8:0.00} deg. Trip rope paid out {9:0}-{10:0} mm, {11:0.00}-{12:0.00} turns on its drum ({13} dead); largest fleet angle of the back run {14:0.0} deg",
+            hMin, hMax, hN0, hN1, V("A_drum_wraps"), sp, hN1 - V("A_drum_wraps"), gap, Math.Atan(fleetH / Lbf) * 180 / Math.PI, tMin, tMax, tN0, tN1, V("A_tw_wraps"), Math.Atan(fleetT / bk) * 180 / Math.PI);
+        Log("v06 rope layout: " + ropeLayoutNote);
+    }
+    static void DeleteFeat(string name)
+    {
+        var f = (Feature)part.FeatureByName(name); var pth = (Feature)part.FeatureByName(name + "_path");
+        if (f == null && pth == null) return;
+        doc.ClearSelection2(true); if (f != null) f.Select2(false, 0); if (pth != null) pth.Select2(f != null, 0);
+        doc.Extension.DeleteSelection2((int)swDeleteSelectionOptions_e.swDelete_Absorbed); doc.ClearSelection2(true);
+    }
+    // one rope body on the current part: 3D sketch (run, arc over the sheave, back fall, helix through 36 points per turn) swept with a circular
+    // profile. Path in the upper-works frame (the rope parts are placed with the upper works). z0: the rope's plane at the sheave; za, dir: its clamp
+    // position and winding direction on the drum (C, Rd: drum axis and pitch radius)
+    static Feature SweepRope(string name, double dia, double z0, RopeState s, double[] C, double Rd, double za, double dir, double pitch)
+    {
+        DeleteFeat(name);
+        double zd = za + dir * pitch * s.N;
+        var sm = doc.SketchManager; sm.AddToDB = true; sm.Insert3DSketch(true);
+        sm.CreateLine(s.E[0] * MM, s.E[1] * MM, z0 * MM, s.T1[0] * MM, s.T1[1] * MM, z0 * MM);
+        sm.Create3PointArc(s.T1[0] * MM, s.T1[1] * MM, z0 * MM, s.T2[0] * MM, s.T2[1] * MM, z0 * MM, s.M[0] * MM, s.M[1] * MM, z0 * MM);
+        sm.CreateLine(s.T2[0] * MM, s.T2[1] * MM, z0 * MM, s.D[0] * MM, s.D[1] * MM, zd * MM);
+        int n = Math.Max(12, (int)Math.Ceiling(s.N * 36)); var pts = new double[3 * (n + 1)];
+        for (int k = 0; k <= n; k++)
+        {
+            double t = s.N * k / n, a = s.th0 + s.sgn * 2 * Math.PI * t;
+            pts[3 * k] = (k == 0 ? s.D[0] : C[0] + Rd * Math.Cos(a)) * MM; pts[3 * k + 1] = (k == 0 ? s.D[1] : C[1] + Rd * Math.Sin(a)) * MM; pts[3 * k + 2] = (zd - dir * pitch * t) * MM;
+        }
+        sm.CreateSpline2(pts, true);
+        sm.Insert3DSketch(true); sm.AddToDB = false;
+        var sk = (Feature)doc.FeatureByPositionReverse(0); sk.Name = name + "_path";
+        doc.ClearSelection2(true); sk.Select2(false, 4);
+        var f = (Feature)doc.FeatureManager.InsertProtrusionSwept4(false, true, 0, false, false, 0, 0, false, 0, 0, 0, 0, false, false, false, 0, true, true, dia * MM, 0);
+        if (f == null) throw new Exception("rope sweep failed: " + name);
+        Name(f, FeatBodies(f), name);
+        doc.ClearSelection2(true); sk.Select2(false, 0); doc.BlankSketch(); doc.ClearSelection2(true);
+        return f;
+    }
+    // rebuild the four hoist rope lines and the trip rope for a pose (the rope parts need not be the active document)
+    static void RebuildRopes(ModelDoc2 pdH, RopeState hs, ModelDoc2 pdT, RopeState ts)
+    {
+        var d0 = doc; var p0 = part;
+        try
+        {
+            doc = pdH; part = (PartDoc)pdH; var lats = HoistLats(); var w = HoistWinding();
+            for (int i = 0; i < lats.Length; i++) SweepRope("Hoist_rope_" + (i + 1), V("A_hoist_rope_dia"), lats[i], hs, DrumC(), V("A_hdrum_pitch_dia") / 2, w[i][0], w[i][1], HoistPitch());
+            Colorize(); doc.EditRebuild3();
+            doc = pdT; part = (PartDoc)pdT;
+            SweepRope("Trip_rope", V("A_trip_dia"), 0, ts, TripDrumC(), TripDrumR(), TripAnchorZ(), 1, TripPitch());
+            Colorize(); doc.EditRebuild3();
+        }
+        finally { doc = d0; part = p0; }
+    }
+    // rope parts at the end of a build: materials (the bodies were rebuilt at every pose) and save
+    static void FinishRopeParts(params ModelDoc2[] docs)
+    {
+        var d0 = doc; var p0 = part;
+        try { foreach (var d in docs) { doc = d; part = (PartDoc)d; AssignMaterials(); Colorize(); int e = 0, w = 0; bool ok = d.Save3(1, ref e, ref w); Log("saved rope part " + Path.GetFileName(d.GetPathName()) + ": " + (ok ? "ok" : "error " + e)); } }
+        finally { doc = d0; part = p0; }
+    }
+    static double PartVolume(ModelDoc2 d) { double v = 0; foreach (var o in (object[])((PartDoc)d).GetBodies2((int)swBodyType_e.swSolidBody, false)) v += ((double[])((Body2)o).GetMassProperties(1.0))[3]; return v; }
+    static double SavedPartVolume(string partPath)
+    {   // the part as it is ON DISK (a copy is opened; the original stays open in the assembly), m3
+        string tmp = Path.Combine(Path.GetTempPath(), "wk20_ropecheck_" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".SLDPRT"); File.Copy(partPath, tmp); double v = -1; int e = 0, w = 0;
+        try { var d = sw.OpenDoc6(tmp, (int)swDocumentTypes_e.swDocPART, (int)(swOpenDocOptions_e.swOpenDocOptions_Silent | swOpenDocOptions_e.swOpenDocOptions_ReadOnly), "", ref e, ref w); if (d != null) { v = PartVolume(d); sw.CloseDoc(d.GetTitle()); } }
+        finally { try { File.Delete(tmp); } catch { } }
+        return v;
+    }
+    static double RopeBodyLen(Body2 b, double dia) { return ((double[])b.GetMassProperties(1.0))[3] / (Math.PI / 4 * dia * dia * MM * MM) / MM; }   // mm, from the swept volume
+    static void HoistDrumPart()
+    {   // v06: the hoist drum turns with the ropes: grooved barrel (pitch circle less the rope radius), flanges, stub shafts, and one bolted clamp
+        // per rope line at the bottom of the barrel at the line's clamp position (built at drum turn 0). Same sizes as the v04 drum in the upper works
+        var C = DrumC(); double rp = V("A_hdrum_pitch_dia") / 2, hl = V("A_hdrum_len") / 2, ft = V("A_hdrum_flange_t"), fr = V("A_hdrum_flange_dia") / 2, sd = V("A_hdrum_shaft_dia");
+        double zg = hl + ft + V("A_hdrum_shaft_out"), pw = V("A_hdrum_ped_w");
+        Cyl("Drum_hoist", new[] { C[0], C[1], -hl }, new[] { C[0], C[1], hl }, 2 * rp - V("A_hoist_rope_dia"));
+        Cyl("Drum_hoist_flange_1", new[] { C[0], C[1], -hl - ft }, new[] { C[0], C[1], -hl }, 2 * fr);
+        Cyl("Drum_hoist_flange_2", new[] { C[0], C[1], hl }, new[] { C[0], C[1], hl + ft }, 2 * fr);
+        Cyl("Drum_hoist_shaft_1", new[] { C[0], C[1], -hl - ft }, new[] { C[0], C[1], -zg }, sd);
+        Cyl("Drum_hoist_shaft_2", new[] { C[0], C[1], hl + ft }, new[] { C[0], C[1], zg + pw }, sd);
+        double r = V("A_hoist_rope_dia") / 2, cl2 = V("A_rope_clamp_len") / 2, ct = V("A_rope_clamp_t"), cbd = V("A_rope_clamp_bolt_d"), yb = C[1] - rp - r - ct; var w = HoistWinding();
+        for (int i = 0; i < w.Length; i++)
+        {
+            string cn = "_" + (i + 1); double zc = w[i][0];
+            Plan("Rope_clamp_drum" + cn, new List<List<Seg>> { PlanRect(C[0] - cl2, C[0] + cl2, zc - r - 30, zc + r + 30) }, yb, C[1] - (rp - r));
+            BoltsPlanDown("Bolt_joint_rope_clamp" + cn, new List<double[]> { new[] { C[0] - cl2 + 45, zc - r - 12 }, new[] { C[0] + cl2 - 45, zc - r - 12 }, new[] { C[0] - cl2 + 45, zc + r + 12 }, new[] { C[0] + cl2 - 45, zc + r + 12 } }, cbd, yb);
+        }
+        OffsetPlane("Drum_x", "Right Plane", C[0]); OffsetPlane("Drum_y", "Top Plane", C[1]); AxisFromPlanes("Drum_axis", "Drum_x", "Drum_y");
+        Show(string.Format("v06: hoist drum as its own turning part ({0} rope clamps)", w.Length));
+    }
+    static void TripDrumPart()
+    {   // v06: the trip winch drum turns with the trip rope: barrel, flanges, shaft, the rope clamp at the bottom (built at drum turn 0)
+        double r = TripRopeR(), Rd = TripDrumR(), fh = V("A_tw_flange_h"), ft = V("A_tw_flange_t"), pt = V("A_tw_plate_t"), sd = V("A_tw_shaft_dia"), gl = V("A_tw_gear_len");
+        var Cd = TripDrumC(); double tl2 = V("A_tw_drum_len") / 2, zp0 = tl2 + ft + 5, zp1 = zp0 + pt, rf = Rd + r + fh;
+        Cyl("Drum_trip_boom", new[] { Cd[0], Cd[1], -tl2 }, new[] { Cd[0], Cd[1], tl2 }, 2 * (Rd - r));
+        Cyl("Drum_trip_boom_flange_1", new[] { Cd[0], Cd[1], -tl2 - ft }, new[] { Cd[0], Cd[1], -tl2 }, 2 * rf);
+        Cyl("Drum_trip_boom_flange_2", new[] { Cd[0], Cd[1], tl2 }, new[] { Cd[0], Cd[1], tl2 + ft }, 2 * rf);
+        Cyl("Trip_drum_shaft", new[] { Cd[0], Cd[1], -zp1 - 20 }, new[] { Cd[0], Cd[1], zp1 + gl / 2 }, sd);
+        double zl = TripAnchorZ(), ct = 40, yb = Cd[1] - Rd - r - ct;
+        Plan("Rope_clamp_trip", new List<List<Seg>> { PlanRect(Cd[0] - 60, Cd[0] + 60, zl - r - 20, zl + r + 20) }, yb, Cd[1] - (Rd - r));
+        BoltsPlanDown("Bolt_joint_rope_clamp_trip", new List<double[]> { new[] { Cd[0] - 35, zl - r - 4 }, new[] { Cd[0] + 35, zl - r - 4 }, new[] { Cd[0] - 35, zl + r + 4 }, new[] { Cd[0] + 35, zl + r + 4 } }, 16, yb);
+        OffsetPlane("Drum_x", "Right Plane", Cd[0]); OffsetPlane("Drum_y", "Top Plane", Cd[1]); AxisFromPlanes("Drum_axis", "Drum_x", "Drum_y");
+        Show("v06: trip winch drum as its own turning part");
+    }
+    // v06 checks on the built ropes and drums (GA, machine frame at the design pose = upper-works frame)
+    static void ContRopeChecks(Dictionary<string, Body2> bd, RopeState hs, RopeState ts, double[] eyeW)
+    {
+        var lats = HoistLats(); var w = HoistWinding(); var pin = Centroid(bd["Equalizer_pin"]); var C = DrumC(); double Rp = V("A_hdrum_pitch_dia") / 2, thE = ThetaEnd(hs);
+        double wEq = 0, wEnd = 0, wTan = 0, wAng = 0, wAlign = 0; int nOne = 0; var lens = new List<string>();
+        double[] bpc = null;
+        if (BailFree()) { var b1 = Centroid(bd[SideName("Bail_pin_L")]); var b2 = Centroid(bd[SideName("Bail_pin_R")]); bpc = new[] { (b1[0] + b2[0]) / 2, (b1[1] + b2[1]) / 2 }; }
+        for (int i = 0; i < lats.Length; i++)
+        {
+            Body2 b; if (!bd.TryGetValue("Hoist_rope_" + (i + 1), out b)) { wEq = 1e9; continue; }
+            var caps = CapCentres(b); if (caps.Count != 2) { wEq = 1e9; continue; } nOne++;
+            double d0 = RDist(caps[0], pin), d1 = RDist(caps[1], pin); var lo = d0 < d1 ? caps[0] : caps[1]; var hi = d0 < d1 ? caps[1] : caps[0];
+            wEq = Math.Max(wEq, Math.Min(d0, d1));
+            double[] end = { C[0] + Rp * Math.Cos(thE), C[1] + Rp * Math.Sin(thE), w[i][0] };
+            wEnd = Math.Max(wEnd, Math.Sqrt(Math.Pow(hi[0] - end[0], 2) + Math.Pow(hi[1] - end[1], 2) + Math.Pow(hi[2] - end[2], 2)));
+            double[] nrm = null;
+            foreach (var o in (object[])b.GetFaces()) { var f = (Face2)o; if (!((Surface)f.GetSurface()).IsPlane()) continue; var x = (double[])f.GetBox(); if (Math.Abs((x[0] + x[3]) / 2 / MM - lo[0]) < 1 && Math.Abs((x[1] + x[4]) / 2 / MM - lo[1]) < 1) nrm = (double[])f.Normal; }
+            if (nrm == null) wTan = 1e9;
+            else
+            {
+                var shv = Centroid(bd[lo[2] > 0 ? SideName("Sheave_L") : SideName("Sheave_R")]); double ux = -nrm[0], uy = -nrm[1], ul = Math.Sqrt(ux * ux + uy * uy);
+                wTan = Math.Max(wTan, Math.Abs(Math.Abs((shv[0] - lo[0]) * uy - (shv[1] - lo[1]) * ux) / ul - RopeR()));
+                if (bpc != null) { double ax = pin[0] - bpc[0], ay = pin[1] - bpc[1], al2 = Math.Sqrt(ax * ax + ay * ay); wAlign = Math.Max(wAlign, Math.Acos(Math.Max(-1, Math.Min(1, (ax * ux + ay * uy) / (al2 * ul)))) * 180 / Math.PI); }
+            }
+            Body2 cb; if (bd.TryGetValue("Rope_clamp_drum_" + (i + 1), out cb)) { var cc = Centroid(cb); wAng = Math.Max(wAng, Math.Abs(Math.IEEERemainder(Math.Atan2(cc[1] - C[1], cc[0] - C[0]) - thE, 2 * Math.PI)) * 180 / Math.PI); } else wAng = 1e9;
+            lens.Add(RopeBodyLen(b, V("A_hoist_rope_dia")).ToString("0"));
+        }
+        Check("Hoist ropes: one continuous body per line from the equalizer pin round the drum to its clamp (bodies with two end faces)", lats.Length, nOne, 0, "ropes");
+        Check("Hoist ropes: one end at the equalizer pin (worst, measured)", 0, wEq, 2, "mm");
+        Check("Hoist ropes: straight run tangent to the sheave (worst, measured from the equalizer end face)", 0, wTan, 2, "mm");
+        if (bpc != null) Check("Hoist rope in line with the bail: bail pins, equalizer pin and rope (worst angle, measured)", 0, wAlign, 0.1, "deg");
+        Check(string.Format("Hoist ropes: other end on the drum pitch circle at its clamp, after {0:0.00} turns (worst, measured)", hs.N), 0, wEnd, 2, "mm");
+        Check("Hoist drum turned so each clamp sits where its rope ends (worst angle, measured)", 0, wAng, 0.5, "deg");
+        Body2 tb; double tEye = 1e9, tEnd = 1e9, tAng = 1e9; int tOne = 0;
+        if (bd.TryGetValue("Trip_rope", out tb))
+        {
+            var caps = CapCentres(tb);
+            if (caps.Count == 2)
+            {
+                tOne = 1; var Ct = TripDrumC(); double thT = ThetaEnd(ts), Rt = TripDrumR(); double[] end = { Ct[0] + Rt * Math.Cos(thT), Ct[1] + Rt * Math.Sin(thT), TripAnchorZ() };
+                Func<double[], double[], double> d3 = (a, c) => Math.Sqrt(Math.Pow(a[0] - c[0], 2) + Math.Pow(a[1] - c[1], 2) + Math.Pow(a[2] - c[2], 2));
+                tEye = Math.Min(d3(caps[0], eyeW), d3(caps[1], eyeW)); tEnd = Math.Min(d3(caps[0], end), d3(caps[1], end));
+                Body2 cb; if (bd.TryGetValue("Rope_clamp_trip", out cb)) { var cc = Centroid(cb); tAng = Math.Abs(Math.IEEERemainder(Math.Atan2(cc[1] - Ct[1], cc[0] - Ct[0]) - thT, 2 * Math.PI)) * 180 / Math.PI; }
+            }
+            lens.Add("trip " + RopeBodyLen(tb, V("A_trip_dia")).ToString("0"));
+        }
+        Check("Trip rope: one continuous body from the bell crank eye over the guide sheave to its winch drum clamp (body with two end faces)", 1, tOne, 0, "ropes");
+        Check("Trip rope: one end at the bell crank eye (measured)", 0, tEye, 2, "mm");
+        Check(string.Format("Trip rope: other end on the winch drum at its clamp, after {0:0.00} turns (measured)", ts.N), 0, tEnd, 2, "mm");
+        Check("Trip winch drum turned so its clamp sits where the rope ends (angle, measured)", 0, tAng, 0.5, "deg");
+        // fleet angles over the working range (from the winding layout): the hoist back falls lean at most ~1.5 deg (grooved drum and sheaves, usual
+        // limit); the trip back run is short, so its guide sheave has a wide groove (A_trip_groove_half) and the limit is set at 2.5 deg (A)
+        Check("Hoist back falls: largest fleet angle over the working range (from the winding layout)", 0, hFleetDeg, 1.5, "deg");
+        Check("Trip back run: largest fleet angle over the working range (guide sheave with a wide groove)", 0, tFleetDeg, 2.5, "deg");
+        Log("rope lengths (from the swept volumes), mm: " + string.Join(", ", lens.ToArray()));
+    }
+
     // rope checks measured on the built rope bodies (end-cap centres) against the measured sheave and equalizer-pin bodies
     static double[] Centroid(Body2 b) { var m = (double[])b.GetMassProperties(1.0); return new[] { m[0] / MM, m[1] / MM, m[2] / MM }; }
     static List<double[]> CapCentres(Body2 b)
@@ -2262,6 +2508,7 @@ public static class WK20
         Func<double, double> xAt = y => tg[0][0] + (y - tg[0][1]) * (tg[1][0] - tg[0][0]) / (tg[1][1] - tg[0][1]);
         double xa = xAt(Ht - rt), xb = xAt(Ht);
         double lat = V("A_backfall_lat"); if (RopeWrap()) { lat = 0; foreach (var l in HoistLats()) lat = Math.Max(lat, Math.Abs(l)); }
+        if (RopeCont()) lat = Math.Max(lat, V("A_hdrum_anchor_out"));   // v06: the back falls lean out towards their turns on the drum (never past the outer clamps)
         return new[] { Math.Min(xa, xb) - m, Math.Max(xa, xb) + m, lat + V("A_hoist_rope_dia") / 2 + m };
     }
     static double[] SwingUnit(int side)
@@ -2290,12 +2537,16 @@ public static class WK20
         // hoist: grooved drum (barrel = pitch circle less the rope radius), flanges, stub shafts, pedestal; gearcase on the machine's left end;
         // two motors behind the drum on a plinth, each with a disc brake on its free end
         var C = DrumC(); double rp = V("A_hdrum_pitch_dia") / 2, hl = V("A_hdrum_len") / 2, ft = V("A_hdrum_flange_t"), fr = V("A_hdrum_flange_dia") / 2, sd = V("A_hdrum_shaft_dia");
-        Cyl("Drum_hoist", new[] { C[0], C[1], -hl }, new[] { C[0], C[1], hl }, 2 * rp - V("A_hoist_rope_dia"));
-        Cyl("Drum_hoist_flange_1", new[] { C[0], C[1], -hl - ft }, new[] { C[0], C[1], -hl }, 2 * fr);
-        Cyl("Drum_hoist_flange_2", new[] { C[0], C[1], hl }, new[] { C[0], C[1], hl + ft }, 2 * fr);
         double zg = hl + ft + V("A_hdrum_shaft_out"), pw = V("A_hdrum_ped_w"), ph = V("A_hdrum_ped_half");   // gearcase inner face at z = -zg; pedestal z = zg..zg + pw
-        Cyl("Drum_hoist_shaft_1", new[] { C[0], C[1], -hl - ft }, new[] { C[0], C[1], -zg }, sd);
-        Cyl("Drum_hoist_shaft_2", new[] { C[0], C[1], hl + ft }, new[] { C[0], C[1], zg + pw }, sd);
+        if (!RopeCont())
+        {
+            Cyl("Drum_hoist", new[] { C[0], C[1], -hl }, new[] { C[0], C[1], hl }, 2 * rp - V("A_hoist_rope_dia"));
+            Cyl("Drum_hoist_flange_1", new[] { C[0], C[1], -hl - ft }, new[] { C[0], C[1], -hl }, 2 * fr);
+            Cyl("Drum_hoist_flange_2", new[] { C[0], C[1], hl }, new[] { C[0], C[1], hl + ft }, 2 * fr);
+            Cyl("Drum_hoist_shaft_1", new[] { C[0], C[1], -hl - ft }, new[] { C[0], C[1], -zg }, sd);
+            Cyl("Drum_hoist_shaft_2", new[] { C[0], C[1], hl + ft }, new[] { C[0], C[1], zg + pw }, sd);
+        }
+        else { OffsetPlane("Hoist_drum_x", "Right Plane", C[0]); OffsetPlane("Hoist_drum_y", "Top Plane", C[1]); AxisFromPlanes("Hoist_drum_axis", "Hoist_drum_x", "Hoist_drum_y"); }   // v06: the drum is its own turning part (HoistDrumPart)
         double bdrop = Joints() ? V("A_hdrum_bearing_drop") : 0;
         Plan("Drum_hoist_pedestal", new List<List<Seg>> { PlanRect(C[0] - ph, C[0] + ph, zg, zg + pw) }, dt, C[1] - sd / 2 - bdrop);
         if (Joints())
@@ -2304,6 +2555,9 @@ public static class WK20
             Side("Bearing_drum_hoist", new List<List<Seg>> { SideRect(C[0] - bl2, C[0] + bl2, C[1] - sd / 2 - bdrop, btop), SideCircle(C[0], C[1], sd / 2) }, zg, zg + pw, false);
             BoltsPlan("Bolt_joint_drum_bearing", new List<double[]> { new[] { C[0] - bl2 + 60, zg + 60 }, new[] { C[0] + bl2 - 60, zg + 60 }, new[] { C[0] - bl2 + 60, zg + pw - 60 }, new[] { C[0] + bl2 - 60, zg + pw - 60 } }, bbd, btop);
             // each hoist rope: dead wraps in the drum grooves next to where its back fall arrives, then a clamp bolted to the barrel bottom
+            // (v06 G_rope_cont: the turns are part of each rope body and the clamps are on the turning drum part)
+            if (RopeCont()) Show("v04 joints: hoist drum bearing housing (v06: rope turns and clamps on the drum part)");
+            else {
             double r = V("A_hoist_rope_dia") / 2, rpitch = 2 * r + 2 * V("A_groove_clear"); var zs = new List<double>(); var last = new List<double>();
             foreach (var zb in HoistLats())
             {
@@ -2325,6 +2579,7 @@ public static class WK20
                 BoltsPlanDown("Bolt_joint_rope_clamp" + cn, new List<double[]> { new[] { C[0] - cl2 + 45, zc - r - 12 }, new[] { C[0] + cl2 - 45, zc - r - 12 }, new[] { C[0] - cl2 + 45, zc + r + 12 }, new[] { C[0] + cl2 - 45, zc + r + 12 } }, cbd, yb);
             }
             Show(string.Format("v04 joints: hoist drum bearing housing; {0} dead wraps and {1} bolted clamps hold the hoist ropes on the drum", zs.Count, last.Count));
+            }
         }
         double mr = V("A_hmotor_dia") / 2, ml = V("A_hmotor_len"), my = dt + V("A_hmotor_foot") + mr, gw = V("A_hgear_w"), hc = Joints() ? V("A_hcoupling_len") : 0;
         double[] mx = { C[0] - V("A_hmotor_back"), C[0] - V("A_hmotor_back") - V("A_hmotor_pitch") };
@@ -2567,10 +2822,15 @@ public static class WK20
         // winch: drum between two side plates hanging from a base plate; gearbox and motor on the outside of one plate (inside the boom width)
         double sw0 = V("A_trip_winch_s"), nd = -BoomH(sw0) - gap - r - Rd; var Cd = TripDrumC();
         double tl2 = V("A_tw_drum_len") / 2, zp0 = tl2 + ft + 5, zp1 = zp0 + pt, rf = Rd + r + fh, gl = V("A_tw_gear_len"), ml = V("A_tw_motor_len");
-        Cyl("Drum_trip_boom", new[] { Cd[0], Cd[1], -tl2 }, new[] { Cd[0], Cd[1], tl2 }, 2 * (Rd - r));
-        Cyl("Drum_trip_boom_flange_1", new[] { Cd[0], Cd[1], -tl2 - ft }, new[] { Cd[0], Cd[1], -tl2 }, 2 * rf);
-        Cyl("Drum_trip_boom_flange_2", new[] { Cd[0], Cd[1], tl2 }, new[] { Cd[0], Cd[1], tl2 + ft }, 2 * rf);
-        Cyl("Trip_drum_shaft", new[] { Cd[0], Cd[1], -zp1 - 20 }, new[] { Cd[0], Cd[1], zp1 + gl / 2 }, sd);
+        bool cont = RopeCont();   // v06: drum, flanges, shaft, rope turns, clamp and the back run belong to the turning drum part and the trip rope body
+        if (!cont)
+        {
+            Cyl("Drum_trip_boom", new[] { Cd[0], Cd[1], -tl2 }, new[] { Cd[0], Cd[1], tl2 }, 2 * (Rd - r));
+            Cyl("Drum_trip_boom_flange_1", new[] { Cd[0], Cd[1], -tl2 - ft }, new[] { Cd[0], Cd[1], -tl2 }, 2 * rf);
+            Cyl("Drum_trip_boom_flange_2", new[] { Cd[0], Cd[1], tl2 }, new[] { Cd[0], Cd[1], tl2 + ft }, 2 * rf);
+            Cyl("Trip_drum_shaft", new[] { Cd[0], Cd[1], -zp1 - 20 }, new[] { Cd[0], Cd[1], zp1 + gl / 2 }, sd);
+        }
+        else { OffsetPlane("Trip_drum_x", "Right Plane", Cd[0]); OffsetPlane("Trip_drum_y", "Top Plane", Cd[1]); AxisFromPlanes("Trip_drum_axis", "Trip_drum_x", "Trip_drum_y"); }
         Cyl("Gearcase_trip_winch", new[] { Cd[0], Cd[1], zp1 }, new[] { Cd[0], Cd[1], zp1 + gl }, V("A_tw_gear_dia"));
         Cyl("Motor_trip_winch", new[] { Cd[0], Cd[1], zp1 + gl }, new[] { Cd[0], Cd[1], zp1 + gl + ml }, V("A_tw_motor_dia"));
         Cyl("Trip_motor_shaft", new[] { Cd[0], Cd[1], zp1 + gl - 60 }, new[] { Cd[0], Cd[1], zp1 + gl + 60 }, 60);
@@ -2578,19 +2838,24 @@ public static class WK20
         Side("Trip_winch_plate_1", new List<List<Seg>> { bracket(sa, sb, sw0, nd) }, zp0, zp1, false); Side("Trip_winch_plate_2", new List<List<Seg>> { bracket(sa, sb, sw0, nd) }, -zp1, -zp0, false);
         Side("Trip_winch_base", new List<List<Seg>> { basePl(sa, sb) }, -zp1 - 60, zp1 + 60, false);
         baseBolts("Bolt_joint_trip_winch", sa, sb, zp1 + 35);
-        double pr = 2 * r + 6; var zs = new List<double>(); for (int i = 0; i < (int)V("A_tw_wraps"); i++) zs.Add(-i * pr);
-        RevolveRings("Trip_rope_drum_wrap", Cd[0], Cd[1], Rd, r, zs);
-        double zl = zs[zs.Count - 1], ct = 40, yb = Cd[1] - Rd - r - ct;
-        Plan("Rope_clamp_trip", new List<List<Seg>> { PlanRect(Cd[0] - 60, Cd[0] + 60, zl - r - 20, zl + r + 20) }, yb, Cd[1] - (Rd - r));
-        BoltsPlanDown("Bolt_joint_rope_clamp_trip", new List<double[]> { new[] { Cd[0] - 35, zl - r - 4 }, new[] { Cd[0] + 35, zl - r - 4 }, new[] { Cd[0] - 35, zl + r + 4 }, new[] { Cd[0] + 35, zl + r + 4 } }, 16, yb);
-        // the rope from the drum over to the guide sheave
-        var bk = TripBackRun(); Cyl("Trip_rope_back", new[] { bk[0][0], bk[0][1], 0 }, new[] { bk[1][0], bk[1][1], 0 }, 2 * r);
+        var zs = new List<double>();
+        if (!cont)
+        {
+            double pr = 2 * r + 6; for (int i = 0; i < (int)V("A_tw_wraps"); i++) zs.Add(-i * pr);
+            RevolveRings("Trip_rope_drum_wrap", Cd[0], Cd[1], Rd, r, zs);
+            double zl = zs[zs.Count - 1], ct = 40, yb = Cd[1] - Rd - r - ct;
+            Plan("Rope_clamp_trip", new List<List<Seg>> { PlanRect(Cd[0] - 60, Cd[0] + 60, zl - r - 20, zl + r + 20) }, yb, Cd[1] - (Rd - r));
+            BoltsPlanDown("Bolt_joint_rope_clamp_trip", new List<double[]> { new[] { Cd[0] - 35, zl - r - 4 }, new[] { Cd[0] + 35, zl - r - 4 }, new[] { Cd[0] - 35, zl + r + 4 }, new[] { Cd[0] + 35, zl + r + 4 } }, 16, yb);
+            // the rope from the drum over to the guide sheave
+            var bk = TripBackRun(); Cyl("Trip_rope_back", new[] { bk[0][0], bk[0][1], 0 }, new[] { bk[1][0], bk[1][1], 0 }, 2 * r);
+        }
         // guide sheave on its pin between two bracket plates hanging from a base plate
         double st0 = V("A_trip_boom_s"), ns = -BoomH(st0) - gap - r - Rs; var Cs = TripSheaveC();
-        double zq0 = r + 5 + ft + 5, zq1 = zq0 + pt, rs = Rs + r + fh;
-        Cyl("Trip_sheave", new[] { Cs[0], Cs[1], -(r + 5) }, new[] { Cs[0], Cs[1], r + 5 }, 2 * (Rs - r));
-        Cyl("Trip_sheave_flange_1", new[] { Cs[0], Cs[1], -(r + 5) - ft }, new[] { Cs[0], Cs[1], -(r + 5) }, 2 * rs);
-        Cyl("Trip_sheave_flange_2", new[] { Cs[0], Cs[1], r + 5 }, new[] { Cs[0], Cs[1], r + 5 + ft }, 2 * rs);
+        double gh = cont ? V("A_trip_groove_half") : r + 5;   // v06: a wide groove, as the back run leans towards its turns on the winch drum (fleet angle)
+        double zq0 = gh + ft + 5, zq1 = zq0 + pt, rs = Rs + r + fh;
+        Cyl("Trip_sheave", new[] { Cs[0], Cs[1], -gh }, new[] { Cs[0], Cs[1], gh }, 2 * (Rs - r));
+        Cyl("Trip_sheave_flange_1", new[] { Cs[0], Cs[1], -gh - ft }, new[] { Cs[0], Cs[1], -gh }, 2 * rs);
+        Cyl("Trip_sheave_flange_2", new[] { Cs[0], Cs[1], gh }, new[] { Cs[0], Cs[1], gh + ft }, 2 * rs);
         Cyl("Trip_sheave_pin", new[] { Cs[0], Cs[1], -zq1 - 20 }, new[] { Cs[0], Cs[1], zq1 + 20 }, sd);
         double sa2 = st0 - rs - 40, sb2 = st0 + rs + 40;
         Side("Trip_sheave_bracket_1", new List<List<Seg>> { bracket(sa2, sb2, st0, ns) }, zq0, zq1, false); Side("Trip_sheave_bracket_2", new List<List<Seg>> { bracket(sa2, sb2, st0, ns) }, -zq1, -zq0, false);
@@ -2624,6 +2889,7 @@ public static class WK20
         var dc = Centroid(bd["Drum_hoist"]); double rp = V("A_hdrum_pitch_dia") / 2, wDrum = 0, wShv = 0, wTan = 0; int n = 0;
         foreach (var kv in bd)
         {
+            if (RopeCont()) break;   // v06: the ropes go round the drum to their clamps (ContRopeChecks)
             if (!kv.Key.StartsWith(RopeSingle() ? "Hoist_rope" : "Hoist_backfall")) continue; n++;
             var caps = CapCentres(kv.Value); if (caps.Count != 2) { wDrum = 1e9; continue; }
             var lo = caps[0][1] < caps[1][1] ? caps[0] : caps[1]; var up = caps[0][1] < caps[1][1] ? caps[1] : caps[0];
@@ -2643,10 +2909,13 @@ public static class WK20
             double ux = up[0] - lo[0], uy = up[1] - lo[1], ul = Math.Sqrt(ux * ux + uy * uy), rx = lo[0] - dc[0], ry = lo[1] - dc[1], rl = Math.Sqrt(rx * rx + ry * ry);
             wTan = Math.Max(wTan, Math.Abs(Math.Asin(Math.Max(-1, Math.Min(1, (ux * rx + uy * ry) / (ul * rl))))) * 180 / Math.PI);
         }
-        Check(RopeSingle() ? "Hoist ropes found, each running from the drum (one body per line)" : "Hoist back falls found (drum to sheave)", RopeWrap() ? HoistLats().Length : 2, n, 0, "ropes");
-        Check(RopeSingle() ? "Rope leaves the drum on its pitch circle (worst rope)" : "Back fall lower end on the drum pitch circle (worst rope)", 0, wDrum, 1, "mm");
-        if (!RopeSingle()) Check("Back fall upper end on the sheave pitch circle (worst rope)", 0, wShv, 1, "mm");
-        Check(RopeSingle() ? "Rope leaves the drum on a tangent (worst angle error)" : "Back fall leaves the drum on a tangent (worst angle error)", 0, wTan, 0.1, "deg");
+        if (!RopeCont())
+        {
+            Check(RopeSingle() ? "Hoist ropes found, each running from the drum (one body per line)" : "Hoist back falls found (drum to sheave)", RopeWrap() ? HoistLats().Length : 2, n, 0, "ropes");
+            Check(RopeSingle() ? "Rope leaves the drum on its pitch circle (worst rope)" : "Back fall lower end on the drum pitch circle (worst rope)", 0, wDrum, 1, "mm");
+            if (!RopeSingle()) Check("Back fall upper end on the sheave pitch circle (worst rope)", 0, wShv, 1, "mm");
+            Check(RopeSingle() ? "Rope leaves the drum on a tangent (worst angle error)" : "Back fall leaves the drum on a tangent (worst angle error)", 0, wTan, 0.1, "deg");
+        }
         // swing pinions: root circle clearance to the rack tooth tips, measured (pinion axis radius - pinion radius - largest rack radius facing it)
         double worst = 0; int np = 0;
         foreach (var kv in bd)
@@ -3347,8 +3616,16 @@ public static class WK20
             "UpperDrives", "Drives", "DrumC", "PlanCircle", "UpperTangent", "BackfallLine", "RoofOpening", "SwingUnit", "HouseShell", "Caliper",
             "RopeWrap", "SheavePulley", "HoistLats", "RopeR", "Pinions", "Connections", "UpperConnections", "BaseFlange", "RingFlange", "CaliperFront", "BoltsPlan",
             "Joints", "UpperJoints", "StageTripBoom", "TripRopeR", "TripSheaveR", "TripDrumR", "TripSheaveC", "TripDrumC", "TripBackRun", "RevolveRings", "BoltsPlanDown", "HeadsAlong", "SideCircle", "TripMech",
-            "BoomJoint", "BjEyeZ", "StageBoomBox", "RopeSingle" },
+            "BoomJoint", "BjEyeZ", "StageBoomBox", "RopeSingle", "RopeCont" },
             "brand=" + Brand, UpperPart, out pdUpper);
+        // v06 G_rope_cont: the hoist and trip drums turn with their ropes, so they are their own parts
+        ModelDoc2 pdHDrum = null, pdTDrum = null; string pHDrum = null, pTDrum = null;
+        if (RopeCont())
+        {
+            string[] RCM = { "RopeCont", "RopeSingle", "RopeWrap", "Drives", "Joints", "TripMech", "BoltsPlanDown", "Hex" };
+            pHDrum = PartOrReuse(pdir, "WK20_hoist_drum" + sfx, Cat(RCM, "HoistDrumPart", "DrumC", "HoistWinding", "HoistLats"), "", HoistDrumPart, out pdHDrum);
+            pTDrum = PartOrReuse(pdir, "WK20_trip_drum" + sfx, Cat(RCM, "TripDrumPart", "TripDrumC", "TripDrumR", "TripRopeR", "TripAnchorZ", "BoomH"), "", TripDrumPart, out pdTDrum);
+        }
         string pSaddle = PartOrReuse(pdir, "WK20_saddle_blocks" + sfx, new[] { "SaddlePart", "StageSaddles", "Pinions" }, "", SaddlePart, out pdSaddle);
         // v04 G_dipper5: handle, dipper and pitch braces are three parts joined by pins (before: one rigid "dipper and handle" part)
         string[] D5M = { "Dipper5", "DipBot", "DoorTop", "D5", "D5L", "D5A", "D5Poly", "D5Ang", "D5HeelC", "D5Arc", "D5Lip", "LipL", "D5TopFront", "D5Toward", "D5Mid",
@@ -3403,12 +3680,29 @@ public static class WK20
         };
         Func<Feature, Dimension> lenDim = (rf) => { var dim = (Dimension)rf.Parameter("D1"); if (dim == null) throw new Exception("rope length dimension not found: " + rf.Name); return dim; };
         // ropes are driven parts (length set by the pose), so each assembly keeps its own pair next to it; they take a second to make
-        Feature ropeFeat; Dimension wrapDim = null;
-        if (RopeWrap()) ropeFeat = WrapRopePart(out wrapDim); else ropeFeat = ropePart("Hoist_rope", V("A_hoist_rope_dia"));
-        var pdRope = doc; string pRope = SavePart(dir, "WK20_hoist_ropes" + ropeSfx); var ropeDim = lenDim(ropeFeat);
-        Dimension tripWrapDim = null; Feature tripFeat;
-        if (crank) tripFeat = TripWrapRopePart(latchRef, out tripWrapDim); else tripFeat = ropePart("Trip_rope", V("A_trip_dia"));
-        var pdTrip = doc; string pTrip = SavePart(dir, "WK20_trip_rope" + ropeSfx); var tripDim = lenDim(tripFeat);
+        Feature ropeFeat = null, tripFeat = null; Dimension wrapDim = null, tripWrapDim = null, ropeDim = null, tripDim = null; ModelDoc2 pdRope, pdTrip; string pRope, pTrip;
+        // v06: the bell crank eye for a pose (upper-works frame), as the cycle places it: handle turn and crowd, dipper pitch, door, crank
+        Xf Rp0 = XI(); if (Dipper5()) { var hpw0 = Hnd(dRef - V("A_hpin_s"), 0); Rp0 = XRotZ(DipPitch(), hpw0[0], hpw0[1]); }
+        var latch30 = new double[] { latchRef[0], latchRef[1], 0 };
+        Func<double, double, double, double, double[]> eyeAt = (qd, d4e, door, lt) => Apply(Mul(Mul(XRotZ(qd * Math.PI / 180, O3[0], O3[1]), XTrans(d4e - dRef, 0, 0)),
+            Mul(Rp0, crank ? Mul(XRotZ(-door * Math.PI / 180, hp[0], hp[1]), XRotZ(LeverTurn(lt), pivRef[0], pivRef[1])) : XRotZ(-door * Math.PI / 180, hp[0], hp[1]))), latch30);
+        if (RopeCont())
+        {   // v06: one body per rope, made at the reference pose here and rebuilt at every pose
+            RopeLayout(eyeAt);
+            double[] bu0 = BAIL;
+            if (BailFree()) { var bq = D5(D5Bail(0, 0)); var Pb = Apply(Rp0, new[] { bq[0], bq[1], 0.0 }); bu0 = BailLine(P2(Pb[0], Pb[1]))[1]; }
+            NewPart(); pdRope = doc; NewPart(); pdTrip = doc;
+            RebuildRopes(pdRope, HoistState(bu0), pdTrip, TripState(eyeAt(0, dRef, 0, 0)));
+            doc = pdRope; part = (PartDoc)pdRope; pRope = SavePart(dir, "WK20_hoist_ropes" + ropeSfx);
+            doc = pdTrip; part = (PartDoc)pdTrip; pTrip = SavePart(dir, "WK20_trip_rope" + ropeSfx);
+        }
+        else
+        {
+            if (RopeWrap()) ropeFeat = WrapRopePart(out wrapDim); else ropeFeat = ropePart("Hoist_rope", V("A_hoist_rope_dia"));
+            pdRope = doc; pRope = SavePart(dir, "WK20_hoist_ropes" + ropeSfx); ropeDim = lenDim(ropeFeat);
+            if (crank) tripFeat = TripWrapRopePart(latchRef, out tripWrapDim); else tripFeat = ropePart("Trip_rope", V("A_trip_dia"));
+            pdTrip = doc; pTrip = SavePart(dir, "WK20_trip_rope" + ropeSfx); tripDim = lenDim(tripFeat);
+        }
 
         // ---------- 2. assembly and mates ----------
         Log("=== Assembly and mates ===");
@@ -3454,8 +3748,10 @@ public static class WK20
         var cShoes = new List<Component2>(); var shoeDefs = new List<int[]>();
         foreach (int side in new[] { 1, -1 }) for (int i = 0; i < ns; i++) { cShoes.Add(insert(pShoe)); shoeDefs.Add(new[] { side, i }); }
         Log("inserted " + (cShoes.Count) + " track shoes, " + cWheels.Count + " wheels");
-        var ropeLats = HoistLats(); var cRopes = new List<Component2>(); foreach (var rl0 in ropeLats) cRopes.Add(insert(pRope));
+        var ropeLats = HoistLats(); var cRopes = new List<Component2>();
+        if (RopeCont()) cRopes.Add(insert(pRope)); else foreach (var rl0 in ropeLats) cRopes.Add(insert(pRope));   // v06: one part holds the four rope lines
         var cTrip = insert(pTrip);
+        Component2 cHDrum = pHDrum != null ? insert(pHDrum) : null, cTDrum = pTDrum != null ? insert(pTDrum) : null;
         Component2 cBank = null, cPay = null, cTruck = null; Xf Ttruck = XI();
         if (dig)
         {   // the bank in the machine's start frame; the payload moves with the dipper; the truck stands under the open dipper at swing 90 deg
@@ -3538,16 +3834,34 @@ public static class WK20
             AddMate(ad, wn + ": axle", swMateType_e.swMateCOINCIDENT, CF(cLower, wheelDefs[k][2] == 0 ? "Tumbler_axis" : "Idler_axis"), CF(cWheels[k], "Wheel_axis"), 0, 0, 0);
             AddMate(ad, wn + ": track plane", swMateType_e.swMateCOINCIDENT, CF(cLower, wheelDefs[k][1] > 0 ? "Track_plane_right" : "Track_plane_left"), CF(cWheels[k], "Front Plane"), 0, 0, 0);
         }
+        if (cHDrum != null)
+        {   // v06: the drums turn on their axes; the scripted cycle sets the turn from the rope wound on
+            AddMate(ad, "Hoist drum: axle", swMateType_e.swMateCOINCIDENT, CF(cUpper, "Hoist_drum_axis"), CF(cHDrum, "Drum_axis"), 0, 0, 0);
+            AddMate(ad, "Hoist drum: centre plane", swMateType_e.swMateCOINCIDENT, CF(cUpper, "Front Plane"), CF(cHDrum, "Front Plane"), 0, 0, 0);
+            AddMate(ad, "Trip winch drum: axle", swMateType_e.swMateCOINCIDENT, CF(cUpper, "Trip_drum_axis"), CF(cTDrum, "Drum_axis"), 0, 0, 0);
+            AddMate(ad, "Trip winch drum: centre plane", swMateType_e.swMateCOINCIDENT, CF(cUpper, "Front Plane"), CF(cTDrum, "Front Plane"), 0, 0, 0);
+        }
 
         // ---------- 3. one pose of the whole machine ----------
         double px = 0, pz = 0, yaw = 0, prevL = 0, prevR = 0; double[] lastBelt = null;
         var bailRef = new double[] { BAIL[0], BAIL[1], 0 }; var latch3 = new double[] { latchRef[0], latchRef[1], 0 };
         var tipL = TipLocal();   // v04 G_dipper5: the pitched dipper's tooth tip
         double[] tipRef = new double[] { O3[0] + dRef + tipL[0], O3[1] + tipL[1] + HOFF, 0 };
-        Xf Tm = XI(), Tup = XI(), Tsa = XI(), Tfr = XI(), Tdp = XI(), Tdo = XI(), Tloc = XI(), Tdl = XI(), Tla = XI(), Tlv = XI(), Tcr = XI(), Tbl = XI(); double ropeLen = 0, tripLen = 0, latchNow = 0; int displayFixes = 0;
-        Action<double, double, double, double, double, double, double> pose7 = null;   // swing, q3, d4, door, belts L/R, latch pulled (0..1)
+        Xf Tm = XI(), Tup = XI(), Tsa = XI(), Tfr = XI(), Tdp = XI(), Tdo = XI(), Tloc = XI(), Tdl = XI(), Tla = XI(), Tlv = XI(), Tcr = XI(), Tbl = XI(), ThD = XI(), TtD = XI(); double ropeLen = 0, tripLen = 0, latchNow = 0; int displayFixes = 0;
+        RopeState lastHS = null, lastTS = null;   // v06: the ropes' winding at the last pose
+        Action<double, double, double, double, double, double, double> pose7 = null, poseCore = null;   // swing, q3, d4, door, belts L/R, latch pulled (0..1)
         Action<double, double, double, double, double, double> pose = (psi, q3, d4, door, aL, aR) => pose7(psi, q3, d4, door, aL, aR, latchNow);
+        // v06 display fix (user report 2026-12-02: the hoist ropes came off the drum and the equalizer while the machine moved): the screen is
+        // held while a pose is applied, because the parts move first and the ropes are rebuilt (deleted and swept again) a few seconds later.
+        // It is drawn once, with the parts and the rebuilt ropes together.
         pose7 = (psi, q3, d4, door, aL, aR, latch) =>
+        {
+            var pv = (ModelView)adoc.ActiveView; bool pvOn = pv != null && pv.EnableGraphicsUpdate;
+            if (pv != null) pv.EnableGraphicsUpdate = false;
+            try { poseCore(psi, q3, d4, door, aL, aR, latch); }
+            finally { if (pv != null) { pv.EnableGraphicsUpdate = pvOn; if (pvOn) adoc.GraphicsRedraw2(); } }
+        };
+        poseCore = (psi, q3, d4, door, aL, aR, latch) =>
         {
             latchNow = latch;
             double dL = aL - prevL, dR = aR - prevR, ds = (dL + dR) / 2, dy = (dR - dL) / B;   // exact for a constant-curvature step
@@ -3579,6 +3893,17 @@ public static class WK20
             // hoist ropes: bail equalizer pin to the front tangent point of the sheave
             var Bu = Apply(Tloc, bailRef);
             if (cBail != null) { var Pb = Apply(Mul(Tloc, Rp), new[] { bp0[0], bp0[1], 0.0 }); var BLn = BailLine(P2(Pb[0], Pb[1])); Bu = new[] { BLn[1][0], BLn[1][1], 0.0 }; }   // free bail: the equalizer where the bail lines up with the rope
+            if (RopeCont())
+            {   // v06: each rope rebuilt as one body for this pose (equalizer / crank eye to its clamp); the drums turn with the rope wound on
+                var LuC = Apply(Mul(Tloc, Mul(Rp, Mul(Tdl, Tcr))), latch3);
+                lastHS = HoistState(P2(Bu[0], Bu[1])); lastTS = TripState(P2(LuC[0], LuC[1])); ropeLen = lastHS.run; tripLen = lastTS.run;
+                RebuildRopes(pdRope, lastHS, pdTrip, lastTS);
+                cRopes[0].Transform2 = ToSw(Tup); cTrip.Transform2 = ToSw(Tup);
+                var dcH = DrumC(); var dcT = TripDrumC(); ThD = Mul(Tup, XRotZ(lastHS.phi, dcH[0], dcH[1])); TtD = Mul(Tup, XRotZ(lastTS.phi, dcT[0], dcT[1]));
+                cHDrum.Transform2 = ToSw(ThD); cTDrum.Transform2 = ToSw(TtD);
+            }
+            else
+            {
             var Tg = Tangent(Bu);
             ropeLen = Math.Sqrt((Tg[0] - Bu[0]) * (Tg[0] - Bu[0]) + (Tg[1] - Bu[1]) * (Tg[1] - Bu[1])); double th = Math.Atan2(Tg[1] - Bu[1], Tg[0] - Bu[0]);
             ropeDim.SetSystemValue3(ropeLen * MM, (int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration, null);
@@ -3594,6 +3919,7 @@ public static class WK20
             tripDim.SetSystemValue3(tripLen * MM, (int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration, null); pdTrip.EditRebuild3();
             var To = cLever != null ? Te : Lu;   // part origin: the departure tangent point (wrapped rope) or the latch (straight rope)
             cTrip.Transform2 = ToSw(Mul(Tup, Mul(XTrans(To[0], To[1], 0), XRotZ(th2, 0, 0))));
+            }
             adoc.EditRebuild3(); adoc.GraphicsRedraw2();
             // v04 joints: the 2026-11-30 motion run showed the handle and dipper drawn ~16 m from their commanded place at one key frame.
             // Read back every moving component after the rebuild; if SolidWorks moved one, log which, put it back and count it.
@@ -3605,6 +3931,7 @@ public static class WK20
             if (cDip != null) { watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("dipper", new KeyValuePair<Component2, Xf>(cDip, Tdp))); watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("braces", new KeyValuePair<Component2, Xf>(cBr, Tfr))); }
             if (cPay != null) watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("payload", new KeyValuePair<Component2, Xf>(cPay, Tdp)));
             if (cBail != null) watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("bail", new KeyValuePair<Component2, Xf>(cBail, Tbl)));
+            if (cHDrum != null) { watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("hoist drum", new KeyValuePair<Component2, Xf>(cHDrum, ThD))); watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("trip drum", new KeyValuePair<Component2, Xf>(cTDrum, TtD))); }
             if (cBrT != null) watch.Add(new KeyValuePair<string, KeyValuePair<Component2, Xf>>("brace tubes", new KeyValuePair<Component2, Xf>(cBrT, Tfr)));
             var shifted = new List<string>();
             foreach (var wv in watch)
@@ -3623,11 +3950,12 @@ public static class WK20
         SetMatesSuppressed(true);   // otherwise the mate solver pulls the parts back on every rebuild
         if (ga) pose(0, V("P_q3"), V("P_d4"), 0, 0, 0); else pose(0, 0, dRef, 0, 0, 0);
         SetMatesSuppressed(false); adoc.EditRebuild3();
-        SaveRopeParts(pdRope, pdTrip);   // v04 fix: before, the rope files kept their first 1000 mm length on disk
+        if (RopeCont()) FinishRopeParts(pdRope, pdTrip); else SaveRopeParts(pdRope, pdTrip);   // v04 fix: before, the rope files kept their first 1000 mm length on disk
         string asmPath = Path.Combine(dir, asmName + ".SLDASM");
         int ea = adoc.SaveAs3(asmPath, 0, 1); Log("saved assembly " + asmName + ".SLDASM: " + (ea == 0 ? "ok" : "error " + ea));
         adoc.ShowNamedView2("*Isometric", 7); adoc.ViewZoomtofit2();
         var partDocs = new List<ModelDoc2> { pdLower, pdShoe, pdTum, pdIdl, pdUpper, pdSaddle, pdFront, pdDoor, pdRope, pdTrip }; if (pdGround != null) partDocs.Add(pdGround);
+        if (pdHDrum != null) { partDocs.Add(pdHDrum); partDocs.Add(pdTDrum); }
         if (pdDip != null) { partDocs.Add(pdDip); partDocs.Add(pdBr); }
         foreach (var pdx in new[] { pdBrT, pdBail }) if (pdx != null) partDocs.Add(pdx);
         if (pdLatch != null) partDocs.Add(pdLatch); if (pdLever != null) partDocs.Add(pdLever);
@@ -3658,9 +3986,11 @@ public static class WK20
             if (cBrT != null) addBodies(pdBrT, cBrT, same); if (cBail != null) addBodies(pdBail, cBail, same);
             for (int k = 0; k < cWheels.Count; k++) { string s2 = wheelDefs[k][1] > 0 ? "_R" : "_L"; addBodies(wheelDefs[k][2] == 0 ? pdTum : pdIdl, cWheels[k], nm => nm + s2); }
             for (int k = 0; k < cShoes.Count; k++) { string s2 = (shoeDefs[k][0] > 0 ? "_R_" : "_L_") + (shoeDefs[k][1] + 1).ToString("00"); addBodies(pdShoe, cShoes[k], nm => (nm == "Shoe_plate" ? "Shoe" : nm) + s2); }
-            for (int k = 0; k < cRopes.Count; k++) { string s2 = "_" + (k + 1); addBodies(pdRope, cRopes[k], nm => nm + s2); }
+            if (RopeCont()) addBodies(pdRope, cRopes[0], same);   // v06: the rope part holds Hoist_rope_1..4
+            else for (int k = 0; k < cRopes.Count; k++) { string s2 = "_" + (k + 1); addBodies(pdRope, cRopes[k], nm => nm + s2); }
             addBodies(pdTrip, cTrip, same);
-            int nComp = 6 + cShoes.Count + cWheels.Count + cRopes.Count + (cLatch != null ? 1 : 0) + (cLever != null ? 1 : 0) + (cDip != null ? 2 : 0) + (cBrT != null ? 1 : 0) + (cBail != null ? 1 : 0);
+            if (cHDrum != null) { addBodies(pdHDrum, cHDrum, same); addBodies(pdTDrum, cTDrum, same); }
+            int nComp = 6 + cShoes.Count + cWheels.Count + cRopes.Count + (cLatch != null ? 1 : 0) + (cLever != null ? 1 : 0) + (cDip != null ? 2 : 0) + (cBrT != null ? 1 : 0) + (cBail != null ? 1 : 0) + (cHDrum != null ? 2 : 0);
             Log(string.Format("Assembled machine: {0} body instances from {1} components", bd.Count, nComp));
             // design pose for the checks (parts are modelled at q3 = 0; the assembly is posed at P_q3, P_d4)
             double qg = V("P_q3") * Math.PI / 180; U = P2(Math.Cos(qg), Math.Sin(qg)); NV = P2(-Math.Sin(qg), Math.Cos(qg));
@@ -3668,7 +3998,8 @@ public static class WK20
             double[] eyeG = { V("A_cab_fwd_max") - V("A_eye_back"), V("V_eye_up"), (V("A_cab_lat_min") + V("A_cab_lat_max")) / 2 };
             var res = RunChecks(bd, V("P_d4"), eyeG, Bg, Tgt, (int)V("A_teeth_n"), V("A_dip_wid") / 2, V("A_dip_n_bot"), V("A_dip_n_top"), RS);
             var tb = crank ? TripBackRun()[1] : P2(tripRef[0], tripRef[1]);   // v04 joints: the wrapped trip rope ends where the run to the winch starts
-            RopeChecks(bd, Apply(Tup, Apply(crank ? Mul(Tloc, Mul(Rp, Mul(Tdl, Tcr))) : Mul(Tloc, Mul(Rp, Tdl)), latch3)), Apply(Tup, new[] { tb[0], tb[1], 0.0 }));
+            var eyeW = Apply(Tup, Apply(crank ? Mul(Tloc, Mul(Rp, Mul(Tdl, Tcr))) : Mul(Tloc, Mul(Rp, Tdl)), latch3));
+            if (RopeCont()) ContRopeChecks(bd, lastHS, lastTS, eyeW); else RopeChecks(bd, eyeW, Apply(Tup, new[] { tb[0], tb[1], 0.0 }));
             if (cBrT != null)
             {   // v04 adjustable braces: re-pitch the dipper about the handle pins by +/- A_brace_adj_range; it must clear the handle, and the brace
                 // length change must stay inside the adjuster sleeve
@@ -3689,9 +4020,17 @@ public static class WK20
                 Check(string.Format("Pitch adjustment +/-{0} deg about the handle pins: dipper clear of the handle (pairs)", V("A_brace_adj_range")), 0, clash, 0, "pairs");
                 Check(string.Format("Pitch adjustment +/-{0} deg: brace length change {1:0} mm inside the adjuster sleeve (1 = yes)", V("A_brace_adj_range"), dLmax), 1, dLmax <= V("A_d5_adj_len") / 2 - 50 ? 1 : 0, 0, "");
             }
-            Check("Saved hoist rope file: length on disk = design-pose length", ropeLen, SavedRopeLength(pRope, wrapDim != null), 1, "mm");
-            Check("Saved trip rope file: length on disk = design-pose length", tripLen, SavedRopeLength(pTrip, tripWrapDim != null), 1, "mm");
-            if (crank)
+            if (RopeCont())
+            {   // v06: the rope files on disk hold the ropes of the design pose (the bodies are rebuilt at every pose)
+                Check("Saved hoist rope file: rope bodies on disk = design pose (volume)", PartVolume(pdRope) * 1000, SavedPartVolume(pRope) * 1000, 0.01, "litre");
+                Check("Saved trip rope file: rope body on disk = design pose (volume)", PartVolume(pdTrip) * 1000, SavedPartVolume(pTrip) * 1000, 0.01, "litre");
+            }
+            else
+            {
+                Check("Saved hoist rope file: length on disk = design-pose length", ropeLen, SavedRopeLength(pRope, wrapDim != null), 1, "mm");
+                Check("Saved trip rope file: length on disk = design-pose length", tripLen, SavedRopeLength(pTrip, tripWrapDim != null), 1, "mm");
+            }
+            if (crank && !RopeCont())
             {   // v04 joints: the rope pieces join up (measured on the built bodies): hoist back falls into their dead wraps on the drum; trip rope
                 // from its dead wraps on the winch drum, over to the guide sheave, round it and down to the crank eye
                 Func<double[], double[], double> d3 = (p, q) => Math.Sqrt(Math.Pow(p[0] - q[0], 2) + Math.Pow(p[1] - q[1], 2) + Math.Pow(p[2] - q[2], 2));
@@ -3750,7 +4089,7 @@ public static class WK20
             adoc.ShowNamedView2("*Isometric", 7); adoc.ViewZoomtofit2(); adoc.ClearSelection2(true);
             int sv1 = 0, sv2 = 0; adoc.Save3(1, ref sv1, ref sv2);
             int eS = adoc.SaveAs3(stem + ".STEP", 0, 1); Log("exported STEP: " + (eS == 0 ? "ok" : "error " + eS));
-            int uniq = 0; foreach (var pd in new[] { pdLower, pdUpper, pdSaddle, pdFront, pdDoor, pdShoe, pdTum, pdIdl, pdRope, pdTrip, pdLatch, pdLever, pdDip, pdBr, pdBrT, pdBail }) if (pd != null) uniq += ((object[])((PartDoc)pd).GetBodies2((int)swBodyType_e.swSolidBody, false)).Length;
+            int uniq = 0; foreach (var pd in new[] { pdLower, pdUpper, pdSaddle, pdFront, pdDoor, pdShoe, pdTum, pdIdl, pdRope, pdTrip, pdLatch, pdLever, pdDip, pdBr, pdBrT, pdBail, pdHDrum, pdTDrum }) if (pd != null) uniq += ((object[])((PartDoc)pd).GetBodies2((int)swBodyType_e.swSolidBody, false)).Length;
             try
             {
                 string stp = File.ReadAllText(stem + ".STEP"); int nStep = 0, ix2 = 0;
@@ -3764,7 +4103,9 @@ public static class WK20
             string drwNote = "";
             try { drwNote = MakeDrawing(stem, asmPath, res.maxF, res.maxU, res.floorR); } catch (Exception ex) { drwNote = "drawing failed: " + ex.Message; Log(drwNote); }
             string head = string.Format("Assembly of {0} components from the part library `models/" + Path.GetFileName(outDir.TrimEnd(Path.DirectorySeparatorChar)) + "/3_parts` (reused unchanged: {2}; built: {3}): lower works, upper works, saddle, " + (cDip != null ? "handle, dipper, pitch braces" : "front (handle and dipper)") + ", door, {4} track shoes, {5} wheels, {6} ropes. Each part is rebuilt only when its own parameters or code change.",
-                nComp, sfx, partsReused.Count == 0 ? "none" : string.Join(", ", partsReused.ToArray()), partsBuilt.Count == 0 ? "none" : string.Join(", ", partsBuilt.ToArray()), cShoes.Count, cWheels.Count, cRopes.Count + 1);
+                nComp, sfx, partsReused.Count == 0 ? "none" : string.Join(", ", partsReused.ToArray()), partsBuilt.Count == 0 ? "none" : string.Join(", ", partsBuilt.ToArray()), cShoes.Count, cWheels.Count, RopeCont() ? HoistLats().Length + 1 : cRopes.Count + 1);
+            if (RopeCont()) head += string.Format(" v06 (user request 2026-12-02): each hoist rope line and the trip rope is one body from its far end over its sheave and round its drum to the clamp; the hoist and trip drums are their own turning parts. At the design pose: hoist {0:0.00} turns on the drum per line ({1:0.00} live), trip {2:0.00} turns ({3:0.00} live). Over the working range: {4}.",
+                lastHS.N, lastHS.live, lastTS.N, lastTS.live, ropeLayoutNote);
             WriteReport(stem + "_checks.md", "# WK-20 GA assembly - build report (" + ver + ")", ver, V("P_d4"), res, bd,
                 new[] { asmPath, stem + ".STEP", stem + "_picture.png", stem + "_drawing.SLDDRW", stem + "_drawing.PDF", pdir }, drwNote, head);
             closePartWindows();
@@ -3844,6 +4185,9 @@ public static class WK20
         var payLayers = new List<string>(); foreach (var kv in payB) payLayers.Add(kv.Key);
         payLayers.Sort((a2, b2) => { var pa = a2.Split('_'); var pb = b2.Split('_'); int c1 = int.Parse(pa[1]).CompareTo(int.Parse(pb[1])); return c1 != 0 ? c1 : int.Parse(pa[2]).CompareTo(int.Parse(pb[2])); });
         var frameRows = new List<string>(); var clashRows = new List<string>(); var keyImgs = new List<string>();
+        // v06: live turns (hoist, trip), rope lengths (hoist line 1, trip) over the cycle; drum turns from the reference pose
+        var windRows = new List<string>(); double[] windMin = { 1e9, 1e9 }, windMax = { -1e9, -1e9 }, lenMin = { 1e9, 1e9 }, lenMax = { -1e9, -1e9 };
+        double[] phi0 = lastHS != null ? new[] { lastHS.phi, lastTS.phi } : new[] { 0.0, 0.0 };
         int frames = 0, clashFrames = 0, shoeChecks = 0; double minTipUp = 1e9, maxTipUp = -1e9, maxReach = 0, minRope = 1e9, maxRope = 0, minTrip = 1e9, maxTrip = 0, maxCheckErr = 0, maxShownErr = 0;
         double[] leftTrackAt9 = null, leftTrackAt10 = null; double[] slipShoe0 = null, slipShoe1 = null; int slipIdx = -1;
         // a right-crawler shoe that stays on the ground run for the whole straight propel: it must not slide
@@ -3862,7 +4206,7 @@ public static class WK20
             int n = Math.Max(1, steps[k]);
             for (int st = 1; st <= n; st++)
             {
-                if (mvw != null) mvw.EnableGraphicsUpdate = st == n;
+                if (mvw != null) mvw.EnableGraphicsUpdate = false;   // v06: held through the whole frame (pose, ropes, bank and payload); drawn below at the last step of a key
                 double f = (double)st / n; var a0 = k == 0 ? keys[0] : keys[k - 1]; var kk = keys[k]; var c = new double[7];
                 for (int j = 0; j < 7; j++) c[j] = a0[j] + (kk[j] - a0[j]) * f;
                 if (dig)
@@ -3874,6 +4218,15 @@ public static class WK20
                 pose7(c[0], c[1], c[2], c[3], c[4], c[5], c[6]);
                 frames++;
                 minRope = Math.Min(minRope, ropeLen); maxRope = Math.Max(maxRope, ropeLen); minTrip = Math.Min(minTrip, tripLen); maxTrip = Math.Max(maxTrip, tripLen);
+                if (lastHS != null)
+                {   // v06: winding and rope length (from the swept volume) at every frame; a row at every picture key
+                    windMin[0] = Math.Min(windMin[0], lastHS.live); windMax[0] = Math.Max(windMax[0], lastHS.live); windMin[1] = Math.Min(windMin[1], lastTS.live); windMax[1] = Math.Max(windMax[1], lastTS.live);
+                    double lh = -1, lt = -1;
+                    foreach (var o in (object[])((PartDoc)pdRope).GetBodies2((int)swBodyType_e.swSolidBody, false)) if (((Body2)o).Name == "Hoist_rope_1") lh = RopeBodyLen((Body2)o, V("A_hoist_rope_dia"));
+                    foreach (var o in (object[])((PartDoc)pdTrip).GetBodies2((int)swBodyType_e.swSolidBody, false)) if (((Body2)o).Name == "Trip_rope") lt = RopeBodyLen((Body2)o, V("A_trip_dia"));
+                    lenMin[0] = Math.Min(lenMin[0], lh); lenMax[0] = Math.Max(lenMax[0], lh); lenMin[1] = Math.Min(lenMin[1], lt); lenMax[1] = Math.Max(lenMax[1], lt);
+                    if (st == n && keyPic[k]) windRows.Add(string.Format("| {0} | {1:0.00} | {2:0} | {3:0} | {4:0.00} | {5:0} | {6:0} |", keyNames[k], lastHS.live, (lastHS.phi - phi0[0]) * 180 / Math.PI, lh, lastTS.live, (lastTS.phi - phi0[1]) * 180 / Math.PI, lt));
+                }
                 var tipM = Apply(Mul(XRotY(c[0] * Math.PI / 180), Tloc), tipRef); var tipW = Apply(Tfr, tipRef);
                 if (dig)
                 {   // the pass: teeth on the planned cut; cut-layer bands removed as the teeth pass their top; the payload fills with what was dug;
@@ -3896,6 +4249,7 @@ public static class WK20
                     if (kDump >= 0 && k > kDump && !loadShown) { showBody(cTruck, pdTruck, "Dump_stream", false); showBody(cTruck, pdTruck, "Truck_load", true); loadShown = true; vis = true; }
                     if (vis) { adoc.EditRebuild3(); adoc.GraphicsRedraw2(); }
                 }
+                if (mvw != null && st == n) { mvw.EnableGraphicsUpdate = true; adoc.GraphicsRedraw2(); }   // v06: the frame is shown complete: parts, rebuilt ropes, bank and payload
                 minTipUp = Math.Min(minTipUp, tipM[1]); maxTipUp = Math.Max(maxTipUp, tipM[1]); maxReach = Math.Max(maxReach, Math.Sqrt(tipM[0] * tipM[0] + tipM[2] * tipM[2]));
                 // collisions between the moving groups (pins in their bores excluded; ground excluded).
                 // v04 step 3: each pair of groups is checked in the second group's own frame and the result is cached by their relative pose.
@@ -4062,9 +4416,20 @@ public static class WK20
             chainRows.Add("| " + (side > 0 ? "Right" : "Left") + " crawler | " + res + " |"); Log("Chain pattern " + (side > 0 ? "right" : "left") + ": " + res);
         }
         adoc.EditRebuild3();
-        SaveRopeParts(pdRope, pdTrip);
-        Check("Saved hoist rope file: length on disk = reference-pose length", ropeLen, SavedRopeLength(pRope, wrapDim != null), 1, "mm");
-        Check("Saved trip rope file: length on disk = reference-pose length", tripLen, SavedRopeLength(pTrip, tripWrapDim != null), 1, "mm");
+        if (RopeCont())
+        {   // v06: rope conserved through the cycle (paid out + on the drum); every frame's ropes ended at their clamps (the drum turned with them)
+            FinishRopeParts(pdRope, pdTrip);
+            Check("Hoist rope line 1: length the same at every frame (paid out + wound on the drum; spread, from the swept volume)", 0, lenMax[0] - lenMin[0], 10, "mm");
+            Check("Trip rope: length the same at every frame (spread, from the swept volume)", 0, lenMax[1] - lenMin[1], 10, "mm");
+            Check("Saved hoist rope file: rope bodies on disk = reference pose (volume)", PartVolume(pdRope) * 1000, SavedPartVolume(pRope) * 1000, 0.01, "litre");
+            Check("Saved trip rope file: rope body on disk = reference pose (volume)", PartVolume(pdTrip) * 1000, SavedPartVolume(pTrip) * 1000, 0.01, "litre");
+        }
+        else
+        {
+            SaveRopeParts(pdRope, pdTrip);
+            Check("Saved hoist rope file: length on disk = reference-pose length", ropeLen, SavedRopeLength(pRope, wrapDim != null), 1, "mm");
+            Check("Saved trip rope file: length on disk = reference-pose length", tripLen, SavedRopeLength(pTrip, tripWrapDim != null), 1, "mm");
+        }
         int se1 = 0, se2 = 0; bool saved = adoc.Save3(1, ref se1, ref se2);
         Log("assembly saved at the reference pose: " + (saved ? "ok" : "error " + se1));
 
@@ -4109,7 +4474,9 @@ public static class WK20
         sb.AppendLine("| Crowd d4 | rack and pinion through the saddle blocks | prismatic, " + dLo + " to " + dHi + " mm limit |");
         if (Dipper5()) sb.AppendLine(string.Format("| Dipper pitch | dipper pinned to the handle ends; two adjustable pitch braces set its angle (changed in the workshop, not while digging) | dipper and braces are their own parts: pin mates at the handle pins and at both brace ends, so the braces fix the pitch at {0:0.0} deg nose-up |", DipPitch() * 180 / Math.PI));
         sb.AppendLine("| Dipper door | hinged at its top; tripped open by the trip rope, closes under gravity when the dipper is lowered | revolute about the hinge axis; opened to " + dOpen + " deg at dump by the script |");
-        sb.AppendLine("| Ropes | hoist ropes and trip rope pay out and in | rope parts re-lengthened every frame (hoist " + minRope.ToString("0") + "-" + maxRope.ToString("0") + " mm, trip " + minTrip.ToString("0") + "-" + maxTrip.ToString("0") + " mm) |");
+        if (RopeCont()) sb.AppendLine(string.Format("| Ropes and drums | each rope runs continuously from its far end over its sheave to its drum, is wound on and off the drum, and is clamped to the drum at its end, so the drum turns as rope pays out | each rope is ONE body swept along its whole path at every frame: equalizer pin (bell crank eye) - run - wrap over the sheave - back fall (back run) - live turns - dead turns - clamp. The live turns follow the rope paid in (hoist {0:0.00}-{1:0.00}, trip {2:0.00}-{3:0.00} turns in this cycle) and the drums (own parts, turning on their axles) turn so their clamps stay at the rope ends. Straight runs {4:0}-{5:0} mm (hoist), {6:0}-{7:0} mm (trip) |",
+            windMin[0], windMax[0], windMin[1], windMax[1], minRope, maxRope, minTrip, maxTrip));
+        else sb.AppendLine("| Ropes | hoist ropes and trip rope pay out and in | rope parts re-lengthened every frame (hoist " + minRope.ToString("0") + "-" + maxRope.ToString("0") + " mm, trip " + minTrip.ToString("0") + "-" + maxTrip.ToString("0") + " mm) |");
         sb.AppendLine(); sb.AppendLine("Not from evidence: no field video shows propel or the door opening. Propel distance (" + dP + " mm), pivot angle (" + V("A_pivot_deg") + " deg) and door angle are assumptions to show the mechanism.");
         if (dig)
         {   // v04 dig and dump
@@ -4135,6 +4502,15 @@ public static class WK20
             sb.AppendLine(string.Format("Dump pose: swing 90 deg, handle {0} deg, crowd {1:0} mm (hoist rope {2:0} mm). The trip rope pulls the latch bar out of its catch; the door, hinged under the header, swings open {3} deg under its own weight and the load's, and the load falls into the truck. The opening is {4:0} mm from the swing axis (spec maximum dumping radius {5:0} mm, V); the open door's lower edge is {6:0} mm up, and over the whole working range it reaches {7:0} mm at handle {8:0} deg, crowd {9:0} mm (spec maximum dumping height, door open, {10:0} mm, V). The truck (generic, assumed sizes: body top {11:0} mm) stands under the opening; the least gap from the dipper and open door to the body top is {12:0} mm. The dipper floor slopes about {13:0} deg down towards the open door at this pose, so the load slides out.",
                 cq, cd, RopeLen(cq * Math.PI / 180, cd), dOpen, dop[0], V("V_dump_r_max"), dop[2], maxDumpH, atQ, atD, V("V_dump_h_max"), V("A_truck_top"), dumpClear, cq + (DipPitch() + D5Ang()) * 180 / Math.PI));
             sb.AppendLine(); sb.AppendLine("Kinematics only: the bank does not resist, the load does not flow (it is drawn in layers in the dipper, as a stream at the dump and as a heap in the truck), and nothing here is a force. Digging forces and the fill of a real dipper belong in M1 or a discrete-element model.");
+        }
+        if (RopeCont())
+        {   // v06 continuous ropes
+            sb.AppendLine(); sb.AppendLine("## Ropes and drums (v06: one continuous body per rope)"); sb.AppendLine();
+            sb.AppendLine("Each hoist rope line (4) and the trip rope is one solid body from its far end (equalizer pin, bell crank eye) over its sheave, along its back fall (back run) and round its drum to the clamp. The live turns on a drum are the rope paid in since the longest payout over the working range; the dead turns stay on the drum; the clamp is bolted to the drum, so the drum turns as rope pays out (drum turn below, from the reference pose; positive = anticlockwise seen from +z). Winding layout and drum sizes are assumed (A).");
+            sb.AppendLine(); sb.AppendLine("Layout over the working range: " + ropeLayoutNote + ".");
+            sb.AppendLine(); sb.AppendLine("| Key frame | Hoist live turns | Hoist drum turn deg | Hoist rope line 1 length mm | Trip live turns | Trip drum turn deg | Trip rope length mm |"); sb.AppendLine("|-|-|-|-|-|-|-|");
+            foreach (var wr0 in windRows) sb.AppendLine(wr0);
+            sb.AppendLine(); sb.AppendLine(string.Format("Over the cycle the hoist rope line 1 length stayed within {0:0.0} mm and the trip rope within {1:0.0} mm (rope paid out plus rope on the drum is conserved; the small spread is the back fall leaning slightly more or less towards its turns).", lenMax[0] - lenMin[0], lenMax[1] - lenMin[1]));
         }
         sb.AppendLine(); sb.AppendLine("## Mates"); sb.AppendLine(); sb.AppendLine("| Mate | Type | Result |"); sb.AppendLine("|-|-|-|"); foreach (var rw2 in mateRows) sb.AppendLine(rw2);
         sb.AppendLine(); sb.AppendLine("## Belts as chain patterns (after the scripted cycle)"); sb.AppendLine();
@@ -4447,7 +4823,9 @@ public static class WK20
             // v04 boom joint: foot pins through the boom eyes and both clevis lugs, lugs welded into the revolving frame, shipper bearings in the webs
             "Boom_foot_pin_*|Boom", "Boom_foot_pin_*|Boom_foot_lug_*", "Boom_foot_lug_*|Deck", "Bearing_shipper_*|Boom", "Shipper_shaft|Bearing_shipper_*",
             // v04 single rope: the rope body runs into its dead wraps on the drum and through the roof opening; adjustable braces: the rod inside the adjuster
-            "Drum_rope_wrap_*|Hoist_rope_*", "Rope_clamp_drum_*|Hoist_rope_*", "Hoist_rope_*|House", "Hoist_rope_*|House_roof", "Pitch_brace_rod_*|Pitch_brace_tube_*" };
+            "Drum_rope_wrap_*|Hoist_rope_*", "Rope_clamp_drum_*|Hoist_rope_*", "Hoist_rope_*|House", "Hoist_rope_*|House_roof", "Pitch_brace_rod_*|Pitch_brace_tube_*",
+            // v06 continuous ropes: each rope lies in its drum's grooves (touching the barrel) and under its clamp (the clamp grips its last turns)
+            "Hoist_rope_*|Drum_hoist", "Trip_rope|Drum_trip_boom", "Trip_rope|Rope_clamp_trip", "Hoist_rope_*|Bolt_joint_rope_clamp_*", "Trip_rope|Bolt_joint_rope_clamp_trip_*" };
         if (Dipper5())
         {   // v04 shaped dipper: the braces end on their own lugs, so a brace or brace pin touching the handle leg or the dipper body is a clash
             // (the blanket v02 rules hid the adjuster sleeve sitting 21 mm into the leg top; found by the connection audit 2026-11-30)
