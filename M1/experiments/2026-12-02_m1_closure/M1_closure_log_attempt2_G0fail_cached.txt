@@ -1,0 +1,6 @@
+M1 CLOSURE RUN  02-Dec-2026 18:24:38
+MATLAB 25.2.0.3177638 (R2025b) Update 5
+G0 commit dae7de4c4da383a5f298435204859a521212fb6f
+G0 FAIL: repository has uncommitted changes:
+?? M1/experiments/2026-12-02_m1_closure/M1_closure_log.txt
+

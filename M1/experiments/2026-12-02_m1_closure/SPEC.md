@@ -61,6 +61,15 @@ checks G0 before writing any file. The attempt-1 log is kept as
 `M1_closure_log_attempt1_G0fail.txt`. Cases, predictions and settings are
 unchanged.
 
+## Amendment 2 (2026-12-02, before any simulation ran)
+
+Attempt 2 (commit dae7de4, 18:24:38) also stopped at G0 with the same
+message: the MATLAB session ran its cached copy of the attempt-1 script, not
+the amended file on disk. No model was simulated. The job runner now calls
+`rehash` and `clear functions` before every job. The attempt-2 log is kept as
+`M1_closure_log_attempt2_G0fail_cached.txt`. Script, cases, predictions and
+settings are unchanged from amendment 1.
+
 ## Limits
 
 Noise-free, motion-prescribed (inverse-dynamics) simulation with the same
