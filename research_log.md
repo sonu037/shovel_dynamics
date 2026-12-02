@@ -2650,14 +2650,23 @@ not deleted, with the supersession recorded in place.
 - Attempt 3 from clean commit 7e26eba, 18:25, in the user's MATLAB via the job runner. G0 PASS, G1 MD5 6d413436… (M1) / bb18f3b0… (M1C), G2 PASS (block constants 340 / 0.0003 / 480 / 0.002 = shovel_params).
 - A PASS: M1 identical to the 2026-07-30 archive (max relative difference 0). B PASS: gradient() Izz 125,803.6 (−56.30 %; claims row 49 now archived), fv3 +70.4 %. C PASS: M1C tanh column, all five within 6.4e-09. D PASS: sign column fv3 +3.63 %, fc3 −2.53 %.
 - An accidental second copy of job 022 ran afterwards and stopped at G0 (the archived outputs made the repo dirty); it wrote nothing in the experiment folder but replaced the runner's own log of attempt 3. The experiment's M1_closure_log.txt is the record.
+- Residual check (user question; check run, scratch only): forward residual of A, C, D is the same smooth 20 s sinusoid, peak 2.000e-06 N m, RMS 1.352e-06 N m. It is the rounding of the revolute damping typed into the Simscape dialog: 66.322512 instead of 3800·π/180 = 66.3225115758 N m/(deg/s), a difference of 4.24e-7 N m/(deg/s); times the peak rate 4.712 deg/s gives 2.0e-06 N m, in phase with q̇. The same rounding is the identified fv3 = 3800.0000243 (4.24e-7·180/π = 2.43e-5). So the M1 "RMSE ≈ 1e-6" floor is fully explained, not numerical noise. Identification residual: A and C ~1e-9 N m (round-off); D spikes to 295 N m only at t = 5, 15, 25 s, the q̇₃ reversals (sign vs tanh); B (gradient) up to 8.6 kN m, spikes near 10 and 20 s (cause not yet pinned down).
 
 **Decisions & why:**
 - Option 1 (one script set, a variant per model) over copying the scripts per model, so the two cannot drift apart. Default "M1" keeps every existing caller (M2–M4 set their own flags; the audit scripts read values only) on the frozen behaviour.
 - The M1C identification is not exact, unlike M1: the regressor uses sign(q̇) while the M1C plant uses tanh(q̇/0.0003), and the sparse ode15s output gives few samples. Recorded, not changed.
 
+**Housekeeping decisions (user, 2026-12-02):**
+- 1A: keep both Stage-1 records. experiments/2026-07-07_stage1_final = original record; M1/scripts/stage1_results.mat (2026-07-30) = reproduction reference; papers cite the closure run (case A). claims.md row added.
+- 2A: keep the name ShovelSimulatorr2025b.slx; the rename planned in CHANGELOG v5 is dropped.
+- 3: FourDOFShovelSimulator.slx is from the user's intern (metadata: Mritunjoy Hazra, created 2026-07-02). Kept, not used by M1.
+- Boom Base values (135,000 kg, COM [8 0 0] m, Izz 2.5e6 kg m²): searched all repo text, Word/PowerPoint/LaTeX files, the doubt register, the WK-20 tech spec and the EKATWA report — no source. They are in the original model (Mritunjoy Hazra, 2026-06-10, before git). 135,000 kg likely = the WK-20 counterweight (135 t); 8 m and 2.5e6 unsourced. reference/media_asset_utilization_plan.md (16 Nov) lists the same numbers but post-dates the model, so it is not a source. Check run (job 030, 18:37, commit 1c6699f + uncommitted log text): Boom Base set to 1 kg / [0 0 0] / [1 1 1] in memory → all estimates and RMSEs bit-identical. Welded to World, so no effect on M1. Archived in M1/experiments/2026-12-02_boombase_check/. Must be sourced before swing (M6).
+- Final show run for the user (job 040, 18:43; results to tempdir, not archived): M1 and M1C both recover all five parameters (fv3 3800.000024, the damping-rounding offset), N = 365; figures reviewed by the user in MATLAB.
+- Identification-residual figure explained to the user: res = τ − Y·θ; in M1 it is ~0 by design (no external force, so any residual = model/code error); from M2 on it carries τ_load.
+
 **Next step:**
-- Run M1C from a clean commit and archive its identification result in M1/experiments (frozen spec first).
-- Open items for the user: verify_m1c_clean.m line 76 expects TorqueResolutionFrame 'World' while the model has the (correct) 'AttachedFrame'; its line 1 cds to the main checkout; the M1C friction blocks hold their own copies of 340, 480 and the tanh widths; whether M1C should log on a fixed time grid.
+- M1 closed (M1/M1_CLOSURE.md). Open, not blocking: cause of the gradient-case residual spikes near 10 s and 20 s; verify_m1c_clean.m line 1 cds to the main checkout; the M1C friction blocks hold their own copies of 340, 480 and the tanh widths (checked by gate G2 each closure run); Boom Base source before M6.
+- Paper planning session.
 
 ---
 

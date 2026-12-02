@@ -1,0 +1,93 @@
+
+[claude_runner] ===== JOB 030_boombase_sensitivity.m  started 02-Dec-2026 18:37:40 =====
+Boom Base block: ShovelSimulatorr2025b/Boom Base
+  InertiaType = Custom
+  Density = 1000
+  Density_conf = compiletime
+  DensityUnits = kg/m^3
+  Mass = 135000
+  Mass_conf = compiletime
+  MassUnits = kg
+  CenterOfMass = [8 0 0]
+  CenterOfMass_conf = compiletime
+  CenterOfMassUnits = m
+  MomentsOfInertia = [0 0 2500000]
+  MomentsOfInertia_conf = compiletime
+  MomentsOfInertiaUnits = kg*m^2
+  ProductsOfInertia = [0 0 0]
+  ProductsOfInertia_conf = compiletime
+  ProductsOfInertiaUnits = kg*m^2
+[i] Model variant: M1 (ShovelSimulatorr2025b.slx)
+[i] v5.3 (2026-12-02) | Config: T_TRIM = 0.50 s | FORCE_GRADIENT = 0
+[i] q_3_ddot: SENSED (Simscape b port)
+[i] d_4_ddot: SENSED (Simscape a port)
+[i] Trim: kept 365 of 374 samples (t > 0.50 s)
+
+=== FORWARD VALIDATION: REVOLUTE (saddle) equation ===
+  R^2 = 1.000000   RMSE = 0 Nm   NRMSE = 0.00 %
+[i] Coulomb regressor column: sign(q_d)
+
+=== IDENTIFICATION (OLS) ===
+  cond(Y) raw           : 2.44e+04
+  cond(Y) column-scaled : 82.2   (>1e3 => excitation-limited)
+  Fit R^2               : 1.000000
+
+  param              estimate      +-95%% CI    truth (P.*)
+  m [kg]              54300.0            0.0          54300
+  c [m]               -1.3200         0.0000          -1.32
+  Izz [kgm^2]          287900              0         287900
+  fv3 [Nms/rad]         3800.0            0.0           3800
+  fc3 [Nm]                0.0            0.0 0 (not in model)
+
+  Read the CIs, not the point estimates: a CI spanning the truth
+  AND a CI comparable to the estimate itself both mean "this
+  trajectory cannot identify that parameter". Expect m and c to be
+  tight (gravity ~2.5 MNm excites them) and Izz/fv3 to be loose
+  under FORCE_GRADIENT or correlated excitation (same frequency
+  AND phase on both joints).
+
+=== FORWARD VALIDATION: PRISMATIC (crowd) equation ===
+  R^2 = 1.000000   RMSE = 0 N   NRMSE = 0.00 %
+
+[i] Run record saved to C:\Users\IIT KGP\AppData\Local\Temp\bb0.mat (v5.3 (2026-12-02) | M1 | T_TRIM=0.50 | FG=0)
+[i] Model variant: M1 (ShovelSimulatorr2025b.slx)
+[i] v5.3 (2026-12-02) | Config: T_TRIM = 0.50 s | FORCE_GRADIENT = 0
+[i] q_3_ddot: SENSED (Simscape b port)
+[i] d_4_ddot: SENSED (Simscape a port)
+[i] Trim: kept 365 of 374 samples (t > 0.50 s)
+
+=== FORWARD VALIDATION: REVOLUTE (saddle) equation ===
+  R^2 = 1.000000   RMSE = 0 Nm   NRMSE = 0.00 %
+[i] Coulomb regressor column: sign(q_d)
+
+=== IDENTIFICATION (OLS) ===
+  cond(Y) raw           : 2.44e+04
+  cond(Y) column-scaled : 82.2   (>1e3 => excitation-limited)
+  Fit R^2               : 1.000000
+
+  param              estimate      +-95%% CI    truth (P.*)
+  m [kg]              54300.0            0.0          54300
+  c [m]               -1.3200         0.0000          -1.32
+  Izz [kgm^2]          287900              0         287900
+  fv3 [Nms/rad]         3800.0            0.0           3800
+  fc3 [Nm]                0.0            0.0 0 (not in model)
+
+  Read the CIs, not the point estimates: a CI spanning the truth
+  AND a CI comparable to the estimate itself both mean "this
+  trajectory cannot identify that parameter". Expect m and c to be
+  tight (gravity ~2.5 MNm excites them) and Izz/fv3 to be loose
+  under FORCE_GRADIENT or correlated excitation (same frequency
+  AND phase on both joints).
+
+=== FORWARD VALIDATION: PRISMATIC (crowd) equation ===
+  R^2 = 1.000000   RMSE = 0 N   NRMSE = 0.00 %
+
+[i] Run record saved to C:\Users\IIT KGP\AppData\Local\Temp\bb1.mat (v5.3 (2026-12-02) | M1 | T_TRIM=0.50 | FG=0)
+tout identical: 1
+m    base 54300 | changed 54300 | diff 0
+c    base -1.32 | changed -1.32 | diff 0
+Izz  base 287900 | changed 287900 | diff 0
+fv3  base 3800.000024 | changed 3800.000024 | diff 0
+fc3  base 1.110529294e-11 | changed 1.110529294e-11 | diff 0
+RMSE rev 1.351579e-06 vs 1.351579e-06 ; pris 8.163867e-11 vs 8.163867e-11
+[claude_runner] ===== JOB 030_boombase_sensitivity.m  finished 02-Dec-2026 18:37:53 (ok) =====

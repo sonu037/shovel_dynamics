@@ -5,6 +5,29 @@ One entry per model version. The authoritative .slx is the one flagged
 superseded file copies are temporarily kept in the working tree under a
 no-delete policy; archive pass deferred.
 
+## 2026-12-02 — M1 audit decisions (no model changed; MD5s unchanged)
+- M1 model ShovelSimulatorr2025b.slx: MD5 6d413436914c49c679a0817ab24cda59.
+  M1C model ShovelSimulatorr2025b_M1C.slx: MD5 bb18f3b07a06b3697d110ff5c8c6f626
+  (= M1 + Coulomb friction blocks; solver ode15s).
+- Name: the rename to ShovelSimulator.slx planned in v5 is **dropped** (user
+  decision 2A). ShovelSimulatorr2025b.slx stays the name; it is cited in every
+  run record, the closure run and the papers. ShovelSimulator.slx stays the
+  pre-wiring v4 file.
+- FourDOFShovelSimulator.slx (+ .slx.r2024a): from the user's intern
+  (user, 2026-12-02); file metadata: creator Mritunjoy Hazra, created
+  2026-07-02. Not used by M1. Kept unchanged. It still holds the v1
+  dipper values (90,300 kg, COM 8.344 m, Izz 839,000).
+- Boom Base (in every version since the first): mass 135,000 kg, COM
+  [8 0 0] m, MoI [0 0 2,500,000] kg m² (Custom). **No source found** (repo
+  text, Word/PowerPoint/LaTeX files, research log, doubt register, WK-20
+  tech spec, EKATWA report). Present in the original model (creator Mritunjoy
+  Hazra, created 2026-06-10, before git tracking). 135,000 kg most likely
+  copies the WK-20 counterweight (135 t, OEM spec); 8 m and 2.5e6 are
+  unsourced. **No effect on M1**: the body is welded to World; setting it to
+  1 kg / [0 0 0] / [1 1 1] changes no estimate or RMSE (bit-identical;
+  M1/experiments/2026-12-02_boombase_check/). Must be sourced before the boom
+  moves (swing, M6).
+
 ## v5 — 2026-07-15 — sensed-acceleration wiring restored (AUTHORITATIVE: ShovelSimulatorr2025b.slx)
 - AUTHORITATIVE MODEL = ShovelSimulatorr2025b.slx (name kept per no-delete
   policy; canonical rename to ShovelSimulator.slx deferred — MUST happen

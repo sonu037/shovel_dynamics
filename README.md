@@ -9,7 +9,8 @@ Layout:
 - research_log.md   what happened, when, why (thesis methodology source)
 - claims.md         every number + its source (nothing cited from memory)
 - LEARNING.md       transferable lessons, not tied to a milestone
-- M1/               frozen: model, scripts, experiments, Stage 1 report
+- M1/               CLOSED 2026-12-02 (M1 + M1C): model, scripts, experiments,
+                    Stage 1 report. Start at M1/M1_CLOSURE.md
 - M2/               active: 00_design, 00_archive, 01..08 experiments,
                     scripts, figures, model. See M2_README.md
 - papers_library/   papers.md, .bib, rankings
