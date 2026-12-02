@@ -1,0 +1,8 @@
+MS02P01 rev2 model build receipt
+Built:         2026-12-02 18:56:53
+MATLAB:        25.2.0.3177638 (R2025b) Update 5
+Builder:       M2/scripts/build_M2_LoadInjection_ExactDamping.m
+Source:        M2/model/M2_LoadInjection.slx  MD5 f17dcb99da107e28bae416fc79d4f5ec
+Output:        M2/model/M2_LoadInjection_ExactDamping.slx  MD5 571cf954b3c76445b9fd5c36b7ced60c
+Block:         M2_LoadInjection_ExactDamping/Revolute Joint
+Change:        DampingCoefficient 66.322512 -> 3800*pi/180 [N*m/(deg/s)]. Nothing else.
