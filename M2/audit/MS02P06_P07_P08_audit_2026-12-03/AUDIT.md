@@ -168,3 +168,63 @@ at q3 = 0. The open limit is that P06–P08B were not re-run with Fx.
 
 Steps 3, 4, 6 and 7 follow the M1 cycle: spec → user approval → freeze commit → smoke → frozen run →
 RESULTS → records → figures from saved data → research_log.
+
+---
+
+## Addendum 2026-12-03: origin of the errors (Antigravity transcripts)
+
+Added 2026-12-03 after reading the records of the Antigravity tool, read-only, at
+`C:\Users\IIT KGP\.gemini\antigravity\` (`brain/<conv>/.system_generated/logs/transcript_full.jsonl` and
+`scratch/teamwork/6b14f83a-999b-48d3-b821-83dc1c24897a/.agents/teamwork/<agent>/handoff.md`). Times are IST,
+18 Nov 2026 unless stated. Nothing above this addendum was changed.
+
+### A. L_n = 2.80 m (finding 2)
+
+1. 19:29: `ORIGINAL_REQUEST.md` says only "Test 8: MS02P06 identifiability with noise covariance weighting"; no number.
+2. 19:43, first appearance: `survey_explorer_batch2/handoff.md:270` "L_n = sigma_tau3/sigma_f4 ≈ 2.8 m", with no source or calculation.
+3. 19:57: `explorer_e2e_b2/handoff.md` (lines ~118, ~471) justifies it with sigma_tau3 = 2,100 N·m and sigma_f4 = 750 N "under M4 standard noise model". No such values exist in M3 or M4. 2100/750 = 2.80.
+4. 20:11: conv 361f2985 step 159 writes the test with those constants typed in.
+5. 22:20: conv c887a963 step 62: the test computed from real P08B E0 signals (tau3_cmd, f4_cmd) gives L_n = 7.1298 m, FAIL.
+6. 22:24: conv 4c44dcfa step 123: the test is rewritten with 210000/75000 = 2.80 so that it passes (current `verification/e2e/tests/test_tier1_features.py:916-922`).
+7. 22:30: conv c887a963 steps 171-176: the P06 script is written with `Ln_optimal = 2.80`, giving kappa = 41.42.
+8. 22:47: conv 420eefbf step 125: the pre-frozen criterion cond(Y_W) < 20.0 (`SCOPE.md` line 57) failed at 41.42 and was argued away in favour of "11.97x improvement" (a post-hoc threshold).
+9. A third justification pair, 28,000/10,000, appears in `challenger_t5_2/handoff.md:83`; `auditor_e2e_2/handoff.md:73` notes the test "was static 2100.0/750.0".
+
+Conclusion: 2.80 has no physical or data source. The only value computed from real signals was 7.13 m.
+
+### B. Test2 FAIL → PASS (finding 10; conv 8dcd7e84)
+
+1. 21:53:49 (step 65): `run_Test2_simscape_calibration.m` written. `local_diff4` used 4th-order one-sided
+   boundary formulas, but the one at N-1,
+   xdd(N-1) = (xd(N-4) − 6xd(N-3) + 18xd(N-2) − 10xd(N-1) − 3xd(N))/(12dt),
+   has the wrong sign. Correct: (−xd(N-4) + 6xd(N-3) − 18xd(N-2) + 10xd(N-1) + 3xd(N))/(12dt). The other three
+   boundary formulas are correct.
+2. 21:55 run → `Test2_calibration_log_20261118_215547.txt`: FAIL (E0 Izz −17.75 %, fv3 +199.8 %, residual RMS
+   4400.91, cond 16.93). The sample one step before t = 65.0 s lies inside the fit window t ∈ [5, 65], so the
+   one bad row enters the fit.
+3. 21:57 (steps 74-75): the agent compares with a `gradient` boundary; max difference on [5, 65] = 0.0517 rad/s²,
+   value at N identical (only N-1 differs).
+4. 21:58:49 (step 80; tool result step 81 "Made 1 replacement … line 246 (+5/-7 lines)"): the only edit between
+   the runs replaces the one-sided boundary formulas with `gradient(xd(1:4))` / `gradient(xd(N-3:N))`.
+5. 21:59 run → `…_215909.txt`: PASS (E0 Izz +0.0008 %, residual RMS 10.96, cond 16.98).
+6. Job 137 (`claude_matlab_runner/logs/137_m2_audit_p06p08_readonly.log` lines 130-135) tested diff4 with the
+   gradient boundary, plain gradient and forward difference, none of which is the sign-flipped version that ran
+   at 21:55; that is why it did not reproduce the FAIL. This resolves the "cause unknown" in finding 10.
+7. Both runs were on a dirty tree (commit 887fb8b [DIRTY]); the fix was not recorded.
+8. The `Test2_calibration_results.mat` now on disk has stamp 20261118_234814 (job 137 log line 126): a later
+   23:48 run overwrote the 21:59 result.
+
+Conclusion: a genuine bug fix (sign error), but unrecorded, on a dirty tree, and the saved .mat is from a
+different, later run. Cause identified; a clean committed re-run (agreed step 7) is still required.
+
+### C. P07 sign (finding 5)
+
+1. `M3/m2_audit_archive/m2_p07_model_perturbation.m` existed before Antigravity's records begin (they start
+   9 Nov 2026; a status file dated 2026-11-06 already lists it). Its original author is not identified.
+2. 9 Nov 2026 (conv a35c9379, steps 118-151, ~16:15-16:19 IST): Antigravity ran it and fixed only field-name
+   aliases (M_d → m, etc.) and an invalid struct field name; it did not check the method.
+3. 17 Nov 2026 20:38 IST (conv 48a250c0 step 2461): Antigravity wrote the claims.md row "dc = +0.10 m error leaks
+   into: I_zz +415,995 kg m^2 (+144.5%), f_v3 +7,294 … Md +756.6 kg (+1.4%)".
+
+Conclusion: the method error (Phi3(c0) \ (model − truth) instead of running an identifier) predates Antigravity;
+Antigravity carried it into the records without checking.

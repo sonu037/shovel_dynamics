@@ -10,18 +10,18 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
 - MS02P04: CLOSED (Simulation-Verified, 2026-09-04). Frequency sweep: s_in/s_co ratio invariant under common frequency; stroke-dependent identifiability measured across 10 trajectories. [2026-12-03, audit + MS02P04 rev2 (spec frozen ad90608, run from clean ad90608, see 04_frequency_sweep/rev2/RESULTS.md): reproduces the 2026-09-04 files exactly. Corrections: the 18.1-19.0 inertia/Coriolis ratio is the narrow stroke only (wide 2.46-2.62); narrow 1-r at 1.36 rad/s is 8.464e-05, not 8.53e-05, and has a real dip at 0.5 rad/s; the 25 s window holds non-integer periods, and over whole periods R_dyn scales 18.63x / 18.66x against 18.66x expected (closes the 2026-09-07 open item). Added: a horizontal load is recovered exactly and is at least 3x (wide) / 81x (narrow) more separable from a dipper-mass error than a vertical one.]
 - MS02P05: CLOSED (Simulation-Verified, 2026-11-18, run 20261118_145954 from commit 15d918e). Spec frozen 2026-11-17 (2dd61f7), amendment 1 before the run. Part 2 (Simscape, M2_LoadInjection_P05.slx): read-back identical to the baseline, control differs; slope -1.000000 on both channels at all 10 centres including q3 = 0. Part 1 (analytic): two-channel separability of load vs dipper-mass error = 13.83 sin(2 q3), zero for a horizontal handle inside both E1 and E2; dynamic help near q3 = 0 <= 2.4% g at field rates. Design constraint: tare/payload separation must come from the cycle phase or configuration diversity, not from quasi-static two-channel separability near q3 = 0. The 9 Nov runs remain pilot spot-checks. Results: M2/experiments/05_configuration_sweep/rev2/.
 - MS02P06: RE-EVALUATED SAME-MOTION CONDITIONING (2026-11-17). Formal SVD across 12 trajectories resolves single-channel saddle collinearity (theta = 0.23 deg) via joint 2-channel estimation:
-  - Like-for-Like at handle rate comparable to Rasuli field data (omega_traj = 0.314 rad/s, peak q3dot ~ 0.082 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a 22x reduction at s_bar = 10 m, provisional until noise-based weighting via P05 Map 3).
-  - Fast Trajectory Stress Test (omega_traj = 1.36 rad/s, 4.4x field speed): Single-channel kappa_2 = 153.71 -> Joint 2-channel kappa_2 = 3.77 (41x reduction).
+  - Like-for-Like at handle rate comparable to Rasuli field data (omega_traj = 0.314 rad/s, peak q3dot ~ 0.082 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a 22x reduction at s_bar = 10 m, provisional until noise-based weighting via P05 Map 3). [Correction 2026-12-03: 22.45 is the conditioning of two unit-normalised columns (kappa = cot(theta/2), nothing beyond r); P06 was not run to the frozen Module 06 method. The later L_n = 2.80 m weighting run (claims row 'MS02P06 noise-weighting run') is NOT VALID AS STATED; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, findings 1-2.]
+  - Fast Trajectory Stress Test (omega_traj = 1.36 rad/s, 4.4x field speed): Single-channel kappa_2 = 153.71 -> Joint 2-channel kappa_2 = 3.77 (41x reduction). [Correction 2026-12-03: 29.70 deg / 3.77 are this fast case (4.4x field speed) and must not be used as the headline; at field speed the values are 5.10 deg / 22.45; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, finding 3.]
   - Note on Dimensional Weighting: Both kappa_2 and the joint subspace angle depend on crowd weighting s_bar (ratio of N m to N): for Narrow Bi at omega_traj = 0.314 rad/s, theta_joint changes with s_bar (1.08 deg at s_bar=1 m, 5.10 deg at s_bar=10 m, 1.30 deg at s_bar=100 m; verified in m2_check_kappa_repro.m).
 - MS02P07: FULL PARAMETER LEAKAGE REPORTED (2026-11-17). Basis regression on analytical inverse equations confirms that a +0.10 m error in COG lever arm c leaks severely into all parameters:
-  - Rotational Inertia: +415,995 kg m^2 (+144.5% leakage)
+  - Rotational Inertia: +415,995 kg m^2 (+144.5% leakage) [Correction 2026-12-03: sign and reading wrong: this is a projection of (model - truth), not an identified value. Identifying with c held 0.10 m wrong gives Md 53,553.8 kg (-1.37 %), Izz -122,381 kg m^2, fv3 -3,394.2 N m s/rad; one trajectory, saddle channel only; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, findings 5-6.]
   - Viscous Friction: +7,294 N m s/rad (+191.9% leakage)
   - Dipper Mass: +756.6 kg (+1.4% leakage)
   - Coulomb Friction: -368 N m
   - Scientific Takeaway: Front-end geometry and COG lever arms must be calibrated accurately before rotational inertia or friction identification can be trusted.
 - MS02P08: AUDITED & RECLASSIFIED (2026-11-17):
-  - Part A (In-Sample Archive Cross-Check): 17 motion-prescribed Simscape archives cross-checked; algebraic recovery holds to numerical precision (NRMSE_q3 < 4.3e-10%).
-  - Part B (Forward Torque-Driven Code Verification): Initial execution in build_M2_TorqueDriven.m used an internal forward ODE solver with identical plant and observer parameters (code verification, not independent Simscape sensor validation). Planned for re-run against compliant Simscape Multibody plant with deliberately perturbed estimator parameters.
+  - Part A (In-Sample Archive Cross-Check): 17 motion-prescribed Simscape archives cross-checked; algebraic recovery holds to numerical precision (NRMSE_q3 < 4.3e-10%). [Correction 2026-12-03: a re-listing of stored values, not a test; no observer runs; the maximum is 9.71e-10 %, not < 4.3e-10 %; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, finding 7.]
+  - Part B (Forward Torque-Driven Code Verification): Initial execution in build_M2_TorqueDriven.m used an internal forward ODE solver with identical plant and observer parameters (code verification, not independent Simscape sensor validation). Planned for re-run against compliant Simscape Multibody plant with deliberately perturbed estimator parameters. [Correction 2026-12-03: Part B was re-run as MS02P08B rev2 on 2026-11-18 (all gates pass); it tests mass and COG errors, not inertia (Izz +10 % contributes about 0 kN of the 21.9 kN bias), uses noise-free sensed acceleration, Fx = 0; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, finding 8.]
 
 The excitation-trilemma gate is conditionally resolved; fails near q3 = 0 deg where quasi-static separability vanishes.
 I_zz ambiguity was resolved on 2026-07-23 (claims.md line 13, status V).
@@ -79,15 +79,15 @@ Results summary:
     MS02P06  06_identifiability
              Formal SVD suite on 12 trajectories. Like-for-like at 0.314 rad/s:
              saddle collinearity (kappa_2 = 497.71) resolved by joint 2-channel
-             estimation (kappa_2 = 22.45, 22x reduction). Fast trajectory reaches
+             estimation (kappa_2 = 22.45, 22x reduction). Fast trajectory reaches [Correction 2026-12-03: see the status block above; L_n = 2.80 m run not valid as stated; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, findings 1-3.]
              kappa_2 = 3.77 under 1.36 rad/s (4.4x normal speed).
 
     MS02P07  07_model_perturbation
              10 parameter perturbation cases. Confirms severe parameter leakage
-             under lever arm error dc = +0.10 m (+144% inertia, +192% viscous).
+             under lever arm error dc = +0.10 m (+144% inertia, +192% viscous). [Correction 2026-12-03: sign reversed: identified Izz -122,381, fv3 -3,394.2; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, finding 5.]
 
     MS02P08  08_held_out
-             Part A: 17 in-sample Simscape archives cross-checked (NRMSE < 4.3e-10%).
+             Part A: 17 in-sample Simscape archives cross-checked (NRMSE < 4.3e-10%). [Correction 2026-12-03: re-listing, max 9.71e-10 %; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, finding 7.]
              Part B: Torque-driven forward ODE code verification (planned for Simscape re-run).
 
 Scope of these results. Module 02 and P05 verify the force-to-generalized-force
