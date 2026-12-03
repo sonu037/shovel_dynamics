@@ -1,0 +1,54 @@
+MS02P02 rev3 (run)  03-Dec-2026 12:28:16
+MATLAB 25.2.0.3177638 (R2025b) Update 5
+G0 commit 7c99be744b15e2f9f86d36b738dddcfbebe34784
+G0 PASS: repository clean
+G1 MD5 FXIND 82a781c43d406676067c98714d78d511 | FXY 0f2f8a8b9ac527bfa58c28401acdb829 | FXIND receipt names both: PASS
+G2 E0 W omega_traj 0.3141593 A_d4 2 B_d4 8.75 omega_Fx 0.6981317 phi_Fx 0.0000000 read back PASS | max|Fx - cmd| 0 N max|Fy - cmd| 0 N (off: exactly 0) -> PASS
+G2 E1 W omega_traj 0.3141593 A_d4 2 B_d4 8.75 omega_Fx 0.3490659 phi_Fx 0.0000000 read back PASS | max|Fx - cmd| 0 N max|Fy - cmd| 0 N (off: exactly 0) -> PASS
+G2 E2 W omega_traj 0.3141593 A_d4 2 B_d4 8.75 omega_Fx 1.2566371 phi_Fx 0.0000000 read back PASS | max|Fx - cmd| 0 N max|Fy - cmd| 0 N (off: exactly 0) -> PASS
+G2 E3 W omega_traj 0.3141593 A_d4 2 B_d4 8.75 omega_Fx 0.6981317 phi_Fx 1.5707963 read back PASS | max|Fx - cmd| 0 N max|Fy - cmd| 0 N (off: exactly 0) -> PASS
+G2 E4 W omega_traj 0.3141593 A_d4 2 B_d4 8.75 omega_Fx 0.3490659 phi_Fx 1.5707963 read back PASS | max|Fx - cmd| 0 N max|Fy - cmd| 0 N (off: exactly 0) -> PASS
+G2 E5 W omega_traj 0.3141593 A_d4 2 B_d4 8.75 omega_Fx 1.2566371 phi_Fx 0.0000000 read back PASS | max|Fx - cmd| 0 N max|Fy - cmd| 0 N (off: exactly 0) -> PASS
+G2 N3 N omega_traj 0.3141593 A_d4 0.27 B_d4 9.77 omega_Fx 0.6981317 phi_Fx 1.5707963 read back PASS | max|Fx - cmd| 0 N max|Fy - cmd| 0 N (off: exactly 0) -> PASS
+G2 N4 N omega_traj 0.3141593 A_d4 0.27 B_d4 9.77 omega_Fx 0.3490659 phi_Fx 1.5707963 read back PASS | max|Fx - cmd| 0 N max|Fy - cmd| 0 N (off: exactly 0) -> PASS
+G2 N5 N omega_traj 0.3141593 A_d4 0.27 B_d4 9.77 omega_Fx 1.2566371 phi_Fx 0.0000000 read back PASS | max|Fx - cmd| 0 N max|Fy - cmd| 0 N (off: exactly 0) -> PASS
+P1 E0 vs rev2/MS02P02_rev2_D.mat: max diff [0 0 0 0 0 0 0 0] (tau3_meas e_tau3 f4_meas e_f4 q3 d4 Fx Fy) -> PASS
+P2 E0: slope -1.0000000 -1.0000000 | max err 2.328e-09 N m 4.075e-10 N | rel 5.223e-15 2.881e-15 -> PASS
+P3 E0: implied lag 0 0 s (expect a number) -> PASS
+P2 E1: slope -1.0000000 -1.0000000 | max err 2.095e-09 N m 2.965e-10 N | rel 2.006e-15 3.483e-15 -> PASS
+P3 E1: implied lag 0 0 s (expect a number) -> PASS
+P2 E2: slope -1.0000000 -1.0000000 | max err 1.979e-09 N m 3.056e-10 N | rel 1.904e-15 3.564e-15 -> PASS
+P3 E2: implied lag 0 0 s (expect a number) -> PASS
+P2 E3: slope -1.0000000 -1.0000000 | max err 1.979e-09 N m 3.638e-10 N | rel 1.632e-15 3.638e-15 -> PASS
+P3 E3: implied lag 0 0 s (expect a number) -> PASS
+P2 E4: slope -1.0000000 -1.0000000 | max err 2.532e-09 N m 3.492e-10 N | rel 1.857e-15 2.810e-15 -> PASS
+P3 E4: implied lag NaN NaN s (expect NaN) -> PASS
+P2 E5: slope -1.0000000 -1.0000000 | max err 1.979e-09 N m 3.492e-10 N | rel 1.214e-15 2.480e-15 -> PASS
+P3 E5: implied lag NaN NaN s (expect NaN) -> PASS
+P2 N3: slope -1.0000000 -1.0000000 | max err 2.445e-09 N m 3.783e-10 N | rel 2.122e-15 3.784e-15 -> PASS
+P3 N3: implied lag 0 0 s (expect a number) -> PASS
+P2 N4: slope -1.0000000 -1.0000000 | max err 2.794e-09 N m 4.220e-10 N | rel 1.996e-15 3.395e-15 -> PASS
+P3 N4: implied lag NaN NaN s (expect NaN) -> PASS
+P2 N5: slope -1.0000000 -1.0000000 | max err 2.328e-09 N m 3.638e-10 N | rel 1.487e-15 2.583e-15 -> PASS
+P3 N5: implied lag NaN NaN s (expect NaN) -> PASS
+P4 E0: same-shape reference 1-R2 saddle 7.316e-30 crowd 5.041e-31 slope -1.0000 -1.0000 | true reference 1-R2 7.32e-30 5.04e-31 | recompute diff 0.0e+00 | same-shape = true reference (|diff| <= 1e-15) -> PASS
+P4 E3: same-shape reference 1-R2 saddle 0.9858 crowd 0.4508 slope 0.4431 -0.5327 | true reference 1-R2 6.09e-31 9.5e-31 | recompute diff 0.0e+00 | saddle 1-R2 > 1e-2 -> PASS
+P4 E4: same-shape reference 1-R2 saddle 0.9726 crowd 0.558 slope -0.5696 -0.4756 | true reference 1-R2 7.38e-31 1.03e-30 | recompute diff 0.0e+00 | saddle 1-R2 > 1e-2 -> PASS
+P4 E5: same-shape reference 1-R2 saddle 0.9326 crowd 0.522 slope 1.0498 -0.4695 | true reference 1-R2 4.73e-31 1.32e-30 | recompute diff 0.0e+00 | saddle 1-R2 > 1e-2 -> PASS
+P4 N3: same-shape reference 1-R2 saddle 0.9996 crowd 0.4508 slope -0.0717 -0.5327 | true reference 1-R2 5.83e-31 1.07e-30 | recompute diff 0.0e+00 | saddle 1-R2 > 1e-2 -> PASS
+P4 N4: same-shape reference 1-R2 saddle 0.9075 crowd 0.558 slope -1.1344 -0.4756 | true reference 1-R2 6.48e-31 1.07e-30 | recompute diff 0.0e+00 | saddle 1-R2 > 1e-2 -> PASS
+P4 N5: same-shape reference 1-R2 saddle 0.9929 crowd 0.522 slope 0.3409 -0.4695 | true reference 1-R2 5.01e-31 1.12e-30 | recompute diff 0.0e+00 | saddle 1-R2 > 1e-2 -> PASS
+P5 stroke W: kinematics identical in 6 cases -> PASS
+P5 stroke N: kinematics identical in 3 cases -> PASS
+Reported (no prediction): 1-|r| of J'F(t) with the dipper-mass column, last whole trajectory period
+   E0: saddle 0.626773  crowd 0.955623  (t >= 10.00 s, 2001 samples)
+   E1: saddle 0.673922  crowd 0.282721  (t >= 10.00 s, 2001 samples)
+   E2: saddle 0.99867  crowd 0.999861  (t >= 10.00 s, 2001 samples)
+   E3: saddle 0.377698  crowd 0.956147  (t >= 10.00 s, 2001 samples)
+   E4: saddle 0.708405  crowd 0.523931  (t >= 10.00 s, 2001 samples)
+   E5: saddle 0.404619  crowd 0.960922  (t >= 10.00 s, 2001 samples)
+   N3: saddle 0.939655  crowd 0.962275  (t >= 10.00 s, 2001 samples)
+   N4: saddle 0.565288  crowd 0.518689  (t >= 10.00 s, 2001 samples)
+   N5: saddle 0.998584  crowd 0.955972  (t >= 10.00 s, 2001 samples)
+SUMMARY G1 PASS G2 PASS | P1 PASS | P2 PASS | P3 PASS | P4 PASS | P5 PASS
+Outputs in C:\Users\IIT KGP\MATLAB Drive\shovel-dynamics\.claude\worktrees\dynamic-modelling-milestones-772013\M2\experiments\02_known_load\rev3
