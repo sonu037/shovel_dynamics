@@ -1,0 +1,29 @@
+plot_MS02P03_P04  03-Dec-2026 11:52:07  commit 4fc28a8  MATLAB 25.2.0.3177638 (R2025b) Update 5
+F1 amplitudes [10 50 100 200 500 1000] kN
+   ORIG q3 [1.999448e-06 1.999433e-06 1.999782e-06 1.999317e-06 2.000015e-06 2.001412e-06]
+   ED q3 [1.965e-09 1.921e-09 1.979e-09 2.095e-09 3.26e-09 4.657e-09]
+   FXY_X q3 [1.906e-09 2.037e-09 1.979e-09 2.328e-09 4.657e-09 7.451e-09]
+   FXY_XY q3 [1.855e-09 2.328e-09 2.328e-09 3.26e-09 4.191e-09 7.916e-09]
+   ORIG rel [2.723e-11 5.446e-12 2.724e-12 1.361e-12 5.448e-13 2.726e-13]
+F2 max deviation from 100 kN curve per amplitude [1.8e-10 2e-11 0 1e-11 1.6e-11 1.8e-11] (N m per N); damping-term prediction at 10 kN max 1.799e-10
+F3 W periods [0.21 0.06824 0.01964 0.003491 0.0007746] | legacy [0.1778 0.06809 0.01886 0.003471 0.0007685] | nPeriods [1 1 2 3 5]
+F3 N periods [7.837e-06 4.505e-07 9.871e-06 4.462e-05 8.938e-05] | legacy [8.074e-06 4.492e-07 9.619e-06 4.434e-05 8.464e-05] | nPeriods [1 1 2 3 5]
+F4 W horizontal [0.6275 0.3782 0.2515 0.1775 0.1447] | Fx=Fy [0.5556 0.3186 0.2018 0.1355 0.1068] | vertical [0.21 0.06824 0.01964 0.003491 0.0007746] | min ratio H/V 3.0
+F4 N horizontal [0.009538 0.008986 0.008421 0.007765 0.007253] | Fx=Fy [0.002967 0.002667 0.002365 0.002028 0.001778] | vertical [7.837e-06 4.505e-07 9.871e-06 4.462e-05 8.938e-05] | min ratio H/V 81.1
+F5 W w0p314: d4 [6.7505 10.7495] m, whole-period window from t = 10.00 s (1 periods)
+F5 W w0p500: d4 [6.7512 10.7488] m, whole-period window from t = 17.44 s (1 periods)
+F5 W w0p700: d4 [6.7524 10.7476] m, whole-period window from t = 12.05 s (2 periods)
+F5 W w1p000: d4 [6.7550 10.7450] m, whole-period window from t = 11.16 s (3 periods)
+F5 W w1p360: d4 [6.7592 10.7408] m, whole-period window from t = 6.91 s (5 periods)
+F5 N w0p314: d4 [9.5001 10.0399] m, whole-period window from t = 10.00 s (1 periods)
+F5 N w0p500: d4 [9.5002 10.0398] m, whole-period window from t = 17.44 s (1 periods)
+F5 N w0p700: d4 [9.5003 10.0397] m, whole-period window from t = 12.05 s (2 periods)
+F5 N w1p000: d4 [9.5007 10.0393] m, whole-period window from t = 11.16 s (3 periods)
+F5 N w1p360: d4 [9.5012 10.0388] m, whole-period window from t = 6.91 s (5 periods)
+F6 W (t >= 5 s) max d4dot [0.6282 0.9994 1.398 1.995 2.707] m/s | max d4ddot [0.1973 0.4997 0.9788 1.995 3.682] m/s^2
+F6 N (t >= 5 s) max d4dot [0.0848 0.1349 0.1888 0.2693 0.3655] m/s | max d4ddot [0.02664 0.06746 0.1321 0.2693 0.4971] m/s^2
+F7 W ORIG [2e-06 3.18e-06 4.45e-06 6.348e-06 8.615e-06] | ED [1.979e-09 1.63e-09 1.863e-09 1.979e-09 2.095e-09] | FXY_X [1.979e-09 2.023e-09 1.804e-09 2.095e-09 1.979e-09] | FXY_XY [2.328e-09 1.804e-09 1.79e-09 2.154e-09 2.154e-09]
+F7 N ORIG [2e-06 3.18e-06 4.45e-06 6.348e-06 8.615e-06] | ED [2.095e-09 1.979e-09 2.445e-09 2.557e-09 2.794e-09] | FXY_X [1.863e-09 2.154e-09 2.212e-09 2.568e-09 2.503e-09] | FXY_XY [2.095e-09 2.037e-09 2.357e-09 2.445e-09 2.75e-09]
+F8 saddle 1-|r| V 0.21002 H 0.627486 XY 0.555624 | crowd V 2.92629e-05 H 0.0076392 XY 0.941889
+   grid: max |det_V| on q3=0 0.0e+00; min |det_H| 26.2818; at d4 = 7.3: |det_V(0)| 0.00e+00, |det_H(0)| 58.644, |det_V(-21)| 9.252, |det_H(-21)| 62.195
+DONE
