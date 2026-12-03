@@ -71,5 +71,11 @@ These are as stated in `SPEC.md`:
 - one trajectory (wide stroke at π/10, above the WK-20 crowd-speed limit);
 - noise-free and motion-prescribed;
 - Fx and Fy have the same time shape;
+  *[Update 2026-12-03: for the mapping and the recovery this limit is closed by MS02P02 rev3
+  (`M2/experiments/02_known_load/rev3/`, job 136, commit 134a3ef). With Fx at its own frequency
+  and phase, the recovery has slope −1 and error ≤ 2.8e-09 N m in all 9 cases (at 100 kN; the
+  amplitude dependence was not re-tested). The P6–P9 separability values here use the load
+  direction per unit force, so they do not depend on the time shape. Rev3 reports the
+  time-varying version separately.]*
 - only the dipper-mass error is tested;
 - correlation and a static determinant, not identification with noise (P06).

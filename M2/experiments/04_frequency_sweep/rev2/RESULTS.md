@@ -84,5 +84,10 @@ one, because a mass error acts like extra weight, which is vertical.
 These are as stated in `SPEC.md`:
 - noise-free, motion-prescribed, one station;
 - Fx and Fy have the same time shape;
+  *[Update 2026-12-03: for the mapping and the recovery this limit is closed by MS02P02 rev3
+  (`M2/experiments/02_known_load/rev3/`, job 136, commit 134a3ef). With Fx at its own frequency
+  and phase, the recovery has slope −1 and error ≤ 2.8e-09 N m in all 9 cases. The P10 values
+  here use the load direction per unit force, so they do not depend on the time shape. Rev3
+  reports the time-varying version separately.]*
 - P10 is a saddle-channel correlation, not identification (that is P06);
 - the wide stroke exceeds the WK-20 crowd-speed limit.
