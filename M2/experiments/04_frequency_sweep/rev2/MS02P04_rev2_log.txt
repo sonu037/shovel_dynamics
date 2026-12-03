@@ -1,0 +1,155 @@
+MS02P04 rev2 (run)  03-Dec-2026 11:13:40
+MATLAB 25.2.0.3177638 (R2025b) Update 5
+G0 commit ad906085b9ed436082d567f3ab95f3efb228a565
+G0 PASS: repository clean
+G1 MD5 ORIG f17dcb99da107e28bae416fc79d4f5ec | ED 571cf954b3c76445b9fd5c36b7ced60c | FXY 0f2f8a8b9ac527bfa58c28401acdb829 | receipts name them: PASS
+G2 ORIG_W_w0.314      omega_traj 0.3141593 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ORIG_W_w0.500      omega_traj 0.5000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ORIG_W_w0.700      omega_traj 0.7000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ORIG_W_w1.000      omega_traj 1.0000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ORIG_W_w1.360      omega_traj 1.3600000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ORIG_N_w0.314      omega_traj 0.3141593 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ORIG_N_w0.500      omega_traj 0.5000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ORIG_N_w0.700      omega_traj 0.7000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ORIG_N_w1.000      omega_traj 1.0000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ORIG_N_w1.360      omega_traj 1.3600000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_W_w0.314        omega_traj 0.3141593 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_W_w0.500        omega_traj 0.5000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_W_w0.700        omega_traj 0.7000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_W_w1.000        omega_traj 1.0000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_W_w1.360        omega_traj 1.3600000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_N_w0.314        omega_traj 0.3141593 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_N_w0.500        omega_traj 0.5000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_N_w0.700        omega_traj 0.7000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_N_w1.000        omega_traj 1.0000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_N_w1.360        omega_traj 1.3600000 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 FXY_X_W_w0.314     omega_traj 0.3141593 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_X_W_w0.500     omega_traj 0.5000000 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_X_W_w0.700     omega_traj 0.7000000 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_X_W_w1.000     omega_traj 1.0000000 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_X_W_w1.360     omega_traj 1.3600000 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_X_N_w0.314     omega_traj 0.3141593 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_X_N_w0.500     omega_traj 0.5000000 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_X_N_w0.700     omega_traj 0.7000000 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_X_N_w1.000     omega_traj 1.0000000 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_X_N_w1.360     omega_traj 1.3600000 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_XY_W_w0.314    omega_traj 0.3141593 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+G2 FXY_XY_W_w0.500    omega_traj 0.5000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+G2 FXY_XY_W_w0.700    omega_traj 0.7000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+G2 FXY_XY_W_w1.000    omega_traj 1.0000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+G2 FXY_XY_W_w1.360    omega_traj 1.3600000 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+G2 FXY_XY_N_w0.314    omega_traj 0.3141593 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+G2 FXY_XY_N_w0.500    omega_traj 0.5000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+G2 FXY_XY_N_w0.700    omega_traj 0.7000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+G2 FXY_XY_N_w1.000    omega_traj 1.0000000 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+G2 FXY_XY_N_w1.360    omega_traj 1.3600000 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+P1 WIDE 0.314 vs archive M2_04_w0.314: signals and q3 metrics identical -> PASS
+P1 WIDE 0.500 vs archive M2_04_w0.500: signals and q3 metrics identical -> PASS
+P1 WIDE 0.700 vs archive M2_04_w0.700: signals and q3 metrics identical -> PASS
+P1 WIDE 1.000 vs archive M2_04_w1.000: signals and q3 metrics identical -> PASS
+P1 WIDE 1.360 vs archive M2_04_w1.360: signals and q3 metrics identical -> PASS
+P1 NARROW 0.314 vs archive M2_04n_w0.314: signals and q3 metrics identical -> PASS
+P1 NARROW 0.500 vs archive M2_04n_w0.500: signals and q3 metrics identical -> PASS
+P1 NARROW 0.700 vs archive M2_04n_w0.700: signals and q3 metrics identical -> PASS
+P1 NARROW 1.000 vs archive M2_04n_w1.000: signals and q3 metrics identical -> PASS
+P1 NARROW 1.360 vs archive M2_04n_w1.360: signals and q3 metrics identical -> PASS
+P2 WIDE R_dyn      max|diff| vs stored 0.00e+00 -> PASS
+P2 WIDE r_L_grav   max|diff| vs stored 0.00e+00 -> PASS
+P2 WIDE r_L_inert  max|diff| vs stored 0.00e+00 -> PASS
+P2 WIDE r_L_cor    max|diff| vs stored 0.00e+00 -> PASS
+P2 WIDE r_L_full   max|diff| vs stored 1.11e-16 -> PASS
+P2 WIDE d4dot_max  max|diff| vs stored 0.00e+00 -> PASS
+P2 WIDE d4ddot_ss  max|diff| vs stored 0.00e+00 -> PASS
+P2 NARROW R_dyn      max|diff| vs stored 0.00e+00 -> PASS
+P2 NARROW r_L_grav   max|diff| vs stored 0.00e+00 -> PASS
+P2 NARROW r_L_inert  max|diff| vs stored 0.00e+00 -> PASS
+P2 NARROW r_L_cor    max|diff| vs stored 0.00e+00 -> PASS
+P2 NARROW r_L_full   max|diff| vs stored 0.00e+00 -> PASS
+P2 NARROW d4dot_max  max|diff| vs stored 0.00e+00 -> PASS
+P2 NARROW d4ddot_ss  max|diff| vs stored 0.00e+00 -> PASS
+P3 ORIG_W_w0p314   omega fit 0.314159 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 ORIG_W_w0p500   omega fit 0.500000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 ORIG_W_w0p700   omega fit 0.700000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 ORIG_W_w1p000   omega fit 1.000000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 ORIG_W_w1p360   omega fit 1.360000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 ORIG_N_w0p314   omega fit 0.314159 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 ORIG_N_w0p500   omega fit 0.500000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 ORIG_N_w0p700   omega fit 0.700000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 ORIG_N_w1p000   omega fit 1.000000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 ORIG_N_w1p360   omega fit 1.360000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 ED_W_w0p314     omega fit 0.314159 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 ED_W_w0p500     omega fit 0.500000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 ED_W_w0p700     omega fit 0.700000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 ED_W_w1p000     omega fit 1.000000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 ED_W_w1p360     omega fit 1.360000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 ED_N_w0p314     omega fit 0.314159 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 ED_N_w0p500     omega fit 0.500000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 ED_N_w0p700     omega fit 0.700000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 ED_N_w1p000     omega fit 1.000000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 ED_N_w1p360     omega fit 1.360000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 FXY_X_W_w0p314  omega fit 0.314159 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 FXY_X_W_w0p500  omega fit 0.500000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 FXY_X_W_w0p700  omega fit 0.700000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 FXY_X_W_w1p000  omega fit 1.000000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 FXY_X_W_w1p360  omega fit 1.360000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 FXY_X_N_w0p314  omega fit 0.314159 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 FXY_X_N_w0p500  omega fit 0.500000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 FXY_X_N_w0p700  omega fit 0.700000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 FXY_X_N_w1p000  omega fit 1.000000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 FXY_X_N_w1p360  omega fit 1.360000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 FXY_XY_W_w0p314 omega fit 0.314159 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 FXY_XY_W_w0p500 omega fit 0.500000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 FXY_XY_W_w0p700 omega fit 0.700000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 FXY_XY_W_w1p000 omega fit 1.000000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 FXY_XY_W_w1p360 omega fit 1.360000 | A_q3/G 15.00000 deg | A_d4/G 2.000000 m | bias 45.0000 deg 8.75000 m -> PASS
+P3 FXY_XY_N_w0p314 omega fit 0.314159 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 FXY_XY_N_w0p500 omega fit 0.500000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 FXY_XY_N_w0p700 omega fit 0.700000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 FXY_XY_N_w1p000 omega fit 1.000000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+P3 FXY_XY_N_w1p360 omega fit 1.360000 | A_q3/G 15.00000 deg | A_d4/G 0.270000 m | bias 45.0000 deg 9.77000 m -> PASS
+WIDE whole periods [1 1 2 3 5] | 1-r [0.21 0.06824 0.01964 0.003491 0.0007746] | R_dyn [0.023779 0.060209 0.11795 0.24024 0.44308] | in/co [2.457 2.4595 2.4618 2.4629 2.4668]
+WIDE 25 s window       1-r [0.1778 0.06809 0.01886 0.003471 0.0007685] | R_dyn [0.024843 0.060292 0.12038 0.24051 0.45381] | in/co [2.6163 2.4586 2.5738 2.4603 2.5787]
+P4 WIDE R_dyn(1.36)/R_dyn(pi/10) whole periods 18.6332 vs predicted 18.6587 (25 s window 18.2672) -> PASS
+P5 WIDE in/co in [2.4 2.5], spread 0.40 % -> PASS
+NARROW whole periods [1 1 2 3 5] | 1-r [7.837e-06 4.505e-07 9.871e-06 4.462e-05 8.938e-05] | R_dyn [0.022481 0.056938 0.11155 0.22731 0.41953] | in/co [18.101 18.121 18.137 18.154 18.192]
+NARROW 25 s window       1-r [8.074e-06 4.492e-07 9.619e-06 4.434e-05 8.464e-05] | R_dyn [0.023414 0.056915 0.1131 0.22714 0.42928] | in/co [18.446 18.117 18.989 18.077 18.624]
+P4 NARROW R_dyn(1.36)/R_dyn(pi/10) whole periods 18.6617 vs predicted 18.6587 (25 s window 18.3340) -> PASS
+P5 NARROW in/co in [18 18.3], spread 0.50 % -> PASS
+P6 NARROW 1-r dip at 0.5 rad/s (4.505e-07 vs 7.837e-06 and 9.871e-06); value at 1.36 8.9379e-05 (predicted 8.94e-05 +/- 2 %) -> PASS
+P7/P8 WIDE 0.314: ED slope -1.0000000 -1.0000000 max err 1.979e-09 N m 3.347e-10 N (ORIG 2.000e-06 N m) | kinematics identical 1
+P7/P8 WIDE 0.500: ED slope -1.0000000 -1.0000000 max err 1.630e-09 N m 2.765e-10 N (ORIG 3.180e-06 N m) | kinematics identical 1
+P7/P8 WIDE 0.700: ED slope -1.0000000 -1.0000000 max err 1.863e-09 N m 2.328e-10 N (ORIG 4.450e-06 N m) | kinematics identical 1
+P7/P8 WIDE 1.000: ED slope -1.0000000 -1.0000000 max err 1.979e-09 N m 2.619e-10 N (ORIG 6.348e-06 N m) | kinematics identical 1
+P7/P8 WIDE 1.360: ED slope -1.0000000 -1.0000000 max err 2.095e-09 N m 3.347e-10 N (ORIG 8.615e-06 N m) | kinematics identical 1
+    WIDE max-error growth 1.36 vs pi/10: ORIG 4.308, ED 1.059
+P7/P8 NARROW 0.314: ED slope -1.0000000 -1.0000000 max err 2.095e-09 N m 3.056e-10 N (ORIG 2.000e-06 N m) | kinematics identical 1
+P7/P8 NARROW 0.500: ED slope -1.0000000 -1.0000000 max err 1.979e-09 N m 3.638e-10 N (ORIG 3.180e-06 N m) | kinematics identical 1
+P7/P8 NARROW 0.700: ED slope -1.0000000 -1.0000000 max err 2.445e-09 N m 2.597e-10 N (ORIG 4.450e-06 N m) | kinematics identical 1
+P7/P8 NARROW 1.000: ED slope -1.0000000 -1.0000000 max err 2.557e-09 N m 3.120e-10 N (ORIG 6.348e-06 N m) | kinematics identical 1
+P7/P8 NARROW 1.360: ED slope -1.0000000 -1.0000000 max err 2.794e-09 N m 2.619e-10 N (ORIG 8.615e-06 N m) | kinematics identical 1
+    NARROW max-error growth 1.36 vs pi/10: ORIG 4.309, ED 1.333
+P7 PASS | P8 PASS
+P9 FXY X  WIDE 0.314: slope -1.0000000 -1.0000000 | max err 1.979e-09 N m 3.274e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY X  WIDE 0.500: slope -1.0000000 -1.0000000 | max err 2.023e-09 N m 2.556e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY X  WIDE 0.700: slope -1.0000000 -1.0000000 | max err 1.804e-09 N m 2.474e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY X  WIDE 1.000: slope -1.0000000 -1.0000000 | max err 2.095e-09 N m 2.765e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY X  WIDE 1.360: slope -1.0000000 -1.0000000 | max err 1.979e-09 N m 2.910e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY X  NARROW 0.314: slope -1.0000000 -1.0000000 | max err 1.863e-09 N m 3.420e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY X  NARROW 0.500: slope -1.0000000 -1.0000000 | max err 2.154e-09 N m 3.783e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY X  NARROW 0.700: slope -1.0000000 -1.0000000 | max err 2.212e-09 N m 2.474e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY X  NARROW 1.000: slope -1.0000000 -1.0000000 | max err 2.568e-09 N m 3.186e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY X  NARROW 1.360: slope -1.0000000 -1.0000000 | max err 2.503e-09 N m 2.474e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY XY WIDE 0.314: slope -1.0000000 -1.0000000 | max err 2.328e-09 N m 4.075e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY XY WIDE 0.500: slope -1.0000000 -1.0000000 | max err 1.804e-09 N m 3.492e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY XY WIDE 0.700: slope -1.0000000 -1.0000000 | max err 1.790e-09 N m 2.474e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY XY WIDE 1.000: slope -1.0000000 -1.0000000 | max err 2.154e-09 N m 2.910e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY XY WIDE 1.360: slope -1.0000000 -1.0000000 | max err 2.154e-09 N m 3.347e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY XY NARROW 0.314: slope -1.0000000 -1.0000000 | max err 2.095e-09 N m 4.075e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY XY NARROW 0.500: slope -1.0000000 -1.0000000 | max err 2.037e-09 N m 3.783e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY XY NARROW 0.700: slope -1.0000000 -1.0000000 | max err 2.357e-09 N m 2.619e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY XY NARROW 1.000: slope -1.0000000 -1.0000000 | max err 2.445e-09 N m 2.910e-10 N | kinematics = ORIG 1 -> PASS
+P9 FXY XY NARROW 1.360: slope -1.0000000 -1.0000000 | max err 2.750e-09 N m 3.783e-10 N | kinematics = ORIG 1 -> PASS
+P10 WIDE 1-|r| vertical [0.21 0.0682 0.0196 0.00349 0.000775] | horizontal [0.627 0.378 0.251 0.178 0.145] | Fx=Fy [0.556 0.319 0.202 0.136 0.107] | min ratio horizontal/vertical 3.0 (>= 2.5) -> PASS
+P10 NARROW 1-|r| vertical [7.84e-06 4.51e-07 9.87e-06 4.46e-05 8.94e-05] | horizontal [0.00954 0.00899 0.00842 0.00777 0.00725] | Fx=Fy [0.00297 0.00267 0.00237 0.00203 0.00178] | min ratio horizontal/vertical 81.1 (>= 50) -> PASS
+SUMMARY G1 PASS G2 PASS | P1 PASS | P2 PASS | P3 PASS | P4_W PASS | P5_W PASS | P4_N PASS | P5_N PASS | P6 PASS | P7 PASS | P8 PASS | P9 PASS | P10 PASS
+Outputs in C:\Users\IIT KGP\MATLAB Drive\shovel-dynamics\.claude\worktrees\dynamic-modelling-milestones-772013\M2\experiments\04_frequency_sweep\rev2
