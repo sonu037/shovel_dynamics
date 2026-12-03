@@ -69,7 +69,7 @@ for k = 1:numel(A)
 end
 pk = abs(db*rad2deg(R100.sig.q3d(i))) * abs(1/10e3 - 1/100e3);
 subplot(1,2,1); grid on; xlabel('t [s]'); ylabel('-e_{\tau3} / F_0 [N m per N]');
-ylim([-11 8]); title('(a) Normalised; all six overlap'); legend(compose('%g kN',A),'Location','south','FontSize',6,'NumColumns',3);
+ylim([-16 8]); title('(a) Normalised; all six overlap'); legend(compose('%g kN',A),'Location','south','FontSize',6,'NumColumns',2);
 subplot(1,2,2); semilogy(t, pk, 'k:'); set(gca,'YScale','log'); grid on; ylim([1e-14 1e-9]);
 legend([compose('%g kN',A(A~=100)) {'predicted, 10 kN'}],'Location','southoutside','FontSize',6,'NumColumns',3);
 xlabel('t [s]'); ylabel('|difference| [N m per N]');
@@ -87,7 +87,7 @@ for k = 1:2
     semilogy(W, [l.one_minus_r_full], 's--', 'Color', C.O);
     set(gca,'YScale','log'); grid on; xlim([0.25 1.45])
     xlabel('\omega_{traj} [rad/s]'); ylabel('1 - r(s_{load}, s_{full}) [-]'); title(sprintf('(%c) %s', 'a'+k-1, nm{k}));
-    legend({'whole periods','25 s window (4 Sep)'},'Location','southwest','FontSize',7);
+    legend({'whole periods','25 s window (4 Sep)'},'Location','southoutside','Orientation','horizontal','FontSize',7);
     say('F3 %s periods %s | legacy %s | nPeriods %s\n', fam{k}, mat2str([p.one_minus_r_full],4), mat2str([l.one_minus_r_full],4), mat2str([p.nPeriods]));
 end
 local_save(f, out, 'F3_P04_vertical_separability');
@@ -102,7 +102,7 @@ for k = 1:2
     semilogy(W, [p.one_minus_r_full], 'o-', 'Color', C.V);
     set(gca,'YScale','log'); grid on; xlim([0.25 1.45])
     xlabel('\omega_{traj} [rad/s]'); ylabel('1 - |r(load column, mass column)| [-]'); title(sprintf('(%c) %s', 'a'+k-1, nm{k}));
-    legend({'horizontal F_x','F_x = F_y','vertical F_y'},'Location','southwest','FontSize',7);
+    legend({'horizontal F_x','F_x = F_y','vertical F_y'},'Location','southoutside','Orientation','horizontal','FontSize',7);
     say('F4 %s horizontal %s | Fx=Fy %s | vertical %s | min ratio H/V %.1f\n', fam{k}, mat2str([p.one_minus_abs_rx_full],4), ...
         mat2str([p.one_minus_abs_rxy_full],4), mat2str([p.one_minus_r_full],4), min([p.one_minus_abs_rx_full]./[p.one_minus_r_full]));
 end
@@ -119,9 +119,9 @@ for k = 1:2
         plot([ts ts], ylim*0 + [min(R.sig.d4) max(R.sig.d4)], ':', 'Color', cw(j,:), 'HandleVisibility','off');
         say('F5 %s w%s: d4 [%.4f %.4f] m, whole-period window from t = %.2f s (%d periods)\n', fam{k}, wl{j}, min(R.sig.d4), max(R.sig.d4), ts, R.sens_periods.nPeriods);
     end
-    xline(5, 'k--', 'trim 5 s', 'FontSize',7, 'HandleVisibility','off'); grid on
+    xline(5, 'k--', 'HandleVisibility','off'); grid on
     xlabel('t [s]'); ylabel('d_4 [m]'); title(sprintf('(%c) %s', 'a'+k-1, nm{k}));
-    if k == 2, lg = legend(compose('\\omega = %.3g', W),'Location','eastoutside','FontSize',6); lg.Title.String = {'dotted:','window start'}; end
+    if k == 2, lg = legend(compose('\\omega = %.3g', W),'Location','eastoutside','FontSize',6); lg.Title.String = {'dashed: trim 5 s','dotted: window start'}; end
 end
 local_save(f, out, 'F5_P04_crowd_trajectories');
 
@@ -134,7 +134,7 @@ grid on; xlim([0.25 1.45]); xlabel('\omega_{traj} [rad/s]'); ylabel('max |dd_4/d
 title('(a) Crowd speed'); legend({'wide','narrow'},'Location','northwest','FontSize',7);
 subplot(1,2,2); hold on
 for k = 1:2, l = S4.(['ORIG_' fam{k}]).legacy; plot(W, [l.d4ddot_max], 'o-', 'Color', C.(char('V'*(k==1) + 'N'*(k==2)))); end
-yline(0.5,'--','0.5 m/s^2 (Bi 2020)','FontSize',7);
+yline(0.5,'--','0.5 m/s^2 (Bi 2020)','FontSize',7,'LabelHorizontalAlignment','center','LabelVerticalAlignment','top');
 grid on; xlim([0.25 1.45]); xlabel('\omega_{traj} [rad/s]'); ylabel('max |d^2d_4/dt^2| [m/s^2]');
 title('(b) Crowd acceleration'); legend({'wide','narrow'},'Location','northwest','FontSize',7);
 local_save(f, out, 'F6_P04_admissibility');
@@ -150,7 +150,7 @@ for k = 1:2
     semilogy(W, S4.(['FXY_X_' fam{k}]).maxErr_q3, '^-', 'Color', C.H);
     semilogy(W, S4.(['FXY_XY_' fam{k}]).maxErr_q3, 'd-', 'Color', C.XY);
     set(gca,'YScale','log'); ylim([1e-9 2e-5]); grid on; xlim([0.25 1.45])
-    xlabel('\omega_{traj} [rad/s]'); ylabel('max |error|, q_3 [N m]'); title(sprintf('(%c) %s, 100 kN', 'a'+k-1, nm{k}));
+    xlabel('\omega_{traj} [rad/s]'); ylabel('max |error|, q_3 [N m]'); sn = {'Wide','Narrow'}; title(sprintf('(%c) %s stroke, 100 kN', 'a'+k-1, sn{k}));
     legend({'Original model, vertical','Exact damping, vertical','Horizontal (F_x)','F_x = F_y'},'Location','east','FontSize',7);
     say('F7 %s ORIG %s | ED %s | FXY_X %s | FXY_XY %s\n', fam{k}, mat2str(S4.(['ORIG_' fam{k}]).maxErr_q3,4), mat2str(S4.(['ED_' fam{k}]).maxErr_q3,4), ...
         mat2str(S4.(['FXY_X_' fam{k}]).maxErr_q3,4), mat2str(S4.(['FXY_XY_' fam{k}]).maxErr_q3,4));
@@ -166,17 +166,17 @@ ylabel('1 - |r| with mass column [-]'); title('(a) Separability, P03 trajectory,
 legend({'vertical','horizontal','F_x = F_y'},'Location','northoutside','Orientation','horizontal','FontSize',7);
 set(gca,'YScale','log','YLim',[1e-5 2],'YTick',10.^(-5:0)); grid on
 subplot(2,2,2);
-imagesc(G.q3_deg, G.d4, abs(G.det_V)'); axis xy; colorbar; clim([0 120]);
-xlabel('q_3 [deg]'); ylabel('d_4 [m]'); title('(b) |det|, vertical load [m^2/s^2] (same scale)');
+imagesc(G.q3_deg, G.d4, abs(G.det_V)'); axis xy; cb = colorbar; cb.Label.String = '|det| [m^2/s^2]'; clim([0 120]);
+xlabel('q_3 [deg]'); ylabel('d_4 [m]'); title('(b) Vertical load');
 subplot(2,2,3);
-imagesc(G.q3_deg, G.d4, abs(G.det_H)'); axis xy; colorbar; clim([0 120]);
-xlabel('q_3 [deg]'); ylabel('d_4 [m]'); title('(c) |det|, horizontal load [m^2/s^2] (same scale)');
+imagesc(G.q3_deg, G.d4, abs(G.det_H)'); axis xy; cb = colorbar; cb.Label.String = '|det| [m^2/s^2]'; clim([0 120]);
+xlabel('q_3 [deg]'); ylabel('d_4 [m]'); title('(c) Horizontal load');
 subplot(2,2,4); hold on
 j0 = find(G.d4 >= 7.3 - 1e-9, 1);
 plot(G.q3_deg, abs(G.det_V(:,j0)), 'Color', C.V); plot(G.q3_deg, abs(G.det_H(:,j0)), 'Color', C.H);
 xline(0,'k:'); xregion(-21,-3,'FaceColor',[0.9 0.9 0.6]); grid on
 xlim([-60 70]); xlabel('q_3 [deg]'); ylabel('|det| [m^2/s^2]'); title(sprintf('(d) At d_4 = %.1f m; shaded: E1 lifting', G.d4(j0)));
-legend({'vertical','horizontal'},'Location','northwest','FontSize',7);
+legend({'vertical','horizontal'},'Location','north','Orientation','horizontal','FontSize',7);
 local_save(f, out, 'F8_P03_crowd_and_two_channel');
 [mH, iH] = min(abs(G.det_H(:)));
 say('F8 saddle 1-|r| V %.6g H %.6g XY %.6g | crowd V %.6g H %.6g XY %.6g\n', s.sad_V, s.sad_H, s.sad_XY, s.crd_V, s.crd_H, s.crd_XY);

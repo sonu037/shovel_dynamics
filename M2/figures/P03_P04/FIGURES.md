@@ -2,9 +2,10 @@
 
 - **Script:** `M2/scripts/plot_MS02P03_P04.m`. It reads committed `.mat` files only and runs no
   simulation.
-- **Drawn by:** runner job 128, 3 December 2026, 11:52, MATLAB R2025b Update 5. The data were at
-  commit `4fc28a8`; the script is committed with these figures. Jobs 122–127 drew earlier versions
-  of the same figures; only labels and layout changed between them, not data.
+- **Drawn by:** runner job 130, 3 December 2026, 11:59, MATLAB R2025b Update 5. The data were at
+  commit `4fc28a8`; the script is committed with these figures. Jobs 122–129 drew earlier versions
+  of the same figures; only labels and layout changed between them, not data. Jobs 129–130 moved
+  legends, limit labels and titles off the data and tick labels (overlap check, 3 December).
 - **Every plotted key value** is printed in `plot_MS02P03_P04_log.txt` (this folder). Each value
   was checked against the run log or `RESULTS.md` named below.
 - **Formats:** PNG (300 dpi) and vector PDF.
