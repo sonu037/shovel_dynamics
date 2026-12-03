@@ -2715,6 +2715,31 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-12-03 — MS02P03 + MS02P04 audit; MS02P04 rev2 run with the horizontal force
+
+**What was done:**
+- Audited P03 and P04 together (same model, script and baseline): every related file read, file table and figure-provenance table in `M2/audit/MS02P03_P04_audit_2026-12-03/AUDIT.md` (commit ee4955c). Read-only recompute jobs 110-113.
+- User chose option B: record corrections plus a P04 rev2 run. The user asked that the horizontal force be included (as in MS02P02 rev2).
+- Wrote `p04_sensitivity_summary.m` (reproduces the never-committed generator of M2_04_sweep_*.mat; adds whole-period window and horizontal columns) and `run_MS02P04_rev2.m`. Smoke checks 115 (20 vertical cases) and 117 (40 cases) to tempdir.
+- Spec frozen in ad90608 after user approval; job 118 ran from clean ad90608 (11:13-11:15); results committed 2f3882c.
+- Corrections written in place in claims.md (P03 and P04 rows, plus a new P04 rev2 row) and M2_README.md.
+
+**Key result:**
+- G0-G2 and P1-P10 PASS. ORIG reproduces the 2026-09-04 files exactly.
+- The P03 ~2.0e-06 N m error is the saddle damping rounding (corr >= 0.99999966).
+- P04: 18.1-19.0 in/co is narrow only; narrow 1-r at 1.36 is 8.464e-05; dip at 0.5 rad/s is real; non-integer-period window explains the 18.30x vs 18.68x open item (whole periods: 18.63x / 18.66x).
+- Exact damping: error growth with omega 1.06x / 1.33x vs 4.31x.
+- Horizontal load recovered exactly at every frequency and stroke; 1-|r| from a mass error is 3-81x larger than for a vertical load (a mass error acts like extra weight, so it imitates a vertical load).
+
+**Decisions & why:**
+- Old files and rows kept; corrections appended in place (provenance).
+- Whole-period window added beside the legacy one, so both the reproduction and the corrected numbers are traceable.
+
+**Next step:**
+- Figure script for P03/P04 with a figure-provenance table; then the P03 horizontal-force question and the P06/P07/P08 audit group.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
