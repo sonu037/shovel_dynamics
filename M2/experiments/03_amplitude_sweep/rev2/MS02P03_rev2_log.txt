@@ -1,0 +1,76 @@
+MS02P03 rev2 (run)  03-Dec-2026 11:35:43
+MATLAB 25.2.0.3177638 (R2025b) Update 5
+G0 commit 34eacb2297ec2891dd444c6976d7e5182c4ddaac
+G0 PASS: repository clean
+G1 MD5 ORIG f17dcb99da107e28bae416fc79d4f5ec | ED 571cf954b3c76445b9fd5c36b7ced60c | FXY 0f2f8a8b9ac527bfa58c28401acdb829 | receipts name them: PASS
+G2 ORIG_10kN      omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 10.0000 kN max|Fx| 0.0000 kN (requested 10 / 0) -> PASS
+G2 ORIG_50kN      omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 50.0000 kN max|Fx| 0.0000 kN (requested 50 / 0) -> PASS
+G2 ORIG_100kN     omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ORIG_200kN     omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 200.0000 kN max|Fx| 0.0000 kN (requested 200 / 0) -> PASS
+G2 ORIG_500kN     omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 500.0000 kN max|Fx| 0.0000 kN (requested 500 / 0) -> PASS
+G2 ORIG_1000kN    omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 1000.0000 kN max|Fx| 0.0000 kN (requested 1000 / 0) -> PASS
+G2 ED_10kN        omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 10.0000 kN max|Fx| 0.0000 kN (requested 10 / 0) -> PASS
+G2 ED_50kN        omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 50.0000 kN max|Fx| 0.0000 kN (requested 50 / 0) -> PASS
+G2 ED_100kN       omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 100.0000 kN max|Fx| 0.0000 kN (requested 100 / 0) -> PASS
+G2 ED_200kN       omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 200.0000 kN max|Fx| 0.0000 kN (requested 200 / 0) -> PASS
+G2 ED_500kN       omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 500.0000 kN max|Fx| 0.0000 kN (requested 500 / 0) -> PASS
+G2 ED_1000kN      omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 1000.0000 kN max|Fx| 0.0000 kN (requested 1000 / 0) -> PASS
+G2 FXY_X_10kN     omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 0.0000 kN max|Fx| 10.0000 kN (requested 0 / 10) -> PASS
+G2 FXY_X_50kN     omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 0.0000 kN max|Fx| 50.0000 kN (requested 0 / 50) -> PASS
+G2 FXY_X_100kN    omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 0.0000 kN max|Fx| 100.0000 kN (requested 0 / 100) -> PASS
+G2 FXY_X_200kN    omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 0.0000 kN max|Fx| 200.0000 kN (requested 0 / 200) -> PASS
+G2 FXY_X_500kN    omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 0.0000 kN max|Fx| 500.0000 kN (requested 0 / 500) -> PASS
+G2 FXY_X_1000kN   omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 0.0000 kN max|Fx| 1000.0000 kN (requested 0 / 1000) -> PASS
+G2 FXY_XY_10kN    omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 10.0000 kN max|Fx| 10.0000 kN (requested 10 / 10) -> PASS
+G2 FXY_XY_50kN    omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 50.0000 kN max|Fx| 50.0000 kN (requested 50 / 50) -> PASS
+G2 FXY_XY_100kN   omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 100.0000 kN max|Fx| 100.0000 kN (requested 100 / 100) -> PASS
+G2 FXY_XY_200kN   omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 200.0000 kN max|Fx| 200.0000 kN (requested 200 / 200) -> PASS
+G2 FXY_XY_500kN   omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 500.0000 kN max|Fx| 500.0000 kN (requested 500 / 500) -> PASS
+G2 FXY_XY_1000kN  omega_traj 0.3141593 A_d4 2 B_d4 8.75 read back PASS | max|Fy| 1000.0000 kN max|Fx| 1000.0000 kN (requested 1000 / 1000) -> PASS
+P1    10 kN vs archive M2_03_10kN: signals and q3 slope/intercept/1-R2/max err identical -> PASS
+P1    50 kN vs archive M2_03_50kN: signals and q3 slope/intercept/1-R2/max err identical -> PASS
+P1   100 kN vs archive M2_03_100kN: signals and q3 slope/intercept/1-R2/max err identical -> PASS
+P1   200 kN vs archive M2_03_200kN: signals and q3 slope/intercept/1-R2/max err identical -> PASS
+P1   500 kN vs archive M2_03_500kN: signals and q3 slope/intercept/1-R2/max err identical -> PASS
+P1  1000 kN vs archive M2_03_1000kN: signals and q3 slope/intercept/1-R2/max err identical -> PASS
+P2    10 kN: corr(err, db*q3dot) 0.99999992 | intercept -2.4637e-07 N m (pred -2.464e-07 +/- 1 %) | max err check 0.0e+00 -> PASS
+P4    10 kN: ORIG max err 1.999448e-06 | remainder 2.201e-09 | ED max err 1.965e-09 (within x2 of remainder) -> PASS
+P2    50 kN: corr(err, db*q3dot) 0.99999992 | intercept -2.4638e-07 N m (pred -2.464e-07 +/- 1 %) | max err check 0.0e+00 -> PASS
+P4    50 kN: ORIG max err 1.999433e-06 | remainder 2.157e-09 | ED max err 1.921e-09 (within x2 of remainder) -> PASS
+P2   100 kN: corr(err, db*q3dot) 0.99999992 | intercept -2.4638e-07 N m (pred -2.464e-07 +/- 1 %) | max err check 0.0e+00 -> PASS
+P4   100 kN: ORIG max err 1.999782e-06 | remainder 2.215e-09 | ED max err 1.979e-09 (within x2 of remainder) -> PASS
+P2   200 kN: corr(err, db*q3dot) 0.99999991 | intercept -2.4637e-07 N m (pred -2.464e-07 +/- 1 %) | max err check 0.0e+00 -> PASS
+P4   200 kN: ORIG max err 1.999317e-06 | remainder 2.332e-09 | ED max err 2.095e-09 (within x2 of remainder) -> PASS
+P2   500 kN: corr(err, db*q3dot) 0.99999985 | intercept -2.4638e-07 N m (pred -2.464e-07 +/- 1 %) | max err check 0.0e+00 -> PASS
+P4   500 kN: ORIG max err 2.000015e-06 | remainder 2.821e-09 | ED max err 3.260e-09 (within x2 of remainder) -> PASS
+P2  1000 kN: corr(err, db*q3dot) 0.99999966 | intercept -2.4637e-07 N m (pred -2.464e-07 +/- 1 %) | max err check 0.0e+00 -> PASS
+P4  1000 kN: ORIG max err 2.001412e-06 | remainder 4.981e-09 | ED max err 4.657e-09 (within x2 of remainder) -> PASS
+P4 ORIG relative error log-log slope -0.99983 (pred -1 +/- 0.01) -> PASS
+P3 ED        10 kN: slope -1.0000000 -1.0000000 | max err 1.965e-09 N m 3.220e-10 N | rel 2.675e-14 3.721e-14 -> PASS
+P3 ED        50 kN: slope -1.0000000 -1.0000000 | max err 1.921e-09 N m 3.274e-10 N | rel 5.232e-15 7.568e-15 -> PASS
+P3 ED       100 kN: slope -1.0000000 -1.0000000 | max err 1.979e-09 N m 3.347e-10 N | rel 2.695e-15 3.868e-15 -> PASS
+P3 ED       200 kN: slope -1.0000000 -1.0000000 | max err 2.095e-09 N m 3.638e-10 N | rel 1.427e-15 2.102e-15 -> PASS
+P3 ED       500 kN: slope -1.0000000 -1.0000000 | max err 3.260e-09 N m 4.075e-10 N | rel 8.879e-16 9.418e-16 -> PASS
+P3 ED      1000 kN: slope -1.0000000 -1.0000000 | max err 4.657e-09 N m 6.985e-10 N | rel 6.342e-16 8.073e-16 -> PASS
+P3 FXY_X     10 kN: slope -1.0000000 -1.0000000 | max err 1.906e-09 N m 3.029e-10 N | rel 1.800e-14 3.508e-14 -> PASS
+P3 FXY_X     50 kN: slope -1.0000000 -1.0000000 | max err 2.037e-09 N m 3.183e-10 N | rel 3.848e-15 7.374e-15 -> PASS
+P3 FXY_X    100 kN: slope -1.0000000 -1.0000000 | max err 1.979e-09 N m 3.274e-10 N | rel 1.869e-15 3.792e-15 -> PASS
+P3 FXY_X    200 kN: slope -1.0000000 -1.0000000 | max err 2.328e-09 N m 3.638e-10 N | rel 1.099e-15 2.107e-15 -> PASS
+P3 FXY_X    500 kN: slope -1.0000000 -1.0000000 | max err 4.657e-09 N m 4.366e-10 N | rel 8.795e-16 1.011e-15 -> PASS
+P3 FXY_X   1000 kN: slope -1.0000000 -1.0000000 | max err 7.451e-09 N m 6.403e-10 N | rel 7.036e-16 7.416e-16 -> PASS
+P3 FXY_XY    10 kN: slope -1.0000000 -1.0000000 | max err 1.855e-09 N m 3.038e-10 N | rel 4.162e-14 2.148e-14 -> PASS
+P3 FXY_XY    50 kN: slope -1.0000000 -1.0000000 | max err 2.328e-09 N m 3.492e-10 N | rel 1.045e-14 4.939e-15 -> PASS
+P3 FXY_XY   100 kN: slope -1.0000000 -1.0000000 | max err 2.328e-09 N m 4.075e-10 N | rel 5.223e-15 2.881e-15 -> PASS
+P3 FXY_XY   200 kN: slope -1.0000000 -1.0000000 | max err 3.260e-09 N m 5.239e-10 N | rel 3.656e-15 1.852e-15 -> PASS
+P3 FXY_XY   500 kN: slope -1.0000000 -1.0000000 | max err 4.191e-09 N m 6.985e-10 N | rel 1.880e-15 9.879e-16 -> PASS
+P3 FXY_XY  1000 kN: slope -1.0000000 -1.0000000 | max err 7.916e-09 N m 1.164e-09 N | rel 1.776e-15 8.232e-16 -> PASS
+P5 kinematics identical in all 24 cases -> PASS
+Separability (whole period, t >= 10.0 s, 2001 samples; identical in all cases 1):
+   saddle 1-|r|: V 0.21002  H 0.627486  XY 0.555624   (legacy window: 0.177784 0.56085 0.491307)
+   crowd  1-|r|: V 2.92629e-05  H 0.0076392  XY 0.941889   (legacy window: 3.26743e-05 0.00772937 0.966512)
+P6 saddle equal to P04 rev2 ORIG_W pi/10: max|diff| 0.00e+00 (<= 1e-12) -> PASS
+P7 crowd vs job 119 [2.92629e-05 0.0076392 0.941889]: max rel diff 1.40e-06 (<= 2e-5); H/V 261.1 (>= 200) -> PASS
+P8 quasi-static det: V [11.98 13.83]  H [-113.2 -60.17] m^2/s^2 | min per-sample |det_H|/|det_V| 5.024 (>= 4.3) | closed-form diff V 1.3e-15 H 3.9e-16 -> PASS
+P9 P05 grid: |det_V| on q3 = 0 max 0.0e+00 | min |det_H| 26.2818 at q3 0 deg, d4 4 m (pred g(4-1.32) = 26.2818) | closed-form rel diff V 1.5e-15 H 4.4e-16 -> PASS
+SUMMARY G1 PASS G2 PASS | P1 PASS | P2 PASS | P4 PASS | P3 PASS | P5 PASS | P6 PASS | P7 PASS | P8 PASS | P9 PASS
+Outputs in C:\Users\IIT KGP\MATLAB Drive\shovel-dynamics\.claude\worktrees\dynamic-modelling-milestones-772013\M2\experiments\03_amplitude_sweep\rev2
