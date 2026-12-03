@@ -44,4 +44,4 @@ results.
 - In F1, F7 and F8 the horizontal cases use the Fxy model copy (exact damping). The original model
   cannot apply Fx.
 - F6 uses the 4 September 25 s window (t ≥ 5 s) for maxima, so its values match the old figure.
-  The whole-period maxima differ by less than 0.1 %.
+  The whole-period maxima are stored in `S.ORIG_*.periods(:).d4dot_max` but are not plotted.
