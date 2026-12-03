@@ -2740,6 +2740,29 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-12-03 (later) — MS02P03 rev2 run; P03/P04 figures; FxInd model and MS02P02 rev3 (Fx with its own time shape)
+
+**What was done:**
+- MS02P03 rev2: spec frozen 34eacb2 (user: "run first then go ahead"); smoke 120; job 121 from clean 34eacb2; results 4fc28a8. 24 cases, 10-1000 kN, ORIG/ED vertical and FXY Fx only / Fx = Fy; crowd-channel and two-channel separability added.
+- P03/P04 figures F1-F8: `plot_MS02P03_P04.m`, provenance table `M2/figures/P03_P04/FIGURES.md` (becc3b3, 2335592). User asked for an overlap check: legends, limit labels and titles moved off the data (jobs 129-130, 5639436).
+- P04 rev2 RESULTS.md: per-case table of the 20 horizontal cases, copied from the job 118 log (389d1f0).
+- Gap 3 (user: "a and b"): `build_M2_LoadInjection_FxInd.m` builds `M2_LoadInjection_FxInd.slx` from the Fxy copy; only change: the Fx sine uses omega_Fx and phi_Fx (job 131, MD5 82a781c4, receipt). `recover_load` gained optional 'FxFrequency'/'FxPhase' (read back; error if the model lacks them); implied lag NaN when the Fx and Fy frequencies differ, and computed with omega_Fx when Fx is alone (user option (a)). Checks 132 and 134: committed P03 rev2 files reproduced exactly; FxInd = Fxy exactly at omega_Fx = omega_F. Job 133 failed to parse (scripting error), ran nothing.
+- MS02P02 rev3: spec frozen 43b8592 ("Yes, freeze and write"); run script 7c99be7; smoke 135; job 136 from clean 7c99be7; results 134a3ef; claims row added. Dated notes that the same-shape limit is closed, added in place to P03/P04 rev2 RESULTS.md and three claims rows (c5b2c12).
+
+**Key result:**
+- P03 rev2: all PASS. Horizontal load linear 10-1000 kN (slope -1, error <= 7.92e-09 N m). Crowd 1-|r| from a mass error: vertical 2.93e-05, horizontal 7.64e-03. Quasi-static two-channel det for a horizontal load is never zero on the P05 grid (min 26.28 m^2/s^2); the q3 = 0 blind spot applies to a vertical load only.
+- MS02P02 rev3: all PASS. Fx with its own frequency and phase (9 cases, wide and narrow): logged force equals the commanded sines exactly; slope -1.0000000, error 1.98-2.79e-09 N m. E0 = P02 rev2 case D exactly. Negative control (Fx assumed to have Fy's shape): 1-R^2 0.91-1.00 saddle, 0.45-0.56 crowd, so the test has power.
+- Reported only: 1-|r| of the time-varying J'F(t) with the mass column 0.378-0.999 (saddle), 0.283-1.000 (crowd); lowest crowd value for a slow horizontal load alone (pi/9).
+
+**Decisions & why:**
+- Fx shape tested in a new built copy (FxInd) proven equal to Fxy, so every earlier file stays reproducible.
+- Frozen SPECs and deck/register.json not edited; the deck record is updated with the deck slides.
+
+**Next step:**
+- P06/P07/P08 audit (user: "log then audit"); then deck slides for P02-P08.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
