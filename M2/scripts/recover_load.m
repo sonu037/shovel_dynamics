@@ -248,10 +248,16 @@ if isNull
     R.d4.forceScale     = max(abs(f4_model(idx)));
     R.d4.relFloor       = R.d4.maxAbsResidual / R.d4.forceScale;
 else
+    % Force frequency for the implied lag: Fx's own frequency when Fx is the
+    % only component and it was set (MS02P02 rev3, 2026-12-03).
+    wLag = opt.Frequency;
+    if opt.Amplitude == 0 && opt.Fx0 ~= 0 && ~isempty(opt.FxFrequency)
+        wLag = opt.FxFrequency;
+    end
     R.q3 = local_metrics(Qq3_pred(idx), ref3(idx), e_tau3(idx), ...
-                         t(idx), opt.Frequency);
+                         t(idx), wLag);
     R.d4 = local_metrics(Qd4_pred(idx), ref4(idx), e_f4(idx), ...
-                         t(idx), opt.Frequency);
+                         t(idx), wLag);
     % impliedLag_s = acos(rho)/omega assumes one force frequency. When Fx and
     % Fy differ in frequency it has no meaning, so it is set to NaN.
     if opt.Fx0 ~= 0 && opt.Amplitude ~= 0 && ~isempty(opt.FxFrequency) && opt.FxFrequency ~= opt.Frequency
