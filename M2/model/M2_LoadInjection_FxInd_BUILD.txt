@@ -1,0 +1,8 @@
+MS02P02 rev3 model build receipt
+Built:         2026-12-03 12:15:50
+MATLAB:        25.2.0.3177638 (R2025b) Update 5
+Builder:       M2/scripts/build_M2_LoadInjection_FxInd.m
+Source:        M2/model/M2_LoadInjection_Fxy.slx  MD5 0f2f8a8b9ac527bfa58c28401acdb829
+Output:        M2/model/M2_LoadInjection_FxInd.slx  MD5 82a781c43d406676067c98714d78d511
+Changes:       Sine Wave Fx Frequency omega_F -> omega_Fx, Phase 0 -> phi_Fx;
+               model workspace omega_Fx = 2*pi/9, phi_Fx = 0. Nothing else.

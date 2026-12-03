@@ -13,6 +13,12 @@ function R = recover_load(varargin)
 %                   (zero-force gate).  Default 100e3.
 %     'Frequency'   force angular frequency [rad/s].  Default 2*pi/9.
 %     'Fx0'         amplitude of the x-component [N].  Default 0.
+%     'FxFrequency' angular frequency of the x-component [rad/s].  Default []
+%                   (not set: the model's Fx uses 'Frequency').  Only for a
+%                   model with omega_Fx in its workspace (M2_LoadInjection_FxInd).
+%     'FxPhase'     phase of the x-component [rad].  Default [] (not set).
+%                   Same model requirement.  Added 2026-12-03 (MS02P02 rev3);
+%                   when both are empty nothing changes for any model.
 %     'Station'     along-handle offset k such that s = d_4 + k [m].
 %                   1.5   = bail station   (module 02, observable arm)
 %                  -1.32  = COG station    (negative-control arm)
@@ -59,6 +65,8 @@ ip = inputParser;
 ip.addParameter('Amplitude', 100e3,        @(x)isscalar(x) && isnumeric(x));
 ip.addParameter('Frequency', 2*pi/9,       @(x)isscalar(x) && isnumeric(x));
 ip.addParameter('Fx0',       0,            @(x)isscalar(x) && isnumeric(x));
+ip.addParameter('FxFrequency', [],         @(x)isempty(x) || (isscalar(x) && isnumeric(x)));
+ip.addParameter('FxPhase',     [],         @(x)isempty(x) || (isscalar(x) && isnumeric(x)));
 ip.addParameter('Station',   1.5,          @(x)isscalar(x) && isnumeric(x));
 ip.addParameter('CrowdAmplitude', 2,       @(x)isscalar(x) && isnumeric(x));
 ip.addParameter('CrowdBias',      8.75,    @(x)isscalar(x) && isnumeric(x));
@@ -126,6 +134,23 @@ if mw.getVariable('F0_y') ~= opt.Amplitude || ...
         mw.getVariable('A_d4'), opt.CrowdAmplitude, ...
         mw.getVariable('B_d4'), opt.CrowdBias);
 
+end
+% Independent Fx frequency/phase (MS02P02 rev3). Written and read back only
+% when requested; the model must already define the variable.
+fxVars = {'FxFrequency','omega_Fx'; 'FxPhase','phi_Fx'};
+for k = 1:size(fxVars,1)
+    v = opt.(fxVars{k,1});
+    if ~isempty(v)
+        if ~mw.hasVariable(fxVars{k,2})
+            error('recover_load:noFxVariable', ['%s was given, but model %s has no ' ...
+                '%s in its workspace.'], fxVars{k,1}, opt.Model, fxVars{k,2});
+        end
+        mw.assignin(fxVars{k,2}, v);
+        if mw.getVariable(fxVars{k,2}) ~= v
+            error('recover_load:inputNotApplied', '%s %g did not take (requested %g).', ...
+                fxVars{k,2}, mw.getVariable(fxVars{k,2}), v);
+        end
+    end
 end
 si = si.setModelParameter('StopTime', num2str(opt.StopTime));
 si = si.setModelParameter('RelTol',   sprintf('%g', opt.RelTol));
@@ -227,6 +252,12 @@ else
                          t(idx), opt.Frequency);
     R.d4 = local_metrics(Qd4_pred(idx), ref4(idx), e_f4(idx), ...
                          t(idx), opt.Frequency);
+    % impliedLag_s = acos(rho)/omega assumes one force frequency. When Fx and
+    % Fy differ in frequency it has no meaning, so it is set to NaN.
+    if opt.Fx0 ~= 0 && opt.Amplitude ~= 0 && ~isempty(opt.FxFrequency) && opt.FxFrequency ~= opt.Frequency
+        R.q3.impliedLag_s = NaN;  R.d4.impliedLag_s = NaN;
+        R.lagNote = 'impliedLag_s set to NaN: Fx and Fy have different frequencies';
+    end
 end
 
 R.sig = struct('q3',q3,'d4',d4,'q3d',q3d,'d4d',d4d, ...
@@ -433,7 +464,10 @@ if hasF
     end
     src = 'logged applied force (outF)';
 else
-    Fx = opt.Fx0       * sin(opt.Frequency * t);
+    wx = opt.Frequency; px = 0;
+    if ~isempty(opt.FxFrequency), wx = opt.FxFrequency; end
+    if ~isempty(opt.FxPhase),     px = opt.FxPhase;     end
+    Fx = opt.Fx0       * sin(wx * t + px);
     Fy = opt.Amplitude * sin(opt.Frequency * t);
     src = 'RECONSTRUCTED command (outF not logged) -- NOT a valid module-02 run';
     warning('recover_load:noAppliedForce', ...

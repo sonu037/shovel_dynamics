@@ -48,6 +48,22 @@ The kinematics are identical in both models.
 
 **P9:** the FXY X and XY cases have slope −1.0000000 on both channels, with max error 1.79–2.75e-09 N m (q3) and 2.5–4.1e-10 N (d4). The kinematics equal ORIG.
 
+*Per-case values (added 3 December 2026, after the run; copied from log lines 132–151, job 118).*
+Each case: 100 kN per non-zero component, read back as requested (G2, log lines 26–45); slope
+−1.0000000 on both channels; kinematics equal to the ORIG case at the same ω and stroke. Max |error|
+is given as q3 [N m] / d4 [N].
+
+| ω (rad/s) | Wide, Fx | Wide, Fx = Fy | Narrow, Fx | Narrow, Fx = Fy |
+|---|---|---|---|---|
+| π/10 | 1.979e-09 / 3.274e-10 | 2.328e-09 / 4.075e-10 | 1.863e-09 / 3.420e-10 | 2.095e-09 / 4.075e-10 |
+| 0.5 | 2.023e-09 / 2.556e-10 | 1.804e-09 / 3.492e-10 | 2.154e-09 / 3.783e-10 | 2.037e-09 / 3.783e-10 |
+| 0.7 | 1.804e-09 / 2.474e-10 | 1.790e-09 / 2.474e-10 | 2.212e-09 / 2.474e-10 | 2.357e-09 / 2.619e-10 |
+| 1.0 | 2.095e-09 / 2.765e-10 | 2.154e-09 / 2.910e-10 | 2.568e-09 / 3.186e-10 | 2.445e-09 / 2.910e-10 |
+| 1.36 | 1.979e-09 / 2.910e-10 | 2.154e-09 / 3.347e-10 | 2.503e-09 / 2.474e-10 | 2.750e-09 / 3.783e-10 |
+
+There is no growth with ω like the ORIG damping-rounding error (P7): the horizontal cases use exact
+damping, so their error is round-off, as in the ED cases.
+
 **P10:** distinguishable fraction from a dipper-mass error, 1 − |r|, over whole periods.
 
 | ω (rad/s) | π/10 | 0.5 | 0.7 | 1.0 | 1.36 |
