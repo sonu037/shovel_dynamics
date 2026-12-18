@@ -2784,6 +2784,27 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-12-18 — MS02P07 rev2 frozen and run: wrong COG lever arm c in a real identifier
+
+**What was done:**
+- Run script run_MS02P07_rev2.m written and checked against the cloud Python prototype. First draft calibrated on the stored 25 s window. A diagnostic (diagnose_p07_reasons.m) showed that 1.25 periods leak part of the wrong-c error into f_v3, so the user chose one whole period, 10 to 30 s as in P06 rev2 (12:04 UTC, before the freeze). Predictions recomputed by prototype and smoke; the 25 s values stay in SPEC.md as superseded draft values.
+- Spec frozen in 132aeaa after user approval (12:22 UTC; only the status line changed). One full run at 17:53 local from clean 132aeaa; outputs 92c39b1.
+- Figures F1-F3 from the saved .mat by plot_MS02P07_rev2.m. RESULTS.md written; claims row added; old P07 rows and M2_README annotated in place, nothing deleted.
+- The user's Google Drive copy of the lab PC folder was checked read-only: the two truncated protocol files are truncated there too, and no job 138 log was found (newest project file found: 2 December).
+
+**Key result:**
+- G0-G4 PASS; P1-P7 PASS. Provenance run, not a blind test.
+- c wrong by +0.10 m: saddle-only I_zz -127,392 (wide), 198,755 (narrow), 45,732 kg m^2 (both) against 287,900. Sign reverses with dc; size depends on the trajectory.
+- Pooled held-out load bias at +0.10 m: saddle only Fy -3.604 / Fx -3.421 kN; crowd only Fy +2.627 / Fx -2.300 kN. Joint, L_n = 10 m: Fy bias -0.340 but RMS 3.178 kN, a cancellation.
+- With c identified as M_d*c, the truth is returned (noise-free only).
+
+**Decisions & why:**
+- The repeated end sample (10 s and 30 s) is kept so that the window is identical to P06 rev2; it causes the small remaining f_v3 shifts.
+
+**Next step:**
+- P08 audit items. Simulink, Simscape and Simscape Multibody are still not installed on the laptop, so no new model run is possible there yet.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

@@ -20,6 +20,7 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
   - Dipper Mass: +756.6 kg (+1.4% leakage)
   - Coulomb Friction: -368 N m
   - Scientific Takeaway: Front-end geometry and COG lever arms must be calibrated accurately before rotational inertia or friction identification can be trusted.
+  - [2026-12-18, MS02P07 rev2 (spec frozen 132aeaa, run from clean 132aeaa, outputs 92c39b1, see 07_model_perturbation/rev2/RESULTS.md): the four leakage values above are superseded as evidence. With a real identifier, one whole calibration period and c wrong by +0.10 m, the saddle-only fit gives I_zz -127,392 (wide), 198,755 (narrow) or 45,732 kg m^2 (both) against 287,900; the sign of the shift reverses with dc and its size depends on the trajectory. Pooled load bias on held-out files: saddle only Fy -3.604 / Fx -3.421 kN, crowd only Fy +2.627 / Fx -2.300 kN. With c identified too, the truth is returned (noise-free data only). All gates and predictions pass; provenance run, not a blind test. The takeaway above stands.]
 - MS02P08: AUDITED & RECLASSIFIED (2026-11-17):
   - Part A (In-Sample Archive Cross-Check): 17 motion-prescribed Simscape archives cross-checked; algebraic recovery holds to numerical precision (NRMSE_q3 < 4.3e-10%). [Correction 2026-12-03: a re-listing of stored values, not a test; no observer runs; the maximum is 9.71e-10 %, not < 4.3e-10 %; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, finding 7.]
   - Part B (Forward Torque-Driven Code Verification): Initial execution in build_M2_TorqueDriven.m used an internal forward ODE solver with identical plant and observer parameters (code verification, not independent Simscape sensor validation). Planned for re-run against compliant Simscape Multibody plant with deliberately perturbed estimator parameters. [Correction 2026-12-03: Part B was re-run as MS02P08B rev2 on 2026-11-18 (all gates pass); it tests mass and COG errors, not inertia (Izz +10 % contributes about 0 kN of the 21.9 kN bias), uses noise-free sensed acceleration, Fx = 0; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, finding 8.]
@@ -90,6 +91,9 @@ Results summary:
     MS02P07  07_model_perturbation
              10 parameter perturbation cases. Confirms severe parameter leakage
              under lever arm error dc = +0.10 m (+144% inertia, +192% viscous). [Correction 2026-12-03: sign reversed: identified Izz -122,381, fv3 -3,394.2; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, finding 5.]
+             [2026-12-18 rev2: real identifier, two calibration
+             trajectories, both channels, held-out load recovery; see the
+             status block above and 07_model_perturbation/rev2/RESULTS.md]
 
     MS02P08  08_held_out
              Part A: 17 in-sample Simscape archives cross-checked (NRMSE < 4.3e-10%). [Correction 2026-12-03: re-listing, max 9.71e-10 %; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, finding 7.]
