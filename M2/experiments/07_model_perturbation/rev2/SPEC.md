@@ -1,7 +1,8 @@
 # MS02P07 rev2: what a wrong COG lever arm c does to a real identifier, and to the load
 
-**DRAFT, 18 December 2026. Not frozen.** After approval it is committed before any run and not
-edited after the run; results and any failed prediction go in `RESULTS.md`. Run script:
+**FROZEN, 18 December 2026.** Approved by Suhail (12:22 UTC) as drafted in commit `1d42803`; only this
+status line differs. Committed before the full run and not edited after it; results and any failed
+prediction go in `RESULTS.md`. Run script:
 `M2/scripts/run_MS02P07_rev2.m`.
 
 **Protocol followed:** `RESEARCH_PROTOCOL/`, as far as it is readable. Two files are truncated in git
