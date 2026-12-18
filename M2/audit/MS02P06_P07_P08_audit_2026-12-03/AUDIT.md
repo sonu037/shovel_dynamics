@@ -228,3 +228,14 @@ different, later run. Cause identified; a clean committed re-run (agreed step 7)
 
 Conclusion: the method error (Phi3(c0) \ (model − truth) instead of running an identifier) predates Antigravity;
 Antigravity carried it into the records without checking.
+
+## Addendum 2026-12-18: P08 Part A records fix (next step 5)
+
+Independent read of `M2/experiments/08_held_out/M2_p08_held_out_results.mat` in Python (scipy.io, no MATLAB):
+the 17 stored NRMSE_q3 values range 0 (P01_ZeroForce) to **9.707e-10 % (P03_Amp_10kN)**; 4.276e-10 % is
+P04_Wide_w1.360, the largest outside the amplitude sweep. This confirms finding 7 and the 2026-12-03
+corrections to claims row 'MS02P08 cross-trajectory archive consistency' and `M2_README.md`.
+The stored rms3 is 1.408e-06 N m in every archive at ω ≤ 0.314 and rises with ω (2.25e-06 to 6.05e-06 N m
+at 0.5–1.36 rad/s), so the NRMSE scales as 1/load amplitude: it is the damping-rounding floor (MS02P01 rev2),
+not a property of the load recovery. Records fix: a dated correction note was added to the header of
+`M3/m2_audit_archive/m2_p08_held_out_validation.m` (no code change). Part A needs no run.

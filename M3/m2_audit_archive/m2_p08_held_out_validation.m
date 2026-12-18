@@ -6,6 +6,14 @@ function P08 = m2_p08_held_out_validation(varargin)
 %   P04, P04b) without parameter retuning.
 %
 %   Repository: M2/scripts/m2_p08_held_out_validation.m
+%
+%   [Correction 2026-12-18, audit finding 7: this script re-lists the NRMSE
+%   values already stored in each archive (R.q3.NRMSE_pct / rmsErr). It runs
+%   no observer and recomputes nothing; the 'frozen M3 30 Hz momentum
+%   observer gains' statement above is false. The file lives in
+%   M3/m2_audit_archive/, not M2/scripts/. Maximum over the 17 archives:
+%   9.707e-10 % (P03_Amp_10kN), not 4.28e-10 %. See
+%   M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md.]
 %   Project:    IIT/SRIC/R/AEH/2026/104 (CMPDI) - IIT Kharagpur
 
 ip = inputParser;
