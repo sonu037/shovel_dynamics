@@ -1,0 +1,16 @@
+plot_MS02P06_rev2: data from frozen run at commit 714e3fa8730f9805e1bce68433cbad7cc9804c2a, MATLAB 26.2.0.3476561 (R2026b) Update 3, mode run
+F1 WIDE   V  Fy: saddle only 1.4490e-03 deg | at L_n [1 3 10] m: [0.0771163 0.0750264 0.0564781] deg | sweep range 1.9904e-02 to 7.7206e-02 deg
+F1 WIDE   H  Fx: saddle only 2.9574e-03 deg | at L_n [1 3 10] m: [0.165349 0.454314 1.13526] deg | sweep range 3.5739e-02 to 1.4527e+00 deg
+F1 WIDE   VH Fy: saddle only 5.7425e-05 deg | at L_n [1 3 10] m: [0.0725763 0.0745252 0.0564675] deg | sweep range 1.9827e-02 to 7.5445e-02 deg
+F1 WIDE   VH Fx: saddle only 1.1720e-04 deg | at L_n [1 3 10] m: [0.155614 0.451279 1.13505] deg | sweep range 1.6130e-02 to 1.4523e+00 deg
+F1 NARROW V  Fy: saddle only 1.6162e-04 deg | at L_n [1 3 10] m: [0.0171846 0.0485586 0.121103] deg | sweep range 4.4477e-03 to 1.4592e-01 deg
+F1 NARROW H  Fx: saddle only 9.6047e-04 deg | at L_n [1 3 10] m: [0.119972 0.324907 0.809558] deg | sweep range 4.6948e-02 to 9.7904e-01 deg
+F1 NARROW VH Fy: saddle only 4.0662e-07 deg | at L_n [1 3 10] m: [0.00256389 0.00273916 0.00269648] deg | sweep range 6.5497e-04 to 2.7426e-03 deg
+F1 NARROW VH Fx: saddle only 2.4165e-06 deg | at L_n [1 3 10] m: [0.0178994 0.0183277 0.0180251] deg | sweep range 6.9135e-03 to 1.8328e-02 deg
+F2 WIDE   V : saddle only 9.3924e+04 | at L_n [1 3 10] m: [2162.2 2219.7 2824.6] | minimum 2.1622e+03 at 0.9441 m
+F2 WIDE   H : saddle only 8.9338e+04 | at L_n [1 3 10] m: [2042.9 724.53 238.93] | minimum 1.6262e+02 at 27.3842 m
+F2 WIDE   VH: saddle only 3.5051e+06 | at L_n [1 3 10] m: [2527 2421.4 2846.5] | minimum 2.4091e+03 at 2.0535 m
+F2 NARROW V : saddle only 8.5690e+05 | at L_n [1 3 10] m: [8464.5 2996.3 1200.5] | minimum 9.8751e+02 at 21.1349 m
+F2 NARROW H : saddle only 5.6349e+05 | at L_n [1 3 10] m: [1296.5 496.13 228.35] | minimum 2.1202e+02 at 14.9624 m
+F2 NARROW VH: saddle only 4.6925e+08 | at L_n [1 3 10] m: [66505 61932 59331] | minimum 5.9041e+04 at 12.5893 m
+DONE

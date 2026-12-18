@@ -2763,6 +2763,27 @@ not deleted, with the supersession recorded in place.
 
 ---
 
+## 2026-12-18 — MS02P06 rev2 frozen and run: identifiability to the frozen Module 06 method
+
+**What was done:**
+- Work moved to the user's laptop (the lab PC is no longer available): Git 2.56.1, MATLAB R2026b Update 3, clone in C:\shovel-dynamics\shovel_dynamics, local branch claude/m2-p06-rev2 from a54ad87. R2026b has no bundled Java and the run script computes its MD5s with Java, so Amazon Corretto 8 JRE (1.8.0_514) was installed; the script was not changed.
+- Spec frozen as drafted in 714e3fa after user approval (only the DRAFT line changed). Smoke 16:52 stopped at G1 (no Java); smoke 17:03 complete, tempdir only; frozen run 17:04 from clean 714e3fa; outputs dc7bbac.
+- Figures F1 (angle vs L_n) and F2 (kappa vs L_n) from the saved .mat by a separate script, `plot_MS02P06_rev2.m`, because the run script makes none. RESULTS.md written; claims row added; P06 rows and M2_README annotated in place.
+
+**Key result:**
+- G0-G3 PASS; P1-P7 and P9 PASS; P8 PASS for the 6 stated values, 36 not checkable (only in the job 138 log on the lab PC). Predictions came from R2025b, so the release change did not alter the compared values.
+- Saddle channel alone, full column set, pi/10 rad/s: load-column angle 0.00016-0.0030 deg for one load component, 4.1e-07 to 1.2e-04 deg for both. The load column is almost inside the span of M_d, Izz, c, fv3 and the constant.
+- Extension with the crowd channel, L_n = 1-10 m: horizontal 0.12-1.14 deg, vertical 0.017-0.12 deg; both components on the narrow stroke about 0.003 (Fy) and 0.018 deg (Fx).
+- The 18 Nov numbers (495.87, 41.42, 22.45) are reproduced; they cover the load and mass columns only.
+
+**Decisions & why:**
+- No conditioning label assigned and no L_n called an optimum (spec). L_n and the resolution priors stay design choices with no source.
+
+**Next step:**
+- Recover the job 138 log if the lab PC becomes reachable, to close P8. Install Simulink, Simscape and Simscape Multibody on the laptop before any model run. Then P07 and P08.
+
+---
+
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

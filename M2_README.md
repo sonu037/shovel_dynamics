@@ -13,6 +13,7 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
   - Like-for-Like at handle rate comparable to Rasuli field data (omega_traj = 0.314 rad/s, peak q3dot ~ 0.082 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a 22x reduction at s_bar = 10 m, provisional until noise-based weighting via P05 Map 3). [Correction 2026-12-03: 22.45 is the conditioning of two unit-normalised columns (kappa = cot(theta/2), nothing beyond r); P06 was not run to the frozen Module 06 method. The later L_n = 2.80 m weighting run (claims row 'MS02P06 noise-weighting run') is NOT VALID AS STATED; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, findings 1-2.]
   - Fast Trajectory Stress Test (omega_traj = 1.36 rad/s, 4.4x field speed): Single-channel kappa_2 = 153.71 -> Joint 2-channel kappa_2 = 3.77 (41x reduction). [Correction 2026-12-03: 29.70 deg / 3.77 are this fast case (4.4x field speed) and must not be used as the headline; at field speed the values are 5.10 deg / 22.45; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, finding 3.]
   - Note on Dimensional Weighting: Both kappa_2 and the joint subspace angle depend on crowd weighting s_bar (ratio of N m to N): for Narrow Bi at omega_traj = 0.314 rad/s, theta_joint changes with s_bar (1.08 deg at s_bar=1 m, 5.10 deg at s_bar=10 m, 1.30 deg at s_bar=100 m; verified in m2_check_kappa_repro.m).
+  - [2026-12-18, MS02P06 rev2 (spec frozen 714e3fa, run from clean 714e3fa, outputs dc7bbac, see 06_identifiability/rev2/RESULTS.md): P06 now run to the frozen Module 06 method. All gates and all checkable predictions pass (36 of the P8 values are not checkable without the job 138 log). The numbers above use two columns (load and mass); with the full column set (M_d, I_zz, c, f_v3, constant) the saddle channel alone gives a load-column angle of 0.00016 to 0.0030 deg for one load component and 4.1e-07 to 1.2e-04 deg for both. The 22x reduction and 'resolves' above refer to the two-column case only. With the crowd channel added (extension, L_n = 1-10 m, a design choice): 0.12-1.14 deg horizontal, 0.017-0.12 deg vertical; with both components, narrow stroke, about 0.003 (Fy) and 0.018 deg (Fx). No conditioning label is assigned.]
 - MS02P07: FULL PARAMETER LEAKAGE REPORTED (2026-11-17). Basis regression on analytical inverse equations confirms that a +0.10 m error in COG lever arm c leaks severely into all parameters:
   - Rotational Inertia: +415,995 kg m^2 (+144.5% leakage) [Correction 2026-12-03: sign and reading wrong: this is a projection of (model - truth), not an identified value. Identifying with c held 0.10 m wrong gives Md 53,553.8 kg (-1.37 %), Izz -122,381 kg m^2, fv3 -3,394.2 N m s/rad; one trajectory, saddle channel only; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, findings 5-6.]
   - Viscous Friction: +7,294 N m s/rad (+191.9% leakage)
@@ -81,6 +82,10 @@ Results summary:
              saddle collinearity (kappa_2 = 497.71) resolved by joint 2-channel
              estimation (kappa_2 = 22.45, 22x reduction). Fast trajectory reaches [Correction 2026-12-03: see the status block above; L_n = 2.80 m run not valid as stated; see M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md, findings 1-3.]
              kappa_2 = 3.77 under 1.36 rad/s (4.4x normal speed).
+             [2026-12-18 rev2: run to the frozen Module 06 method with the
+             full column set; saddle-only load-column angle <= 0.0030 deg at
+             pi/10 rad/s; see the status block above and
+             06_identifiability/rev2/RESULTS.md]
 
     MS02P07  07_model_perturbation
              10 parameter perturbation cases. Confirms severe parameter leakage
