@@ -1,6 +1,6 @@
 # MS02P06 rev2: identifiability to the frozen method, with a labelled crowd-channel extension
 
-**DRAFT, 3 December 2026. Not frozen.** Written for the user's review. After approval it is
+**FROZEN 18 December 2026.** Approved by the user as drafted (18 Dec 2026). After this commit the spec is not edited; results and any failed prediction go in RESULTS.md. Written for the user's review. After approval it is
 committed before any run and not edited after the run; results and any failed prediction go in
 `RESULTS.md`.
 
