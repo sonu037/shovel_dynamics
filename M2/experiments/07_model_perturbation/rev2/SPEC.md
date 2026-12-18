@@ -88,13 +88,7 @@ L_n = 1 m; c = (M_d·c)/M_d.
 ## Predictions
 
 Pre-run, independent Python prototype, 18 Dec 2026, `prototype_p07_rev2.py`; output
-`prototype_p07_rev2_output.txt`.
-
-> **Draft note on provenance, to settle before freeze.** The numbers below came from a prototype run
-> in a cloud session, not on this laptop. That script and its output are not in this repository. The
-> `prototype_p07_rev2.py` and `prototype_p07lib.py` here were written again on the laptop from this
-> spec and have **not been run** (no Python installed), so there is no
-> `prototype_p07_rev2_output.txt` yet.
+`prototype_p07_rev2_output.txt` (MD5 `e0cdd36379cefd8512c2a35842e90aed`).
 
 **Tolerance:** 0.1 % relative or the last printed digit, whichever is larger.
 

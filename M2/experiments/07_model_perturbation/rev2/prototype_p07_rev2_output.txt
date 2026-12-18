@@ -1,0 +1,43 @@
+saddle cal=W  dc=+0.00 Md=  -0.000% Izz=      287900 fv3=   3800.0 fv4=  1473.0 | val Fy bias  -0.000 rms  0.000 kN, Fx bias  -0.000 rms  0.000 kN
+saddle cal=W  dc=-0.10 Md=  +1.413% Izz=      707511 fv3=   5482.0 fv4=  1473.0 | val Fy bias  +4.647 rms  6.165 kN, Fx bias  +3.827 rms  5.428 kN
+saddle cal=W  dc=-0.05 Md=  +0.702% Izz=      496371 fv3=   4635.4 fv4=  1473.0 | val Fy bias  +2.307 rms  3.061 kN, Fx bias  +1.900 rms  2.695 kN
+saddle cal=W  dc=+0.05 Md=  -0.692% Izz=       82043 fv3=   2975.6 fv4=  1473.0 | val Fy bias  -2.275 rms  3.019 kN, Fx bias  -1.874 rms  2.658 kN
+saddle cal=W  dc=+0.10 Md=  -1.374% Izz=     -121254 fv3=   2162.1 fv4=  1473.0 | val Fy bias  -4.519 rms  5.996 kN, Fx bias  -3.722 rms  5.279 kN
+saddle cal=N  dc=+0.00 Md=  +0.000% Izz=      287900 fv3=   3800.0 fv4=  1473.0 | val Fy bias  +0.000 rms  0.000 kN, Fx bias  -0.000 rms  0.000 kN
+saddle cal=N  dc=-0.10 Md=  +1.203% Izz=      377410 fv3=   3993.2 fv4=  1473.0 | val Fy bias  +3.021 rms  3.204 kN, Fx bias  +3.247 rms  3.287 kN
+saddle cal=N  dc=-0.05 Md=  +0.598% Izz=      332524 fv3=   3896.0 fv4=  1473.0 | val Fy bias  +1.502 rms  1.592 kN, Fx bias  +1.614 rms  1.633 kN
+saddle cal=N  dc=+0.05 Md=  -0.591% Izz=      243533 fv3=   3705.1 fv4=  1473.0 | val Fy bias  -1.484 rms  1.574 kN, Fx bias  -1.595 rms  1.614 kN
+saddle cal=N  dc=+0.10 Md=  -1.174% Izz=      199419 fv3=   3611.3 fv4=  1473.0 | val Fy bias  -2.951 rms  3.129 kN, Fx bias  -3.171 rms  3.209 kN
+saddle cal=WN dc=+0.00 Md=  +0.000% Izz=      287900 fv3=   3800.0 fv4=  1473.0 | val Fy bias  +0.000 rms  0.000 kN, Fx bias  -0.000 rms  0.000 kN
+saddle cal=WN dc=-0.10 Md=  +1.283% Izz=      527443 fv3=   3379.5 fv4=  1473.0 | val Fy bias  +3.690 rms  4.171 kN, Fx bias  +3.500 rms  3.927 kN
+saddle cal=WN dc=-0.05 Md=  +0.637% Izz=      407049 fv3=   3595.2 fv4=  1473.0 | val Fy bias  +1.834 rms  2.073 kN, Fx bias  +1.739 rms  1.951 kN
+saddle cal=WN dc=+0.05 Md=  -0.630% Izz=      169973 fv3=   3994.2 fv4=  1473.0 | val Fy bias  -1.811 rms  2.047 kN, Fx bias  -1.717 rms  1.926 kN
+saddle cal=WN dc=+0.10 Md=  -1.251% Izz=       53246 fv3=   4178.3 fv4=  1473.0 | val Fy bias  -3.600 rms  4.069 kN, Fx bias  -3.413 rms  3.829 kN
+joint  cal=W  dc=+0.00 Md=  +0.000% Izz=      287900 fv3=   3800.0 fv4=  1473.0 | val Fy bias  -0.000 rms  0.000 kN, Fx bias  -0.000 rms  0.000 kN
+joint  cal=W  dc=-0.10 Md=  +0.437% Izz=      506835 fv3= -64663.0 fv4=  2200.7 | val Fy bias  -0.181 rms  1.439 kN, Fx bias  +2.893 rms  3.418 kN
+joint  cal=W  dc=-0.05 Md=  +0.219% Izz=      397485 fv3= -30279.4 fv4=  1837.8 | val Fy bias  -0.085 rms  0.720 kN, Fx bias  +1.444 rms  1.707 kN
+joint  cal=W  dc=+0.05 Md=  -0.220% Izz=      178093 fv3=  37575.9 fv4=  1106.3 | val Fy bias  +0.074 rms  0.719 kN, Fx bias  -1.440 rms  1.704 kN
+joint  cal=W  dc=+0.10 Md=  -0.441% Izz=       68074 fv3=  71049.3 fv4=   737.8 | val Fy bias  +0.137 rms  1.439 kN, Fx bias  -2.876 rms  3.404 kN
+joint  cal=N  dc=+0.00 Md=  -0.000% Izz=      287900 fv3=   3800.0 fv4=  1473.0 | val Fy bias  -0.000 rms  0.000 kN, Fx bias  -0.000 rms  0.000 kN
+joint  cal=N  dc=-0.10 Md=  +0.457% Izz=      407669 fv3= -57731.5 fv4=  7166.8 | val Fy bias  -0.294 rms  3.130 kN, Fx bias  +2.778 rms  4.872 kN
+joint  cal=N  dc=-0.05 Md=  +0.229% Izz=      347749 fv3= -26824.6 fv4=  4323.9 | val Fy bias  -0.143 rms  1.568 kN, Fx bias  +1.386 rms  2.435 kN
+joint  cal=N  dc=+0.05 Md=  -0.229% Izz=      228124 fv3=  34143.6 fv4= -1385.6 | val Fy bias  +0.135 rms  1.573 kN, Fx bias  -1.381 rms  2.434 kN
+joint  cal=N  dc=+0.10 Md=  -0.459% Izz=      168423 fv3=  64207.5 fv4= -4251.7 | val Fy bias  +0.261 rms  3.151 kN, Fx bias  -2.757 rms  4.866 kN
+joint  cal=WN dc=+0.00 Md=  -0.000% Izz=      287900 fv3=   3800.0 fv4=  1473.0 | val Fy bias  -0.000 rms  0.000 kN, Fx bias  -0.000 rms  0.000 kN
+joint  cal=WN dc=-0.10 Md=  +0.442% Izz=      458105 fv3= -61590.1 fv4=  2295.3 | val Fy bias  -0.255 rms  1.095 kN, Fx bias  +2.833 rms  3.181 kN
+joint  cal=WN dc=-0.05 Md=  +0.222% Izz=      373029 fv3= -28748.9 fv4=  1885.0 | val Fy bias  -0.123 rms  0.546 kN, Fx bias  +1.414 rms  1.588 kN
+joint  cal=WN dc=+0.05 Md=  -0.223% Izz=      202725 fv3=  36057.6 fv4=  1059.4 | val Fy bias  +0.113 rms  0.542 kN, Fx bias  -1.409 rms  1.583 kN
+joint  cal=WN dc=+0.10 Md=  -0.446% Izz=      117511 fv3=  68025.1 fv4=   644.2 | val Fy bias  +0.218 rms  1.081 kN, Fx bias  -2.814 rms  3.160 kN
+--- joint L_n sweep, cal=WN, dc=+0.10 / -0.10
+L=  1 dc=-0.10 Md= +1.259% Izz=   525482 fv3=   1542.3 fv4=  3794.4 | Fy +3.578/4.289 Fx +3.482/4.152 kN
+L=  1 dc=+0.10 Md= -1.229% Izz=    55006 fv3=   5927.0 fv4=  -793.1 | Fy -3.495/4.189 Fx -3.397/4.051 kN
+L=  3 dc=-0.10 Md= +1.097% Izz=   512067 fv3= -11027.9 fv4=  3495.9 | Fy +2.815/3.471 Fx +3.353/3.947 kN
+L=  3 dc=+0.10 Md= -1.077% Izz=    67135 fv3=  17977.3 fv4=  -514.2 | Fy -2.775/3.417 Fx -3.284/3.867 kN
+L= 10 dc=-0.10 Md= +0.442% Izz=   458105 fv3= -61590.1 fv4=  2295.3 | Fy -0.255/1.095 Fx +2.833/3.181 kN
+L= 10 dc=+0.10 Md= -0.446% Izz=   117511 fv3=  68025.1 fv4=   644.2 | Fy +0.218/1.081 Fx -2.814/3.160 kN
+--- crowd only, cal=WN
+dc=-0.10 Md= -0.005% fv4=  1475.2 | Fy -2.623/3.305 Fx +2.302/2.617 kN
+dc=+0.10 Md= +0.005% fv4=  1470.8 | Fy +2.625/3.315 Fx -2.301/2.622 kN
+--- control: base-parameter identifier (c free), saddle+crowd L=1
+Md 54300.000000 c -1.320000000 Izz 287900.0000 fv3 3800.000000 fv4 1473.000000
+val files: ['MS02P04_rev2_FXY_XY_N_w0p314.mat', 'MS02P04_rev2_FXY_XY_N_w0p500.mat', 'MS02P04_rev2_FXY_XY_N_w0p700.mat', 'MS02P04_rev2_FXY_XY_N_w1p000.mat', 'MS02P04_rev2_FXY_XY_N_w1p360.mat', 'MS02P04_rev2_FXY_XY_W_w0p314.mat', 'MS02P04_rev2_FXY_XY_W_w0p500.mat', 'MS02P04_rev2_FXY_XY_W_w0p700.mat', 'MS02P04_rev2_FXY_XY_W_w1p000.mat', 'MS02P04_rev2_FXY_XY_W_w1p360.mat']
