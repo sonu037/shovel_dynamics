@@ -1,0 +1,85 @@
+MS02P04_rev2_ED_W_w0p314.mat       q3 30.00..60.00 deg |q3d|max 0.0822 | r 5.430..9.430 mean 7.693 | s 8.250..12.250 | corr(r,q3dd) -1.000 corr(r,q3d) -0.098 | mean q3d -0.01015
+MS02P04_rev2_ED_N_w0p314.mat       q3 30.00..60.00 deg |q3d|max 0.0822 | r 8.180..8.720 mean 8.485 | s 11.000..11.540 | corr(r,q3dd) -1.000 corr(r,q3d) -0.098 | mean q3d -0.01015
+MS02P04_rev2_FXY_XY_N_w0p314.mat   q3 30.00..60.00 deg |q3d|max 0.0822 | r 8.180..8.720 mean 8.485 | s 11.000..11.540 | corr(r,q3dd) -1.000 corr(r,q3d) -0.098 | mean q3d -0.01015
+MS02P04_rev2_FXY_XY_N_w0p500.mat   q3 30.01..59.99 deg |q3d|max 0.1308 | r 8.180..8.720 mean 8.449 | s 11.000..11.540 | corr(r,q3dd) -1.000 corr(r,q3d) 0.005 | mean q3d 0.00048
+MS02P04_rev2_FXY_XY_N_w0p700.mat   q3 30.02..59.98 deg |q3d|max 0.1830 | r 8.180..8.720 mean 8.443 | s 11.000..11.540 | corr(r,q3dd) -1.000 corr(r,q3d) 0.043 | mean q3d 0.01205
+MS02P04_rev2_FXY_XY_N_w1p000.mat   q3 30.04..59.96 deg |q3d|max 0.2611 | r 8.181..8.719 mean 8.451 | s 11.001..11.539 | corr(r,q3dd) -1.000 corr(r,q3d) 0.001 | mean q3d -0.00016
+MS02P04_rev2_FXY_XY_N_w1p360.mat   q3 30.07..59.93 deg |q3d|max 0.3544 | r 8.181..8.719 mean 8.465 | s 11.001..11.539 | corr(r,q3dd) -1.000 corr(r,q3d) -0.002 | mean q3d -0.00205
+MS02P04_rev2_FXY_XY_W_w0p314.mat   q3 30.00..60.00 deg |q3d|max 0.0822 | r 5.430..9.430 mean 7.693 | s 8.250..12.250 | corr(r,q3dd) -1.000 corr(r,q3d) -0.098 | mean q3d -0.01015
+MS02P04_rev2_FXY_XY_W_w0p500.mat   q3 30.01..59.99 deg |q3d|max 0.1308 | r 5.431..9.429 mean 7.423 | s 8.251..12.249 | corr(r,q3dd) -1.000 corr(r,q3d) 0.005 | mean q3d 0.00048
+MS02P04_rev2_FXY_XY_W_w0p700.mat   q3 30.02..59.98 deg |q3d|max 0.1830 | r 5.432..9.428 mean 7.377 | s 8.252..12.248 | corr(r,q3dd) -1.000 corr(r,q3d) 0.043 | mean q3d 0.01205
+MS02P04_rev2_FXY_XY_W_w1p000.mat   q3 30.04..59.96 deg |q3d|max 0.2611 | r 5.435..9.425 mean 7.440 | s 8.255..12.245 | corr(r,q3dd) -1.000 corr(r,q3d) 0.001 | mean q3d -0.00016
+MS02P04_rev2_FXY_XY_W_w1p360.mat   q3 30.07..59.93 deg |q3d|max 0.3544 | r 5.439..9.421 mean 7.542 | s 8.259..12.241 | corr(r,q3dd) -1.000 corr(r,q3d) -0.002 | mean q3d -0.00205
+cal 1: 2001 samples, t 10.00..30.00
+cal 2: 2001 samples, t 10.00..30.00
+
+Shift of each parameter by misfit part (Md %, Izz, fv3, fv4); dc=+0.10
+S  CAL_W  total: Md -1.3744% Izz -415292 fv3 -16.3 fv4 +0.0
+      gravity            -1.3737% -334084 -22.9 +0.0
+      r^2 qdd            +0.0100% -81555 +3.5 +0.0
+      Coriolis           -0.0108% +347 +3.0 +0.0
+S  CAL_N  total: Md -1.1744% Izz -89145 fv3 -1.9 fv4 +0.0
+      gravity            -1.1744% +3156 -2.8 +0.0
+      r^2 qdd            +0.0012% -92695 +0.5 +0.0
+      Coriolis           -0.0012% +395 +0.4 +0.0
+S  W+N    total: Md -1.2488% Izz -242168 fv3 -1.7 fv4 +0.0
+      gravity            -1.2481% -155511 -5.3 +0.0
+      r^2 qdd            +0.0046% -87586 +1.7 +0.0
+      Coriolis           -0.0052% +929 +1.9 +0.0
+S W+N -.1 total: Md +1.2803% Izz +247353 fv3 +1.6 fv4 +0.0
+      gravity            +1.2796% +161781 +5.2 +0.0
+      r^2 qdd            -0.0047% +86474 -1.7 +0.0
+      Coriolis           +0.0053% -902 -1.9 +0.0
+C  W+N    total: Md +0.0049% Izz +0 fv3 +0.0 fv4 -0.0
+      crowd centripetal  +0.0049% +0 +0.0 -0.0
+J1    W+N  total: Md -1.2288% Izz -245728 fv3 +5.7 fv4 -8.3
+      gravity            -1.2283% -159055 +2.0 -8.2
+      r^2 qdd            +0.0045% -87573 +1.7 +0.0
+      Coriolis           -0.0051% +914 +2.0 -0.0
+      crowd centripetal  +0.0001% -14 +0.0 -0.1
+J3    W+N  total: Md -1.0895% Izz -270588 fv3 +57.3 fv4 -7.3
+      gravity            -1.0895% -183806 +53.4 -7.3
+      r^2 qdd            +0.0040% -87483 +1.5 +0.0
+      Coriolis           -0.0045% +811 +2.2 -0.0
+      crowd centripetal  +0.0006% -110 +0.2 -0.1
+J10   W+N  total: Md -0.4741% Izz -380382 fv3 +285.3 fv4 -3.2
+      gravity            -0.4769% -293118 +280.5 -3.2
+      r^2 qdd            +0.0017% -87083 +0.6 +0.0
+      Coriolis           -0.0020% +355 +3.1 -0.0
+      crowd centripetal  +0.0030% -536 +1.1 -0.0
+J100  W+N  total: Md -0.0028% Izz -464471 fv3 +460.0 fv4 -0.1
+      gravity            -0.0077% -376838 +454.4 -0.1
+      r^2 qdd            +0.0000% -86776 +0.0 +0.0
+      Coriolis           -0.0000% +6 +3.8 -0.0
+      crowd centripetal  +0.0048% -863 +1.8 -0.0
+J1000 W+N  total: Md +0.0048% Izz -465832 fv3 +462.8 fv4 -0.0
+      gravity            -0.0001% -378193 +457.2 -0.0
+      r^2 qdd            +0.0000% -86771 -0.0 +0.0
+      Coriolis           -0.0000% +0 +3.9 -0.0
+      crowd centripetal  +0.0049% -868 +1.8 -0.0
+
+Same, without the repeated end sample: 10 <= t < 30 s
+S  W      total: Md -1.3745% Izz -415289 fv3 +0.0 fv4 +0.0
+      gravity            -1.3737% -334080 +0.0 +0.0
+      r^2 qdd            +0.0100% -81556 +0.0 +0.0
+      Coriolis           -0.0108% +346 -0.0 +0.0
+S  W+N    total: Md -1.2488% Izz -242167 fv3 +0.0 fv4 +0.0
+      gravity            -1.2481% -155509 +0.0 +0.0
+      r^2 qdd            +0.0046% -87587 +0.0 +0.0
+      Coriolis           -0.0052% +928 -0.0 +0.0
+J10  W+N  total: Md -0.4741% Izz -380412 fv3 +0.0 fv4 -0.0
+      gravity            -0.4769% -293147 +0.0 -0.0
+      r^2 qdd            +0.0017% -87083 +0.0 +0.0
+      Coriolis           -0.0020% +355 -0.0 -0.0
+      crowd centripetal  +0.0030% -536 +0.0 +0.0
+
+Force bias split [kN], W+N, dc=+0.10, pooled validation: from saddle torque error Q3 and crowd force error Q4
+S Ln    1 | Fy: Q3 -0.289 Q4 -3.314 total -3.604 | Fx: Q3 -0.281 Q4 -3.140 total -3.421
+C Ln    1 | Fy: Q3 +2.709 Q4 -0.082 total +2.627 | Fx: Q3 -2.218 Q4 -0.082 total -2.300
+J Ln    1 | Fy: Q3 -0.257 Q4 -3.263 total -3.519 | Fx: Q3 -0.321 Q4 -3.092 total -3.413
+J Ln    3 | Fy: Q3 -0.029 Q4 -2.904 total -2.932 | Fx: Q3 -0.605 Q4 -2.752 total -3.357
+J Ln   10 | Fy: Q3 +0.977 Q4 -1.317 total -0.340 | Fx: Q3 -1.857 Q4 -1.251 total -3.108
+J Ln  100 | Fy: Q3 +1.748 Q4 -0.102 total +1.646 | Fx: Q3 -2.817 Q4 -0.101 total -2.918
+J Ln 1000 | Fy: Q3 +1.760 Q4 -0.083 total +1.678 | Fx: Q3 -2.832 Q4 -0.082 total -2.914
+
+Control regressor: rank 5 of 5, cond (unit columns) 13.67

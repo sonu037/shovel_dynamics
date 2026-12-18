@@ -92,7 +92,7 @@ f_v4 1473; g 9.80665; x_ref 1.50).
   file and pooled; c and the other parameters from the control.
 - **Controlled (held fixed):** plant model and equations (ED, M1 friction, no Coulomb term); true
   parameters (`shovel_params.m`); calibration and validation files, so also the trajectories and
-  loads; trimmed window (t ≥ 5 s, 25 s long); load station x_ref; least squares without
+  loads; calibration window (10 to 30 s) and validation window (5 to 30 s); load station x_ref; least squares without
   regularisation; noise-free signals.
 - **Varies, but not as a test variable:** the validation files differ in trajectory frequency and
   crowd range. Per-file values are saved so that this is not hidden by pooling.
@@ -101,7 +101,12 @@ f_v4 1473; g 9.80665; x_ref 1.50).
 ## Method
 
 **Known-load calibration:** y3 = tau3_meas + Qq3_pred, y4 = f4_meas + Qd4_pred. c fixed at c0 + Δc,
-r = d4 + c; θ = [M_d, I_zz, f_v3, f_v4] by ordinary least squares over the trimmed window.
+r = d4 + c; θ = [M_d, I_zz, f_v3, f_v4] by ordinary least squares over the calibration
+window below.
+
+**Calibration window:** t from 10 to 30 s inclusive, 2001 samples: one whole trajectory period at
+π/10 rad/s, the same window as MS02P06 rev2. **Validation window:** the stored trimmed window,
+t from 5 to 30 s. Changed before the freeze, with reason: see "Superseded draft values".
 
 - Saddle columns: [r² q̈3 + 2 r ḋ4 q̇3 + g r cos q3, q̈3, q̇3, 0].
 - Crowd columns: [d̈4 − r q̇3² + g sin q3, 0, 0, ḋ4].
@@ -132,29 +137,33 @@ L_n = 1 m; c = (M_d·c)/M_d.
 - **G2:** tau3_model and f4_model recomputed equal the stored values to a relative error ≤ 1e-12 in
   every file.
 - **G3:** stored Qq3_pred and Qd4_pred equal the formula from the stored Fx and Fy to ≤ 1e-6.
+- **G4:** the calibration window is one whole period: in CAL_W and CAL_N it runs from 10 to 30 s and
+  q3 at its two ends differs by ≤ 1e-6 rad.
 
 ## Predictions
 
-Pre-run, independent Python prototype, 18 Dec 2026, `prototype_p07_rev2.py`; output
-`prototype_p07_rev2_output.txt` (MD5 `e0cdd36379cefd8512c2a35842e90aed`).
+Pre-run, independent Python prototype with the one-period calibration window, 18 Dec 2026,
+`prototype_p07_rev2_window1.py` (MD5 `0bba72cd551fc58918e04d14dd30e798`). Its output has MD5
+`4448ccf3ff714a3982e93ba578f46c88`; the output is held in the Claude project files and is not in this
+repository, because the laptop that made this commit has no Python to reproduce it.
 
 **Tolerance:** 0.1 % relative or the last printed digit, whichever is larger.
 
 | | Prediction |
 |---|---|
 | P1 | Δc = 0: every channel choice and calibration set returns the true θ; F_y, F_x errors ≤ 1e-6 kN |
-| P2 | S, CAL_W, Δc +0.10: M_d −1.374 %, I_zz −121,254, f_v3 2,162.1 |
-| P3 | S, CAL_W+CAL_N: Δc +0.10 → I_zz 53,246, f_v3 4,178.3; Δc −0.10 → I_zz 527,443, f_v3 3,379.5 (CAL_N alone: 199,419 / 377,410) |
-| P4 | S, CAL_W+CAL_N, validation pooled: Δc +0.10 → F_y bias −3.600 / RMS 4.069 kN, F_x −3.413 / 3.829; Δc +0.05 → F_y −1.811 / 2.047, F_x −1.717 / 1.926 |
-| P5 | C, CAL_W+CAL_N, Δc ±0.10: M_d within ±0.005 %, F_y bias ±2.62 kN (+2.625 at +0.10), F_x ∓2.30 kN |
-| P6 | J, CAL_W+CAL_N, Δc +0.10: L_n 1 → F_y −3.495/4.189, F_x −3.397/4.051; 3 → −2.775/3.417, −3.284/3.867; 10 → +0.218/1.081, −2.814/3.160. f_v3 non-physical as L_n grows (68,025 at 10 m) |
+| P2 | S, CAL_W, Δc +0.10: M_d −1.374 %, I_zz −127,392, f_v3 3,783.7 |
+| P3 | S, CAL_W+CAL_N: Δc +0.10 → I_zz 45,732, f_v3 3,798.3; Δc −0.10 → I_zz 535,253, f_v3 3,801.6 (CAL_N alone, I_zz at +0.10 / −0.10: 198,755 / 378,090) |
+| P4 | S, CAL_W+CAL_N, validation pooled: Δc +0.10 → F_y bias −3.604 / RMS 4.109 kN, F_x −3.421 / 3.875; Δc +0.05 → F_y −1.813 / 2.067, F_x −1.721 / 1.950 |
+| P5 | C, CAL_W+CAL_N: M_d within ±0.005 %, f_v4 1473.0; F_y bias +2.627 kN at Δc +0.10 and −2.624 at −0.10; F_x bias −2.300 and +2.302 |
+| P6 | J, CAL_W+CAL_N, Δc +0.10 (bias/RMS, kN): L_n 1 → F_y −3.519/4.049, F_x −3.413/3.885; 3 → −2.932/3.665, −3.357/3.968; 10 → −0.340/3.178, −3.108/4.538. f_v3 4,085.3 at L_n 10 m |
 | P7 | Control: c = −1.320000000 m; M_d, I_zz, f_v3, f_v4 equal truth to ≥ 6 significant figures |
 
 ### Physical reason for each prediction
 
 **Status of these reasons.** They were written on 18 December 2026 *after* the prototype and the
 smoke run had given the numbers, so they are explanations, not blind hypotheses. They were tested
-with `diagnose_p07_reasons.m` (output `diagnose_p07_reasons_output.txt`), which splits each parameter
+with `diagnose_p07_reasons_window1.m` (output `diagnose_p07_reasons_window1_output.txt`), which splits each parameter
 shift exactly into gravity, inertia, Coriolis and centripetal parts. The numbers in the table above
 also come from the same data and equations as the run, so agreement shows that the calculation is
 correct and repeatable. It is not a blind test of the physics.
@@ -166,16 +175,43 @@ correct and repeatable. It is not a blind test of the physics.
 | P3 | Same mechanism. The narrow trajectory has little crowd travel, so its leftover gravity part is small and nearly cancelled by the effect of the lower M_d on the r² q̈3 term. Mainly the direct inertia part remains, so I_zz is less wrong. CAL_W+CAL_N lies between the two. Reversing Δc reverses the shifts; they are not exactly equal and opposite because c enters the fitted columns nonlinearly |
 | P4 | The saddle fit hides the wrong c by lowering M_d, so the saddle torque is nearly right, but the crowd force then uses a mass that is too low. The missing M_d·g·sin q3 is read as a load and gives most of the negative F_y and F_x bias. At half the Δc the error is close to half |
 | P5 | In the crowd equation c appears only in −M_d·c·q̇3², which is small beside g sin q3 at these speeds, so M_d stays nearly true. The crowd force is then right, and the uncorrected saddle torque M_d·g·Δc·cos q3 is read as a load: F_y has the sign of Δc and F_x the opposite sign |
-| P6 | As L_n grows, the crowd rows hold M_d near its true value, so M_d can no longer absorb the saddle gravity error. The bias moves from the S pattern towards the C pattern. F_y has opposite signs in those two patterns, so it passes through zero; the small F_y bias at 10 m is a cancellation and **not** better accuracy, as the F_x bias shows. The gravity error that remains goes into I_zz and f_v3. f_v3: see the note on the window |
+| P6 | As L_n grows, the crowd rows hold M_d near its true value, so M_d can no longer absorb the saddle gravity error. The bias moves from the S pattern towards the C pattern. F_y has opposite signs in those two patterns, so it passes through zero at a larger L_n (it is −0.340 kN at 10 m and +1.646 kN at 100 m in the diagnostic). The small F_y bias at 10 m is therefore a cancellation and **not** better accuracy: the F_y RMS stays at 3.178 kN and the F_x bias at −3.108 kN. The gravity error that remains goes into I_zz. f_v3: see the note on the window |
 | P7 | With M_d·c as its own parameter the model is linear in θ_b and contains the true solution. All five columns are independent on CAL_W+CAL_N, so the noise-free fit returns it |
 
-**Note on the window (f_v3 in P2, P3 and P6).** The calibration period is 20 s (π/10 rad/s) and the
-trimmed window is 25 s, which is 1.25 periods. Over whole periods q̇3 is orthogonal to the gravity,
+**Note on the window (f_v3 in P2, P3 and P6).** Over a whole period q̇3 is orthogonal to the gravity,
 inertia and Coriolis errors, because they depend on position and acceleration while q̇3 is 90° out of
-phase. Over 1.25 periods it is not, and part of the error leaks into f_v3. The diagnostic repeats the
-fit on 5–25 s (one period) and the f_v3 shift disappears in S and in J at L_n = 10 m. So the wrong
-f_v3 values are a joint effect of the wrong c **and** the window, and must not be reported as an
-effect of c alone. The window is kept as stored; no case or prediction is changed.
+phase. A wrong c should then leave f_v3 unchanged. The small shifts that remain (−16.3 in P2, −1.7
+and +1.6 in P3, +285.3 N m s/rad at L_n = 10 m in P6) come from the repeated end sample: the window
+includes both t = 10 s and t = 30 s, which are the same point of the cycle. The diagnostic drops the
+sample at 30 s and the shift becomes 0.0 in the cases it tests (S on CAL_W, S on CAL_W+CAL_N, J at
+L_n = 10 m). The end sample is kept so that the window is identical to MS02P06 rev2.
+
+### Superseded draft values (25 s window, 1.25 periods), 18 December 2026
+
+The first draft (commits `367a50a` to `bc7723f`, never frozen, never run in full mode) calibrated on
+the stored trimmed window, 5 to 30 s. Suhail chose one whole period on 18 December 2026, 12:04 UTC,
+before the freeze. Reason: the diagnostic `diagnose_p07_reasons.m` showed that the 1.25-period window
+leaks part of the wrong-c error into f_v3. P1 and P7 are the same for both windows. Source of the
+values: `prototype_p07_rev2.py`, output `prototype_p07_rev2_output.txt`
+(MD5 `e0cdd36379cefd8512c2a35842e90aed`). They are kept as a record and are **not** predictions:
+
+| | Superseded draft value |
+|---|---|
+| P2 | S, CAL_W, Δc +0.10: M_d −1.374 %, I_zz −121,254, f_v3 2,162.1 |
+| P3 | S, CAL_W+CAL_N: Δc +0.10 → I_zz 53,246, f_v3 4,178.3; Δc −0.10 → I_zz 527,443, f_v3 3,379.5 (CAL_N alone: 199,419 / 377,410) |
+| P4 | S, CAL_W+CAL_N, validation pooled: Δc +0.10 → F_y bias −3.600 / RMS 4.069 kN, F_x −3.413 / 3.829; Δc +0.05 → F_y −1.811 / 2.047, F_x −1.717 / 1.926 |
+| P5 | C, CAL_W+CAL_N, Δc ±0.10: M_d within ±0.005 %, F_y bias ±2.62 kN (+2.625 at +0.10), F_x ∓2.30 kN |
+| P6 | J, CAL_W+CAL_N, Δc +0.10: L_n 1 → F_y −3.495/4.189, F_x −3.397/4.051; 3 → −2.775/3.417, −3.284/3.867; 10 → +0.218/1.081, −2.814/3.160. f_v3 non-physical as L_n grows (68,025 at 10 m) |
+
+The note that explained them, as written in the first draft:
+
+> **Note on the window (f_v3 in P2, P3 and P6).** The calibration period is 20 s (π/10 rad/s) and the
+> trimmed window is 25 s, which is 1.25 periods. Over whole periods q̇3 is orthogonal to the gravity,
+> inertia and Coriolis errors, because they depend on position and acceleration while q̇3 is 90° out of
+> phase. Over 1.25 periods it is not, and part of the error leaks into f_v3. The diagnostic repeats the
+> fit on 5–25 s (one period) and the f_v3 shift disappears in S and in J at L_n = 10 m. So the wrong
+> f_v3 values are a joint effect of the wrong c **and** the window, and must not be reported as an
+> effect of c alone. The window is kept as stored; no case or prediction is changed.
 
 ## Scope and limits
 

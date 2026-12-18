@@ -65,32 +65,53 @@ IN = {'ED_W_w0p314',     '8945b8501695c86243449a5e7437f8aa'
       'FXY_XY_W_w0p700', '6399d2d5916c5dd2a6238dfe76dfbb9f'
       'FXY_XY_W_w1p000', '77b4471685f8d5f8f93476d223909e98'
       'FXY_XY_W_w1p360', 'f499ebe060095b6cb51967f1284fb298'};
-n = size(IN,1); g1 = true; g2 = true; g3 = true; X = cell(n,1);
+n = size(IN,1); g1 = true; g2 = true; g3 = true; g4 = true; X = cell(n,1);
 for k = 1:n
     fn = ['MS02P04_rev2_' IN{k,1} '.mat'];
     got = local_md5(fullfile(src,fn)); ok = strcmp(got, IN{k,2}); g1 = g1 && ok;
     say('G1 %-33s MD5 %s -> %s\n', fn, got, local_pf(ok));
 end
 
-%% G2 model identity, G3 load mapping (trimmed window of every file)
+%% G2 model identity, G3 load mapping (trimmed window of every file); G4 calibration window
+% Calibration window [s]: one whole trajectory period at pi/10 rad/s, the same window as MS02P06 rev2.
+% Why: over a whole period q3dot is orthogonal to the position- and acceleration-like errors that a
+% wrong c makes; over the 25 s trimmed window (1.25 periods) it is not, and the error leaks into fv3.
+% Consequence: changes the identified values. The validation files keep their stored trimmed window.
+calWin = [10 30];
 for k = 1:n
-    A = load(fullfile(src,['MS02P04_rev2_' IN{k,1} '.mat'])); R = A.R; i = R.t(:) >= R.opt.TrimStart;
+    A = load(fullfile(src,['MS02P04_rev2_' IN{k,1} '.mat'])); R = A.R;
+    % Trimming: drop the start-up transient before the stored TrimStart. Keeps G2, G3 and the
+    % validation statistics on the window MS02P04 rev2 was analysed on.
+    i = R.t(:) >= R.opt.TrimStart;
     x = struct();
     for f = {'q3','q3d','q3dd','d4','d4d','d4dd','tau3_meas','f4_meas','tau3_model','f4_model','Fx','Fy','Qq3_pred','Qd4_pred'}
         v = R.sig.(f{1})(:); x.(f{1}) = v(i);
     end
+    % True lever arms: r pivot to COG, s pivot to bail. The torque and force below are the M1
+    % equations with the true parameters; G2 proves they are the equations stored in the files.
     r = x.d4 + prm.c; s = x.d4 + prm.xref;
     t3 = (prm.Izz + prm.Md.*r.^2).*x.q3dd + 2*prm.Md.*r.*x.d4d.*x.q3d + prm.Md*prm.g.*r.*cos(x.q3) + prm.fv3.*x.q3d;
     f4 = prm.Md.*x.d4dd - prm.Md.*r.*x.q3d.^2 + prm.Md*prm.g.*sin(x.q3) + prm.fv4.*x.d4d;
     e3 = max(abs(t3 - x.tau3_model))/max(abs(x.tau3_model)); e4 = max(abs(f4 - x.f4_model))/max(abs(x.f4_model));
     ok2 = e3 <= 1e-12 && e4 <= 1e-12; g2 = g2 && ok2;
+    % Q = J'F (recover_load.m:211): G3 proves that the known load added in the fit is the applied one.
     h3 = max(abs(s.*(x.Fy.*cos(x.q3) - x.Fx.*sin(x.q3)) - x.Qq3_pred)); h4 = max(abs(x.Fx.*cos(x.q3) + x.Fy.*sin(x.q3) - x.Qd4_pred));
     ok3 = h3 <= 1e-6 && h4 <= 1e-6; g3 = g3 && ok3;
     say('%-15s %d samples, t >= %g s | G2 rel err %.2e / %.2e -> %s | G3 max diff %.2e N m / %.2e N -> %s\n', ...
         IN{k,1}, nnz(i), R.opt.TrimStart, e3, e4, local_pf(ok2), h3, h4, local_pf(ok3));
+    if k <= 2
+        % Windowing: the two calibration files are cut to calWin (1e-9 s guards against round-off in t).
+        % G4 proves that the window closes: q3 must return to its starting value.
+        tk = R.t(i); w = tk >= calWin(1) - 1e-9 & tk <= calWin(2) + 1e-9;
+        for f = fieldnames(x).', x.(f{1}) = x.(f{1})(w); end
+        tw = tk(w); dq = abs(x.q3(1) - x.q3(end));
+        ok4 = dq <= 1e-6 && abs(tw(1) - calWin(1)) <= 1e-9 && abs(tw(end) - calWin(2)) <= 1e-9; g4 = g4 && ok4;
+        say('%-15s calibration window [%.6f, %.6f] s, %d samples | G4 |q3(start) - q3(end)| %.2e rad -> %s\n', ...
+            IN{k,1}, tw(1), tw(end), nnz(w), dq, local_pf(ok4));
+    end
     X{k} = x;
 end
-if strcmp(mode,'run') && ~(g1 && g2 && g3)
+if strcmp(mode,'run') && ~(g1 && g2 && g3 && g4)
     error('run_MS02P07_rev2:gate', 'A gate failed (see log); nothing is identified or saved.');
 end
 
@@ -101,6 +122,8 @@ C = struct('dc',{},'set',{},'choice',{},'Ln',{},'theta',{},'maxRelDev',{},'perFi
 say('\ntheta = [Md Izz fv3 fv4]; parameters a choice does not identify stay nominal.\n');
 say('Force errors [kN], recovered minus applied, pooled over %d held-out files; per-file values are in the .mat.\n', numel(V));
 for dc = [0 0.05 -0.05 0.10 -0.10]
+    % The deliberate error: the same wrong c is used in the fit and in the load recovery, as a user
+    % with a wrong COG position would do. dc = 0 is the baseline.
     c = prm.c + dc;
     say('\n=== dc %+.2f m (c = %.2f m)\n', dc, c);
     for a = 1:size(sets,1)
@@ -118,6 +141,8 @@ for dc = [0 0.05 -0.05 0.10 -0.10]
 end
 
 %% Control: c identified as Md*c (CAL_W+CAL_N, both channels, L_n = 1 m)
+% Expanding r = d4 + c makes the model linear in [Md, Md*c, Izz + Md*c^2, fv3, fv4], so no value of c
+% is assumed here. Rows: saddle torque, then crowd force times Ln; right-hand side: measured + known load.
 Ln = 1; A = []; y = [];
 for k = 1:2
     x = X{k}; d = x.d4; z = zeros(size(d)); cq = cos(x.q3); sq = sin(x.q3);
@@ -125,32 +150,40 @@ for k = 1:2
          Ln*[x.d4dd - d.*x.q3d.^2 + prm.g*sq, -x.q3d.^2, z, z, x.d4d]]; %#ok<AGROW>
     y = [y; x.tau3_meas + x.Qq3_pred; Ln*(x.f4_meas + x.Qd4_pred)]; %#ok<AGROW>
 end
-tb = local_lsq(A, y); cc = tb(2)/tb(1);
+tb = local_lsq(A, y); cc = tb(2)/tb(1);   % c = (Md*c)/Md; Izz below is recovered as tb(3) - Md*c^2
 K = struct('Ln',Ln,'theta_b',tb,'Md',tb(1),'c',cc,'Izz',tb(3) - tb(1)*cc^2,'fv3',tb(4),'fv4',tb(5));
 say('\nControl (c identified): c %.9f m | Md %.6f | Izz %.6f | fv3 %.6f | fv4 %.6f\n', K.c, K.Md, K.Izz, K.fv3, K.fv4);
 say('   relative error: c %.2e | Md %.2e | Izz %.2e | fv3 %.2e | fv4 %.2e\n', abs(K.c/prm.c-1), abs(K.Md/prm.Md-1), ...
     abs(K.Izz/prm.Izz-1), abs(K.fv3/prm.fv3-1), abs(K.fv4/prm.fv4-1));
 
-say('\nGates: G1 %s | G2 %s | G3 %s\n', local_pf(g1), local_pf(g2), local_pf(g3));
+say('\nGates: G1 %s | G2 %s | G3 %s | G4 %s\n', local_pf(g1), local_pf(g2), local_pf(g3), local_pf(g4));
 RES = struct('mode',mode,'commit',head,'dirty',~isempty(dirty),'matlab',version,'params',prm, ...
-             'inputs',{IN},'gates',struct('G1',g1,'G2',g2,'G3',g3),'cases',C,'validation',{IN(3:end,1)},'control',K);
+             'inputs',{IN},'gates',struct('G1',g1,'G2',g2,'G3',g3,'G4',g4),'calWindow',calWin,'cases',C,'validation',{IN(3:end,1)},'control',K);
 save(fullfile(outdir,'MS02P07_rev2_results.mat'), 'RES', '-v7');
 say('Saved %s\n', fullfile(outdir,'MS02P07_rev2_results.mat'));
 end
 
 %% ---------------------------------------------------------------------
 function [S, W] = local_columns(x, c, g)
-% regressors for theta = [Md Izz fv3 fv4], c fixed
+% Regressors for theta = [Md Izz fv3 fv4] with c fixed. S: saddle torque [N m]; W: crowd force [N].
+% Column 1 multiplies Md (inertia, Coriolis and gravity terms that scale with mass), so a wrong c
+% enters through r in this column only. No Coulomb column: the ED plant has none.
 r = x.d4 + c; z = zeros(size(r));
 S = [r.^2.*x.q3dd + 2*r.*x.d4d.*x.q3d + g*r.*cos(x.q3), x.q3dd, x.q3d, z];
 W = [x.d4dd - r.*x.q3d.^2 + g*sin(x.q3), z, z, x.d4d];
 end
 function th = local_identify(D, c, prm, choice, Ln)
+% Known-load calibration: the applied load's generalized force is added to the measured signal, so the
+% right-hand side is the torque or force due to the machine alone. Several files are stacked as rows
+% with equal weight per sample.
 S = []; W = []; y3 = []; y4 = [];
 for k = 1:numel(D)
     [s, w] = local_columns(D{k}, c, prm.g); S = [S; s]; W = [W; w]; %#ok<AGROW>
     y3 = [y3; D{k}.tau3_meas + D{k}.Qq3_pred]; y4 = [y4; D{k}.f4_meas + D{k}.Qd4_pred]; %#ok<AGROW>
 end
+% Start from the true values: a parameter that the chosen channel cannot see stays nominal.
+% S fits Md, Izz, fv3; C fits Md, fv4; J fits all four, with the crowd rows times Ln [m], which turns
+% force into torque units and sets how strongly the crowd channel counts (a design choice).
 th = [prm.Md; prm.Izz; prm.fv3; prm.fv4];
 switch choice
     case 'S', th(1:3)   = local_lsq(S(:,1:3), y3);
@@ -159,10 +192,15 @@ switch choice
 end
 end
 function th = local_lsq(A, y)
-% ordinary least squares; columns are normalised for conditioning only
+% Ordinary least squares by QR (backslash). Each column is divided by its 2-norm and the solution is
+% scaled back. This improves conditioning only; it is not a weighting and does not move the solution.
 nrm = vecnorm(A); th = ((A./nrm)\y)./nrm.';
 end
 function [pf, po] = local_recover(V, th, c, prm)
+% Load recovery: Q = model - measured (residual convention tau_meas - tau_model = -J'F), then F from
+% the inverse of Q = J'F with s = d4 + x_ref. Error = recovered - applied, in kN (the 1e3).
+% Per file: [Fy bias, Fy rms, Fx bias, Fx rms]. Pooled: over all samples of all files, not a mean of
+% per-file values.
 EY = []; EX = []; pf = zeros(numel(V),4);
 for k = 1:numel(V)
     x = V{k}; [S, W] = local_columns(x, c, prm.g); s = x.d4 + prm.xref;
