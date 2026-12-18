@@ -1,0 +1,60 @@
+MS02P06 rev2 (run)  18-Dec-2026 17:04:38
+MATLAB 26.2.0.3476561 (R2026b) Update 3
+repo C:\shovel-dynamics\shovel_dynamics
+G0 commit 714e3fa8730f9805e1bce68433cbad7cc9804c2a
+G0 PASS: repository clean
+Parameters (shovel_params.m): Md 54300.0 kg | Izz 287900.0 kg m^2 | c -1.3200 m | fv3 3800.0000 | fv4 1473.0000 | g 9.80665 | x_ref 1.500 m
+Priors: dF 10000 N | dMd 543.0 kg | dIzz 2879.0 kg m^2 | dc 0.050 m | dfv3 38.000 | dconst 1000 N m
+G1 WIDE   MS02P04_rev2_ED_W_w0p314.mat MD5 8945b8501695c86243449a5e7437f8aa -> PASS
+G1 NARROW MS02P04_rev2_ED_N_w0p314.mat MD5 9f5c142b3775d0cf235116c9920216a9 -> PASS
+
+=== WIDE  (A_d4 2.00, B_d4 8.75 m)
+G2 tau3_model rel err 0.00e+00 | f4_model rel err 0.00e+00 -> PASS
+G3 window [10.000000, 30.000000] s, 1 period(s), 2001 samples | q3(start) - q3(end) = 0.00e+00 rad -> PASS
+Quasi-static check RMS(r^2 qdd + 2 r d4d qd)/RMS(g r cos q3) = 0.023779
+Case V  | angle 0.001449 deg | kappa(prior) 3.6909e+06 | kappa(unit) 9.3924e+04
+          sv(prior) 3.4332e+06, 1.4883e+05, 1.7981e+04, 9.8858e+01, 7.4990e+01, 9.3017e-01
+Case H  | angle 0.002957 deg | kappa(prior) 3.0130e+06 | kappa(unit) 8.9338e+04
+          sv(prior) 3.6869e+06, 5.3660e+05, 3.3327e+04, 9.8858e+01, 1.7866e+01, 1.2237e+00
+Case VH | angle 0.000057, 0.000117 deg | kappa(prior) 1.9903e+08 | kappa(unit) 3.5051e+06
+          sv(prior) 4.7708e+06, 8.9201e+05, 3.3354e+04, 5.9975e+02, 9.8858e+01, 2.2022e+00, 2.3970e-02
+Ext V  | min kappa(unit) 2.1622e+03 at L_n 0.9441 m (description of the curve, not an optimum)
+        L_n   1.0 m: angle 0.077116 deg | kappa(unit) 2.1622e+03
+        L_n   3.0 m: angle 0.075026 deg | kappa(unit) 2.2197e+03
+        L_n  10.0 m: angle 0.056478 deg | kappa(unit) 2.8246e+03
+Ext H  | min kappa(unit) 1.6262e+02 at L_n 27.3842 m (description of the curve, not an optimum)
+        L_n   1.0 m: angle 0.165349 deg | kappa(unit) 2.0429e+03
+        L_n   3.0 m: angle 0.454314 deg | kappa(unit) 7.2453e+02
+        L_n  10.0 m: angle 1.135262 deg | kappa(unit) 2.3893e+02
+Ext VH | min kappa(unit) 2.4091e+03 at L_n 2.0535 m (description of the curve, not an optimum)
+        L_n   1.0 m: angle 0.072576, 0.155614 deg | kappa(unit) 2.5270e+03
+        L_n   3.0 m: angle 0.074525, 0.451279 deg | kappa(unit) 2.4214e+03
+        L_n  10.0 m: angle 0.056468, 1.135050 deg | kappa(unit) 2.8465e+03
+
+=== NARROW  (A_d4 0.27, B_d4 9.77 m)
+G2 tau3_model rel err 0.00e+00 | f4_model rel err 0.00e+00 -> PASS
+G3 window [10.000000, 30.000000] s, 1 period(s), 2001 samples | q3(start) - q3(end) = -1.11e-16 rad -> PASS
+Quasi-static check RMS(r^2 qdd + 2 r d4d qd)/RMS(g r cos q3) = 0.022481
+Case V  | angle 0.000162 deg | kappa(prior) 1.4118e+07 | kappa(unit) 8.5690e+05
+          sv(prior) 3.9100e+06, 5.2628e+04, 3.0466e+03, 9.8858e+01, 3.1598e+01, 2.7696e-01
+Case H  | angle 0.000960 deg | kappa(prior) 7.9199e+06 | kappa(unit) 5.6349e+05
+          sv(prior) 3.9057e+06, 5.8730e+05, 2.6932e+03, 9.8858e+01, 1.0833e+01, 4.9315e-01
+Case VH | angle 0.000000, 0.000002 deg | kappa(prior) 1.1209e+10 | kappa(unit) 4.6925e+08
+          sv(prior) 5.2143e+06, 9.8349e+05, 3.0527e+03, 9.8858e+01, 8.6364e+01, 1.3196e+00, 4.6519e-04
+Ext V  | min kappa(unit) 9.8751e+02 at L_n 21.1349 m (description of the curve, not an optimum)
+        L_n   1.0 m: angle 0.017185 deg | kappa(unit) 8.4645e+03
+        L_n   3.0 m: angle 0.048559 deg | kappa(unit) 2.9963e+03
+        L_n  10.0 m: angle 0.121103 deg | kappa(unit) 1.2005e+03
+Ext H  | min kappa(unit) 2.1202e+02 at L_n 14.9624 m (description of the curve, not an optimum)
+        L_n   1.0 m: angle 0.119972 deg | kappa(unit) 1.2965e+03
+        L_n   3.0 m: angle 0.324907 deg | kappa(unit) 4.9613e+02
+        L_n  10.0 m: angle 0.809558 deg | kappa(unit) 2.2835e+02
+Ext VH | min kappa(unit) 5.9041e+04 at L_n 12.5893 m (description of the curve, not an optimum)
+        L_n   1.0 m: angle 0.002564, 0.017899 deg | kappa(unit) 6.6505e+04
+        L_n   3.0 m: angle 0.002739, 0.018328 deg | kappa(unit) 6.1932e+04
+        L_n  10.0 m: angle 0.002696, 0.018025 deg | kappa(unit) 5.9331e+04
+
+Reproduction of 18 Nov construction: kappa_saddle 495.8728 | kappa(L_n 2.80) 41.4195 | kappa(L_n 10) 22.4453
+
+Gates: G1 PASS | G2 PASS | G3 PASS
+Saved C:\shovel-dynamics\shovel_dynamics\M2\experiments\06_identifiability\rev2\MS02P06_rev2_results.mat
