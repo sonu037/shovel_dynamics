@@ -1,0 +1,126 @@
+MS02P07 rev2 (run)  18-Dec-2026 17:53:17
+MATLAB 26.2.0.3476561 (R2026b) Update 3
+repo C:\shovel-dynamics\shovel_dynamics
+G0 commit 132aeaa2d4c287030f93fe4dc5ce47a61d4092ac
+G0 PASS: repository clean
+Parameters (shovel_params.m): Md 54300.0 kg | Izz 287900.0 kg m^2 | c -1.3200 m | fv3 3800.0000 | fv4 1473.0000 | g 9.80665 | x_ref 1.500 m
+G1 MS02P04_rev2_ED_W_w0p314.mat      MD5 8945b8501695c86243449a5e7437f8aa -> PASS
+G1 MS02P04_rev2_ED_N_w0p314.mat      MD5 9f5c142b3775d0cf235116c9920216a9 -> PASS
+G1 MS02P04_rev2_FXY_XY_N_w0p314.mat  MD5 cfb29bbafadfacb7b67b063f98b18dc1 -> PASS
+G1 MS02P04_rev2_FXY_XY_N_w0p500.mat  MD5 849f5526dfe33c996211d16e08b5290c -> PASS
+G1 MS02P04_rev2_FXY_XY_N_w0p700.mat  MD5 fd472a5dd6c7da552d6c3aed333a9b20 -> PASS
+G1 MS02P04_rev2_FXY_XY_N_w1p000.mat  MD5 67bc602fc671ba1eaf032dd5120a2ff6 -> PASS
+G1 MS02P04_rev2_FXY_XY_N_w1p360.mat  MD5 b3ff3297f5751d338bda9bc0f553ab17 -> PASS
+G1 MS02P04_rev2_FXY_XY_W_w0p314.mat  MD5 e0f09e22d36eff000a86098ca3e5f645 -> PASS
+G1 MS02P04_rev2_FXY_XY_W_w0p500.mat  MD5 4c7050517e089f2dde308a783a3e438a -> PASS
+G1 MS02P04_rev2_FXY_XY_W_w0p700.mat  MD5 6399d2d5916c5dd2a6238dfe76dfbb9f -> PASS
+G1 MS02P04_rev2_FXY_XY_W_w1p000.mat  MD5 77b4471685f8d5f8f93476d223909e98 -> PASS
+G1 MS02P04_rev2_FXY_XY_W_w1p360.mat  MD5 f499ebe060095b6cb51967f1284fb298 -> PASS
+ED_W_w0p314     2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+ED_W_w0p314     calibration window [10.000000, 30.000000] s, 2001 samples | G4 |q3(start) - q3(end)| 0.00e+00 rad -> PASS
+ED_N_w0p314     2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+ED_N_w0p314     calibration window [10.000000, 30.000000] s, 2001 samples | G4 |q3(start) - q3(end)| 1.11e-16 rad -> PASS
+FXY_XY_N_w0p314 2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+FXY_XY_N_w0p500 2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+FXY_XY_N_w0p700 2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+FXY_XY_N_w1p000 2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+FXY_XY_N_w1p360 2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+FXY_XY_W_w0p314 2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+FXY_XY_W_w0p500 2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+FXY_XY_W_w0p700 2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+FXY_XY_W_w1p000 2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+FXY_XY_W_w1p360 2501 samples, t >= 5 s | G2 rel err 0.00e+00 / 0.00e+00 -> PASS | G3 max diff 0.00e+00 N m / 0.00e+00 N -> PASS
+
+theta = [Md Izz fv3 fv4]; parameters a choice does not identify stay nominal.
+Force errors [kN], recovered minus applied, pooled over 10 held-out files; per-file values are in the .mat.
+
+=== dc +0.00 m (c = -1.32 m)
+CAL_W       S   | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 2.62e-13 | Fy bias +0.0000 rms 0.0000 | Fx bias +0.0000 rms 0.0000 | max |err| 9.60e-13
+CAL_W       C   | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 1.07e-14 | Fy bias -0.0000 rms 0.0000 | Fx bias -0.0000 rms 0.0000 | max |err| 3.35e-13
+CAL_W       J1  | Md -0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 1.74e-13 | Fy bias -0.0000 rms 0.0000 | Fx bias -0.0000 rms 0.0000 | max |err| 6.40e-13
+CAL_W       J3  | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 3.56e-13 | Fy bias +0.0000 rms 0.0000 | Fx bias +0.0000 rms 0.0000 | max |err| 9.90e-13
+CAL_W       J10 | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 1.12e-13 | Fy bias +0.0000 rms 0.0000 | Fx bias +0.0000 rms 0.0000 | max |err| 7.57e-13
+CAL_N       S   | Md -0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 3.63e-13 | Fy bias -0.0000 rms 0.0000 | Fx bias -0.0000 rms 0.0000 | max |err| 8.15e-13
+CAL_N       C   | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 1.35e-14 | Fy bias +0.0000 rms 0.0000 | Fx bias -0.0000 rms 0.0000 | max |err| 3.06e-13
+CAL_N       J1  | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 2.17e-13 | Fy bias +0.0000 rms 0.0000 | Fx bias +0.0000 rms 0.0000 | max |err| 7.57e-13
+CAL_N       J3  | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 2.76e-13 | Fy bias +0.0000 rms 0.0000 | Fx bias +0.0000 rms 0.0000 | max |err| 7.86e-13
+CAL_N       J10 | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 3.60e-13 | Fy bias +0.0000 rms 0.0000 | Fx bias +0.0000 rms 0.0000 | max |err| 8.15e-13
+CAL_W+CAL_N S   | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 2.20e-13 | Fy bias +0.0000 rms 0.0000 | Fx bias +0.0000 rms 0.0000 | max |err| 9.09e-13
+CAL_W+CAL_N C   | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 1.55e-15 | Fy bias +0.0000 rms 0.0000 | Fx bias -0.0000 rms 0.0000 | max |err| 3.78e-13
+CAL_W+CAL_N J1  | Md -0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 1.08e-12 | Fy bias -0.0000 rms 0.0000 | Fx bias -0.0000 rms 0.0000 | max |err| 1.46e-12
+CAL_W+CAL_N J3  | Md -0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 6.24e-13 | Fy bias -0.0000 rms 0.0000 | Fx bias -0.0000 rms 0.0000 | max |err| 1.68e-12
+CAL_W+CAL_N J10 | Md +0.000000 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 3.72e-13 | Fy bias +0.0000 rms 0.0000 | Fx bias +0.0000 rms 0.0000 | max |err| 9.02e-13
+
+=== dc +0.05 m (c = -1.27 m)
+CAL_W       S   | Md -0.691968 % | Izz 78951.9 | fv3 3791.8 | fv4 1473.0 | max rel dev 7.26e-01 | Fy bias -2.2812 rms 3.0475 | Fx bias -1.8778 rms 2.6861 | max |err| 1.07e+01
+CAL_W       C   | Md +0.002440 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 2.44e-05 | Fy bias +1.3130 rms 1.6566 | Fx bias -1.1503 rms 1.3104 | max |err| 3.93e+00
+CAL_W       J1  | Md -0.678657 % | Izz 78554.9 | fv3 3796.4 | fv4 1468.9 | max rel dev 7.27e-01 | Fy bias -2.2213 rms 3.0016 | Fx bias -1.8696 rms 2.6825 | max |err| 1.06e+01
+CAL_W       J3  | Md -0.588101 % | Izz 75854.4 | fv3 3827.8 | fv4 1469.5 | max rel dev 7.37e-01 | Fy bias -1.8136 rms 2.7050 | Fx bias -1.8142 rms 2.6590 | max |err| 1.02e+01
+CAL_W       J10 | Md -0.232612 % | Izz 65253.3 | fv3 3951.2 | fv4 1471.6 | max rel dev 7.73e-01 | Fy bias -0.2129 rms 1.9759 | Fx bias -1.5968 rms 2.5825 | max |err| 8.68e+00
+CAL_N       S   | Md -0.590680 % | Izz 243199.3 | fv3 3799.0 | fv4 1473.0 | max rel dev 1.55e-01 | Fy bias -1.4846 rms 1.5739 | Fx bias -1.5953 rms 1.6145 | max |err| 2.35e+00
+CAL_N       C   | Md +0.002425 % | Izz 287900.0 | fv3 3800.0 | fv4 1472.9 | max rel dev 7.36e-05 | Fy bias +1.3129 rms 1.6566 | Fx bias -1.1503 rms 1.3104 | max |err| 3.93e+00
+CAL_N       J1  | Md -0.582313 % | Izz 240502.0 | fv3 3802.3 | fv4 1447.0 | max rel dev 1.65e-01 | Fy bias -1.4519 rms 1.5405 | Fx bias -1.5934 rms 1.6123 | max |err| 2.30e+00
+CAL_N       J3  | Md -0.523014 % | Izz 221385.3 | fv3 3825.4 | fv4 1449.6 | max rel dev 2.31e-01 | Fy bias -1.2202 rms 1.3220 | Fx bias -1.5800 rms 1.6128 | max |err| 2.70e+00
+CAL_N       J10 | Md -0.241561 % | Izz 130651.4 | fv3 3935.0 | fv4 1462.1 | max rel dev 5.46e-01 | Fy bias -0.1206 rms 1.2032 | Fx bias -1.5164 rms 1.9802 | max |err| 5.43e+00
+CAL_W+CAL_N S   | Md -0.628242 % | Izz 166179.9 | fv3 3799.2 | fv4 1473.0 | max rel dev 4.23e-01 | Fy bias -1.8128 rms 2.0670 | Fx bias -1.7213 rms 1.9496 | max |err| 5.89e+00
+CAL_W+CAL_N C   | Md +0.002432 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 2.43e-05 | Fy bias +1.3130 rms 1.6566 | Fx bias -1.1503 rms 1.3104 | max |err| 3.93e+00
+CAL_W+CAL_N J1  | Md -0.618080 % | Izz 164390.4 | fv3 3802.9 | fv4 1468.8 | max rel dev 4.29e-01 | Fy bias -1.7701 rms 2.0365 | Fx bias -1.7170 rms 1.9546 | max |err| 5.92e+00
+CAL_W+CAL_N J3  | Md -0.547226 % | Izz 151913.1 | fv3 3829.0 | fv4 1469.3 | max rel dev 4.72e-01 | Fy bias -1.4722 rms 1.8416 | Fx bias -1.6874 rms 1.9951 | max |err| 6.14e+00
+CAL_W+CAL_N J10 | Md -0.236668 % | Izz 97224.1 | fv3 3943.4 | fv4 1471.4 | max rel dev 6.62e-01 | Fy bias -0.1664 rms 1.5937 | Fx bias -1.5573 rms 2.2757 | max |err| 7.09e+00
+
+=== dc -0.05 m (c = -1.37 m)
+CAL_W       S   | Md +0.701671 % | Izz 499507.2 | fv3 3808.3 | fv4 1473.0 | max rel dev 7.35e-01 | Fy bias +2.3132 rms 3.0902 | Fx bias +1.9041 rms 2.7238 | max |err| 1.08e+01
+CAL_W       C   | Md -0.002439 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 2.44e-05 | Fy bias -1.3124 rms 1.6542 | Fx bias +1.1506 rms 1.3092 | max |err| 3.91e+00
+CAL_W       J1  | Md +0.687800 % | Izz 499857.2 | fv3 3803.6 | fv4 1477.1 | max rel dev 7.36e-01 | Fy bias +2.2510 rms 3.0423 | Fx bias +1.8952 rms 2.7194 | max |err| 1.08e+01
+CAL_W       J3  | Md +0.593823 % | Izz 502228.5 | fv3 3771.4 | fv4 1476.6 | max rel dev 7.44e-01 | Fy bias +1.8294 rms 2.7332 | Fx bias +1.8350 rms 2.6902 | max |err| 1.03e+01
+CAL_W       J10 | Md +0.231507 % | Izz 511370.6 | fv3 3647.3 | fv4 1474.4 | max rel dev 7.76e-01 | Fy bias +0.2041 rms 1.9838 | Fx bias +1.6029 rms 2.5941 | max |err| 8.72e+00
+CAL_N       S   | Md +0.597742 % | Izz 332861.9 | fv3 3801.0 | fv4 1473.0 | max rel dev 1.56e-01 | Fy bias +1.5024 rms 1.5927 | Fx bias +1.6144 rms 1.6338 | max |err| 2.38e+00
+CAL_N       C   | Md -0.002425 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.1 | max rel dev 7.36e-05 | Fy bias -1.3123 rms 1.6542 | Fx bias +1.1506 rms 1.3092 | max |err| 3.91e+00
+CAL_N       J1  | Md +0.589074 % | Izz 335615.6 | fv3 3797.6 | fv4 1499.3 | max rel dev 1.66e-01 | Fy bias +1.4686 rms 1.5583 | Fx bias +1.6122 rms 1.6313 | max |err| 2.33e+00
+CAL_N       J3  | Md +0.527809 % | Izz 355078.1 | fv3 3774.1 | fv4 1496.6 | max rel dev 2.33e-01 | Fy bias +1.2303 rms 1.3335 | Fx bias +1.5966 rms 1.6301 | max |err| 2.73e+00
+CAL_N       J10 | Md +0.241005 % | Izz 446189.0 | fv3 3663.7 | fv4 1483.9 | max rel dev 5.50e-01 | Fy bias +0.1145 rms 1.2138 | Fx bias +1.5234 rms 1.9935 | max |err| 5.48e+00
+CAL_W+CAL_N S   | Md +0.636117 % | Izz 410916.2 | fv3 3800.8 | fv4 1473.0 | max rel dev 4.27e-01 | Fy bias +1.8354 rms 2.0930 | Fx bias +1.7431 rms 1.9744 | max |err| 5.96e+00
+CAL_W+CAL_N C   | Md -0.002432 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 2.43e-05 | Fy bias -1.3124 rms 1.6542 | Fx bias +1.1506 rms 1.3092 | max |err| 3.91e+00
+CAL_W+CAL_N J1  | Md +0.625568 % | Izz 412724.9 | fv3 3797.0 | fv4 1477.2 | max rel dev 4.34e-01 | Fy bias +1.7912 rms 2.0612 | Fx bias +1.7384 rms 1.9792 | max |err| 5.99e+00
+CAL_W+CAL_N J3  | Md +0.552258 % | Izz 425294.2 | fv3 3770.3 | fv4 1476.7 | max rel dev 4.77e-01 | Fy bias +1.4842 rms 1.8594 | Fx bias +1.7056 rms 2.0178 | max |err| 6.21e+00
+CAL_W+CAL_N J10 | Md +0.235851 % | Izz 479543.8 | fv3 3655.2 | fv4 1474.6 | max rel dev 6.66e-01 | Fy bias +0.1590 rms 1.6035 | Fx bias +1.5639 rms 2.2886 | max |err| 7.13e+00
+
+=== dc +0.10 m (c = -1.22 m)
+CAL_W       S   | Md -1.374432 % | Izz -127392.0 | fv3 3783.7 | fv4 1473.0 | max rel dev 1.44e+00 | Fy bias -4.5312 rms 6.0530 | Fx bias -3.7297 rms 5.3353 | max |err| 2.12e+01
+CAL_W       C   | Md +0.004879 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 4.88e-05 | Fy bias +2.6266 rms 3.3157 | Fx bias -2.3004 rms 2.6220 | max |err| 7.87e+00
+CAL_W       J1  | Md -1.348350 % | Izz -128229.7 | fv3 3792.8 | fv4 1464.9 | max rel dev 1.45e+00 | Fy bias -4.4135 rms 5.9635 | Fx bias -3.7141 rms 5.3289 | max |err| 2.11e+01
+CAL_W       J3  | Md -1.170536 % | Izz -133941.1 | fv3 3854.9 | fv4 1465.9 | max rel dev 1.47e+00 | Fy bias -3.6114 rms 5.3821 | Fx bias -3.6080 rms 5.2871 | max |err| 2.03e+01
+CAL_W       J10 | Md -0.466292 % | Izz -156561.4 | fv3 4101.0 | fv4 1470.2 | max rel dev 1.54e+00 | Fy bias -0.4346 rms 3.9439 | Fx bias -3.1875 rms 5.1534 | max |err| 1.73e+01
+CAL_N       S   | Md -1.174424 % | Izz 198755.4 | fv3 3798.1 | fv4 1473.0 | max rel dev 3.10e-01 | Fy bias -2.9518 rms 3.1292 | Fx bias -3.1719 rms 3.2101 | max |err| 4.67e+00
+CAL_N       C   | Md +0.004850 % | Izz 287900.0 | fv3 3800.0 | fv4 1472.8 | max rel dev 1.47e-04 | Fy bias +2.6265 rms 3.3156 | Fx bias -2.3004 rms 2.6220 | max |err| 7.87e+00
+CAL_N       J1  | Md -1.157981 % | Izz 193415.7 | fv3 3804.5 | fv4 1421.2 | max rel dev 3.28e-01 | Fy bias -2.8874 rms 3.0636 | Fx bias -3.1684 rms 3.2060 | max |err| 4.58e+00
+CAL_N       J3  | Md -1.041286 % | Izz 155521.3 | fv3 3850.2 | fv4 1426.4 | max rel dev 4.60e-01 | Fy bias -2.4305 rms 2.6326 | Fx bias -3.1438 rms 3.2087 | max |err| 5.36e+00
+CAL_N       J10 | Md -0.483650 % | Izz -25560.4 | fv3 4068.7 | fv4 1451.1 | max rel dev 1.09e+00 | Fy bias -0.2473 rms 2.3958 | Fx bias -3.0259 rms 3.9472 | max |err| 1.08e+01
+CAL_W+CAL_N S   | Md -1.248752 % | Izz 45731.7 | fv3 3798.3 | fv4 1473.0 | max rel dev 8.41e-01 | Fy bias -3.6035 rms 4.1086 | Fx bias -3.4211 rms 3.8748 | max |err| 1.17e+01
+CAL_W+CAL_N C   | Md +0.004865 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 4.86e-05 | Fy bias +2.6265 rms 3.3156 | Fx bias -2.3004 rms 2.6220 | max |err| 7.87e+00
+CAL_W+CAL_N J1  | Md -1.228801 % | Izz 42171.9 | fv3 3805.7 | fv4 1464.7 | max rel dev 8.54e-01 | Fy bias -3.5194 rms 4.0486 | Fx bias -3.4131 rms 3.8850 | max |err| 1.18e+01
+CAL_W+CAL_N J3  | Md -1.089471 % | Izz 17311.9 | fv3 3857.3 | fv4 1465.7 | max rel dev 9.40e-01 | Fy bias -2.9324 rms 3.6655 | Fx bias -3.3568 rms 3.9679 | max |err| 1.22e+01
+CAL_W+CAL_N J10 | Md -0.474122 % | Izz -92482.1 | fv3 4085.3 | fv4 1469.8 | max rel dev 1.32e+00 | Fy bias -0.3400 rms 3.1776 | Fx bias -3.1080 rms 4.5384 | max |err| 1.41e+01
+
+=== dc -0.10 m (c = -1.42 m)
+CAL_W       S   | Md +1.413252 % | Izz 713829.8 | fv3 3816.8 | fv4 1473.0 | max rel dev 1.48e+00 | Fy bias +4.6591 rms 6.2240 | Fx bias +3.8351 rms 5.4861 | max |err| 2.18e+01
+CAL_W       C   | Md -0.004879 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 4.88e-05 | Fy bias -2.6241 rms 3.3061 | Fx bias +2.3016 rms 2.6173 | max |err| 7.81e+00
+CAL_W       J1  | Md +1.384924 % | Izz 714479.7 | fv3 3807.2 | fv4 1481.3 | max rel dev 1.48e+00 | Fy bias +4.5323 rms 6.1260 | Fx bias +3.8165 rms 5.4763 | max |err| 2.17e+01
+CAL_W       J3  | Md +1.193426 % | Izz 718873.0 | fv3 3742.0 | fv4 1480.2 | max rel dev 1.50e+00 | Fy bias +3.6748 rms 5.4949 | Fx bias +3.6911 rms 5.4122 | max |err| 2.08e+01
+CAL_W       J10 | Md +0.461872 % | Izz 735656.4 | fv3 3493.1 | fv4 1475.8 | max rel dev 1.56e+00 | Fy bias +0.3992 rms 3.9754 | Fx bias +3.2117 rms 5.1997 | max |err| 1.75e+01
+CAL_N       S   | Md +1.202672 % | Izz 378089.9 | fv3 3801.9 | fv4 1473.0 | max rel dev 3.13e-01 | Fy bias +3.0228 rms 3.2045 | Fx bias +3.2482 rms 3.2873 | max |err| 4.78e+00
+CAL_N       C   | Md -0.004850 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.2 | max rel dev 1.47e-04 | Fy bias -2.6240 rms 3.3060 | Fx bias +2.3016 rms 2.6173 | max |err| 7.81e+00
+CAL_N       J1  | Md +1.185024 % | Izz 383654.9 | fv3 3795.2 | fv4 1526.0 | max rel dev 3.33e-01 | Fy bias +2.9543 rms 3.1346 | Fx bias +3.2435 rms 3.2819 | max |err| 4.69e+00
+CAL_N       J3  | Md +1.060465 % | Izz 422932.3 | fv3 3747.5 | fv4 1520.4 | max rel dev 4.69e-01 | Fy bias +2.4707 rms 2.6787 | Fx bias +3.2098 rms 3.2776 | max |err| 5.50e+00
+CAL_N       J10 | Md +0.481426 % | Izz 605521.7 | fv3 3526.0 | fv4 1494.8 | max rel dev 1.10e+00 | Fy bias +0.2227 rms 2.4384 | Fx bias +3.0536 rms 4.0003 | max |err| 1.10e+01
+CAL_W+CAL_N S   | Md +1.280255 % | Izz 535253.3 | fv3 3801.6 | fv4 1473.0 | max rel dev 8.59e-01 | Fy bias +3.6938 rms 4.2124 | Fx bias +3.5085 rms 3.9742 | max |err| 1.20e+01
+CAL_W+CAL_N C   | Md -0.004864 % | Izz 287900.0 | fv3 3800.0 | fv4 1473.0 | max rel dev 4.86e-05 | Fy bias -2.6241 rms 3.3061 | Fx bias +2.3016 rms 2.6173 | max |err| 7.81e+00
+CAL_W+CAL_N J1  | Md +1.258755 % | Izz 538889.8 | fv3 3793.8 | fv4 1481.5 | max rel dev 8.72e-01 | Fy bias +3.6039 rms 4.1476 | Fx bias +3.4986 rms 3.9834 | max |err| 1.21e+01
+CAL_W+CAL_N J3  | Md +1.109597 % | Izz 564117.9 | fv3 3739.9 | fv4 1480.5 | max rel dev 9.59e-01 | Fy bias +2.9804 rms 3.7368 | Fx bias +3.4296 rms 4.0587 | max |err| 1.25e+01
+CAL_W+CAL_N J10 | Md +0.470850 % | Izz 672153.5 | fv3 3509.1 | fv4 1476.2 | max rel dev 1.33e+00 | Fy bias +0.3106 rms 3.2168 | Fx bias +3.1342 rms 4.5901 | max |err| 1.43e+01
+
+Control (c identified): c -1.320000000 m | Md 54300.000000 | Izz 287900.000000 | fv3 3800.000000 | fv4 1473.000000
+   relative error: c 8.88e-16 | Md 1.11e-16 | Izz 3.82e-14 | fv3 4.35e-14 | fv4 8.35e-14
+
+Gates: G1 PASS | G2 PASS | G3 PASS | G4 PASS
+Saved C:\shovel-dynamics\shovel_dynamics\M2\experiments\07_model_perturbation\rev2\MS02P07_rev2_results.mat
