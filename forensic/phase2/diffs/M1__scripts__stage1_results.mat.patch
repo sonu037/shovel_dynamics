@@ -1,0 +1,137 @@
+
+==== 267acb27a2fb1089e97ab5e05024fa97098d61b9
+Author: sonu037
+AuthorDate: 2026-08-21T16:10:37+05:30
+CommitDate: 2026-08-21T16:10:37+05:30
+
+    Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root
+
+---
+ {scripts => M1/scripts}/stage1_results.mat | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/stage1_results.mat b/M1/scripts/stage1_results.mat
+similarity index 100%
+rename from scripts/stage1_results.mat
+rename to M1/scripts/stage1_results.mat
+
+==== 6c308ee3cc85943ad8f5543e95b0ed0c0d32ce3d
+Author: sonu037
+AuthorDate: 2026-07-30T11:53:58+05:30
+CommitDate: 2026-07-30T11:53:58+05:30
+
+    Canonical stage1_results.mat re-verified (T_TRIM=0.5, exact recovery, cond 82.2); remove superseded low-res logo
+
+---
+ scripts/stage1_results.mat | Bin 1102 -> 1107 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/stage1_results.mat b/scripts/stage1_results.mat
+index 9697da6..70974ae 100644
+Binary files a/scripts/stage1_results.mat and b/scripts/stage1_results.mat differ
+
+==== fdc6bb6572defb1bbe756d80e32faa601d7e97e2
+Author: sonu037
+AuthorDate: 2026-07-30T11:37:11+05:30
+CommitDate: 2026-07-30T11:37:11+05:30
+
+    Report v3 filed; Figure 1 sources and outputs updated (F4 label, teeth callout); logos filed in assets
+
+---
+ scripts/stage1_results.mat | Bin 1107 -> 1102 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/stage1_results.mat b/scripts/stage1_results.mat
+index 15aa0bf..9697da6 100644
+Binary files a/scripts/stage1_results.mat and b/scripts/stage1_results.mat differ
+
+==== c9d42e17b921da24220f26fec1a0254e563fe3c3
+Author: sonu037
+AuthorDate: 2026-07-23T14:58:06+05:30
+CommitDate: 2026-07-23T14:59:49+05:30
+
+    Papers library filed (incl. Rasuli thesis); FIG-B4 archived + registered; log entry
+
+---
+ scripts/stage1_results.mat | Bin 1107 -> 1107 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/stage1_results.mat b/scripts/stage1_results.mat
+index cba61aa..15aa0bf 100644
+Binary files a/scripts/stage1_results.mat and b/scripts/stage1_results.mat differ
+
+==== 4dcf4de16ba9da6f8a7f7fb2c1f282a032b82731
+Author: sonu037
+AuthorDate: 2026-07-22T18:35:10+05:30
+CommitDate: 2026-07-22T18:35:10+05:30
+
+    Fix: ablation folder to repo root; canonical results restored to T_TRIM=0.50
+
+---
+ scripts/stage1_results.mat | Bin 1107 -> 1107 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/stage1_results.mat b/scripts/stage1_results.mat
+index 6f6f7c4..cba61aa 100644
+Binary files a/scripts/stage1_results.mat and b/scripts/stage1_results.mat differ
+
+==== f9cffffbc5f5e05d0e33a65ae785fb4001f4da27
+Author: sonu037
+AuthorDate: 2026-07-22T18:33:57+05:30
+CommitDate: 2026-07-22T18:33:57+05:30
+
+    Trim ablation archived: no effect at Stage 1, cond improves untrimmed
+
+---
+ scripts/stage1_results.mat | Bin 1107 -> 1107 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/stage1_results.mat b/scripts/stage1_results.mat
+index c214459..6f6f7c4 100644
+Binary files a/scripts/stage1_results.mat and b/scripts/stage1_results.mat differ
+
+==== 88c9894fbd087b5d0cc51c61af3d1c1e2020c6eb
+Author: sonu037
+AuthorDate: 2026-07-22T17:51:49+05:30
+CommitDate: 2026-07-22T17:51:49+05:30
+
+    shipdayModel verified state + answered doubt register filed
+
+---
+ scripts/stage1_results.mat | Bin 1144 -> 1107 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/stage1_results.mat b/scripts/stage1_results.mat
+index 14fe9ad..c214459 100644
+Binary files a/scripts/stage1_results.mat and b/scripts/stage1_results.mat differ
+
+==== 8a683a1547e28944438e77a06392b26a4117dbe2
+Author: sonu037
+AuthorDate: 2026-07-15T19:04:31+05:30
+CommitDate: 2026-07-15T19:04:31+05:30
+
+    v5.1 script (H1-H8, trim fix); authoritative model ShovelSimulatorr2025b.slx (see CHANGELOG v5); week's log entries; today's figures+results; M1 report, doubt register, LEARNING filed
+
+---
+ scripts/stage1_results.mat | Bin 1084 -> 1144 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/stage1_results.mat b/scripts/stage1_results.mat
+index 8717543..14fe9ad 100644
+Binary files a/scripts/stage1_results.mat and b/scripts/stage1_results.mat differ
+
+==== 92073abf4d09f6e7c471e1ed509318955e9301a8
+Author: sonu037
+AuthorDate: 2026-07-14T12:30:39+05:30
+CommitDate: 2026-07-14T12:30:39+05:30
+
+    add comms pipeline (equations, report skeleton, PI export)
+
+---
+ scripts/stage1_results.mat | Bin 0 -> 1084 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scripts/stage1_results.mat b/scripts/stage1_results.mat
+new file mode 100644
+index 0000000..8717543
+Binary files /dev/null and b/scripts/stage1_results.mat differ

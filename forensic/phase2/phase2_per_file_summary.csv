@@ -1,0 +1,277 @@
+path,milestone,type,n_commits,n_code_commits,n_commits_own_path,n_content_changes_own_path,n_moves,n_comment_only,first_commit,first_date,last_commit,last_date,distinct_versions,restorations,renamed_from
+.agent/rules/research_integrity.md,other,documentation,1,0,1,1,0,0,2dd61f7,2026-11-17T19:20:33+05:30,2dd61f7,2026-11-17T19:20:33+05:30,1,0,
+.gitignore,other,none,14,0,14,14,0,0,67680e6,2026-07-08T12:13:47+05:30,f718a48,2026-11-18T18:39:46+05:30,13,1,
+FORENSIC_AUDIT_RECEIPT.txt,"shared(M6,root,verification)",text/log,1,0,1,1,0,0,fc749e2,2026-11-16T15:41:36+05:30,fc749e2,2026-11-16T15:41:36+05:30,1,0,
+LEARNING.md,shared,documentation,5,0,5,5,0,0,1ebe3a1,2026-07-16T13:55:29+05:30,cba3bcb,2026-09-03T16:18:46+05:30,5,0,
+M1/comms/PI_pack/Figure_Register.xlsx,M1,spreadsheet,2,1,1,0,1,0,365e578,2026-07-16T14:04:28+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,comms/PI_pack/Figure_Register.xlsx
+M1/comms/deck/content_map.md,M1,documentation,2,0,1,0,1,0,365e578,2026-07-16T14:04:28+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,comms/deck/content_map.md
+M1/comms/equations/equations_master.tex,M1,LaTeX,2,0,1,0,1,0,365e578,2026-07-16T14:04:28+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,comms/equations/equations_master.tex
+M1/comms/equations/render_equations.py,M1,Python,2,1,1,0,1,0,365e578,2026-07-16T14:04:28+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,comms/equations/render_equations.py
+M1/comms/export_for_pi.py,M1,Python,2,1,1,0,1,0,365e578,2026-07-16T14:04:28+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,comms/export_for_pi.py
+M1/comms/figure_register.md,M1,documentation,4,0,1,0,1,0,365e578,2026-07-16T14:04:28+05:30,267acb2,2026-08-21T16:10:37+05:30,3,0,comms/figure_register.md
+M1/comms/figures_src/README.md,M1,documentation,2,0,1,0,1,0,08eda0b,2026-07-27T12:37:52+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,comms/figures_src/README.md
+M1/comms/figures_src/fig1a_machine.py,M1,Python,3,2,1,0,1,0,08eda0b,2026-07-27T12:37:52+05:30,267acb2,2026-08-21T16:10:37+05:30,2,0,comms/figures_src/fig1a_machine.py
+M1/comms/figures_src/fig1b_abstraction.py,M1,Python,3,2,1,0,1,0,08eda0b,2026-07-27T12:37:52+05:30,267acb2,2026-08-21T16:10:37+05:30,2,0,comms/figures_src/fig1b_abstraction.py
+M1/comms/figures_src/layout.py,M1,Python,2,1,1,0,1,0,08eda0b,2026-07-27T12:37:52+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,comms/figures_src/layout.py
+M1/comms/figures_src/palette_check.py,M1,Python,2,1,1,0,1,0,08eda0b,2026-07-27T12:37:52+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,comms/figures_src/palette_check.py
+M1/comms/report/stage1_report.tex,M1,LaTeX,2,0,1,0,1,0,365e578,2026-07-16T14:04:28+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,comms/report/stage1_report.tex
+M1/experiments/2026-07-07_stage1_final/stage1_results.mat,M1,MAT data,2,1,1,0,1,0,751f558,2026-07-08T13:47:09+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,experiments/2026-07-07_stage1_final/stage1_results.mat
+M1/experiments/2026-07-15_trim_ablation/README.md,M1,documentation,4,0,1,0,2,0,f9cffff,2026-07-22T18:33:57+05:30,267acb2,2026-08-21T16:10:37+05:30,2,0,experiments/2026-07-15_trim_ablation/README.md;scripts/experiments/2026-07-15_trim_ablation/README.md
+M1/experiments/2026-07-15_trim_ablation/run_notrim.mat,M1,MAT data,3,1,1,0,2,0,f9cffff,2026-07-22T18:33:57+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,experiments/2026-07-15_trim_ablation/run_notrim.mat;scripts/experiments/2026-07-15_trim_ablation/run_notrim.mat
+M1/experiments/2026-07-15_trim_ablation/run_trim05.mat,M1,MAT data,3,1,1,0,2,0,f9cffff,2026-07-22T18:33:57+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,experiments/2026-07-15_trim_ablation/run_trim05.mat;scripts/experiments/2026-07-15_trim_ablation/run_trim05.mat
+M1/experiments/coulomb_friction_verification_data.mat,M1,MAT data,1,1,1,1,0,0,c9af369,2026-11-13T19:40:06+05:30,c9af369,2026-11-13T19:40:06+05:30,1,0,
+M1/experiments/coulomb_verification_data.csv,M1,CSV data,1,0,1,1,0,0,c9af369,2026-11-13T19:40:06+05:30,c9af369,2026-11-13T19:40:06+05:30,1,0,
+M1/model/CHANGELOG.md,M1,documentation,3,0,1,0,1,0,67680e6,2026-07-08T12:13:47+05:30,267acb2,2026-08-21T16:10:37+05:30,2,0,model/CHANGELOG.md
+M1/model/FourDOFShovelSimulator.slx,M1,Simulink/Simscape model,2,1,1,0,1,0,8a683a1,2026-07-15T19:04:31+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,model/FourDOFShovelSimulator.slx
+M1/model/FourDOFShovelSimulator.slx.r2024a,M1,.r2024a,2,1,1,0,1,0,8a683a1,2026-07-15T19:04:31+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,model/FourDOFShovelSimulator.slx.r2024a
+M1/model/ShovelSimulator.slx,M1,Simulink/Simscape model,5,4,1,0,1,0,67680e6,2026-07-08T12:13:47+05:30,267acb2,2026-08-21T16:10:37+05:30,4,0,model/ShovelSimulator.slx
+M1/model/ShovelSimulatorr2025b.slx,M1,Simulink/Simscape model,7,6,1,0,1,0,67680e6,2026-07-08T12:13:47+05:30,267acb2,2026-08-21T16:10:37+05:30,6,0,model/ShovelSimulator.slx;model/ShovelSimulatorr2025b.slx
+M1/model/ShovelSimulatorr2025b_M1C.slx,M1,Simulink/Simscape model,21,20,5,5,1,0,67680e6,2026-07-08T12:13:47+05:30,fc749e2,2026-11-16T15:41:36+05:30,20,0,M1/model/ShovelSimulatorr2025b.slx;M2/model/M2_LoadInjection.slx;model/ShovelSimulator.slx;model/ShovelSimulatorr2025b.slx
+M1/scripts/ShovelSimulator_1_.slx,M1,Simulink/Simscape model,5,4,1,0,1,0,67680e6,2026-07-08T12:13:47+05:30,267acb2,2026-08-21T16:10:37+05:30,4,0,model/ShovelSimulator.slx;scripts/ShovelSimulator_1_.slx
+M1/scripts/make_stage1_figures.m,M1,MATLAB script/function,3,2,1,0,1,0,698167a,2026-07-08T20:08:04+05:30,267acb2,2026-08-21T16:10:37+05:30,2,0,scripts/make_stage1_figures.m
+M1/scripts/shovel_params.m,M1,MATLAB script/function,5,4,4,3,1,0,67680e6,2026-07-08T12:13:47+05:30,fc749e2,2026-11-16T15:41:36+05:30,4,0,scripts/shovel_params.m
+M1/scripts/shovel_params_wk20.m,M1,MATLAB script/function,4,4,4,4,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,4a2ecca,2026-11-17T21:02:03+05:30,4,0,
+M1/scripts/stage1_results.mat,M1,MAT data,9,8,1,0,1,0,92073ab,2026-07-14T12:30:39+05:30,267acb2,2026-08-21T16:10:37+05:30,8,0,scripts/stage1_results.mat
+M1/scripts/validate_and_identify.m,M1,MATLAB script/function,6,5,3,2,1,0,67680e6,2026-07-08T12:13:47+05:30,fc749e2,2026-11-16T15:41:36+05:30,5,0,scripts/validate_and_identify.m
+M1/scripts/verify_m1c_clean.m,M1,MATLAB script/function,2,2,2,2,0,0,c9af369,2026-11-13T19:40:06+05:30,fc749e2,2026-11-16T15:41:36+05:30,2,0,
+M1/thesis/thesis_skeleton.md,M1,documentation,2,0,1,0,1,0,67680e6,2026-07-08T12:13:47+05:30,267acb2,2026-08-21T16:10:37+05:30,1,0,thesis/thesis_skeleton.md
+M2/experiments/00_archive/M2_case01_100kN_SUPERSEDED.mat,M2,MAT data,2,1,1,0,1,0,43f08bf,2026-08-25T10:47:54+05:30,4fe0621,2026-08-28T18:33:12+05:30,1,0,M2/model/M2_case01_100kN.mat
+M2/experiments/00_archive/README.md,M2,documentation,1,0,1,1,0,0,4fe0621,2026-08-28T18:33:12+05:30,4fe0621,2026-08-28T18:33:12+05:30,1,0,
+M2/experiments/00_design/M2_Experiment_Design_Specification.md,M2,documentation,9,0,9,9,0,0,267acb2,2026-08-21T16:10:37+05:30,15d918e,2026-11-18T14:57:05+05:30,9,0,
+M2/experiments/00_design/M2_crowdparam_control.mat,M2,MAT data,1,1,1,1,0,0,460d872,2026-09-07T20:49:58+05:30,460d872,2026-09-07T20:49:58+05:30,1,0,
+M2/experiments/00_design/M2_crowdparam_readback.mat,M2,MAT data,5,5,1,1,0,0,ac4f460,2026-08-25T15:57:07+05:30,460d872,2026-09-07T20:49:58+05:30,5,0,M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+M2/experiments/00_design/M2_design_evolution.md,M2,documentation,3,0,3,3,0,0,38740b7,2026-08-22T14:47:22+05:30,929e4b9,2026-11-17T20:06:20+05:30,3,0,
+M2/experiments/00_design/M2_literature_findings.md,M2,documentation,1,0,1,1,0,0,43f08bf,2026-08-25T10:47:54+05:30,43f08bf,2026-08-25T10:47:54+05:30,1,0,
+M2/experiments/00_design/M2_nomenclature.md,M2,documentation,6,0,6,6,0,0,38740b7,2026-08-22T14:47:22+05:30,929e4b9,2026-11-17T20:06:20+05:30,6,0,
+M2/experiments/01_zero_force/M2_null.mat,M2,MAT data,4,4,4,4,0,0,ac4f460,2026-08-25T15:57:07+05:30,01c2a44,2026-08-25T18:59:25+05:30,4,0,
+M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat,M2,MAT data,3,3,3,3,0,0,04328fd,2026-08-25T16:18:10+05:30,01c2a44,2026-08-25T18:59:25+05:30,3,0,
+M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat,M2,MAT data,4,4,4,4,0,0,ac4f460,2026-08-25T15:57:07+05:30,01c2a44,2026-08-25T18:59:25+05:30,4,0,
+M2/experiments/03_amplitude_sweep/M2_03_1000kN.mat,M2,MAT data,5,5,1,1,0,0,ac4f460,2026-08-25T15:57:07+05:30,93ca6e3,2026-09-02T16:10:34+05:30,5,0,M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+M2/experiments/03_amplitude_sweep/M2_03_100kN.mat,M2,MAT data,5,5,1,1,0,0,ac4f460,2026-08-25T15:57:07+05:30,93ca6e3,2026-09-02T16:10:34+05:30,5,0,M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+M2/experiments/03_amplitude_sweep/M2_03_10kN.mat,M2,MAT data,5,5,1,1,0,0,ac4f460,2026-08-25T15:57:07+05:30,93ca6e3,2026-09-02T16:10:34+05:30,5,0,M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+M2/experiments/03_amplitude_sweep/M2_03_200kN.mat,M2,MAT data,5,5,1,1,0,0,ac4f460,2026-08-25T15:57:07+05:30,93ca6e3,2026-09-02T16:10:34+05:30,5,0,M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+M2/experiments/03_amplitude_sweep/M2_03_500kN.mat,M2,MAT data,5,5,1,1,0,0,ac4f460,2026-08-25T15:57:07+05:30,93ca6e3,2026-09-02T16:10:34+05:30,5,0,M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+M2/experiments/03_amplitude_sweep/M2_03_50kN.mat,M2,MAT data,5,5,1,1,0,0,ac4f460,2026-08-25T15:57:07+05:30,93ca6e3,2026-09-02T16:10:34+05:30,5,0,M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+M2/experiments/04_frequency_sweep/M2_04_pilot_baseline.mat,M2,MAT data,6,6,1,1,0,0,ac4f460,2026-08-25T15:57:07+05:30,e296fec,2026-09-05T20:28:03+05:30,6,0,M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat;M2/experiments/03_amplitude_sweep/M2_03_100kN.mat
+M2/experiments/04_frequency_sweep/M2_04_sweep_narrow.mat,M2,MAT data,1,1,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+M2/experiments/04_frequency_sweep/M2_04_sweep_wide.mat,M2,MAT data,1,1,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+M2/experiments/04_frequency_sweep/M2_04_w0.314.mat,M2,MAT data,6,6,1,1,0,0,ac4f460,2026-08-25T15:57:07+05:30,e296fec,2026-09-05T20:28:03+05:30,6,0,M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat;M2/experiments/03_amplitude_sweep/M2_03_100kN.mat
+M2/experiments/04_frequency_sweep/M2_04_w0.500.mat,M2,MAT data,1,1,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+M2/experiments/04_frequency_sweep/M2_04_w0.700.mat,M2,MAT data,1,1,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+M2/experiments/04_frequency_sweep/M2_04_w1.000.mat,M2,MAT data,1,1,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+M2/experiments/04_frequency_sweep/M2_04_w1.360.mat,M2,MAT data,1,1,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+M2/experiments/04_frequency_sweep/M2_04n_w0.314.mat,M2,MAT data,2,2,1,1,0,0,4fe0621,2026-08-28T18:33:12+05:30,e296fec,2026-09-05T20:28:03+05:30,2,0,M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat
+M2/experiments/04_frequency_sweep/M2_04n_w0.500.mat,M2,MAT data,1,1,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+M2/experiments/04_frequency_sweep/M2_04n_w0.700.mat,M2,MAT data,1,1,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+M2/experiments/04_frequency_sweep/M2_04n_w1.000.mat,M2,MAT data,1,1,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+M2/experiments/04_frequency_sweep/M2_04n_w1.360.mat,M2,MAT data,1,1,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+M2/experiments/05_configuration_sweep/M2_05_d4bias_7p75m.mat,M2,MAT data,1,1,1,1,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,cdb6b2e,2026-11-10T20:16:09+05:30,1,0,
+M2/experiments/05_configuration_sweep/M2_05_d4bias_8p75m.mat,M2,MAT data,1,1,1,1,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,cdb6b2e,2026-11-10T20:16:09+05:30,1,0,
+M2/experiments/05_configuration_sweep/M2_05_d4bias_9p77m.mat,M2,MAT data,1,1,1,1,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,cdb6b2e,2026-11-10T20:16:09+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_control_Aq3_10.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_readback.mat,M2,MAT data,6,6,1,1,0,0,ac4f460,2026-08-25T15:57:07+05:30,d28d698,2026-11-18T15:05:45+05:30,6,0,M2/experiments/00_design/M2_crowdparam_readback.mat;M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m10_d4_7p3.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m20_d4_7p3.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m3_d4_7p3.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m40_d4_7p3.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p0_d4_4p5.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p0_d4_7p3.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p0_d4_8p5.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p10_d4_7p3.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p20_d4_7p3.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p45_d4_7p3.mat,M2,MAT data,1,1,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/05_configuration_sweep/rev2/MS02P05_log_20261118_145954.txt,M2,text/log,1,0,1,1,0,0,d28d698,2026-11-18T15:05:45+05:30,d28d698,2026-11-18T15:05:45+05:30,1,0,
+M2/experiments/06_identifiability/M2_formal_svd_summary.mat,M2,MAT data,1,1,1,1,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,cdb6b2e,2026-11-10T20:16:09+05:30,1,0,
+M2/experiments/06_identifiability/M2_identifiability_weighting_report.txt,M2,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M2/experiments/06_identifiability/M2_identifiability_weighting_results.mat,M2,MAT data,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M2/experiments/06_identifiability/M2_kappa_sbar_sensitivity.mat,M2,MAT data,1,1,1,1,0,0,4a2ecca,2026-11-17T21:02:03+05:30,4a2ecca,2026-11-17T21:02:03+05:30,1,0,
+M2/experiments/06_identifiability/M2_sensitivity_diagnostic.mat,M2,MAT data,1,1,1,1,0,0,5b01568,2026-08-29T14:30:16+05:30,5b01568,2026-08-29T14:30:16+05:30,1,0,
+M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat,M2,MAT data,1,1,1,1,0,0,4fe0621,2026-08-28T18:33:12+05:30,4fe0621,2026-08-28T18:33:12+05:30,1,0,
+M2/experiments/06_identifiability/M2_wrongstation_narrowband.mat,M2,MAT data,2,2,2,2,0,0,33fb3bf,2026-08-25T16:22:15+05:30,01c2a44,2026-08-25T18:59:25+05:30,2,0,
+M2/experiments/06_identifiability/m2_check_kappa_repro.m,M2,MATLAB script/function,2,1,2,1,0,1,4a2ecca,2026-11-17T21:02:03+05:30,eaba173,2026-11-17T21:19:09+05:30,2,0,
+M2/experiments/07_model_perturbation/M2_p07_perturbation_results.mat,M2,MAT data,1,1,1,1,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,cdb6b2e,2026-11-10T20:16:09+05:30,1,0,
+M2/experiments/08_held_out/M2_p08_held_out_results.mat,M2,MAT data,1,1,1,1,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,cdb6b2e,2026-11-10T20:16:09+05:30,1,0,
+M2/experiments/08_held_out/M2_p08_torque_driven_results.mat,M2,MAT data,2,2,2,2,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,fc749e2,2026-11-16T15:41:36+05:30,2,0,
+M2/experiments/08_held_out/M2_p08_wk20_torque_driven_results.mat,M2,MAT data,2,2,2,2,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,fc749e2,2026-11-16T15:41:36+05:30,2,0,
+M2/experiments/08_held_out/rev2/MS02P08B_SPEC.md,M2,documentation,3,0,3,3,0,0,6d86cc9,2026-11-18T12:20:41+05:30,f433c76,2026-11-18T13:09:59+05:30,3,0,
+M2/experiments/08_held_out/rev2/MS02P08B_log_20261118_130959.txt,M2,text/log,1,0,1,1,0,0,581d494,2026-11-18T13:18:00+05:30,581d494,2026-11-18T13:18:00+05:30,1,0,
+M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat,M2,MAT data,1,1,1,1,0,0,581d494,2026-11-18T13:18:00+05:30,581d494,2026-11-18T13:18:00+05:30,1,0,
+M2/experiments/08_held_out/rev2/Test2_calibration_log_20261118_215547.txt,M2,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M2/experiments/08_held_out/rev2/Test2_calibration_log_20261118_215909.txt,M2,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M2/experiments/08_held_out/rev2/Test2_calibration_log_20261118_220632.txt,M2,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M2/experiments/08_held_out/rev2/Test2_calibration_log_20261118_234814.txt,M2,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M2/experiments/08_held_out/rev2/Test2_calibration_results.mat,M2,MAT data,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M2/experiments/08_held_out/rev2/ms02p08b_closedloop_check.py,M2,Python,1,1,1,1,0,0,6d86cc9,2026-11-18T12:20:41+05:30,6d86cc9,2026-11-18T12:20:41+05:30,1,0,
+M2/experiments/08_held_out/rev2/ms02p08b_predict.py,M2,Python,1,1,1,1,0,0,6d86cc9,2026-11-18T12:20:41+05:30,6d86cc9,2026-11-18T12:20:41+05:30,1,0,
+M2/figures/working/README.md,M2,documentation,1,0,1,1,0,0,90bad39,2026-08-29T14:40:13+05:30,90bad39,2026-08-29T14:40:13+05:30,1,0,
+M2/model/M2_LoadInjection.slx,M2,Simulink/Simscape model,16,15,9,9,1,0,67680e6,2026-07-08T12:13:47+05:30,2422da4,2026-09-07T15:34:19+05:30,15,0,M1/model/ShovelSimulatorr2025b.slx;model/ShovelSimulator.slx;model/ShovelSimulatorr2025b.slx
+M2/model/M2_LoadInjection_P05.slx,M2,Simulink/Simscape model,17,16,1,1,1,0,67680e6,2026-07-08T12:13:47+05:30,15d918e,2026-11-18T14:57:05+05:30,16,0,M1/model/ShovelSimulatorr2025b.slx;M2/model/M2_LoadInjection.slx;model/ShovelSimulator.slx;model/ShovelSimulatorr2025b.slx
+M2/model/M2_LoadInjection_P05_BUILD.txt,M2,text/log,1,0,1,1,0,0,15d918e,2026-11-18T14:57:05+05:30,15d918e,2026-11-18T14:57:05+05:30,1,0,
+M2/model/M2_TorqueDriven.slx,M2,Simulink/Simscape model,17,16,1,1,1,0,67680e6,2026-07-08T12:13:47+05:30,fc749e2,2026-11-16T15:41:36+05:30,16,0,M1/model/ShovelSimulatorr2025b.slx;M2/model/M2_LoadInjection.slx;model/ShovelSimulator.slx;model/ShovelSimulatorr2025b.slx
+M2/model/M2_TorqueDriven_Validation.slx,M2,Simulink/Simscape model,19,18,2,2,1,0,67680e6,2026-07-08T12:13:47+05:30,fd17e2c,2026-11-18T13:07:15+05:30,18,0,M1/model/ShovelSimulatorr2025b.slx;M2/model/M2_LoadInjection.slx;M2/model/M2_TorqueDriven.slx;model/ShovelSimulator.slx;model/ShovelSimulatorr2025b.slx
+M2/model/M2_TorqueDriven_Validation_BUILD.txt,M2,text/log,2,0,2,2,0,0,83f29c2,2026-11-18T12:33:20+05:30,fd17e2c,2026-11-18T13:07:15+05:30,2,0,
+M2/scripts/build_M2_LoadInjection_P05.m,M2,MATLAB script/function,1,1,1,1,0,0,15d918e,2026-11-18T14:57:05+05:30,15d918e,2026-11-18T14:57:05+05:30,1,0,
+M2/scripts/build_M2_TorqueDriven.m,"shared(M1,M2)",MATLAB script/function,3,2,3,2,0,1,cdb6b2e,2026-11-10T20:16:09+05:30,6d86cc9,2026-11-18T12:20:41+05:30,3,0,
+M2/scripts/build_M2_TorqueDriven_Validation.m,M2,MATLAB script/function,2,2,2,2,0,0,6d86cc9,2026-11-18T12:20:41+05:30,fd17e2c,2026-11-18T13:07:15+05:30,2,0,
+M2/scripts/plot_m2.m,M2,MATLAB script/function,1,1,1,1,0,0,01c2a44,2026-08-25T18:59:25+05:30,01c2a44,2026-08-25T18:59:25+05:30,1,0,
+M2/scripts/recover_load.m,"shared(M1,M2)",MATLAB script/function,6,6,6,6,0,0,ac4f460,2026-08-25T15:57:07+05:30,0cdf5c6,2026-11-19T14:42:54+05:30,6,0,
+M2/scripts/run_MS02P05_configuration.m,M2,MATLAB script/function,1,1,1,1,0,0,15d918e,2026-11-18T14:57:05+05:30,15d918e,2026-11-18T14:57:05+05:30,1,0,
+M2/scripts/run_MS02P06_IdentifiabilityWeighting.m,"shared(M1,M2)",MATLAB script/function,2,1,2,1,0,1,202ce39,2026-11-18T23:56:08+05:30,0cdf5c6,2026-11-19T14:42:54+05:30,2,0,
+M2/scripts/run_MS02P06_IdentifiabilityWeighting.py,M2,Python,2,2,2,2,0,0,202ce39,2026-11-18T23:56:08+05:30,0cdf5c6,2026-11-19T14:42:54+05:30,2,0,
+M2/scripts/run_MS02P08B_simscape.m,M2,MATLAB script/function,2,2,2,2,0,0,6d86cc9,2026-11-18T12:20:41+05:30,f433c76,2026-11-18T13:09:59+05:30,2,0,
+M2/scripts/run_Test2_simscape_calibration.m,M2,MATLAB script/function,2,2,2,2,0,0,202ce39,2026-11-18T23:56:08+05:30,0cdf5c6,2026-11-19T14:42:54+05:30,2,0,
+M2/scripts/sensitivity_diagnostic.m,M2,MATLAB script/function,2,1,2,1,0,1,5b01568,2026-08-29T14:30:16+05:30,461497f,2026-08-29T14:32:58+05:30,2,0,
+M2_README.md,M2,documentation,10,0,10,10,0,0,267acb2,2026-08-21T16:10:37+05:30,0cdf5c6,2026-11-19T14:42:54+05:30,10,0,
+M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat,M3,MAT data,3,2,3,2,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,fc749e2,2026-11-16T15:41:36+05:30,3,0,
+M3/06_RESULTS_MAT/Test1_payload_log_20261118_220040.txt,M3,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M3/06_RESULTS_MAT/Test1_payload_log_20261118_220652.txt,M3,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M3/06_RESULTS_MAT/Test1_payload_log_20261118_234831.txt,M3,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M3/06_RESULTS_MAT/Test1_payload_results.mat,M3,MAT data,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M3/06_RESULTS_MAT/Test9_coulomb_smoothing_mismatch_log.txt,M3,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M3/06_RESULTS_MAT/Test9_coulomb_smoothing_mismatch_results.mat,M3,MAT data,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M3/README.md,M3,documentation,2,0,2,2,0,0,b830d54,2026-11-18T10:56:25+05:30,0dd6fa9,2026-11-18T16:12:13+05:30,2,0,
+M3/audit_registers/M3_FILE_MIGRATION_REGISTER.xlsx,M3,spreadsheet,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,18e6c88,2026-11-14T18:58:00+05:30,1,0,M3/M3_FILE_MIGRATION_REGISTER.xlsx
+M3/audit_registers/Phase0_Audit_Registers.xlsx,M3,spreadsheet,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,18e6c88,2026-11-14T18:58:00+05:30,1,0,M3/Phase0_Audit_Registers.xlsx
+M3/experiments/M3_discrete_30Hz_verification.mat,M3,MAT data,3,2,2,1,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,fc749e2,2026-11-16T15:41:36+05:30,2,0,M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat
+M3/experiments/M3_observer_audit_results.mat,M3,MAT data,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,18e6c88,2026-11-14T18:58:00+05:30,1,0,M3/M3_observer_audit_results.mat
+M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat,M3,MAT data,1,1,1,1,0,0,0dd6fa9,2026-11-18T16:12:13+05:30,0dd6fa9,2026-11-18T16:12:13+05:30,1,0,
+M3/experiments/ind1_p08b/MS03_IND1_SPEC.md,M3,documentation,1,0,1,1,0,0,6f6ed82,2026-11-18T16:07:09+05:30,6f6ed82,2026-11-18T16:07:09+05:30,1,0,
+M3/experiments/ind1_p08b/MS03_IND1_log_20261118_160926.txt,M3,text/log,1,0,1,1,0,0,0dd6fa9,2026-11-18T16:12:13+05:30,0dd6fa9,2026-11-18T16:12:13+05:30,1,0,
+M3/m2_audit_archive/M2_EXPERIMENT_REGISTER.xlsx,M3,spreadsheet,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,18e6c88,2026-11-14T18:58:00+05:30,1,0,M3/M2_EXPERIMENT_REGISTER.xlsx
+M3/m2_audit_archive/m2_formal_identifiability_svd.m,"shared(M1,M2)",MATLAB script/function,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,18e6c88,2026-11-14T18:58:00+05:30,1,0,M3/m2_formal_identifiability_svd.m
+M3/m2_audit_archive/m2_p05_config_sweep.m,"shared(M1,M2)",MATLAB script/function,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,18e6c88,2026-11-14T18:58:00+05:30,1,0,M3/m2_p05_config_sweep.m
+M3/m2_audit_archive/m2_p07_model_perturbation.m,"shared(M1,M2)",MATLAB script/function,3,1,2,0,1,1,cdb6b2e,2026-11-10T20:16:09+05:30,0cdf5c6,2026-11-19T14:42:54+05:30,2,0,M3/m2_p07_model_perturbation.m
+M3/m2_audit_archive/m2_p08_held_out_validation.m,"shared(M1,M2)",MATLAB script/function,3,1,2,0,1,1,cdb6b2e,2026-11-10T20:16:09+05:30,0cdf5c6,2026-11-19T14:42:54+05:30,2,0,M3/m2_p08_held_out_validation.m
+M3/model/M3_DiscreteObserver_30Hz.slx,M3,Simulink/Simscape model,18,17,2,2,1,0,67680e6,2026-07-08T12:13:47+05:30,4038576,2026-11-17T20:24:01+05:30,17,0,M1/model/ShovelSimulatorr2025b.slx;M2/model/M2_LoadInjection.slx;model/ShovelSimulator.slx;model/ShovelSimulatorr2025b.slx
+M3/reports/Master Research Status.md,M3,documentation,2,0,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,18e6c88,2026-11-14T18:58:00+05:30,1,0,M3/Master Research Status.md
+M3/reports/m3_audit_results.json,M3,JSON,2,0,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,18e6c88,2026-11-14T18:58:00+05:30,1,0,M3/m3_audit_results.json
+M3/scripts/build_M3_DiscreteObserver_30Hz.m,"shared(M1,M2,M3)",MATLAB script/function,3,3,3,3,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,4038576,2026-11-17T20:24:01+05:30,3,0,
+M3/scripts/m3_observer_30Hz.m,M3,MATLAB script/function,1,1,1,1,0,0,6f6ed82,2026-11-18T16:07:09+05:30,6f6ed82,2026-11-18T16:07:09+05:30,1,0,
+M3/scripts/m3_observer_suite.m,"shared(M1,M2)",MATLAB script/function,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,18e6c88,2026-11-14T18:58:00+05:30,1,0,M3/m3_observer_suite.m
+M3/scripts/run_MS03_IND1_on_P08B.m,"shared(M2,M3)",MATLAB script/function,1,1,1,1,0,0,6f6ed82,2026-11-18T16:07:09+05:30,6f6ed82,2026-11-18T16:07:09+05:30,1,0,
+M3/scripts/run_Test1_payload_estimation.m,"shared(M1,M2,M3)",MATLAB script/function,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M3/scripts/run_Test9_coulomb_smoothing_mismatch.m,"shared(M1,M3)",MATLAB script/function,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M3/scripts/run_Test9_coulomb_smoothing_mismatch.py,M3,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M4/00_design/M4_LITERATURE_REVIEW_AND_EXPERIMENT_DESIGN.md,M4,documentation,1,0,1,1,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,cdb6b2e,2026-11-10T20:16:09+05:30,1,0,
+M4/experiments/01_quantization/MS04P01_output.txt,M4,text/log,3,0,3,3,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,202ce39,2026-11-18T23:56:08+05:30,3,0,
+M4/experiments/01_quantization/MS04P01_quantization_results.mat,M4,MAT data,4,4,4,4,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,202ce39,2026-11-18T23:56:08+05:30,4,0,
+M4/experiments/02_awgn/MS04P02_awgn_results.mat,M4,MAT data,2,2,2,2,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,fc749e2,2026-11-16T15:41:36+05:30,2,0,
+M4/experiments/02_awgn/MS04P02_output.txt,M4,text/log,1,0,1,1,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,cdb6b2e,2026-11-10T20:16:09+05:30,1,0,
+M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat,M4,MAT data,3,3,3,3,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,202ce39,2026-11-18T23:56:08+05:30,3,0,
+M4/experiments/03_eiv_bias/MS04P03_output.txt,M4,text/log,3,0,3,3,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,202ce39,2026-11-18T23:56:08+05:30,3,0,
+M4/experiments/04_harmonics/MS04P04_harmonics_results.mat,M4,MAT data,4,4,4,4,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,202ce39,2026-11-18T23:56:08+05:30,4,0,
+M4/experiments/04_harmonics/MS04P04_output.txt,M4,text/log,3,0,3,3,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,202ce39,2026-11-18T23:56:08+05:30,3,0,
+M4/experiments/05_ablation/MS04P05_ablation_results.mat,M4,MAT data,2,2,2,2,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,fc749e2,2026-11-16T15:41:36+05:30,2,0,
+M4/experiments/05_ablation/MS04P05_lead_investigation_report.txt,M4,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M4/experiments/05_ablation/MS04P05_lead_investigation_results.mat,M4,MAT data,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M4/experiments/05_ablation/MS04P05_output.txt,M4,text/log,1,0,1,1,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,cdb6b2e,2026-11-10T20:16:09+05:30,1,0,
+M4/experiments/06_heldout/MS04P06_heldout_results.mat,M4,MAT data,4,4,4,4,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,202ce39,2026-11-18T23:56:08+05:30,4,0,
+M4/experiments/06_heldout/MS04P06_output.txt,M4,text/log,4,0,4,4,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,202ce39,2026-11-18T23:56:08+05:30,4,0,
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.mat,M4,MAT data,1,1,1,1,0,0,2fd00f4,2026-11-18T16:44:53+05:30,2fd00f4,2026-11-18T16:44:53+05:30,1,0,
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_182422.mat,M4,MAT data,2,2,1,1,0,0,2fd00f4,2026-11-18T16:44:53+05:30,30e0688,2026-11-18T18:42:17+05:30,2,0,M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.mat
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_182450.mat,M4,MAT data,2,2,1,1,0,0,2fd00f4,2026-11-18T16:44:53+05:30,30e0688,2026-11-18T18:42:17+05:30,2,0,M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.mat
+M4/experiments/ind1_p08b_noise/MS04_IND1_SPEC.md,M4,documentation,1,0,1,1,0,0,1afd1e3,2026-11-18T16:30:04+05:30,1afd1e3,2026-11-18T16:30:04+05:30,1,0,
+M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_164446.txt,M4,text/log,1,0,1,1,0,0,2fd00f4,2026-11-18T16:44:53+05:30,2fd00f4,2026-11-18T16:44:53+05:30,1,0,
+M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_182422.txt,M4,text/log,2,0,1,1,0,0,2fd00f4,2026-11-18T16:44:53+05:30,30e0688,2026-11-18T18:42:17+05:30,2,0,M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_164446.txt
+M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_182450.txt,M4,text/log,2,0,1,1,0,0,2fd00f4,2026-11-18T16:44:53+05:30,30e0688,2026-11-18T18:42:17+05:30,2,0,M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_164446.txt
+M4/reports/M4_FINAL_EXPERIMENTAL_VERIFICATION_REPORT.md,M4,documentation,4,0,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,e841d16,2026-11-14T19:07:48+05:30,3,0,M4/M4_FINAL_EXPERIMENTAL_VERIFICATION_REPORT.md
+M4/scripts/drivers/execute_MS04P01.m,M4,MATLAB script/function,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,2998cf3,2026-11-14T19:13:04+05:30,1,0,M4/scripts/execute_MS04P01.m
+M4/scripts/drivers/execute_MS04P02.m,M4,MATLAB script/function,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,2998cf3,2026-11-14T19:13:04+05:30,1,0,M4/scripts/execute_MS04P02.m
+M4/scripts/drivers/execute_MS04P03.m,M4,MATLAB script/function,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,2998cf3,2026-11-14T19:13:04+05:30,1,0,M4/scripts/execute_MS04P03.m
+M4/scripts/drivers/execute_MS04P04.m,M4,MATLAB script/function,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,2998cf3,2026-11-14T19:13:04+05:30,1,0,M4/scripts/execute_MS04P04.m
+M4/scripts/drivers/execute_MS04P05.m,M4,MATLAB script/function,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,2998cf3,2026-11-14T19:13:04+05:30,1,0,M4/scripts/execute_MS04P05.m
+M4/scripts/drivers/execute_MS04P06.m,M4,MATLAB script/function,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,2998cf3,2026-11-14T19:13:04+05:30,1,0,M4/scripts/execute_MS04P06.m
+M4/scripts/run_MS04P01_QuantizationSweep.m,"shared(M1,M4)",MATLAB script/function,3,3,3,3,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,fc749e2,2026-11-16T15:41:36+05:30,3,0,
+M4/scripts/run_MS04P01_QuantizationSweep.py,M4,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M4/scripts/run_MS04P02_AWGNSweep.m,"shared(M1,M4)",MATLAB script/function,2,2,2,2,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,fc749e2,2026-11-16T15:41:36+05:30,2,0,
+M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.m,"shared(M1,M4)",MATLAB script/function,2,2,2,2,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,ff450a4,2026-11-11T11:52:09+05:30,2,0,
+M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.py,M4,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M4/scripts/run_MS04P04_InverterHarmonics.m,"shared(M1,M4)",MATLAB script/function,3,3,3,3,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,fc749e2,2026-11-16T15:41:36+05:30,3,0,
+M4/scripts/run_MS04P04_InverterHarmonics.py,M4,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M4/scripts/run_MS04P05_FilterAblation.m,"shared(M1,M4)",MATLAB script/function,2,2,2,2,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,fc749e2,2026-11-16T15:41:36+05:30,2,0,
+M4/scripts/run_MS04P05_LeadInvestigation.m,M4,MATLAB script/function,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M4/scripts/run_MS04P05_LeadInvestigation.py,M4,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M4/scripts/run_MS04P06_HeldOutValidation.m,"shared(M1,M4)",MATLAB script/function,4,4,4,4,0,0,cdb6b2e,2026-11-10T20:16:09+05:30,929e4b9,2026-11-17T20:06:20+05:30,4,0,
+M4/scripts/run_MS04P06_HeldOutValidation.py,M4,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M4/scripts/run_MS04_IND1_noise_on_P08B.m,"shared(M2,M3,M4)",MATLAB script/function,1,1,1,1,0,0,1afd1e3,2026-11-18T16:30:04+05:30,1afd1e3,2026-11-18T16:30:04+05:30,1,0,
+M4_README.md,M4,documentation,3,0,3,3,0,0,6d3f1e3,2026-11-17T20:39:52+05:30,558b95e,2026-11-18T17:20:39+05:30,3,0,
+M5/00_design/MS05_SPECIFICATION.md,M5,documentation,2,0,2,2,0,0,d5d4c7a,2026-11-16T20:01:26+05:30,202ce39,2026-11-18T23:56:08+05:30,2,0,
+M5/experiments/MS05P01_motor_foc_results.mat,M5,MAT data,1,1,1,1,0,0,d5d4c7a,2026-11-16T20:01:26+05:30,d5d4c7a,2026-11-16T20:01:26+05:30,1,0,
+M5/experiments/MS05P02_drivetrain_results.mat,M5,MAT data,1,1,1,1,0,0,f5b66d9,2026-11-16T20:04:03+05:30,f5b66d9,2026-11-16T20:04:03+05:30,1,0,
+M5/experiments/MS05P03_observer_results.mat,M5,MAT data,2,2,2,2,0,0,8e4cd61,2026-11-16T20:19:10+05:30,1277cd8,2026-11-16T20:39:29+05:30,2,0,
+M5/experiments/MS05P04_benchmark_summary.mat,M5,MAT data,1,1,1,1,0,0,1277cd8,2026-11-16T20:39:29+05:30,1277cd8,2026-11-16T20:39:29+05:30,1,0,
+M5/reports/M5_ELECTROMECHANICAL_VERIFICATION_REPORT.md,M5,documentation,3,0,3,3,0,0,1277cd8,2026-11-16T20:39:29+05:30,7f3e81a,2026-11-18T19:18:14+05:30,3,0,
+M5/scripts/drivetrain_transmission.m,"shared(M1,M5)",MATLAB script/function,2,1,2,1,0,1,f5b66d9,2026-11-16T20:04:03+05:30,7f3e81a,2026-11-18T19:18:14+05:30,2,0,
+M5/scripts/electromechanical_gmo.m,"shared(M1,M5)",MATLAB script/function,2,1,2,1,0,1,8e4cd61,2026-11-16T20:19:10+05:30,7f3e81a,2026-11-18T19:18:14+05:30,2,0,
+M5/scripts/generate_paper2_figures.m,"shared(M1,M5)",MATLAB script/function,2,1,2,1,0,1,1277cd8,2026-11-16T20:39:29+05:30,7f3e81a,2026-11-18T19:18:14+05:30,2,0,
+M5/scripts/motor_foc_wk20.m,"shared(M1,M5)",MATLAB script/function,2,1,2,1,0,1,d5d4c7a,2026-11-16T20:01:26+05:30,7f3e81a,2026-11-18T19:18:14+05:30,2,0,
+M5/scripts/run_MS05_Verification_Suite.m,M5,MATLAB script/function,2,1,2,1,0,1,1277cd8,2026-11-16T20:39:29+05:30,7f3e81a,2026-11-18T19:18:14+05:30,2,0,
+M5_FORENSIC_AUDIT_RECEIPT.txt,"shared(root,verification)",text/log,3,0,3,3,0,0,da8c4e4,2026-11-17T12:21:52+05:30,202ce39,2026-11-18T23:56:08+05:30,3,0,
+M6/00_design/MS06_SPECIFICATION.md,M6,documentation,2,0,2,2,0,0,da8c4e4,2026-11-17T12:21:52+05:30,202ce39,2026-11-18T23:56:08+05:30,2,0,
+M6/experiments/MS06P01_4dof_dynamics_results.mat,M6,MAT data,1,1,1,1,0,0,da8c4e4,2026-11-17T12:21:52+05:30,da8c4e4,2026-11-17T12:21:52+05:30,1,0,
+M6/experiments/MS06P02_elastic_rope_results.mat,M6,MAT data,1,1,1,1,0,0,da8c4e4,2026-11-17T12:21:52+05:30,da8c4e4,2026-11-17T12:21:52+05:30,1,0,
+M6/experiments/MS06P03_4dof_observer_results.mat,M6,MAT data,1,1,1,1,0,0,da8c4e4,2026-11-17T12:21:52+05:30,da8c4e4,2026-11-17T12:21:52+05:30,1,0,
+M6/experiments/MS06P04_swing_payload_summary.mat,M6,MAT data,2,2,2,2,0,0,da8c4e4,2026-11-17T12:21:52+05:30,75746d3,2026-11-17T14:38:42+05:30,2,0,
+M6/experiments/Test10_unmodelled_dynamics_log.txt,M6,text/log,1,0,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M6/experiments/Test10_unmodelled_dynamics_results.mat,M6,MAT data,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M6/forensic_audit_m6.m,M6,MATLAB script/function,2,2,2,2,0,0,da8c4e4,2026-11-17T12:21:52+05:30,202ce39,2026-11-18T23:56:08+05:30,2,0,
+M6/model/FourDOFShovelSimulator_M6.slx,M6,Simulink/Simscape model,5,4,3,3,1,0,8a683a1,2026-07-15T19:04:31+05:30,75746d3,2026-11-17T14:38:42+05:30,4,0,M1/model/FourDOFShovelSimulator.slx;model/FourDOFShovelSimulator.slx
+M6/reports/M6_3D_4DOF_VERIFICATION_REPORT.md,M6,documentation,4,0,4,4,0,0,da8c4e4,2026-11-17T12:21:52+05:30,7f3e81a,2026-11-18T19:18:14+05:30,4,0,
+M6/scripts/build_FourDOFShovelSimulator_M6.m,"shared(M1,M6)",MATLAB script/function,4,3,4,3,0,1,da8c4e4,2026-11-17T12:21:52+05:30,7f3e81a,2026-11-18T19:18:14+05:30,4,0,
+M6/scripts/elastic_rope_subsystem.m,"shared(M1,M6)",MATLAB script/function,2,1,2,1,0,1,da8c4e4,2026-11-17T12:21:52+05:30,7f3e81a,2026-11-18T19:18:14+05:30,2,0,
+M6/scripts/generate_paper3_figures.m,"shared(M1,M6)",MATLAB script/function,3,2,3,2,0,1,da8c4e4,2026-11-17T12:21:52+05:30,b1bef3b,2026-11-18T14:40:10+05:30,3,0,
+M6/scripts/kinematics_dynamics_4dof.m,"shared(M1,M6)",MATLAB script/function,2,1,2,1,0,1,da8c4e4,2026-11-17T12:21:52+05:30,7f3e81a,2026-11-18T19:18:14+05:30,2,0,
+M6/scripts/observer_4dof_gmo.m,M6,MATLAB script/function,1,1,1,1,0,0,da8c4e4,2026-11-17T12:21:52+05:30,da8c4e4,2026-11-17T12:21:52+05:30,1,0,
+M6/scripts/run_MS06_Verification_Suite.m,M6,MATLAB script/function,4,2,4,2,0,2,da8c4e4,2026-11-17T12:21:52+05:30,7f3e81a,2026-11-18T19:18:14+05:30,4,0,
+M6/scripts/run_Test10_unmodelled_dynamics.m,"shared(M1,M6)",MATLAB script/function,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M6/scripts/run_Test10_unmodelled_dynamics.py,M6,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+M6_FORENSIC_AUDIT_RECEIPT.txt,"shared(M6,root,verification)",text/log,4,0,4,4,0,0,da8c4e4,2026-11-17T12:21:52+05:30,202ce39,2026-11-18T23:56:08+05:30,4,0,
+README.md,shared,documentation,2,0,2,2,0,0,67680e6,2026-07-08T12:13:47+05:30,d0044ad,2026-09-02T12:18:45+05:30,2,0,
+RESEARCH_PROTOCOL/AI_COLLABORATION_PROTOCOL.md,other,documentation,1,0,1,1,0,0,49ef5f7,2026-09-07T19:58:14+05:30,49ef5f7,2026-09-07T19:58:14+05:30,1,0,
+RESEARCH_PROTOCOL/CLAIMS_INTEGRITY_PROTOCOL.md,other,documentation,1,0,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+RESEARCH_PROTOCOL/CODE_EXPLAINABILITY_PROTOCOL.md,other,documentation,1,0,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+RESEARCH_PROTOCOL/EXPERIMENT_DEFENSIBILITY_PROTOCOL.md,other,documentation,1,0,1,1,0,0,e296fec,2026-09-05T20:28:03+05:30,e296fec,2026-09-05T20:28:03+05:30,1,0,
+RESEARCH_PROTOCOL/README.md,other,documentation,2,0,2,2,0,0,e296fec,2026-09-05T20:28:03+05:30,5b367de,2026-09-05T21:43:00+05:30,2,0,
+audit_verify_readonly.m,"shared(M1,M2,M4,M5,M6)",MATLAB script/function,2,2,2,2,0,0,b830d54,2026-11-18T10:56:25+05:30,202ce39,2026-11-18T23:56:08+05:30,2,0,
+claims.md,shared,documentation,26,0,26,26,0,0,67680e6,2026-07-08T12:13:47+05:30,0cdf5c6,2026-11-19T14:42:54+05:30,26,0,
+forensic_audit_and_verify_all.m,"shared(M1,M2,M3,M4)",MATLAB script/function,2,1,2,1,0,1,fc749e2,2026-11-16T15:41:36+05:30,b830d54,2026-11-18T10:56:25+05:30,2,0,
+forensic_audit_m5.m,M5,MATLAB script/function,2,2,2,2,0,0,da8c4e4,2026-11-17T12:21:52+05:30,202ce39,2026-11-18T23:56:08+05:30,2,0,
+research_log.md,shared,documentation,34,0,34,34,0,0,67680e6,2026-07-08T12:13:47+05:30,0cdf5c6,2026-11-19T14:42:54+05:30,34,0,
+scratch/analysis_scripts/export_csv.m,M1,MATLAB script/function,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/analysis_scripts/svd_calc.ps1,other,PowerShell,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/deck_tools/inspect_deck.py,other,Python,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/deck_tools/inspect_slide48.py,other,Python,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/deck_tools/inspect_slides_detail.py,other,Python,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/deck_tools/search_slides.py,other,Python,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/deck_tools/update_presentation.py,other,Python,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/deck_tools/verify_deck.py,other,Python,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/doc_tools/build_professional_docx.ps1,other,PowerShell,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,scratch/build_professional_docx.ps1
+scratch/doc_tools/convert_md_to_html.py,M1,Python,2,1,1,0,1,0,cdb6b2e,2026-11-10T20:16:09+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,scratch/convert_md_to_html.py
+scratch/m1_troubleshooting/fix_and_simulate_log.txt,shared(scratch),text/log,1,0,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/m1_troubleshooting/fix_and_simulate_m1c.m,M1,MATLAB script/function,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/m1_troubleshooting/test_v5_simulation.m,M1,MATLAB script/function,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/m1_troubleshooting/test_v5_simulation_log.txt,shared(scratch),text/log,1,0,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/m1_troubleshooting/verification_exec_log.txt,shared(scratch),text/log,1,0,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/m1_troubleshooting/verify_m1c_simulation.m,M1,MATLAB script/function,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/m1_troubleshooting/verify_m1c_simulation_log.txt,shared(scratch),text/log,1,0,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/m1c_canvas_tools/add_prismatic_coulomb.m,M1,MATLAB script/function,2,1,1,0,1,0,1cac241,2026-11-12T19:38:29+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,scratch/add_prismatic_coulomb.m
+scratch/m1c_canvas_tools/add_prismatic_coulomb_log.txt,shared(scratch),text/log,2,0,1,0,1,0,1cac241,2026-11-12T19:38:29+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,scratch/add_prismatic_coulomb_log.txt
+scratch/m1c_canvas_tools/apply_translational_friction.m,M1,MATLAB script/function,2,1,1,0,1,0,1cac241,2026-11-12T19:38:29+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,scratch/apply_translational_friction.m
+scratch/m1c_canvas_tools/check_m1c_log.txt,shared(scratch),text/log,2,0,1,0,1,0,1cac241,2026-11-12T19:38:29+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,scratch/check_m1c_log.txt
+scratch/m1c_canvas_tools/check_m1c_model.m,M1,MATLAB script/function,2,1,1,0,1,0,1cac241,2026-11-12T19:38:29+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,scratch/check_m1c_model.m
+scratch/m1c_canvas_tools/check_tf_params.m,other,MATLAB script/function,2,1,1,0,1,0,1cac241,2026-11-12T19:38:29+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,scratch/check_tf_params.m
+scratch/m1c_canvas_tools/render_coulomb_verification_plot.ps1,other,PowerShell,1,1,1,1,0,0,7e892f3,2026-11-14T18:50:06+05:30,7e892f3,2026-11-14T18:50:06+05:30,1,0,
+scratch/run_coulomb_verification.m,M1,MATLAB script/function,1,1,1,1,0,0,c9af369,2026-11-13T19:40:06+05:30,c9af369,2026-11-13T19:40:06+05:30,1,0,
+verification/e2e/harness/__init__.py,other,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/harness/fixtures.py,"shared(M1,M2)",Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/harness/invariants.py,other,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/harness/models.py,"shared(M1,M3,M4)",Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/harness/reporter.py,other,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/harness/runner.py,other,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/run_all_e2e_tests.py,other,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/tests/__init__.py,other,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/tests/test_tier1_features.py,M4,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/tests/test_tier2_boundaries.py,"shared(M2,M5,M6)",Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/tests/test_tier3_pairwise.py,"shared(M4,M5,M6)",Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,
+verification/e2e/tests/test_tier4_scenarios.py,other,Python,1,1,1,1,0,0,202ce39,2026-11-18T23:56:08+05:30,202ce39,2026-11-18T23:56:08+05:30,1,0,

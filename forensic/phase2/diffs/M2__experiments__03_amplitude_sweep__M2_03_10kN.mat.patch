@@ -1,0 +1,79 @@
+
+==== 93ca6e38e2e7e4347119d2e99ad9640eccdea0f4
+Author: sonu037
+AuthorDate: 2026-09-02T16:10:34+05:30
+CommitDate: 2026-09-02T16:10:34+05:30
+
+    M2 module 03 CLOSED: amplitude sweep 10-1000 kN valid after fixing model-workspace override; slope -1.000000 both channels at every level; absolute error constant at the module 01 floor to within 0.1%, relative error scales as 1/F; all four acceptance criteria met
+
+---
+ .../M2_03_10kN.mat}                                | Bin 484174 -> 479234 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat b/M2/experiments/03_amplitude_sweep/M2_03_10kN.mat
+similarity index 56%
+copy from M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+copy to M2/experiments/03_amplitude_sweep/M2_03_10kN.mat
+index 030bf51..9345fa3 100644
+Binary files a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat and b/M2/experiments/03_amplitude_sweep/M2_03_10kN.mat differ
+
+==== 01c2a44866ff62cf7cef063c616eb8b2abe3858e
+Author: sonu037
+AuthorDate: 2026-08-25T18:59:25+05:30
+CommitDate: 2026-08-25T18:59:25+05:30
+
+    M2: report 1-R^2 directly from ssRes/ssTot; re-run all cases; collapse ratio 57.3301 with full precision
+
+---
+ .../02_known_load/M2_100kN_0p1111Hz_sp1p50.mat     | Bin 483582 -> 484174 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+index d7bd78a..030bf51 100644
+Binary files a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat and b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat differ
+
+==== 33fb3bfb0021383d20fbbecfbd31ee6b3c0ce0b0
+Author: sonu037
+AuthorDate: 2026-08-25T16:22:15+05:30
+CommitDate: 2026-08-25T16:22:15+05:30
+
+    M2 module 06: station confounding collapses from R2=0.9973 to 0.99995 when crowd stroke narrows to the operational band
+
+---
+ .../02_known_load/M2_100kN_0p1111Hz_sp1p50.mat     | Bin 483582 -> 483582 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+index 3482ff2..d7bd78a 100644
+Binary files a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat and b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat differ
+
+==== 04328fdcd53f2e6cd991f2e14ea89bd536658683
+Author: sonu037
+AuthorDate: 2026-08-25T16:18:10+05:30
+CommitDate: 2026-08-25T16:18:10+05:30
+
+    M2: log applied force as outF, pin output times; clean module 01 floor and module 02 recovery runs
+
+---
+ .../02_known_load/M2_100kN_0p1111Hz_sp1p50.mat     | Bin 483941 -> 483582 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+index 16617e3..3482ff2 100644
+Binary files a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat and b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat differ
+
+==== ac4f4600bb1c889e07021caf8d43572707221bc4
+Author: sonu037
+AuthorDate: 2026-08-25T15:57:07+05:30
+CommitDate: 2026-08-25T15:57:07+05:30
+
+    M2: add recover_load.m; parameterise force source; disable Converter2 filtering; pin log sample times; module 01 floor and corrected module 02 run
+
+---
+ .../02_known_load/M2_100kN_0p1111Hz_sp1p50.mat         | Bin 0 -> 483941 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat
+new file mode 100644
+index 0000000..16617e3
+Binary files /dev/null and b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat differ

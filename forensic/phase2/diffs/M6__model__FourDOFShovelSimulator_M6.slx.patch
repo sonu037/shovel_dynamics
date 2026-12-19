@@ -1,0 +1,80 @@
+
+==== 75746d3b276fe21cd609d32ff0e2f31be915ae24
+Author: sonu037
+AuthorDate: 2026-11-17T14:38:42+05:30
+CommitDate: 2026-11-17T14:38:42+05:30
+
+    feat(m6): integrate 4-DOF Simscape model, export publication figures, and finalize verification report
+
+---
+ M6/model/FourDOFShovelSimulator_M6.slx | Bin 191893 -> 193875 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M6/model/FourDOFShovelSimulator_M6.slx b/M6/model/FourDOFShovelSimulator_M6.slx
+index cfc7d9a..9b4bbbc 100644
+Binary files a/M6/model/FourDOFShovelSimulator_M6.slx and b/M6/model/FourDOFShovelSimulator_M6.slx differ
+
+==== e6c4cfe67ee39c5c8792125afd3126baf6e7ab24
+Author: sonu037
+AuthorDate: 2026-11-17T14:08:37+05:30
+CommitDate: 2026-11-17T14:08:37+05:30
+
+    fix(m6): lock SimMechanicsOpenEditorOnUpdate to off in FourDOFShovelSimulator_M6
+
+---
+ M6/model/FourDOFShovelSimulator_M6.slx | Bin 191891 -> 191893 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M6/model/FourDOFShovelSimulator_M6.slx b/M6/model/FourDOFShovelSimulator_M6.slx
+index 485ae54..cfc7d9a 100644
+Binary files a/M6/model/FourDOFShovelSimulator_M6.slx and b/M6/model/FourDOFShovelSimulator_M6.slx differ
+
+==== da8c4e42ee8ae0dbd0380e6868fe0a87bfa9814f
+Author: sonu037
+AuthorDate: 2026-11-17T12:21:52+05:30
+CommitDate: 2026-11-17T12:21:52+05:30
+
+    feat(m6): complete 3D 4-DOF dynamics, hoist compliance, and dual-layer observer suite
+
+---
+ .../model/FourDOFShovelSimulator_M6.slx            | Bin 191640 -> 191891 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M1/model/FourDOFShovelSimulator.slx b/M6/model/FourDOFShovelSimulator_M6.slx
+similarity index 86%
+copy from M1/model/FourDOFShovelSimulator.slx
+copy to M6/model/FourDOFShovelSimulator_M6.slx
+index 915df6a..485ae54 100644
+Binary files a/M1/model/FourDOFShovelSimulator.slx and b/M6/model/FourDOFShovelSimulator_M6.slx differ
+
+==== 267acb27a2fb1089e97ab5e05024fa97098d61b9
+Author: sonu037
+AuthorDate: 2026-08-21T16:10:37+05:30
+CommitDate: 2026-08-21T16:10:37+05:30
+
+    Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root
+
+---
+ {model => M1/model}/FourDOFShovelSimulator.slx | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/FourDOFShovelSimulator.slx b/M1/model/FourDOFShovelSimulator.slx
+similarity index 100%
+rename from model/FourDOFShovelSimulator.slx
+rename to M1/model/FourDOFShovelSimulator.slx
+
+==== 8a683a1547e28944438e77a06392b26a4117dbe2
+Author: sonu037
+AuthorDate: 2026-07-15T19:04:31+05:30
+CommitDate: 2026-07-15T19:04:31+05:30
+
+    v5.1 script (H1-H8, trim fix); authoritative model ShovelSimulatorr2025b.slx (see CHANGELOG v5); week's log entries; today's figures+results; M1 report, doubt register, LEARNING filed
+
+---
+ model/FourDOFShovelSimulator.slx | Bin 0 -> 191640 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/FourDOFShovelSimulator.slx b/model/FourDOFShovelSimulator.slx
+new file mode 100644
+index 0000000..915df6a
+Binary files /dev/null and b/model/FourDOFShovelSimulator.slx differ

@@ -1,0 +1,52 @@
+
+==== 2998cf3b02a26a56656bb9283878c4034b9c0468
+Author: sonu037
+AuthorDate: 2026-11-14T19:13:04+05:30
+CommitDate: 2026-11-14T19:13:04+05:30
+
+    chore(M4): move headless execution drivers into M4/scripts/drivers/ subdirectory
+
+---
+ M4/scripts/{ => drivers}/execute_MS04P05.m | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M4/scripts/execute_MS04P05.m b/M4/scripts/drivers/execute_MS04P05.m
+similarity index 100%
+rename from M4/scripts/execute_MS04P05.m
+rename to M4/scripts/drivers/execute_MS04P05.m
+
+==== cdb6b2e95a70c65bbd9bc9f078875e26bf7ca3d3
+Author: sonu037
+AuthorDate: 2026-11-10T20:16:09+05:30
+CommitDate: 2026-11-10T20:16:09+05:30
+
+    Milestone 4 complete suite execution, Master Synthesis, and Study Notebook Volumes I & II
+
+---
+ M4/scripts/execute_MS04P05.m | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/M4/scripts/execute_MS04P05.m b/M4/scripts/execute_MS04P05.m
+new file mode 100644
+index 0000000..47720b3
+--- /dev/null
++++ b/M4/scripts/execute_MS04P05.m
+@@ -0,0 +1,18 @@
++% M4/scripts/execute_MS04P05.m
++% Driver script to execute MS04P05 cleanly without shell escaping issues
++diary('c:/Users/IIT KGP/MATLAB Drive/shovel-dynamics/M4/experiments/05_ablation/MS04P05_output.txt');
++diary on;
++try
++    cd('c:/Users/IIT KGP/MATLAB Drive/shovel-dynamics');
++    addpath('M4/scripts');
++    fprintf('Starting MS04P05 execution at %s...\n', datestr(now));
++    RES = run_MS04P05_FilterAblation();
++    fprintf('\nMS04P05 execution completed successfully at %s!\n', datestr(now));
++catch ME
++    fprintf('\nERROR in MS04P05: %s\n', ME.message);
++    for k = 1:length(ME.stack)
++        fprintf('  File: %s, Line: %d, Name: %s\n', ME.stack(k).file, ME.stack(k).line, ME.stack(k).name);
++    end
++end
++diary off;
++exit;

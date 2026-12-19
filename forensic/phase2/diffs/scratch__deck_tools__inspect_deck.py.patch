@@ -1,0 +1,29 @@
+
+==== 7e892f39736b1a2b0209324ddae5f05d4fa89bea
+Author: sonu037
+AuthorDate: 2026-11-14T18:50:06+05:30
+CommitDate: 2026-11-14T18:50:06+05:30
+
+    chore(repo): organize scratch scripts and M1 troubleshooting files into dedicated subdirectories
+
+---
+ scratch/deck_tools/inspect_deck.py | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/scratch/deck_tools/inspect_deck.py b/scratch/deck_tools/inspect_deck.py
+new file mode 100644
+index 0000000..ca021de
+--- /dev/null
++++ b/scratch/deck_tools/inspect_deck.py
+@@ -0,0 +1,11 @@
++import pptx
++from pptx.util import Inches, Pt
++from pptx.dml.color import RGBColor
++
++prs = pptx.Presentation(r'meetings/03_Final_Research_ProDeck_v5/CMPDI_Progress_v5_Final_Research_ProDeck.pptx')
++s48 = prs.slides[47]
++tf = s48.shapes[2].text_frame
++for i, p in enumerate(tf.paragraphs):
++    print(f'P{i}: text="{p.text}", level={p.level}')
++    for r in p.runs:
++        print(f'   run: text="{r.text}", font={r.font.name}, size={r.font.size.pt if r.font.size else None}')

@@ -1,0 +1,18 @@
+ANALOG
+Ch 1 Scale 1.00V/, Pos 84.00mV, Coup DC, BW Limit Off, Inv Off, Imp 1M Ohm
+     Probe 10.0000 : 1, Skew 0.0s
+
+TRIGGER
+Sweep Mode Auto, Coup DC, Noise Rej Off, HF Rej Off, Holdoff 40.0ns
+Mode Edge, Source Ch 1, Slope Rising, Level 44.00mV
+
+HORIZONTAL
+Mode Normal, Ref Center, Main Scale 20.00ms/, Main Delay 0.0s
+
+ACQUISITION
+Mode Normal, Realtime On, Vectors On, Persistence Off
+
+MEASUREMENTS
+Frequency(1), Cur 138.8Hz, Mean 241.5Hz, Min 7.4Hz, Max 2.6600kHz, Std Dev 377.5Hz, Count 338
+Pk-Pk(1), Cur 520mV, Mean 3.72V, Min 360mV, Max 9.93V, Std Dev 2.97V, Count 574
+

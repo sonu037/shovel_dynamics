@@ -1,0 +1,32 @@
+
+==== 267acb27a2fb1089e97ab5e05024fa97098d61b9
+Author: sonu037
+AuthorDate: 2026-08-21T16:10:37+05:30
+CommitDate: 2026-08-21T16:10:37+05:30
+
+    Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root
+
+---
+ .../experiments}/2026-07-07_stage1_final/stage1_results.mat | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/experiments/2026-07-07_stage1_final/stage1_results.mat b/M1/experiments/2026-07-07_stage1_final/stage1_results.mat
+similarity index 100%
+rename from experiments/2026-07-07_stage1_final/stage1_results.mat
+rename to M1/experiments/2026-07-07_stage1_final/stage1_results.mat
+
+==== 751f558865905a0159657cb321a8996dd5821706
+Author: sonu037
+AuthorDate: 2026-07-08T13:47:09+05:30
+CommitDate: 2026-07-08T13:47:09+05:30
+
+    wired v4 model + renamed signals (tau_3, F_4); stage1 results archived in experiment folder
+
+---
+ experiments/2026-07-07_stage1_final/stage1_results.mat | Bin 0 -> 1020 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/experiments/2026-07-07_stage1_final/stage1_results.mat b/experiments/2026-07-07_stage1_final/stage1_results.mat
+new file mode 100644
+index 0000000..b1dee25
+Binary files /dev/null and b/experiments/2026-07-07_stage1_final/stage1_results.mat differ

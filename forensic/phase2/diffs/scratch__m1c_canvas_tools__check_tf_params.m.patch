@@ -1,0 +1,44 @@
+
+==== 7e892f39736b1a2b0209324ddae5f05d4fa89bea
+Author: sonu037
+AuthorDate: 2026-11-14T18:50:06+05:30
+CommitDate: 2026-11-14T18:50:06+05:30
+
+    chore(repo): organize scratch scripts and M1 troubleshooting files into dedicated subdirectories
+
+---
+ scratch/{ => m1c_canvas_tools}/check_tf_params.m | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scratch/check_tf_params.m b/scratch/m1c_canvas_tools/check_tf_params.m
+similarity index 100%
+rename from scratch/check_tf_params.m
+rename to scratch/m1c_canvas_tools/check_tf_params.m
+
+==== 1cac2415f25d5be1edd042e355dcf33c67fdc3c2
+Author: sonu037
+AuthorDate: 2026-11-12T19:38:29+05:30
+CommitDate: 2026-11-12T19:38:29+05:30
+
+    feat(meetings): finalize v5.0 research presentation deck and organize version archives
+
+---
+ scratch/check_tf_params.m | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/scratch/check_tf_params.m b/scratch/check_tf_params.m
+new file mode 100644
+index 0000000..405ea5b
+--- /dev/null
++++ b/scratch/check_tf_params.m
+@@ -0,0 +1,10 @@
++% scratch/check_tf_params.m
++load_system('fl_lib');
++b = 'fl_lib/Mechanical/Translational Elements/Translational Friction';
++p = get_param(b, 'DialogParameters');
++p_names = fieldnames(p);
++for i = 1:length(p_names)
++    fprintf('Param: %s\n', p_names{i});
++end
++close_system('fl_lib', 0);
++exit;

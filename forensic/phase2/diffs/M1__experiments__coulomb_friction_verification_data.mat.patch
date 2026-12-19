@@ -1,0 +1,16 @@
+
+==== c9af369ee5ad94f54078b4e0a2d331d5340e396f
+Author: sonu037
+AuthorDate: 2026-11-13T19:40:06+05:30
+CommitDate: 2026-11-13T19:40:06+05:30
+
+    feat(M1C): complete and verify prismatic Coulomb friction simulation in 30s run
+
+---
+ M1/experiments/coulomb_friction_verification_data.mat | Bin 0 -> 11315 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M1/experiments/coulomb_friction_verification_data.mat b/M1/experiments/coulomb_friction_verification_data.mat
+new file mode 100644
+index 0000000..0dbdad6
+Binary files /dev/null and b/M1/experiments/coulomb_friction_verification_data.mat differ

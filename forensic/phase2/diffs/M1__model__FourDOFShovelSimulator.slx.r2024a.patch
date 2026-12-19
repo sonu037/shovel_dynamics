@@ -1,0 +1,32 @@
+
+==== 267acb27a2fb1089e97ab5e05024fa97098d61b9
+Author: sonu037
+AuthorDate: 2026-08-21T16:10:37+05:30
+CommitDate: 2026-08-21T16:10:37+05:30
+
+    Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root
+
+---
+ {model => M1/model}/FourDOFShovelSimulator.slx.r2024a | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/FourDOFShovelSimulator.slx.r2024a b/M1/model/FourDOFShovelSimulator.slx.r2024a
+similarity index 100%
+rename from model/FourDOFShovelSimulator.slx.r2024a
+rename to M1/model/FourDOFShovelSimulator.slx.r2024a
+
+==== 8a683a1547e28944438e77a06392b26a4117dbe2
+Author: sonu037
+AuthorDate: 2026-07-15T19:04:31+05:30
+CommitDate: 2026-07-15T19:04:31+05:30
+
+    v5.1 script (H1-H8, trim fix); authoritative model ShovelSimulatorr2025b.slx (see CHANGELOG v5); week's log entries; today's figures+results; M1 report, doubt register, LEARNING filed
+
+---
+ model/FourDOFShovelSimulator.slx.r2024a | Bin 0 -> 168140 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/model/FourDOFShovelSimulator.slx.r2024a b/model/FourDOFShovelSimulator.slx.r2024a
+new file mode 100644
+index 0000000..7956eb8
+Binary files /dev/null and b/model/FourDOFShovelSimulator.slx.r2024a differ

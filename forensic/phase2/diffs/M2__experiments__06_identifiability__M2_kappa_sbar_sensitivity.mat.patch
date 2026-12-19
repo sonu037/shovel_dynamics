@@ -1,0 +1,16 @@
+
+==== 4a2ecca8d3e260a03e0084ea209db941632fbb7c
+Author: sonu037
+AuthorDate: 2026-11-17T21:02:03+05:30
+CommitDate: 2026-11-17T21:02:03+05:30
+
+    docs(m2): reconcile M2 audit items, add claims supersessions, verify Rasuli PDF, and source s_bar sensitivity in repo
+
+---
+ .../06_identifiability/M2_kappa_sbar_sensitivity.mat     | Bin 0 -> 1147 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/06_identifiability/M2_kappa_sbar_sensitivity.mat b/M2/experiments/06_identifiability/M2_kappa_sbar_sensitivity.mat
+new file mode 100644
+index 0000000..47f620d
+Binary files /dev/null and b/M2/experiments/06_identifiability/M2_kappa_sbar_sensitivity.mat differ

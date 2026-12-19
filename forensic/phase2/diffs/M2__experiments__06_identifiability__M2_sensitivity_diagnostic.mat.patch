@@ -1,0 +1,16 @@
+
+==== 5b01568b0c0bfe354915298e465d4c2d86a52530
+Author: sonu037
+AuthorDate: 2026-08-29T14:30:16+05:30
+CommitDate: 2026-08-29T14:30:16+05:30
+
+    M2 load-vs-mass sensitivity diagnostic: reproducible script and artifact; r(load,full)=0.99999 Bi band vs 0.822 wide; Mechanism B not demonstrated; metric corrected to mean-removed Pearson; 250:1 replaced by measured 40.25:1
+
+---
+ .../06_identifiability/M2_sensitivity_diagnostic.mat     | Bin 0 -> 1376 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/06_identifiability/M2_sensitivity_diagnostic.mat b/M2/experiments/06_identifiability/M2_sensitivity_diagnostic.mat
+new file mode 100644
+index 0000000..11facfb
+Binary files /dev/null and b/M2/experiments/06_identifiability/M2_sensitivity_diagnostic.mat differ

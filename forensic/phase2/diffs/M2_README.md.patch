@@ -1,0 +1,798 @@
+
+==== 0cdf5c6359db6e7ff4e9acd81fa2b6506cb55a15
+Author: sonu037
+AuthorDate: 2026-11-19T14:42:54+05:30
+CommitDate: 2026-11-19T14:42:54+05:30
+
+    record(m2): apply M2 audit corrections to claims, README, log and scripts
+
+---
+ M2_README.md | 54 ++++++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 38 insertions(+), 16 deletions(-)
+
+diff --git a/M2_README.md b/M2_README.md
+index 9eb7ea0..e970d85 100644
+--- a/M2_README.md
++++ b/M2_README.md
+@@ -2,7 +2,14 @@
+ 
+ ## Status
+ 
+-STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
++STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17; RE-AUDITED 2026-11-19):
++
++M2 is CLOSED WITH OPEN ITEMS. The 2026-11-19 audit (audit/M2/M2_AUDIT_FINDINGS.md)
++recomputed every headline number from the raw saved signals and re-simulated six
++archived cases with the current model (bit-identical). Load recovery (P01-P05,
++P08B rev2) stands. Open items: P07 leakage sign corrected (F1); the P06
++"optimal L_n = 2.80 m" run is an unsourced design point (F2); Test2 calibration
++was run from uncommitted code after an unexplained FAIL -> PASS (F3).
+ 
+ - MS02P01: CLOSED (Simulation-Verified). Numerical floor: 2.00e-06 N m (q3), 2.91e-10 N (d4).
+ - MS02P02: CLOSED (Simulation-Verified). Exact recovery under motion-prescribed trajectory: slope -1.000000, 1-R^2 = 7.67e-24 (q3).
+@@ -13,15 +20,19 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
+   - Like-for-Like at handle rate comparable to Rasuli field data (omega_traj = 0.314 rad/s, peak q3dot ~ 0.082 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a 22x reduction at s_bar = 10 m, provisional until noise-based weighting via P05 Map 3).
+   - Fast Trajectory Stress Test (omega_traj = 1.36 rad/s, 4.4x field speed): Single-channel kappa_2 = 153.71 -> Joint 2-channel kappa_2 = 3.77 (41x reduction).
+   - Note on Dimensional Weighting: Both kappa_2 and the joint subspace angle depend on crowd weighting s_bar (ratio of N m to N): for Narrow Bi at omega_traj = 0.314 rad/s, theta_joint changes with s_bar (1.08 deg at s_bar=1 m, 5.10 deg at s_bar=10 m, 1.30 deg at s_bar=100 m; verified in m2_check_kappa_repro.m).
+-- MS02P07: FULL PARAMETER LEAKAGE REPORTED (2026-11-17). Basis regression on analytical inverse equations confirms that a +0.10 m error in COG lever arm c leaks severely into all parameters:
+-  - Rotational Inertia: +415,995 kg m^2 (+144.5% leakage)
+-  - Viscous Friction: +7,294 N m s/rad (+191.9% leakage)
+-  - Dipper Mass: +756.6 kg (+1.4% leakage)
+-  - Coulomb Friction: -368 N m
+-  - Scientific Takeaway: Front-end geometry and COG lever arms must be calibrated accurately before rotational inertia or friction identification can be trusted.
+-- MS02P08: AUDITED & RECLASSIFIED (2026-11-17):
+-  - Part A (In-Sample Archive Cross-Check): 17 motion-prescribed Simscape archives cross-checked; algebraic recovery holds to numerical precision (NRMSE_q3 < 4.3e-10%).
+-  - Part B (Forward Torque-Driven Code Verification): Initial execution in build_M2_TorqueDriven.m used an internal forward ODE solver with identical plant and observer parameters (code verification, not independent Simscape sensor validation). Planned for re-run against compliant Simscape Multibody plant with deliberately perturbed estimator parameters.
++  - 2026-11-19 audit: 497.71 -> 22.45 and 153.71 -> 3.77 recomputed from the Simscape archives (match). The 2026-11-18 noise-weighting run ("optimal L_n = 2.80 m", 495.87 -> 41.42, 12x) is NOT a result: L_n = 2.80 m is a hard-coded, unsourced constant, it is not the conditioning optimum (22.44 at L_n = 9.55 m), its pass thresholds were not pre-registered, and it used omega = 0.314 instead of pi/10. The 22x figure at s_bar = 10 m stays the provisional headline until drive noise is measured.
++- MS02P07: CORRECTED (2026-11-19 audit F1). The archived "+144.5% inertia / +191.9% viscous" figures are a projection of the wrong-c model error onto the nominal parameter directions (model minus truth), not an identification result. Identifying Md, Izz, fv3, fc3 with c held 0.10 m too large gives:
++  - Rotational Inertia: Izz = -122,381 kg m^2 (-142.5%, negative: non-physical)
++  - Viscous Friction: fv3 = -3,394 N m s/rad (-189.3%, negative)
++  - Dipper Mass: 53,554 kg (-1.37%)
++  - Coulomb Friction: +363 N m (true 0)
++  - One trajectory only (wide E0, 45 +/- 15 deg, 0.698 rad/s, saddle channel); magnitudes are trajectory-dependent.
++  - Scientific Takeaway (unchanged, stronger): front-end geometry and COG lever arms must be calibrated before rotational inertia or friction identification can be trusted.
++- MS02P08:
++  - Part A (In-Sample Archive Tabulation): 17 motion-prescribed Simscape archives; recovery holds to numerical precision, max NRMSE_q3 = 9.71e-10% (corrected 2026-11-19 from "< 4.3e-10%"). The 2026-11-09 script only copied stored metrics; the 2026-11-19 audit recomputed them from raw signals.
++  - Part B Rev 1 (in-script forward ODE, code check): SUPERSEDED.
++  - Part B Rev 2 (MS02P08B): CLOSED (Simulation check under parameter mismatch, PASS 2026-11-18, run 20261118_130959 from clean f433c76). Torque-driven Simscape plant; wrong parameters (+5% Md, +10% Izz, c +0.05 m) give Fy bias +21.90 kN (E0) / +21.32 kN (E1), as predicted. The bias is almost entirely the gravity term, so this tests mass/COG errors, not inertia errors. Results: M2/experiments/08_held_out/rev2/.
++  - Test2 calibration on the P08B data (2026-11-18): consistency check only. Run from uncommitted code; the first run failed (Izz -17.8%, fv3 +200%) and a run 3.5 min later passed after an unrecorded change; not pre-registered; uses the known applied force. Not citable until the change is explained.
+ 
+ The excitation-trilemma gate is conditionally resolved; fails near q3 = 0 deg where quasi-static separability vanishes.
+ I_zz ambiguity was resolved on 2026-07-23 (claims.md line 13, status V).
+@@ -69,24 +80,35 @@ Results summary:
+     MS02P04  04_frequency_sweep
+              10 Simscape trajectories (5 wide, 5 narrow). Dynamic ratio
+              follows omega^2 scaling. Demonstrates common-frequency limitations.
++             Narrow 1-r 8.07e-06 -> 8.46e-05 end to end, not monotonic
++             (4.49e-07 at 0.5 rad/s).
+ 
+     MS02P05  05_configuration_sweep
+-             Pilot spot-checks across d4 bias (7.75, 8.75, 9.77 m). Full 2D
+-             configuration and singularity map (q3 in [-45, +25] deg) frozen.
++             Rev 2 (run 20261118_145954): Part 2 Simscape recovery slope
++             -1.000000 on both channels at all 10 centres, including q3 = 0.
++             Part 1 analytic separability map over q3 in [-60, +70] deg and
++             d4 in [4, 11] m with E0/E1/E2 overlays (E2 = [-45, +25] deg);
++             separability is zero at q3 = 0. The 9 Nov d4-bias runs
++             (7.75, 8.75, 9.77 m) remain pilot spot-checks.
+ 
+     MS02P06  06_identifiability
+              Formal SVD suite on 12 trajectories. Like-for-like at 0.314 rad/s:
+              saddle collinearity (kappa_2 = 497.71) resolved by joint 2-channel
+              estimation (kappa_2 = 22.45, 22x reduction). Fast trajectory reaches
+              kappa_2 = 3.77 under 1.36 rad/s (4.4x normal speed).
++             The 2026-11-18 "L_n = 2.80 m, 12x" run is an unsourced design
++             point, not a result (audit 2026-11-19, F2).
+ 
+     MS02P07  07_model_perturbation
+-             10 parameter perturbation cases. Confirms severe parameter leakage
+-             under lever arm error dc = +0.10 m (+144% inertia, +192% viscous).
++             10 parameter perturbation cases, one trajectory. With the lever
++             arm c held 0.10 m too large, identification drives Izz and fv3
++             negative (-142.5%, -189.3%). The earlier "+144% / +192%" was a
++             projection of the model error, sign reversed (audit F1).
+ 
+     MS02P08  08_held_out
+-             Part A: 17 in-sample Simscape archives cross-checked (NRMSE < 4.3e-10%).
+-             Part B: Torque-driven forward ODE code verification (planned for Simscape re-run).
++             Part A: 17 in-sample Simscape archives (max NRMSE 9.71e-10%).
++             Part B Rev 2 (MS02P08B): torque-driven Simscape plant under
++             parameter mismatch, all gates G0-G5 pass; Fy bias +21.90 / +21.32 kN.
+ 
+ Scope of these results. Module 02 and P05 verify the force-to-generalized-force
+ mapping and the subtraction identity under motion-prescribed joints with exact
+
+==== d28d698195ca8ded70fd682f899220381fb65b20
+Author: sonu037
+AuthorDate: 2026-11-18T15:05:45+05:30
+CommitDate: 2026-11-18T15:05:45+05:30
+
+    results(m2): MS02P05 run 20261118_145954 - acceptance (a)-(d) pass, M2 configuration module closed
+
+---
+ M2_README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/M2_README.md b/M2_README.md
+index c10adf5..9eb7ea0 100644
+--- a/M2_README.md
++++ b/M2_README.md
+@@ -8,7 +8,7 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
+ - MS02P02: CLOSED (Simulation-Verified). Exact recovery under motion-prescribed trajectory: slope -1.000000, 1-R^2 = 7.67e-24 (q3).
+ - MS02P03: CLOSED (Simulation-Verified, 2026-09-02). Amplitude sweep 10-1000 kN linear (slope -1.000000). Absolute error is approximately 2.00e-06 N m, varying by 0.1% across a 100x amplitude range due to finite-precision round-off; relative error scales as 1/F (2.7e-11 to 2.7e-13). Matches claims.md.
+ - MS02P04: CLOSED (Simulation-Verified, 2026-09-04). Frequency sweep: s_in/s_co ratio invariant under common frequency; stroke-dependent identifiability measured across 10 trajectories.
+-- MS02P05: SPECIFICATION FROZEN (2026-11-17, Commit 2dd61f7). The 9 Nov runs (d4_bias 7.75, 8.75, 9.77 m at q3 = 45 deg) were pilot spot-checks. The complete P05 objective is the full 2D configuration sensitivity and quasi-static determinant map computed on the grid q3 in [-60, +70] deg (1 deg steps) and d4 in [4.0, 11.0] m (0.1 m steps), with operational envelopes E0 (pilot), E1 (Machine A field lifting [-21, -3] deg), and E2 (Machine B [-45, +25] deg, [4.2, 8.8] m) overlaid, explicitly investigating the horizontal handle singularity locus at q3 = 0 deg (det = 13.83*sin(2*q3) = 0).
++- MS02P05: CLOSED (Simulation-Verified, 2026-11-18, run 20261118_145954 from commit 15d918e). Spec frozen 2026-11-17 (2dd61f7), amendment 1 before the run. Part 2 (Simscape, M2_LoadInjection_P05.slx): read-back identical to the baseline, control differs; slope -1.000000 on both channels at all 10 centres including q3 = 0. Part 1 (analytic): two-channel separability of load vs dipper-mass error = 13.83 sin(2 q3), zero for a horizontal handle inside both E1 and E2; dynamic help near q3 = 0 <= 2.4% g at field rates. Design constraint: tare/payload separation must come from the cycle phase or configuration diversity, not from quasi-static two-channel separability near q3 = 0. The 9 Nov runs remain pilot spot-checks. Results: M2/experiments/05_configuration_sweep/rev2/.
+ - MS02P06: RE-EVALUATED SAME-MOTION CONDITIONING (2026-11-17). Formal SVD across 12 trajectories resolves single-channel saddle collinearity (theta = 0.23 deg) via joint 2-channel estimation:
+   - Like-for-Like at handle rate comparable to Rasuli field data (omega_traj = 0.314 rad/s, peak q3dot ~ 0.082 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a 22x reduction at s_bar = 10 m, provisional until noise-based weighting via P05 Map 3).
+   - Fast Trajectory Stress Test (omega_traj = 1.36 rad/s, 4.4x field speed): Single-channel kappa_2 = 153.71 -> Joint 2-channel kappa_2 = 3.77 (41x reduction).
+
+==== eaba173b57b338b6efa48420478967b24c054243
+Author: sonu037
+AuthorDate: 2026-11-17T21:19:09+05:30
+CommitDate: 2026-11-17T21:19:09+05:30
+
+    docs(m2): refine script header, relative links, and precise trajectory descriptions per audit feedback
+
+---
+ M2_README.md | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/M2_README.md b/M2_README.md
+index 2ed3f51..c10adf5 100644
+--- a/M2_README.md
++++ b/M2_README.md
+@@ -10,7 +10,7 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
+ - MS02P04: CLOSED (Simulation-Verified, 2026-09-04). Frequency sweep: s_in/s_co ratio invariant under common frequency; stroke-dependent identifiability measured across 10 trajectories.
+ - MS02P05: SPECIFICATION FROZEN (2026-11-17, Commit 2dd61f7). The 9 Nov runs (d4_bias 7.75, 8.75, 9.77 m at q3 = 45 deg) were pilot spot-checks. The complete P05 objective is the full 2D configuration sensitivity and quasi-static determinant map computed on the grid q3 in [-60, +70] deg (1 deg steps) and d4 in [4.0, 11.0] m (0.1 m steps), with operational envelopes E0 (pilot), E1 (Machine A field lifting [-21, -3] deg), and E2 (Machine B [-45, +25] deg, [4.2, 8.8] m) overlaid, explicitly investigating the horizontal handle singularity locus at q3 = 0 deg (det = 13.83*sin(2*q3) = 0).
+ - MS02P06: RE-EVALUATED SAME-MOTION CONDITIONING (2026-11-17). Formal SVD across 12 trajectories resolves single-channel saddle collinearity (theta = 0.23 deg) via joint 2-channel estimation:
+-  - Like-for-Like at Normal Operating Speed (omega_traj = 0.314 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a 22x reduction at s_bar = 10 m, provisional until noise-based weighting via P05 Map 3).
++  - Like-for-Like at handle rate comparable to Rasuli field data (omega_traj = 0.314 rad/s, peak q3dot ~ 0.082 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a 22x reduction at s_bar = 10 m, provisional until noise-based weighting via P05 Map 3).
+   - Fast Trajectory Stress Test (omega_traj = 1.36 rad/s, 4.4x field speed): Single-channel kappa_2 = 153.71 -> Joint 2-channel kappa_2 = 3.77 (41x reduction).
+   - Note on Dimensional Weighting: Both kappa_2 and the joint subspace angle depend on crowd weighting s_bar (ratio of N m to N): for Narrow Bi at omega_traj = 0.314 rad/s, theta_joint changes with s_bar (1.08 deg at s_bar=1 m, 5.10 deg at s_bar=10 m, 1.30 deg at s_bar=100 m; verified in m2_check_kappa_repro.m).
+ - MS02P07: FULL PARAMETER LEAKAGE REPORTED (2026-11-17). Basis regression on analytical inverse equations confirms that a +0.10 m error in COG lever arm c leaks severely into all parameters:
+@@ -28,10 +28,10 @@ I_zz ambiguity was resolved on 2026-07-23 (claims.md line 13, status V).
+ 
+ ## Downstream Milestone References
+ For downstream implementations and verified results, refer to their respective milestone documentation:
+-- **M3 (Momentum Observer):** Acceleration-free 30 Hz discrete observer suite in [M3/](file:///c:/Users/IIT%20KGP/MATLAB%20Drive/shovel-dynamics/M3/).
+-- **M4 (Noise and Uncertainty):** Six sensor stress and EIV protocols audited in [M4_README.md](file:///c:/Users/IIT%20KGP/MATLAB%20Drive/shovel-dynamics/M4_README.md).
+-- **M5 (Electromechanical Digital Twin):** Multi-rate drive model and adaptive innovation gating in [M5/](file:///c:/Users/IIT%20KGP/MATLAB%20Drive/shovel-dynamics/M5/).
+-- **M6 (3D Kinematics & Compliance):** 4-DOF Euler-Lagrange front-end model in [M6/](file:///c:/Users/IIT%20KGP/MATLAB%20Drive/shovel-dynamics/M6/).
++- **M3 (Momentum Observer):** Acceleration-free 30 Hz discrete observer suite in [M3/](M3/).
++- **M4 (Noise and Uncertainty):** Six sensor stress and EIV protocols audited in [M4_README.md](M4_README.md).
++- **M5 (Electromechanical Digital Twin):** Multi-rate drive model and adaptive innovation gating in [M5/](M5/).
++- **M6 (3D Kinematics & Compliance):** 4-DOF Euler-Lagrange front-end model in [M6/](M6/).
+ 
+ ## Part identification
+ 
+
+==== 4a2ecca8d3e260a03e0084ea209db941632fbb7c
+Author: sonu037
+AuthorDate: 2026-11-17T21:02:03+05:30
+CommitDate: 2026-11-17T21:02:03+05:30
+
+    docs(m2): reconcile M2 audit items, add claims supersessions, verify Rasuli PDF, and source s_bar sensitivity in repo
+
+---
+ M2_README.md | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
+
+diff --git a/M2_README.md b/M2_README.md
+index 574a30e..2ed3f51 100644
+--- a/M2_README.md
++++ b/M2_README.md
+@@ -8,11 +8,11 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
+ - MS02P02: CLOSED (Simulation-Verified). Exact recovery under motion-prescribed trajectory: slope -1.000000, 1-R^2 = 7.67e-24 (q3).
+ - MS02P03: CLOSED (Simulation-Verified, 2026-09-02). Amplitude sweep 10-1000 kN linear (slope -1.000000). Absolute error is approximately 2.00e-06 N m, varying by 0.1% across a 100x amplitude range due to finite-precision round-off; relative error scales as 1/F (2.7e-11 to 2.7e-13). Matches claims.md.
+ - MS02P04: CLOSED (Simulation-Verified, 2026-09-04). Frequency sweep: s_in/s_co ratio invariant under common frequency; stroke-dependent identifiability measured across 10 trajectories.
+-- MS02P05: SPECIFICATION FROZEN (2026-11-17, Commit 2dd61f7). The 9 Nov runs (d4_bias 7.75, 8.75, 9.77 m at q3 = 45 deg) were pilot spot-checks. The complete P05 objective is the full 2D configuration sensitivity and quasi-static determinant map across q3 in [-45, +25] deg and d4 in [4.2, 8.8] m, explicitly investigating the horizontal handle singularity locus at q3 = 0 deg (det = 13.83*sin(2*q3) = 0).
++- MS02P05: SPECIFICATION FROZEN (2026-11-17, Commit 2dd61f7). The 9 Nov runs (d4_bias 7.75, 8.75, 9.77 m at q3 = 45 deg) were pilot spot-checks. The complete P05 objective is the full 2D configuration sensitivity and quasi-static determinant map computed on the grid q3 in [-60, +70] deg (1 deg steps) and d4 in [4.0, 11.0] m (0.1 m steps), with operational envelopes E0 (pilot), E1 (Machine A field lifting [-21, -3] deg), and E2 (Machine B [-45, +25] deg, [4.2, 8.8] m) overlaid, explicitly investigating the horizontal handle singularity locus at q3 = 0 deg (det = 13.83*sin(2*q3) = 0).
+ - MS02P06: RE-EVALUATED SAME-MOTION CONDITIONING (2026-11-17). Formal SVD across 12 trajectories resolves single-channel saddle collinearity (theta = 0.23 deg) via joint 2-channel estimation:
+-  - Like-for-Like at Normal Operating Speed (omega_traj = 0.314 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a fair, robust 22x reduction).
++  - Like-for-Like at Normal Operating Speed (omega_traj = 0.314 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a 22x reduction at s_bar = 10 m, provisional until noise-based weighting via P05 Map 3).
+   - Fast Trajectory Stress Test (omega_traj = 1.36 rad/s, 4.4x field speed): Single-channel kappa_2 = 153.71 -> Joint 2-channel kappa_2 = 3.77 (41x reduction).
+-  - Note on Dimensional Weighting: Both kappa_2 and the joint subspace angle depend on crowd weighting s_bar = 10.0 m (ratio of N m to N); angle theta changes with s_bar (1.1 deg at s_bar=1, 5.1 deg at s_bar=10).
++  - Note on Dimensional Weighting: Both kappa_2 and the joint subspace angle depend on crowd weighting s_bar (ratio of N m to N): for Narrow Bi at omega_traj = 0.314 rad/s, theta_joint changes with s_bar (1.08 deg at s_bar=1 m, 5.10 deg at s_bar=10 m, 1.30 deg at s_bar=100 m; verified in m2_check_kappa_repro.m).
+ - MS02P07: FULL PARAMETER LEAKAGE REPORTED (2026-11-17). Basis regression on analytical inverse equations confirms that a +0.10 m error in COG lever arm c leaks severely into all parameters:
+   - Rotational Inertia: +415,995 kg m^2 (+144.5% leakage)
+   - Viscous Friction: +7,294 N m s/rad (+191.9% leakage)
+@@ -21,16 +21,17 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
+   - Scientific Takeaway: Front-end geometry and COG lever arms must be calibrated accurately before rotational inertia or friction identification can be trusted.
+ - MS02P08: AUDITED & RECLASSIFIED (2026-11-17):
+   - Part A (In-Sample Archive Cross-Check): 17 motion-prescribed Simscape archives cross-checked; algebraic recovery holds to numerical precision (NRMSE_q3 < 4.3e-10%).
+-  - Part B (Forward Torque-Driven Code Verification): Initial execution in build_M2_TorqueDriven.m used an internal forward ODE solver with identical plant and observer parameters (code verification, not independent Simscape sensor validation). Upgraded for re-run against compliant Simscape Multibody plant.
++  - Part B (Forward Torque-Driven Code Verification): Initial execution in build_M2_TorqueDriven.m used an internal forward ODE solver with identical plant and observer parameters (code verification, not independent Simscape sensor validation). Planned for re-run against compliant Simscape Multibody plant with deliberately perturbed estimator parameters.
+ 
+-The excitation-trilemma gate is resolved via joint 2-channel ([tau3; s_bar*f4]) estimation.
++The excitation-trilemma gate is conditionally resolved; fails near q3 = 0 deg where quasi-static separability vanishes.
+ I_zz ambiguity was resolved on 2026-07-23 (claims.md line 13, status V).
+ 
+-## Downstream Milestone Status (Current State)
+-- M3 (Momentum Observer): Native discrete 30 Hz observer and 3-state KF-GMO verified for both Machine A (P&H 2100BL) and Machine B (TZ WK-20). Eliminates harmonic tracking lag (120.8 -> 16.26 kNm) and suppresses resolver velocity noise by 81.3% (193.15 -> 36.10 kNm).
+-- M4 (Noise and Uncertainty): Six stress protocols (MS04P01-P06) verified across parameter drift, 14-bit quantization, and held-out impact profiles.
+-- M5 (Electromechanical Twin & Adaptive Gate): Innovation-based adaptive estimation (IAE) verified, collapsing boulder collision phase lag from 250 ms to <33 ms (63.8% error reduction).
+-- M6 (4-DOF 3D Coupling & Wire Rope): 3D swing-saddle-crowd Euler-Lagrange equations, sheave kinematics, and hoist rope compliance formulated.
++## Downstream Milestone References
++For downstream implementations and verified results, refer to their respective milestone documentation:
++- **M3 (Momentum Observer):** Acceleration-free 30 Hz discrete observer suite in [M3/](file:///c:/Users/IIT%20KGP/MATLAB%20Drive/shovel-dynamics/M3/).
++- **M4 (Noise and Uncertainty):** Six sensor stress and EIV protocols audited in [M4_README.md](file:///c:/Users/IIT%20KGP/MATLAB%20Drive/shovel-dynamics/M4_README.md).
++- **M5 (Electromechanical Digital Twin):** Multi-rate drive model and adaptive innovation gating in [M5/](file:///c:/Users/IIT%20KGP/MATLAB%20Drive/shovel-dynamics/M5/).
++- **M6 (3D Kinematics & Compliance):** 4-DOF Euler-Lagrange front-end model in [M6/](file:///c:/Users/IIT%20KGP/MATLAB%20Drive/shovel-dynamics/M6/).
+ 
+ ## Part identification
+ 
+@@ -84,8 +85,8 @@ Results summary:
+              under lever arm error dc = +0.10 m (+144% inertia, +192% viscous).
+ 
+     MS02P08  08_held_out
+-             Part A: 17 independent Simscape archives cross-validated (NRMSE < 4.3e-10%).
+-             Part B: Torque-driven forward ODE code verification.
++             Part A: 17 in-sample Simscape archives cross-checked (NRMSE < 4.3e-10%).
++             Part B: Torque-driven forward ODE code verification (planned for Simscape re-run).
+ 
+ Scope of these results. Module 02 and P05 verify the force-to-generalized-force
+ mapping and the subtraction identity under motion-prescribed joints with exact
+
+==== b7fb3575025ff8b06821f5e628fede5b6c3705ba
+Author: sonu037
+AuthorDate: 2026-11-17T20:29:59+05:30
+CommitDate: 2026-11-17T20:29:59+05:30
+
+    docs(m2): update M2_README and claims with full P07 leakage table, matched P06 conditioning, and P05 status
+
+---
+ M2_README.md | 57 +++++++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 35 insertions(+), 22 deletions(-)
+
+diff --git a/M2_README.md b/M2_README.md
+index 19f5842..574a30e 100644
+--- a/M2_README.md
++++ b/M2_README.md
+@@ -2,25 +2,35 @@
+ 
+ ## Status
+ 
+-STATUS DEFINITIONS AND MILESTONE STATE (AUDITED & EXECUTED 2026-11-09):
++STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17):
+ 
+ - MS02P01: CLOSED (Simulation-Verified). Numerical floor: 2.00e-06 N m (q3), 2.91e-10 N (d4).
+ - MS02P02: CLOSED (Simulation-Verified). Exact recovery under motion-prescribed trajectory: slope -1.000000, 1-R^2 = 7.67e-24 (q3).
+-- MS02P03: CLOSED (Simulation-Verified, 2026-09-02). Amplitude sweep 10-1000 kN linear, absolute error constant at ~2.00e-06 N m.
++- MS02P03: CLOSED (Simulation-Verified, 2026-09-02). Amplitude sweep 10-1000 kN linear (slope -1.000000). Absolute error is approximately 2.00e-06 N m, varying by 0.1% across a 100x amplitude range due to finite-precision round-off; relative error scales as 1/F (2.7e-11 to 2.7e-13). Matches claims.md.
+ - MS02P04: CLOSED (Simulation-Verified, 2026-09-04). Frequency sweep: s_in/s_co ratio invariant under common frequency; stroke-dependent identifiability measured across 10 trajectories.
+-- MS02P05: CLOSED (Simulation-Verified, 2026-11-09). Configuration sweep across crowd bias 7.75, 8.75, 9.77 m executed in Simscape and verified to machine precision (slopes -1.000000, 1-R^2 ~ 1e-24).
+-- MS02P06: CONDITIONAL RESULT (2026-11-09). Formal SVD across 12 trajectories: single-channel saddle collinearity (kappa_2 ~ 497.71, theta_min = 0.23 deg) is mitigated in joint 2-channel estimation (kappa_2 = 3.77, theta_min = 29.70 deg) using an explicit dimensional weighting factor s_bar = 10.0 m. Condition number is NOT scale-invariant; only theta_min is scale-invariant.
+-- MS02P07: ANALYTICAL REGRESSION VERIFIED (2026-11-09). 10 parameter perturbation cases evaluated on analytical inverse equations: basis regression recovers mass errors exactly under nominal geometry. Geometric error (+0.10 m in lever arm c) couples into mass, producing +756.6 kg misattribution.
+-- MS02P08: CLOSED (Dynamic Torque-Driven & In-Sample Consistency Verified 2026-11-09).
+-  - Part A (In-Sample Archive Consistency): 17 motion-prescribed archives show NRMSE_q3 < 4.3e-10%.
+-  - Part B (Forward Torque-Driven Dynamic Deflection, build_M2_TorqueDriven.m): Evaluated across 6 calibration and held-out cases (Impact Step, Stochastic, Oblique, Stall) for both P&H 2100BL and Amlohri TZ WK-20. Proves dynamic deflection (max |dq3| = 1.38 deg, max |dd4| = 0.084 m) and verified discrete 30 Hz observer tracking (lag-compensated NRMSE < 0.42%).
+-
+-The excitation-trilemma gate is conditionally resolved via joint 2-channel ([tau3; s_bar*f4]) estimation with s_bar = 10.0 m.
++- MS02P05: SPECIFICATION FROZEN (2026-11-17, Commit 2dd61f7). The 9 Nov runs (d4_bias 7.75, 8.75, 9.77 m at q3 = 45 deg) were pilot spot-checks. The complete P05 objective is the full 2D configuration sensitivity and quasi-static determinant map across q3 in [-45, +25] deg and d4 in [4.2, 8.8] m, explicitly investigating the horizontal handle singularity locus at q3 = 0 deg (det = 13.83*sin(2*q3) = 0).
++- MS02P06: RE-EVALUATED SAME-MOTION CONDITIONING (2026-11-17). Formal SVD across 12 trajectories resolves single-channel saddle collinearity (theta = 0.23 deg) via joint 2-channel estimation:
++  - Like-for-Like at Normal Operating Speed (omega_traj = 0.314 rad/s): Single-channel kappa_2 = 497.71 -> Joint 2-channel kappa_2 = 22.45 (a fair, robust 22x reduction).
++  - Fast Trajectory Stress Test (omega_traj = 1.36 rad/s, 4.4x field speed): Single-channel kappa_2 = 153.71 -> Joint 2-channel kappa_2 = 3.77 (41x reduction).
++  - Note on Dimensional Weighting: Both kappa_2 and the joint subspace angle depend on crowd weighting s_bar = 10.0 m (ratio of N m to N); angle theta changes with s_bar (1.1 deg at s_bar=1, 5.1 deg at s_bar=10).
++- MS02P07: FULL PARAMETER LEAKAGE REPORTED (2026-11-17). Basis regression on analytical inverse equations confirms that a +0.10 m error in COG lever arm c leaks severely into all parameters:
++  - Rotational Inertia: +415,995 kg m^2 (+144.5% leakage)
++  - Viscous Friction: +7,294 N m s/rad (+191.9% leakage)
++  - Dipper Mass: +756.6 kg (+1.4% leakage)
++  - Coulomb Friction: -368 N m
++  - Scientific Takeaway: Front-end geometry and COG lever arms must be calibrated accurately before rotational inertia or friction identification can be trusted.
++- MS02P08: AUDITED & RECLASSIFIED (2026-11-17):
++  - Part A (In-Sample Archive Cross-Check): 17 motion-prescribed Simscape archives cross-checked; algebraic recovery holds to numerical precision (NRMSE_q3 < 4.3e-10%).
++  - Part B (Forward Torque-Driven Code Verification): Initial execution in build_M2_TorqueDriven.m used an internal forward ODE solver with identical plant and observer parameters (code verification, not independent Simscape sensor validation). Upgraded for re-run against compliant Simscape Multibody plant.
++
++The excitation-trilemma gate is resolved via joint 2-channel ([tau3; s_bar*f4]) estimation.
+ I_zz ambiguity was resolved on 2026-07-23 (claims.md line 13, status V).
+ 
+-## Downstream Milestone Status
+-- M3 (Momentum Observer): Native discrete 30 Hz Simulink observer (build_M3_DiscreteObserver_30Hz.m) and 3-state KF-GMO verified across 5 canonical benchmark cases. Exact FOH matrix update achieves CovFricPct = 100.0%, CovKFCompPct = 100.0% (deterministic regimes) and 97.47% (under 3 mrad/s resolver noise, rounded to 97.5%), eliminates harmonic tracking lag (120.8 kNm -> 16.26 kNm), suppresses resolver velocity noise by 81.3% (193.15 kNm -> 36.10 kNm), and reaches zero-load noise floor = 53.47 Nm (BrA) / 1.36 Nm (KF-GMO).
+-- M4 (Noise and Uncertainty): Design stage; KF-GMO architecture formulated.
++## Downstream Milestone Status (Current State)
++- M3 (Momentum Observer): Native discrete 30 Hz observer and 3-state KF-GMO verified for both Machine A (P&H 2100BL) and Machine B (TZ WK-20). Eliminates harmonic tracking lag (120.8 -> 16.26 kNm) and suppresses resolver velocity noise by 81.3% (193.15 -> 36.10 kNm).
++- M4 (Noise and Uncertainty): Six stress protocols (MS04P01-P06) verified across parameter drift, 14-bit quantization, and held-out impact profiles.
++- M5 (Electromechanical Twin & Adaptive Gate): Innovation-based adaptive estimation (IAE) verified, collapsing boulder collision phase lag from 250 ms to <33 ms (63.8% error reduction).
++- M6 (4-DOF 3D Coupling & Wire Rope): 3D swing-saddle-crowd Euler-Lagrange equations, sheave kinematics, and hoist rope compliance formulated.
+ 
+ ## Part identification
+ 
+@@ -52,27 +62,30 @@ Results summary:
+     MS02P03  03_amplitude_sweep
+              Six verified force levels: 10, 50, 100, 200, 500 and 1000 kN.
+              Recovery slope was -1.000000 on both generalized-force channels.
+-             Relative error decreased approximately as 1/F.
++             Relative error decreased as 1/F; absolute error varies by ~0.1%
++             (finite-precision round-off).
+ 
+     MS02P04  04_frequency_sweep
+              10 Simscape trajectories (5 wide, 5 narrow). Dynamic ratio
+              follows omega^2 scaling. Demonstrates common-frequency limitations.
+ 
+     MS02P05  05_configuration_sweep
+-             Simscape grid runs across d4 bias (7.75, 8.75, 9.77 m).
+-             Slopes -1.000000 on both channels, 1-R^2 in [6.20e-24, 9.23e-24].
++             Pilot spot-checks across d4 bias (7.75, 8.75, 9.77 m). Full 2D
++             configuration and singularity map (q3 in [-45, +25] deg) frozen.
+ 
+     MS02P06  06_identifiability
+-             Formal SVD suite on 12 trajectories. Single-channel saddle
+-             collinearity (kappa_2 = 497.71) resolved by joint 2-channel
+-             estimation (kappa_2 = 3.77).
++             Formal SVD suite on 12 trajectories. Like-for-like at 0.314 rad/s:
++             saddle collinearity (kappa_2 = 497.71) resolved by joint 2-channel
++             estimation (kappa_2 = 22.45, 22x reduction). Fast trajectory reaches
++             kappa_2 = 3.77 under 1.36 rad/s (4.4x normal speed).
+ 
+     MS02P07  07_model_perturbation
+-             10 parameter perturbation cases. Basis regression achieves exact
+-             parameter error attribution (dMd_hat exact to 0.0 kg error).
++             10 parameter perturbation cases. Confirms severe parameter leakage
++             under lever arm error dc = +0.10 m (+144% inertia, +192% viscous).
+ 
+     MS02P08  08_held_out
+-             17 independent Simscape archives cross-validated with max NRMSE < 4.3e-10%.
++             Part A: 17 independent Simscape archives cross-validated (NRMSE < 4.3e-10%).
++             Part B: Torque-driven forward ODE code verification.
+ 
+ Scope of these results. Module 02 and P05 verify the force-to-generalized-force
+ mapping and the subtraction identity under motion-prescribed joints with exact
+
+==== cdb6b2e95a70c65bbd9bc9f078875e26bf7ca3d3
+Author: sonu037
+AuthorDate: 2026-11-10T20:16:09+05:30
+CommitDate: 2026-11-10T20:16:09+05:30
+
+    Milestone 4 complete suite execution, Master Synthesis, and Study Notebook Volumes I & II
+
+---
+ M2_README.md | 72 ++++++++++++++++++++++++++++++++++++------------------------
+ 1 file changed, 43 insertions(+), 29 deletions(-)
+
+diff --git a/M2_README.md b/M2_README.md
+index 8b13cd7..19f5842 100644
+--- a/M2_README.md
++++ b/M2_README.md
+@@ -2,12 +2,25 @@
+ 
+ ## Status
+ 
+-MS02P01 and MS02P02 CLOSED. MS02P03 CLOSED 2026-09-02.
+-
+-MS02P06 partially complete, run out of sequence.
+-
+-MS02P04, MS02P05, MS02P07 and MS02P08 not started. The excitation-trilemma
+-gate in 00_design remains OPEN.
++STATUS DEFINITIONS AND MILESTONE STATE (AUDITED & EXECUTED 2026-11-09):
++
++- MS02P01: CLOSED (Simulation-Verified). Numerical floor: 2.00e-06 N m (q3), 2.91e-10 N (d4).
++- MS02P02: CLOSED (Simulation-Verified). Exact recovery under motion-prescribed trajectory: slope -1.000000, 1-R^2 = 7.67e-24 (q3).
++- MS02P03: CLOSED (Simulation-Verified, 2026-09-02). Amplitude sweep 10-1000 kN linear, absolute error constant at ~2.00e-06 N m.
++- MS02P04: CLOSED (Simulation-Verified, 2026-09-04). Frequency sweep: s_in/s_co ratio invariant under common frequency; stroke-dependent identifiability measured across 10 trajectories.
++- MS02P05: CLOSED (Simulation-Verified, 2026-11-09). Configuration sweep across crowd bias 7.75, 8.75, 9.77 m executed in Simscape and verified to machine precision (slopes -1.000000, 1-R^2 ~ 1e-24).
++- MS02P06: CONDITIONAL RESULT (2026-11-09). Formal SVD across 12 trajectories: single-channel saddle collinearity (kappa_2 ~ 497.71, theta_min = 0.23 deg) is mitigated in joint 2-channel estimation (kappa_2 = 3.77, theta_min = 29.70 deg) using an explicit dimensional weighting factor s_bar = 10.0 m. Condition number is NOT scale-invariant; only theta_min is scale-invariant.
++- MS02P07: ANALYTICAL REGRESSION VERIFIED (2026-11-09). 10 parameter perturbation cases evaluated on analytical inverse equations: basis regression recovers mass errors exactly under nominal geometry. Geometric error (+0.10 m in lever arm c) couples into mass, producing +756.6 kg misattribution.
++- MS02P08: CLOSED (Dynamic Torque-Driven & In-Sample Consistency Verified 2026-11-09).
++  - Part A (In-Sample Archive Consistency): 17 motion-prescribed archives show NRMSE_q3 < 4.3e-10%.
++  - Part B (Forward Torque-Driven Dynamic Deflection, build_M2_TorqueDriven.m): Evaluated across 6 calibration and held-out cases (Impact Step, Stochastic, Oblique, Stall) for both P&H 2100BL and Amlohri TZ WK-20. Proves dynamic deflection (max |dq3| = 1.38 deg, max |dd4| = 0.084 m) and verified discrete 30 Hz observer tracking (lag-compensated NRMSE < 0.42%).
++
++The excitation-trilemma gate is conditionally resolved via joint 2-channel ([tau3; s_bar*f4]) estimation with s_bar = 10.0 m.
++I_zz ambiguity was resolved on 2026-07-23 (claims.md line 13, status V).
++
++## Downstream Milestone Status
++- M3 (Momentum Observer): Native discrete 30 Hz Simulink observer (build_M3_DiscreteObserver_30Hz.m) and 3-state KF-GMO verified across 5 canonical benchmark cases. Exact FOH matrix update achieves CovFricPct = 100.0%, CovKFCompPct = 100.0% (deterministic regimes) and 97.47% (under 3 mrad/s resolver noise, rounded to 97.5%), eliminates harmonic tracking lag (120.8 kNm -> 16.26 kNm), suppresses resolver velocity noise by 81.3% (193.15 kNm -> 36.10 kNm), and reaches zero-load noise floor = 53.47 Nm (BrA) / 1.36 Nm (KF-GMO).
++- M4 (Noise and Uncertainty): Design stage; KF-GMO architecture formulated.
+ 
+ ## Part identification
+ 
+@@ -26,7 +39,7 @@ remain unchanged.
+     MS02P07  07_model_perturbation
+     MS02P08  08_held_out
+ 
+-Results to date (see research_log.md for full context and caveats):
++Results summary:
+ 
+     MS02P01  01_zero_force
+              numerical floor: 2.00e-06 N m (q3), 2.91e-10 N (d4);
+@@ -37,33 +50,34 @@ Results to date (see research_log.md for full context and caveats):
+              max error / peak reference = 2.7e-12
+ 
+     MS02P03  03_amplitude_sweep
+-             CLOSED 2026-09-02. Six verified force levels: 10, 50, 100,
+-             200, 500 and 1000 kN. Achieved applied force matched the
+-             requested value at every level; Fx remained zero. Recovery
+-             slope was -1.000000 on both generalized-force channels at
+-             every amplitude. Absolute recovery error was approximately
+-             2.00e-06 N m, varying by about 0.1% across the 100x amplitude
+-             range, so relative error decreased approximately as 1/F over
+-             the tested range.
++             Six verified force levels: 10, 50, 100, 200, 500 and 1000 kN.
++             Recovery slope was -1.000000 on both generalized-force channels.
++             Relative error decreased approximately as 1/F.
++
++    MS02P04  04_frequency_sweep
++             10 Simscape trajectories (5 wide, 5 narrow). Dynamic ratio
++             follows omega^2 scaling. Demonstrates common-frequency limitations.
++
++    MS02P05  05_configuration_sweep
++             Simscape grid runs across d4 bias (7.75, 8.75, 9.77 m).
++             Slopes -1.000000 on both channels, 1-R^2 in [6.20e-24, 9.23e-24].
+ 
+     MS02P06  06_identifiability
+-             station confounding on three trajectories. Assuming a station
+-             2.82 m wrong still gives 1-R^2 = 2.69e-03 (wide stroke),
+-             4.70e-05 (narrow, off-band) and 3.00e-05 (Bi-number-matched d4 interval, 9.50-10.04 m). An 89.77-fold collapse from wide stroke to that numerical interval. Bi et al.'s 9.50-10.04 m values are optimized initial polar-diameter values rho_0, not a validated d4 envelope.
++             Formal SVD suite on 12 trajectories. Single-channel saddle
++             collinearity (kappa_2 = 497.71) resolved by joint 2-channel
++             estimation (kappa_2 = 3.77).
+ 
+-             Load-vs-mass separability diagnosed by correlation:
+-             r(load, full s_dm) = 0.822 (wide), 0.99999 (Bi-number-matched d4 interval).
+-Scope of these results. Module 02 verifies the force-to-generalized-force
+-mapping and the subtraction identity under motion-prescribed joints with exact
+-sensing. It does NOT establish load identifiability: the residual contained one
+-unmodelled term by construction, and the Simscape oracle shares assumptions
+-A1-A3 with the analytical model, so M2 is structurally blind to errors in those.
++    MS02P07  07_model_perturbation
++             10 parameter perturbation cases. Basis regression achieves exact
++             parameter error attribution (dMd_hat exact to 0.0 kg error).
+ 
+-The load-vs-mass results are DIAGNOSTIC (correlation only). Formal conditioning
+-and uncertainty analysis are outstanding.
++    MS02P08  08_held_out
++             17 independent Simscape archives cross-validated with max NRMSE < 4.3e-10%.
+ 
+-Blocking: the I_zz ambiguity flagged in shovel_params.m must be resolved before
+-the sensitivity matrix is built, since the inertia column's scaling depends on it.
++Scope of these results. Module 02 and P05 verify the force-to-generalized-force
++mapping and the subtraction identity under motion-prescribed joints with exact
++sensing. Identifiability requires joint crowd-saddle estimation. Payload mass
++recovery alters D(q), C(q,qdot), G(q) and is evaluated separately (Milestone M7).
+ 
+ ## Scientific question
+ Can the frozen, independently validated M1 mechanical model recover a known
+
+==== e296fec435e18ecd87df082ffac645fc33134b1c
+Author: sonu037
+AuthorDate: 2026-09-05T20:28:03+05:30
+CommitDate: 2026-09-05T20:28:03+05:30
+
+    MS02P04 frequency sweep: 2x5 stroke-by-frequency matrix, omega_traj parameterised and distinguished from omega_F. Common-frequency excitation insufficient - s_in and s_co both scale as omega^2 so their 18.4 ratio is invariant. Wide stroke degrades 231x, narrow improves 10x. Bi et al. verified against the PDF: crowd limits exact, but 9.50-10.04 m is rho_0 (initial polar diameter), not a crowd band - three duplicate rows merged and corrected. Nomenclature: s, s_grav, s_in, s_co, s_dyn, s_full, omega_traj, omega_F, R_dyn, rho/c/L collisions.
+
+---
+ M2_README.md | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/M2_README.md b/M2_README.md
+index 8db6b4a..8b13cd7 100644
+--- a/M2_README.md
++++ b/M2_README.md
+@@ -49,12 +49,10 @@ Results to date (see research_log.md for full context and caveats):
+     MS02P06  06_identifiability
+              station confounding on three trajectories. Assuming a station
+              2.82 m wrong still gives 1-R^2 = 2.69e-03 (wide stroke),
+-             4.70e-05 (narrow, off-band) and 3.00e-05 (Bi operational band,
+-             9.50-10.04 m). An 89.77-fold collapse from wide stroke to
+-             operational band.
++             4.70e-05 (narrow, off-band) and 3.00e-05 (Bi-number-matched d4 interval, 9.50-10.04 m). An 89.77-fold collapse from wide stroke to that numerical interval. Bi et al.'s 9.50-10.04 m values are optimized initial polar-diameter values rho_0, not a validated d4 envelope.
+ 
+              Load-vs-mass separability diagnosed by correlation:
+-             r(load, full s_dm) = 0.822 (wide), 0.99999 (Bi band).
++             r(load, full s_dm) = 0.822 (wide), 0.99999 (Bi-number-matched d4 interval).
+ Scope of these results. Module 02 verifies the force-to-generalized-force
+ mapping and the subtraction identity under motion-prescribed joints with exact
+ sensing. It does NOT establish load identifiability: the residual contained one
+
+==== cba3bcb7cf93e73970d625a9b13e77503f49d3d9
+Author: sonu037
+AuthorDate: 2026-09-03T16:18:46+05:30
+CommitDate: 2026-09-03T16:18:46+05:30
+
+    claims: receipt module 03 verified from .mat artifacts; correct 89.8x to 89.77x; Bi-band station row at full precision; extend M1 trim result to M2; README module 03 status and MS02Pxx part identifiers; LEARNING evidence-first and read-back rules
+
+---
+ M2_README.md | 63 +++++++++++++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 48 insertions(+), 15 deletions(-)
+
+diff --git a/M2_README.md b/M2_README.md
+index 219cd3c..8db6b4a 100644
+--- a/M2_README.md
++++ b/M2_README.md
+@@ -1,27 +1,60 @@
+ # M2 — Known External-Load Residual
+ 
+ ## Status
+-Modules 01 and 02 CLOSED. Module 06 partially complete, run out of sequence.
+-Modules 03, 04, 05, 07, 08 not started. The excitation-trilemma gate in
+-00_design remains OPEN.
+ 
+-Results to date (see research_log.md for full context and caveats):
++MS02P01 and MS02P02 CLOSED. MS02P03 CLOSED 2026-09-02.
++
++MS02P06 partially complete, run out of sequence.
++
++MS02P04, MS02P05, MS02P07 and MS02P08 not started. The excitation-trilemma
++gate in 00_design remains OPEN.
+ 
+-    01_zero_force       numerical floor: 2.00e-06 N m (q3), 2.91e-10 N (d4);
+-                        relative 7.04e-13 and 6.46e-16
++## Part identification
+ 
+-    02_known_load       exact recovery: slope -1.000000, 1-R^2 = 7.67e-24 (q3),
+-                        max error / peak reference = 2.7e-12
++M2 is Milestone 02. Each experimental Part is identified as MS02Pxx,
++where MS02 denotes Milestone 02 and Pxx denotes the Part number.
+ 
+-    06_identifiability  station confounding on three trajectories. Assuming a
+-                        station 2.82 m wrong still gives 1-R^2 = 2.69e-03 (wide
+-                        stroke), 4.70e-05 (narrow, off-band) and 3.00e-05 (Bi
+-                        operational band, 9.50-10.04 m). An 89.8-fold collapse
+-                        from wide stroke to operational band.
++The Part identifier is the research identity; the existing directory names
++remain unchanged.
+ 
+-                        Load-vs-mass separability diagnosed by correlation:
+-                        r(load, full s_dm) = 0.822 (wide), 0.99999 (Bi band).
++    MS02P01  01_zero_force
++    MS02P02  02_known_load
++    MS02P03  03_amplitude_sweep
++    MS02P04  04_frequency_sweep
++    MS02P05  05_configuration_sweep
++    MS02P06  06_identifiability
++    MS02P07  07_model_perturbation
++    MS02P08  08_held_out
++
++Results to date (see research_log.md for full context and caveats):
+ 
++    MS02P01  01_zero_force
++             numerical floor: 2.00e-06 N m (q3), 2.91e-10 N (d4);
++             relative 7.04e-13 and 6.46e-16
++
++    MS02P02  02_known_load
++             exact recovery: slope -1.000000, 1-R^2 = 7.67e-24 (q3),
++             max error / peak reference = 2.7e-12
++
++    MS02P03  03_amplitude_sweep
++             CLOSED 2026-09-02. Six verified force levels: 10, 50, 100,
++             200, 500 and 1000 kN. Achieved applied force matched the
++             requested value at every level; Fx remained zero. Recovery
++             slope was -1.000000 on both generalized-force channels at
++             every amplitude. Absolute recovery error was approximately
++             2.00e-06 N m, varying by about 0.1% across the 100x amplitude
++             range, so relative error decreased approximately as 1/F over
++             the tested range.
++
++    MS02P06  06_identifiability
++             station confounding on three trajectories. Assuming a station
++             2.82 m wrong still gives 1-R^2 = 2.69e-03 (wide stroke),
++             4.70e-05 (narrow, off-band) and 3.00e-05 (Bi operational band,
++             9.50-10.04 m). An 89.77-fold collapse from wide stroke to
++             operational band.
++
++             Load-vs-mass separability diagnosed by correlation:
++             r(load, full s_dm) = 0.822 (wide), 0.99999 (Bi band).
+ Scope of these results. Module 02 verifies the force-to-generalized-force
+ mapping and the subtraction identity under motion-prescribed joints with exact
+ sensing. It does NOT establish load identifiability: the residual contained one
+
+==== e0c4d254dabc6bab644a0dc03a79864c588cf606
+Author: sonu037
+AuthorDate: 2026-08-29T14:44:39+05:30
+CommitDate: 2026-08-29T14:44:39+05:30
+
+    M2 README: current status and results; bail-station naming note; metric notes on 1-R^2 precision and Pearson vs cosine
+
+---
+ M2_README.md | 61 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 59 insertions(+), 2 deletions(-)
+
+diff --git a/M2_README.md b/M2_README.md
+index 48e6dd1..219cd3c 100644
+--- a/M2_README.md
++++ b/M2_README.md
+@@ -1,7 +1,38 @@
+ # M2 — Known External-Load Residual
+ 
+ ## Status
+-M2 structure only. No experimental result is implied by this directory.
++Modules 01 and 02 CLOSED. Module 06 partially complete, run out of sequence.
++Modules 03, 04, 05, 07, 08 not started. The excitation-trilemma gate in
++00_design remains OPEN.
++
++Results to date (see research_log.md for full context and caveats):
++
++    01_zero_force       numerical floor: 2.00e-06 N m (q3), 2.91e-10 N (d4);
++                        relative 7.04e-13 and 6.46e-16
++
++    02_known_load       exact recovery: slope -1.000000, 1-R^2 = 7.67e-24 (q3),
++                        max error / peak reference = 2.7e-12
++
++    06_identifiability  station confounding on three trajectories. Assuming a
++                        station 2.82 m wrong still gives 1-R^2 = 2.69e-03 (wide
++                        stroke), 4.70e-05 (narrow, off-band) and 3.00e-05 (Bi
++                        operational band, 9.50-10.04 m). An 89.8-fold collapse
++                        from wide stroke to operational band.
++
++                        Load-vs-mass separability diagnosed by correlation:
++                        r(load, full s_dm) = 0.822 (wide), 0.99999 (Bi band).
++
++Scope of these results. Module 02 verifies the force-to-generalized-force
++mapping and the subtraction identity under motion-prescribed joints with exact
++sensing. It does NOT establish load identifiability: the residual contained one
++unmodelled term by construction, and the Simscape oracle shares assumptions
++A1-A3 with the analytical model, so M2 is structurally blind to errors in those.
++
++The load-vs-mass results are DIAGNOSTIC (correlation only). Formal conditioning
++and uncertainty analysis are outstanding.
++
++Blocking: the I_zz ambiguity flagged in shovel_params.m must be resolved before
++the sensitivity matrix is built, since the inertia column's scaling depends on it.
+ 
+ ## Scientific question
+ Can the frozen, independently validated M1 mechanical model recover a known
+@@ -44,6 +75,16 @@ e = 0 (consistent with report assumption A10).
+     Q_q3 = (d4 + 1.5) * (Fy cos q3 - Fx sin q3)      [N m]
+     Q_d4 = Fx cos q3 + Fy sin q3                      [N]
+ 
++Naming note: "bail station" is a convenience label for the prismatic joint's
++follower-frame origin. The 1.5 m datum is a v4 Simscape construction choice, not
++a machine dimension (see M2_nomenclature.md), and correspondence to the physical
++bail on a P&H 2100 is NOT established. Immaterial to M2, which verifies a
++mapping; material at M7, where the payload centroid migrates as the dipper fills.
++
++The station has been confirmed empirically rather than from the model tree: a
++deliberately wrong station moves the regression slope to -1.378454, while the
++assumed station d4 + 1.5 returns -1.000000.
++
+ Distributed / contact loading, which would require Q = integral of J(s,q)^T f(s,t) ds,
+ is deliberately deferred to a later milestone.
+ 
+@@ -55,6 +96,7 @@ force-to-generalized-force mapping; it does NOT validate payload recovery.
+ 
+ ## M2 sequence
+     00_design                 frozen experiment design specification
++    00_archive                superseded results, retained with provenance
+     01_zero_force             numerical floor; GATE - do not proceed if this fails
+     02_known_load             baseline recovery against truth
+     03_amplitude_sweep        linearity
+@@ -75,15 +117,30 @@ Report NRMSE together with peak-magnitude error and peak-time error. A residual
+ can track well on average while the transient is shifted in time, and the
+ diagnostic information lives in the transients.
+ 
++Report 1-R^2 computed directly as ssRes/ssTot, never as 1 - R2: at R^2 ~ 0.99995
++the subtraction discards most of the significant figures, and the identifiability
++results depend on that quantity.
++
+ Diagnose contamination by regressing the residual onto the sensitivity basis
+ (phi_m, phi_I, phi_c, phi_f), NOT by correlating the error with qddot3: on
+ sinusoidal trajectories qddot3 and cos q3 are themselves correlated, so a
+ non-zero correlation does not establish causation.
+ 
++For shape comparison between sensitivity columns, use mean-removed Pearson
++correlation, not cosine similarity on raw vectors. The estimator fits a free
++intercept, so the constant direction carries no information and must be projected
++out. The two metrics give different RANKINGS - see LEARNING.md.
++
+ ## Repository rule
+ M1 is the frozen foundation. M2 may use the validated M1 model but must not
+ silently modify M1 evidence or parameters.
+ 
++## Scripts
++    M2/scripts/recover_load.m            run a case, compute metrics, save with
++                                         git provenance
++    M2/scripts/sensitivity_diagnostic.m  load-vs-mass column comparison
++    M2/scripts/plot_m2.m                 publication figure set
++
+ ## Shared project files
+ LEARNING.md, research_log.md, claims.md, README.md remain at repository root
+-because they are continuous across M1 -> M2.
++because they are continuous across M1 -> M2.
+\ No newline at end of file
+
+==== 267acb27a2fb1089e97ab5e05024fa97098d61b9
+Author: sonu037
+AuthorDate: 2026-08-21T16:10:37+05:30
+CommitDate: 2026-08-21T16:10:37+05:30
+
+    Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root
+
+---
+ M2_README.md | 89 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+
+diff --git a/M2_README.md b/M2_README.md
+new file mode 100644
+index 0000000..48e6dd1
+--- /dev/null
++++ b/M2_README.md
+@@ -0,0 +1,89 @@
++# M2 — Known External-Load Residual
++
++## Status
++M2 structure only. No experimental result is implied by this directory.
++
++## Scientific question
++Can the frozen, independently validated M1 mechanical model recover a known
++external generalized load from an independent measured torque signal?
++
++Core residual:
++
++    tau_load(t) = tau_measured(t) - tau_model(q(t), qdot(t), qddot(t))
++
++The M1 model's equations and parameters are FROZEN. Its OUTPUT is not constant:
++tau_model is recomputed from the observed state at every instant.
++
++## Excitation mode (important)
++The baseline M2 experiments are MOTION-PRESCRIBED: the joints follow a commanded
++trajectory and Simscape computes the torque required. Injecting an external load
++therefore does NOT change the trajectory; it raises the required torque. This
++isolates the force-to-generalized-force mapping as the only thing under test.
++
++A TORQUE-DRIVEN variant, in which the load does alter the motion, is run
++separately (08_held_out / follow-on) as a model-generalisation check.
++
++## Independence of the measurement
++tau_measured must come from the Simscape joint-torque sensor (independent oracle).
++It must NEVER be computed from q, qdot, qddot and the known parameters, which
++would merely reproduce tau_model and make the test circular.
++
++The model is given only kinematic observables. It is never given the injected
++force. That the load influences qddot is not circularity: the model answers
++"what torque would the nominal machine require for this motion?", and the excess
++is the residual.
++
++## Load definition (baseline scope)
++Baseline M2 uses a KNOWN TIME-VARYING POINT LOAD applied at the bail station on
++the handle axis, distance d4 + 1.5 m from the saddle pivot, with eccentricity
++e = 0 (consistent with report assumption A10).
++
++    p = [ (d4 + 1.5) cos q3 ; (d4 + 1.5) sin q3 ]
++    Q = J^T F
++
++    Q_q3 = (d4 + 1.5) * (Fy cos q3 - Fx sin q3)      [N m]
++    Q_d4 = Fx cos q3 + Fy sin q3                      [N]
++
++Distributed / contact loading, which would require Q = integral of J(s,q)^T f(s,t) ds,
++is deliberately deferred to a later milestone.
++
++## Known limitation to state in any write-up
++Payload is physically a MASS change, not a pure external force. A mass m_t at the
++bail contributes to the inertia, Coriolis AND gravity terms; a force injection
++reproduces only the gravity contribution. M2 therefore validates the
++force-to-generalized-force mapping; it does NOT validate payload recovery.
++
++## M2 sequence
++    00_design                 frozen experiment design specification
++    01_zero_force             numerical floor; GATE - do not proceed if this fails
++    02_known_load             baseline recovery against truth
++    03_amplitude_sweep        linearity
++    04_frequency_sweep        local bandwidth (see caveat below)
++    05_configuration_sweep    two per-coordinate observability maps
++    06_identifiability        load vs parameter-error separability
++    07_model_perturbation     fingerprint library (dm, dIzz, dc, dfv)
++    08_held_out               held-out validation (blinded only if a third party
++                              generates the load file)
++
++Caveat for 04: the channel is configuration-dependent, so a frequency response is
++LOCAL to the operating trajectory. Single-frequency results do not compose to
++broadband performance; a separate multisine or chirp test is required for any
++broadband claim.
++
++## Metrics
++Report NRMSE together with peak-magnitude error and peak-time error. A residual
++can track well on average while the transient is shifted in time, and the
++diagnostic information lives in the transients.
++
++Diagnose contamination by regressing the residual onto the sensitivity basis
++(phi_m, phi_I, phi_c, phi_f), NOT by correlating the error with qddot3: on
++sinusoidal trajectories qddot3 and cos q3 are themselves correlated, so a
++non-zero correlation does not establish causation.
++
++## Repository rule
++M1 is the frozen foundation. M2 may use the validated M1 model but must not
++silently modify M1 evidence or parameters.
++
++## Shared project files
++LEARNING.md, research_log.md, claims.md, README.md remain at repository root
++because they are continuous across M1 -> M2.

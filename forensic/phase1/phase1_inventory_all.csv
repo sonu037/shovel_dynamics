@@ -1,0 +1,634 @@
+path,type,milestone,purpose,depends_on,generates,mentioned_by_scripts,git_tracked,status,last_commit,last_commit_date,milestone_evidence
+.agent/rules/research_integrity.md,documentation,other,Research Integrity and Physical Modeling Rules (Shovel Dynamics),,,,yes,clean,2dd61f7,2026-11-17 19:20:33 +0530,location only
+.gitignore,none,other,,,,,yes,clean,f718a48,2026-11-18 18:39:46 +0530,location only
+.matlab_pref/MLintDefaultSettings.txt,text/log,other,text/log,,,,no,ignored,,,location only
+.matlab_pref/ddux.mlsettings,.mlsettings,other,.mlsettings,,,,no,ignored,,,location only
+.matlab_pref/ddux/dduxR2024b.log,.log,other,.log,,,,no,ignored,,,location only
+.matlab_pref/webwindowscale.mlsettings,.mlsettings,other,.mlsettings,,,,no,ignored,,,location only
+.matlab_pref/webwindowscale/webwindowscaleR2024b.log,.log,other,.log,,,,no,ignored,,,location only
+.matlab_prefs/MLintDefaultSettings.txt,text/log,other,text/log,,,,no,ignored,,,location only
+.matlab_prefs/creation.timestamp,.timestamp,other,.timestamp,,,,no,ignored,,,location only
+.matlab_prefs/ddux.mlsettings,.mlsettings,other,.mlsettings,,,,no,ignored,,,location only
+.matlab_prefs/ddux/dduxR2024b.log,.log,other,.log,,,,no,ignored,,,location only
+.matlab_prefs/matlab.mlsettings,.mlsettings,other,.mlsettings,,,,no,ignored,,,location only
+.matlab_prefs/matlabPkey.p12,.p12,other,.p12,,,,no,ignored,,,location only
+.matlab_prefs/migratePref.txt,text/log,other,text/log,,,,no,ignored,,,location only
+.matlab_prefs/thisMatlab.pem,.pem,other,.pem,,,,no,ignored,,,location only
+.matlab_prefs/webwindowscale.mlsettings,.mlsettings,other,.mlsettings,,,,no,ignored,,,location only
+.matlab_prefs/webwindowscale/webwindowscaleR2024b.log,.log,other,.log,,,,no,ignored,,,location only
+FORENSIC_AUDIT_RECEIPT.txt,text/log,"shared(M6,root,verification)",text/log,,,M6/forensic_audit_m6.m; audit_verify_readonly.m; forensic_audit_and_verify_all.m; forensic_audit_m5.m; verification/e2e/tests/test_tier1_features.py; verification/e2e/tests/test_tier2_boundaries.py,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by M6/forensic_audit_m6.m, audit_verify_readonly.m, forensic_audit_and_verify_all.m ..."
+LEARNING.md,documentation,shared,Learning Curriculum — Load-Torque Estimation for Shovel Health,,,,yes,clean,cba3bcb,2026-09-03 16:18:46 +0530,project-wide record
+M1/comms/PI_pack/Figure_Register.xlsx,spreadsheet,M1,spreadsheet,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/PI_pack/Progress_Note.docx,Word doc,M1,Word doc,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/PI_pack/Revision_History.docx,Word doc,M1,Word doc,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/deck/content_map.md,documentation,M1,Deck content map — slide-by-slide control document,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/equations_master.tex,LaTeX,M1,LaTeX,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqCore_black.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqCore_navy.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqCrowd_black.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqCrowd_navy.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqEL_black.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqEL_navy.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqHPINN_black.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqHPINN_navy.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqLS_black.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqLS_navy.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqLever_black.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqLever_navy.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqManip_black.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqManip_navy.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqMetrics_black.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqMetrics_navy.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqRegressor_black.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqRegressor_navy.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqSaddle_black.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/png/eqSaddle_navy.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/equations/render_equations.py,Python,M1,Render every equation in equations_master.tex to journal-look PNGs.,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/export_for_pi.py,Python,M1,export_for_pi.py — generate the PI-facing pack from the repo's own truth.,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figure_register.md,documentation,M1,Figure Register — master (git-tracked),,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures/fig1a_machine.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures/fig1a_machine_300dpi.png,figure,M1,figure,,,M1/comms/figures_src/fig1a_machine.py,yes,clean,267acb2,2026-08-21 16:10:37 +0530,referenced by M1/comms/figures_src/fig1a_machine.py
+M1/comms/figures/fig1b_abstraction.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures/fig1b_abstraction_300dpi.png,figure,M1,figure,,,M1/comms/figures_src/fig1b_abstraction.py,yes,clean,267acb2,2026-08-21 16:10:37 +0530,referenced by M1/comms/figures_src/fig1b_abstraction.py
+M1/comms/figures/fig_skeleton_2dof.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures/fig_skeleton_2dof_300dpi.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures/fig_skeleton_3d.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures/fig_skeleton_3d_300dpi.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures_src/README.md,documentation,M1,Figure sources,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures_src/__pycache__/layout.cpython-314.pyc,.pyc,M1,.pyc,,,,no,ignored,,,location only
+M1/comms/figures_src/fig1a_machine.py,Python,M1,"Figure 1(a) - Cable shovel anatomy, side elevation (schematic, not to scale).",M1/comms/figures_src/layout.py,M1/comms/figures/fig1a_machine.pdf; M1/comms/figures/fig1a_machine_300dpi.png; papers/paper1_identifiability_gmo/figures/fig1a_machine.pdf; papers/paper1_identifiability_gmo/figures/fig1a_machine_300dpi.png; preview_a.png,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,content: M1x3
+M1/comms/figures_src/fig1b_abstraction.py,Python,M1,Figure 1(b) - Stage-1 two-degree-of-freedom abstraction.,M1/comms/figures_src/layout.py,M1/comms/figures/fig1b_abstraction.pdf; M1/comms/figures/fig1b_abstraction_300dpi.png; papers/paper1_identifiability_gmo/figures/fig1b_abstraction.pdf; papers/paper1_identifiability_gmo/figures/fig1b_abstraction_300dpi.png; preview_b.png,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,content: M1x3
+M1/comms/figures_src/fig_architecture.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures_src/fig_architecture.svg,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures_src/fig_architecture_300dpi.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures_src/layout.py,Python,M1,Shapely-backed label placer for schematic figures.,verification/e2e/tests/__init__.py,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/figures_src/palette_check.py,Python,M1,"Perceptual separation check (CIE Lab, dE76) for the figure palette.""""""",,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/report/Doubt_Register_Stage1.docx,Word doc,M1,Word doc,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/report/Doubt_Register_Stage1_ANSWERED.docx,Word doc,M1,Word doc,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/report/Stage1_Report_M1.docx,Word doc,M1,Word doc,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/report/Stage1_Report_M1_v2.docx,Word doc,M1,Word doc,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/report/Stage1_Report_M1_v3.docx,Word doc,M1,Word doc,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/report/stage1_report.tex,LaTeX,M1,LaTeX,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/comms/report/~$age1_Report_M1_v2.docx,Word doc,M1,Word doc,,,,no,ignored,,,location only
+M1/comms/report/~$age1_Report_M1_v3.docx,Word doc,M1,Word doc,,,,no,ignored,,,location only
+M1/experiments/2026-07-07_stage1_final/figures/fig_A3_excitation.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-07_stage1_final/figures/fig_B1_revolute_validation.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-07_stage1_final/figures/fig_B2_prismatic_validation.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-07_stage1_final/figures/fig_B3_identification_ci.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-07_stage1_final/figures/fig_B4_residual_channel.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-07_stage1_final/figures/fig_C1_gradient_vs_sensed.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-07_stage1_final/stage1_results.mat,MAT data,M1,data/results archive,,,M1/scripts/validate_and_identify.m; M3/scripts/m3_observer_suite.m,yes,clean,267acb2,2026-08-21 16:10:37 +0530,"referenced by M1/scripts/validate_and_identify.m, M3/scripts/m3_observer_suite.m"
+M1/experiments/2026-07-15_trim_ablation/README.md,documentation,M1,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-15_trim_ablation/fig_A.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-15_trim_ablation/fig_B.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-15_trim_ablation/fig_C.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-15_trim_ablation/run_notrim.mat,MAT data,M1,data/results archive,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/2026-07-15_trim_ablation/run_trim05.mat,MAT data,M1,data/results archive,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/experiments/coulomb_friction_verification.png,figure,M1,figure,,,scratch/run_coulomb_verification.m,yes,clean,c9af369,2026-11-13 19:40:06 +0530,referenced by scratch/run_coulomb_verification.m
+M1/experiments/coulomb_friction_verification_data.mat,MAT data,M1,data/results archive,,,scratch/analysis_scripts/export_csv.m; scratch/run_coulomb_verification.m,yes,clean,c9af369,2026-11-13 19:40:06 +0530,"referenced by scratch/analysis_scripts/export_csv.m, scratch/run_coulomb_verification.m"
+M1/experiments/coulomb_verification_data.csv,CSV data,M1,CSV data,,,scratch/analysis_scripts/export_csv.m,yes,clean,c9af369,2026-11-13 19:40:06 +0530,referenced by scratch/analysis_scripts/export_csv.m
+M1/model/CHANGELOG.md,documentation,M1,CHANGELOG — ShovelSimulator.slx,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/model/FourDOFShovelSimulator.slx,Simulink/Simscape model,M1,Simulink/Simscape model,,,M6/scripts/build_FourDOFShovelSimulator_M6.m,yes,clean,267acb2,2026-08-21 16:10:37 +0530,referenced by M6/scripts/build_FourDOFShovelSimulator_M6.m
+M1/model/FourDOFShovelSimulator.slx.r2024a,.r2024a,M1,.r2024a,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/model/ShovelSimulator.slx,Simulink/Simscape model,M1,Simulink/Simscape model,,,M1/scripts/validate_and_identify.m; M6/scripts/build_FourDOFShovelSimulator_M6.m,yes,clean,267acb2,2026-08-21 16:10:37 +0530,"referenced by M1/scripts/validate_and_identify.m, M6/scripts/build_FourDOFShovelSimulator_M6.m"
+M1/model/ShovelSimulatorr2025b.slx,Simulink/Simscape model,M1,Simulink/Simscape model,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/model/ShovelSimulatorr2025b.slx.autosave,.autosave,M1,.autosave,,,,no,ignored,,,location only
+M1/model/ShovelSimulatorr2025b.slx.original,.original,M1,.original,,,,no,ignored,,,location only
+M1/model/ShovelSimulatorr2025b_M1C.slx,Simulink/Simscape model,M1,Simulink/Simscape model,,,forensic_audit_and_verify_all.m; scratch/check_sid65.py; scratch/check_slx.py; scratch/m1_troubleshooting/fix_and_simulate_m1c.m; scratch/m1_troubleshooting/verify_m1c_simulation.m; scratch/m1c_canvas_tools/add_prismatic_coulomb.m; scratch/m1c_canvas_tools/apply_translational_friction.m; scratch/m1c_canvas_tools/check_m1c_model.m,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by forensic_audit_and_verify_all.m, scratch/check_sid65.py, scratch/check_slx.py ..."
+M1/scripts/ShovelSimulator_1_.slx,Simulink/Simscape model,M1,Simulink/Simscape model,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/scripts/make_stage1_figures.m,MATLAB script/function,M1,"A3  fig_A3_excitation.pdf        input trajectories q3(t), d4(t)",M1/scripts/shovel_params.m,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,content: M1x1
+M1/scripts/shovel_params.m,MATLAB script/function,M1,SHOVEL_PARAMS  Single source of truth for the 2-DOF cable-shovel model.,,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,location only
+M1/scripts/shovel_params_wk20.m,MATLAB script/function,M1,SHOVEL_PARAMS_WK20  Target field machine parameter source & hoist-rope sheave geometry for NCL Amlohri TZ WK-20.,,,,yes,clean,4a2ecca,2026-11-17 21:02:03 +0530,location only
+M1/scripts/stage1_results.mat,MAT data,M1,data/results archive,,,M1/scripts/validate_and_identify.m; M3/scripts/m3_observer_suite.m,yes,clean,267acb2,2026-08-21 16:10:37 +0530,"referenced by M1/scripts/validate_and_identify.m, M3/scripts/m3_observer_suite.m"
+M1/scripts/validate_and_identify.m,MATLAB script/function,M1,"FIXES vs validate_and_identify_4.m (this revision, H-series):",M1/scripts/shovel_params.m,M1/experiments/2026-07-07_stage1_final/stage1_results.mat; M1/scripts/stage1_results.mat; stage1_results.mat,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,content: M1x3
+M1/scripts/verify_m1c_clean.m,MATLAB script/function,M1,1. Inspect Stateflow Friction Function Blocks,M1/model/ShovelSimulatorr2025b_M1C.slx; M1/scripts/shovel_params.m; M1/scripts/validate_and_identify.m,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,content: M1x5
+M1/thesis/figures/fishbone_thesis.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/thesis/figures/fishbone_thesis.svg,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/thesis/figures/fishbone_thesis_300dpi.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/thesis/thesis_skeleton.md,documentation,M1,"Thesis Skeleton — fill sections WHILE milestones are fresh, not at the end",,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/thesis_figures/fig_architecture.pdf,PDF,M1,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M1/thesis_figures/fig_architecture_300dpi.png,figure,M1,figure,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/assets/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/deck/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/equations/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/figures/error_analysis/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/figures/force_mapping/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/figures/geometry/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/figures/jacobian/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/figures/observability/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/figures/recovery/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/figures/sensitivity/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/figures/validation/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/comms/report/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/experiments/00_archive/M2_case01_100kN_SUPERSEDED.mat,MAT data,M2,data/results archive,,,,yes,clean,4fe0621,2026-08-28 18:33:12 +0530,location only
+M2/experiments/00_archive/README.md,documentation,M2,,,,,yes,clean,4fe0621,2026-08-28 18:33:12 +0530,location only
+M2/experiments/00_design/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/experiments/00_design/M2_Experiment_Design_Specification.md,documentation,M2,M2 Experiment Design Specification,,,,yes,clean,15d918e,2026-11-18 14:57:05 +0530,location only
+M2/experiments/00_design/M2_crowdparam_control.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m; M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,460d872,2026-09-07 20:49:58 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m, M3/m2_audit_archive/m2_p08_held_out_validation.m"
+M2/experiments/00_design/M2_crowdparam_readback.mat,MAT data,M2,data/results archive,,,,yes,clean,460d872,2026-09-07 20:49:58 +0530,location only
+M2/experiments/00_design/M2_design_evolution.md,documentation,M2,M2 — Design Evolution,,,,yes,clean,929e4b9,2026-11-17 20:06:20 +0530,location only
+M2/experiments/00_design/M2_literature_findings.md,documentation,M2,M2 — Literature Findings That Change the Design,,,,yes,clean,43f08bf,2026-08-25 10:47:54 +0530,location only
+M2/experiments/00_design/M2_nomenclature.md,documentation,M2,M2 — Nomenclature,,,,yes,clean,929e4b9,2026-11-17 20:06:20 +0530,location only
+M2/experiments/01_zero_force/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/experiments/01_zero_force/M2_null.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_p08_held_out_validation.m; M3/scripts/m3_observer_suite.m; audit/m2_checks/m2_recompute.py,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_p08_held_out_validation.m, M3/scripts/m3_observer_suite.m ..."
+M2/experiments/02_known_load/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat,MAT data,M2,data/results archive,,,audit/m2_checks/m2_recompute.py,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,referenced by audit/m2_checks/m2_recompute.py
+M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M2/scripts/sensitivity_diagnostic.m; M3/m2_audit_archive/m2_p05_config_sweep.m; M3/m2_audit_archive/m2_p07_model_perturbation.m; M3/m2_audit_archive/m2_p08_held_out_validation.m; M3/scripts/m3_observer_suite.m; audit/m2_checks/m2_recompute.py,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M2/scripts/sensitivity_diagnostic.m, M3/m2_audit_archive/m2_p05_config_sweep.m ..."
+M2/experiments/03_amplitude_sweep/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/experiments/03_amplitude_sweep/M2_03_1000kN.mat,MAT data,M2,data/results archive,,,M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,93ca6e3,2026-09-02 16:10:34 +0530,referenced by M3/m2_audit_archive/m2_p08_held_out_validation.m
+M2/experiments/03_amplitude_sweep/M2_03_100kN.mat,MAT data,M2,data/results archive,,,,yes,clean,93ca6e3,2026-09-02 16:10:34 +0530,location only
+M2/experiments/03_amplitude_sweep/M2_03_10kN.mat,MAT data,M2,data/results archive,,,M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,93ca6e3,2026-09-02 16:10:34 +0530,referenced by M3/m2_audit_archive/m2_p08_held_out_validation.m
+M2/experiments/03_amplitude_sweep/M2_03_200kN.mat,MAT data,M2,data/results archive,,,M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,93ca6e3,2026-09-02 16:10:34 +0530,referenced by M3/m2_audit_archive/m2_p08_held_out_validation.m
+M2/experiments/03_amplitude_sweep/M2_03_500kN.mat,MAT data,M2,data/results archive,,,M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,93ca6e3,2026-09-02 16:10:34 +0530,referenced by M3/m2_audit_archive/m2_p08_held_out_validation.m
+M2/experiments/03_amplitude_sweep/M2_03_50kN.mat,MAT data,M2,data/results archive,,,M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,93ca6e3,2026-09-02 16:10:34 +0530,referenced by M3/m2_audit_archive/m2_p08_held_out_validation.m
+M2/experiments/04_frequency_sweep/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/experiments/04_frequency_sweep/M2_04_pilot_baseline.mat,MAT data,M2,data/results archive,,,,yes,clean,e296fec,2026-09-05 20:28:03 +0530,location only
+M2/experiments/04_frequency_sweep/M2_04_sweep_narrow.mat,MAT data,M2,data/results archive,,,,yes,clean,e296fec,2026-09-05 20:28:03 +0530,location only
+M2/experiments/04_frequency_sweep/M2_04_sweep_wide.mat,MAT data,M2,data/results archive,,,,yes,clean,e296fec,2026-09-05 20:28:03 +0530,location only
+M2/experiments/04_frequency_sweep/M2_04_w0.314.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m; audit/m2_checks/m2_recompute.py,yes,clean,e296fec,2026-09-05 20:28:03 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m, audit/m2_checks/m2_recompute.py"
+M2/experiments/04_frequency_sweep/M2_04_w0.500.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m; M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,e296fec,2026-09-05 20:28:03 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m, M3/m2_audit_archive/m2_p08_held_out_validation.m"
+M2/experiments/04_frequency_sweep/M2_04_w0.700.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m; M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,e296fec,2026-09-05 20:28:03 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m, M3/m2_audit_archive/m2_p08_held_out_validation.m"
+M2/experiments/04_frequency_sweep/M2_04_w1.000.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m; M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,e296fec,2026-09-05 20:28:03 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m, M3/m2_audit_archive/m2_p08_held_out_validation.m"
+M2/experiments/04_frequency_sweep/M2_04_w1.360.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m; M3/m2_audit_archive/m2_p08_held_out_validation.m; audit/m2_checks/m2_recompute.py,yes,clean,e296fec,2026-09-05 20:28:03 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m, M3/m2_audit_archive/m2_p08_held_out_validation.m ..."
+M2/experiments/04_frequency_sweep/M2_04n_w0.314.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m; M3/m2_audit_archive/m2_p08_held_out_validation.m; audit/m2_checks/m2_recompute.py,yes,clean,e296fec,2026-09-05 20:28:03 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m, M3/m2_audit_archive/m2_p08_held_out_validation.m ..."
+M2/experiments/04_frequency_sweep/M2_04n_w0.500.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m,yes,clean,e296fec,2026-09-05 20:28:03 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m"
+M2/experiments/04_frequency_sweep/M2_04n_w0.700.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m,yes,clean,e296fec,2026-09-05 20:28:03 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m"
+M2/experiments/04_frequency_sweep/M2_04n_w1.000.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m,yes,clean,e296fec,2026-09-05 20:28:03 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m"
+M2/experiments/04_frequency_sweep/M2_04n_w1.360.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m; M3/m2_audit_archive/m2_p08_held_out_validation.m; audit/m2_checks/m2_recompute.py,yes,clean,e296fec,2026-09-05 20:28:03 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m, M3/m2_audit_archive/m2_p08_held_out_validation.m ..."
+M2/experiments/05_configuration_sweep/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/experiments/05_configuration_sweep/M2_05_d4bias_7p75m.mat,MAT data,M2,data/results archive,,,M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,referenced by M3/m2_audit_archive/m2_p08_held_out_validation.m
+M2/experiments/05_configuration_sweep/M2_05_d4bias_8p75m.mat,MAT data,M2,data/results archive,,,M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,referenced by M3/m2_audit_archive/m2_p08_held_out_validation.m
+M2/experiments/05_configuration_sweep/M2_05_d4bias_9p77m.mat,MAT data,M2,data/results archive,,,M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,referenced by M3/m2_audit_archive/m2_p08_held_out_validation.m
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_control_Aq3_10.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_readback.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m10_d4_7p3.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m20_d4_7p3.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m3_d4_7p3.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3m40_d4_7p3.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p0_d4_4p5.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p0_d4_7p3.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p0_d4_8p5.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p10_d4_7p3.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p20_d4_7p3.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_20261118_145954_spot_q3p45_d4_7p3.mat,MAT data,M2,data/results archive,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_log_20261118_145954.txt,text/log,M2,text/log,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_map1_20261118_145954.png,figure,M2,figure,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_map2_20261118_145954.png,figure,M2,figure,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_map3_20261118_145954.png,figure,M2,figure,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/05_configuration_sweep/rev2/MS02P05_map4_20261118_145954.png,figure,M2,figure,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,location only
+M2/experiments/06_identifiability/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/experiments/06_identifiability/M2_formal_svd_summary.mat,MAT data,M2,data/results archive,,,M2/experiments/06_identifiability/m2_check_kappa_repro.m; M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m; audit_verify_readonly.m; forensic_audit_and_verify_all.m,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,"referenced by M2/experiments/06_identifiability/m2_check_kappa_repro.m, M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m ..."
+M2/experiments/06_identifiability/M2_identifiability_weighting_report.txt,text/log,M2,text/log,,,M2/scripts/run_MS02P06_IdentifiabilityWeighting.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,referenced by M2/scripts/run_MS02P06_IdentifiabilityWeighting.py
+M2/experiments/06_identifiability/M2_identifiability_weighting_results.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P06_IdentifiabilityWeighting.m; M2/scripts/run_MS02P06_IdentifiabilityWeighting.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M2/scripts/run_MS02P06_IdentifiabilityWeighting.m, M2/scripts/run_MS02P06_IdentifiabilityWeighting.py"
+M2/experiments/06_identifiability/M2_kappa_sbar_sensitivity.mat,MAT data,M2,data/results archive,,,M2/experiments/06_identifiability/m2_check_kappa_repro.m,yes,clean,4a2ecca,2026-11-17 21:02:03 +0530,referenced by M2/experiments/06_identifiability/m2_check_kappa_repro.m
+M2/experiments/06_identifiability/M2_sensitivity_diagnostic.mat,MAT data,M2,data/results archive,,,M2/scripts/sensitivity_diagnostic.m,yes,clean,5b01568,2026-08-29 14:30:16 +0530,referenced by M2/scripts/sensitivity_diagnostic.m
+M2/experiments/06_identifiability/M2_wrongstation_bi_band.mat,MAT data,M2,data/results archive,,,M2/scripts/sensitivity_diagnostic.m; audit/m2_checks/m2_recompute.py,yes,clean,4fe0621,2026-08-28 18:33:12 +0530,"referenced by M2/scripts/sensitivity_diagnostic.m, audit/m2_checks/m2_recompute.py"
+M2/experiments/06_identifiability/M2_wrongstation_narrowband.mat,MAT data,M2,data/results archive,,,M2/scripts/run_MS02P05_configuration.m; M3/m2_audit_archive/m2_formal_identifiability_svd.m; audit/m2_checks/m2_recompute.py,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,"referenced by M2/scripts/run_MS02P05_configuration.m, M3/m2_audit_archive/m2_formal_identifiability_svd.m, audit/m2_checks/m2_recompute.py"
+M2/experiments/06_identifiability/m2_check_kappa_repro.m,MATLAB script/function,M2,M2_CHECK_KAPPA_REPRO  Recompute kappa and theta across trajectories and s_bar weights.,,,,yes,clean,eaba173,2026-11-17 21:19:09 +0530,location only
+M2/experiments/07_model_perturbation/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/experiments/07_model_perturbation/M2_p07_perturbation_results.mat,MAT data,M2,data/results archive,,,M3/m2_audit_archive/m2_p07_model_perturbation.m; audit/m2_checks/m2_recompute.py,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,"referenced by M3/m2_audit_archive/m2_p07_model_perturbation.m, audit/m2_checks/m2_recompute.py"
+M2/experiments/08_held_out/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/experiments/08_held_out/M2_p08_held_out_results.mat,MAT data,M2,data/results archive,,,M3/m2_audit_archive/m2_p08_held_out_validation.m,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,referenced by M3/m2_audit_archive/m2_p08_held_out_validation.m
+M2/experiments/08_held_out/M2_p08_torque_driven_results.mat,MAT data,M2,data/results archive,,,M2/scripts/build_M2_TorqueDriven.m; papers/paper1_identifiability_gmo/generate_figures.py; papers/paper1_identifiability_gmo/generate_paper1_figures.m,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by M2/scripts/build_M2_TorqueDriven.m, papers/paper1_identifiability_gmo/generate_figures.py, papers/paper1_identifiability_gmo/generate_paper1_figures.m"
+M2/experiments/08_held_out/M2_p08_wk20_torque_driven_results.mat,MAT data,M2,data/results archive,,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,location only
+M2/experiments/08_held_out/rev2/MS02P08B_SPEC.md,documentation,M2,MS02P08B Pre-Registration Specification (Revision 2),,,,yes,clean,f433c76,2026-11-18 13:09:59 +0530,location only
+M2/experiments/08_held_out/rev2/MS02P08B_log_20261118_130959.txt,text/log,M2,text/log,,,,yes,clean,581d494,2026-11-18 13:18:00 +0530,location only
+M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat,MAT data,M2,data/results archive,,,M2/scripts/run_Test2_simscape_calibration.m; M3/scripts/run_MS03_IND1_on_P08B.m; M3/scripts/run_Test1_payload_estimation.m; M4/scripts/run_MS04_IND1_noise_on_P08B.m; audit_verify_readonly.m; verification/e2e/harness/fixtures.py; verification/e2e/tests/test_tier1_features.py; verification/e2e/tests/test_tier2_boundaries.py,yes,clean,581d494,2026-11-18 13:18:00 +0530,"referenced by M2/scripts/run_Test2_simscape_calibration.m, M3/scripts/run_MS03_IND1_on_P08B.m, M3/scripts/run_Test1_payload_estimation.m ..."
+M2/experiments/08_held_out/rev2/Test2_calibration_log_20261118_215547.txt,text/log,M2,text/log,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+M2/experiments/08_held_out/rev2/Test2_calibration_log_20261118_215909.txt,text/log,M2,text/log,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+M2/experiments/08_held_out/rev2/Test2_calibration_log_20261118_220632.txt,text/log,M2,text/log,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+M2/experiments/08_held_out/rev2/Test2_calibration_log_20261118_234814.txt,text/log,M2,text/log,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+M2/experiments/08_held_out/rev2/Test2_calibration_results.mat,MAT data,M2,data/results archive,,,M2/scripts/run_Test2_simscape_calibration.m,yes,clean,202ce39,2026-11-18 23:56:08 +0530,referenced by M2/scripts/run_Test2_simscape_calibration.m
+M2/experiments/08_held_out/rev2/ms02p08b_closedloop_check.py,Python,M2,,,,,yes,clean,6d86cc9,2026-11-18 12:20:41 +0530,content: M2x1
+M2/experiments/08_held_out/rev2/ms02p08b_predict.py,Python,M2,,,,,yes,clean,6d86cc9,2026-11-18 12:20:41 +0530,content: M2x4
+M2/figures/M2_fig1_station_confounding.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig1_station_confounding.pdf,PDF,M2,PDF,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig1_station_confounding.png,figure,M2,figure,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig2_recovery_error.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig2_recovery_error.pdf,PDF,M2,PDF,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig2_recovery_error.png,figure,M2,figure,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig3_verification.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig3_verification.pdf,PDF,M2,PDF,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig3_verification.png,figure,M2,figure,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig4_rho_prediction_vs_measurement.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig4_rho_prediction_vs_measurement.pdf,PDF,M2,PDF,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/M2_fig4_rho_prediction_vs_measurement.png,figure,M2,figure,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,location only
+M2/figures/working/M2case01_accelerations.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,90bad39,2026-08-29 14:40:13 +0530,location only
+M2/figures/working/M2case01_analytical_JTF.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,90bad39,2026-08-29 14:40:13 +0530,location only
+M2/figures/working/M2case01_kinematic_trajectory.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,90bad39,2026-08-29 14:40:13 +0530,location only
+M2/figures/working/M2case01_measured_efforts.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,90bad39,2026-08-29 14:40:13 +0530,location only
+M2/figures/working/M2case01_measured_vs_M1model.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,90bad39,2026-08-29 14:40:13 +0530,location only
+M2/figures/working/M2case01_normalized_recovery.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,90bad39,2026-08-29 14:40:13 +0530,location only
+M2/figures/working/M2case01_residual_regression.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,90bad39,2026-08-29 14:40:13 +0530,location only
+M2/figures/working/M2case01_residual_vs_JTF.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,90bad39,2026-08-29 14:40:13 +0530,location only
+M2/figures/working/M2case01_residuals.fig,MATLAB figure,M2,MATLAB figure,,,,yes,clean,90bad39,2026-08-29 14:40:13 +0530,location only
+M2/figures/working/README.md,documentation,M2,# IMPORTANT: these show the CONTAMINATED run,,,,yes,clean,90bad39,2026-08-29 14:40:13 +0530,location only
+M2/model/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/model/M2_LoadInjection.slx,Simulink/Simscape model,M2,Simulink/Simscape model,,,M2/scripts/build_M2_LoadInjection_P05.m; M2/scripts/build_M2_TorqueDriven.m; M2/scripts/build_M2_TorqueDriven_Validation.m; M3/m2_audit_archive/m2_p05_config_sweep.m; M3/scripts/build_M3_DiscreteObserver_30Hz.m; forensic_audit_and_verify_all.m,yes,clean,2422da4,2026-09-07 15:34:19 +0530,"referenced by M2/scripts/build_M2_LoadInjection_P05.m, M2/scripts/build_M2_TorqueDriven.m, M2/scripts/build_M2_TorqueDriven_Validation.m ..."
+M2/model/M2_LoadInjection.slx.original,.original,M2,.original,,,,no,ignored,,,location only
+M2/model/M2_LoadInjection_P05.slx,Simulink/Simscape model,M2,Simulink/Simscape model,,,M2/scripts/build_M2_LoadInjection_P05.m; M2/scripts/run_MS02P05_configuration.m,yes,clean,15d918e,2026-11-18 14:57:05 +0530,"referenced by M2/scripts/build_M2_LoadInjection_P05.m, M2/scripts/run_MS02P05_configuration.m"
+M2/model/M2_LoadInjection_P05_BUILD.txt,text/log,M2,text/log,,,M2/scripts/build_M2_LoadInjection_P05.m,yes,clean,15d918e,2026-11-18 14:57:05 +0530,referenced by M2/scripts/build_M2_LoadInjection_P05.m
+M2/model/M2_TorqueDriven.slx,Simulink/Simscape model,M2,Simulink/Simscape model,,,M2/scripts/build_M2_TorqueDriven.m; M2/scripts/build_M2_TorqueDriven_Validation.m; M3/scripts/build_M3_DiscreteObserver_30Hz.m; forensic_audit_and_verify_all.m,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by M2/scripts/build_M2_TorqueDriven.m, M2/scripts/build_M2_TorqueDriven_Validation.m, M3/scripts/build_M3_DiscreteObserver_30Hz.m ..."
+M2/model/M2_TorqueDriven.slxc,.slxc,M2,.slxc,,,,no,ignored,,,location only
+M2/model/M2_TorqueDriven_Validation.slx,Simulink/Simscape model,M2,Simulink/Simscape model,,,M2/scripts/build_M2_TorqueDriven.m; M2/scripts/build_M2_TorqueDriven_Validation.m; M2/scripts/run_MS02P08B_simscape.m,yes,clean,fd17e2c,2026-11-18 13:07:15 +0530,"referenced by M2/scripts/build_M2_TorqueDriven.m, M2/scripts/build_M2_TorqueDriven_Validation.m, M2/scripts/run_MS02P08B_simscape.m"
+M2/model/M2_TorqueDriven_Validation_BUILD.txt,text/log,M2,text/log,,,M2/scripts/build_M2_TorqueDriven_Validation.m,yes,clean,fd17e2c,2026-11-18 13:07:15 +0530,referenced by M2/scripts/build_M2_TorqueDriven_Validation.m
+M2/model/slprj/sim/varcache/M2_TorqueDriven/checksumOfCache.mat,MAT data,M2,data/results archive,,,,no,ignored,,,location only
+M2/model/slprj/sim/varcache/M2_TorqueDriven/tmwinternal/simulink_cache.xml,.xml,M2,.xml,,,,no,ignored,,,location only
+M2/model/slprj/sim/varcache/M2_TorqueDriven/varInfo.mat,MAT data,M2,data/results archive,,,,no,ignored,,,location only
+M2/papers_library/batch_01/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/papers_library/batch_02/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/papers_library/batch_03/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/papers_library/novelty_prior_art/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/scripts/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/scripts/build_M2_LoadInjection_P05.m,MATLAB script/function,M2,BUILD_M2_LOADINJECTION_P05  Make the MS02P05 copy of the verified M2 model.,M2/model/M2_LoadInjection.slx; M2/model/M2_LoadInjection_P05.slx; M2/scripts/run_MS02P05_configuration.m,,,yes,clean,15d918e,2026-11-18 14:57:05 +0530,content: M2x12
+M2/scripts/build_M2_TorqueDriven.m,MATLAB script/function,"shared(M1,M2)",BUILD_M2_TORQUEDRIVEN  [SUPERSEDED - HISTORICAL RECORD ONLY],M1/scripts/shovel_params.m; M1/scripts/shovel_params_wk20.m; M2/model/M2_LoadInjection.slx; M2/model/M2_TorqueDriven.slx,,,yes,clean,6d86cc9,2026-11-18 12:20:41 +0530,"content: M2x8, M1x3"
+M2/scripts/build_M2_TorqueDriven_Validation.m,MATLAB script/function,M2,BUILD_M2_TORQUEDRIVEN_VALIDATION  Build the torque-driven Simscape plant for MS02P08B.,M1/comms/figures_src/layout.py; M2/model/M2_LoadInjection.slx; M2/model/M2_TorqueDriven_Validation.slx; M2/scripts/run_MS02P08B_simscape.m,,,yes,clean,fd17e2c,2026-11-18 13:07:15 +0530,"content: M2x10, M1x1"
+M2/scripts/plot_m2.m,MATLAB script/function,M2,PLOT_M2  Publication-standard figure set for M2.,,,,yes,clean,01c2a44,2026-08-25 18:59:25 +0530,content: M2x4
+M2/scripts/recover_load.asv,.asv,M2,.asv,,,,no,ignored,,,location only
+M2/scripts/recover_load.m,MATLAB script/function,"shared(M1,M2)",RECOVER_LOAD  M2 residual load-recovery analysis for the cable shovel model.,M1/scripts/shovel_params.m; M2/model/M2_LoadInjection.slx,,,yes,clean,9fac71c,2026-09-07 20:33:35 +0530,"content: M1x1, M2x1"
+M2/scripts/run_MS02P05_configuration.m,MATLAB script/function,M2,RUN_MS02P05_CONFIGURATION  MS02P05: configuration maps (Part 1) and Simscape spot checks (Part 2).,M1/scripts/shovel_params.m; M2/experiments/06_identifiability/M2_formal_svd_summary.mat; M2/model/M2_LoadInjection_P05.slx; M2/scripts/build_M2_LoadInjection_P05.m; M2/scripts/recover_load.m,,,yes,clean,15d918e,2026-11-18 14:57:05 +0530,"content: M2x29, M1x2"
+M2/scripts/run_MS02P06_IdentifiabilityWeighting.m,MATLAB script/function,"shared(M1,M2)",RUN_MS02P06_IDENTIFIABILITYWEIGHTING  Milestone 2 Protocol P06: Identifiability with Noise Covariance Weighting.,M2/scripts/run_MS02P06_IdentifiabilityWeighting.py,M2/experiments/06_identifiability/M2_identifiability_weighting_results.mat,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M2x3, M1x1"
+M2/scripts/run_MS02P06_IdentifiabilityWeighting.py,Python,M2,Milestone 2 Protocol P06: Identifiability with Noise Covariance Weighting,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,content: M2x1
+M2/scripts/run_MS02P08B_simscape.m,MATLAB script/function,M2,RUN_MS02P08B_SIMSCAPE  MS02P08B: torque-driven Simscape plant vs. the M2 residual estimator.,M1/scripts/shovel_params.m; M2/model/M2_TorqueDriven_Validation.slx; M2/scripts/build_M2_TorqueDriven_Validation.m,,,yes,clean,f433c76,2026-11-18 13:09:59 +0530,"content: M2x13, M1x2"
+M2/scripts/run_Test2_simscape_calibration.m,MATLAB script/function,M2,RUN_TEST2_SIMSCAPE_CALIBRATION  Milestone 2 Batch 1 Deliverable: Test 2,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,content: M2x3
+M2/scripts/sensitivity_diagnostic.m,MATLAB script/function,M2,SENSITIVITY_DIAGNOSTIC  Load-vs-mass sensitivity shape comparison for M2.,,M2/experiments/06_identifiability/M2_sensitivity_diagnostic.mat,,yes,clean,461497f,2026-08-29 14:32:58 +0530,content: M2x6
+M2/thesis/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2/thesis_figures/.gitkeep,none,M2,,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+M2_LoadInjection.slxc,.slxc,other,.slxc,,,,no,ignored,,,location only
+M2_LoadInjection_P05.slxc,.slxc,other,.slxc,,,,no,ignored,,,location only
+M2_README.md,documentation,M2,M2 — Known External-Load Residual,,,,yes,clean,d28d698,2026-11-18 15:05:45 +0530,filename + content
+M2_TorqueDriven_Validation.slxc,.slxc,other,.slxc,,,,no,ignored,,,location only
+M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat,MAT data,M3,data/results archive,,,M3/scripts/build_M3_DiscreteObserver_30Hz.m; M3/scripts/run_MS03_IND1_on_P08B.m; M3/scripts/run_Test1_payload_estimation.m; M4/scripts/run_MS04_IND1_noise_on_P08B.m; audit_verify_readonly.m; papers/paper1_identifiability_gmo/generate_figures.py; papers/paper1_identifiability_gmo/generate_paper1_figures.m,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by M3/scripts/build_M3_DiscreteObserver_30Hz.m, M3/scripts/run_MS03_IND1_on_P08B.m, M3/scripts/run_Test1_payload_estimation.m ..."
+M3/06_RESULTS_MAT/Test1_payload_log_20261118_220040.txt,text/log,M3,text/log,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+M3/06_RESULTS_MAT/Test1_payload_log_20261118_220652.txt,text/log,M3,text/log,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+M3/06_RESULTS_MAT/Test1_payload_log_20261118_234831.txt,text/log,M3,text/log,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+M3/06_RESULTS_MAT/Test1_payload_results.mat,MAT data,M3,data/results archive,,,M3/scripts/run_Test1_payload_estimation.m,yes,clean,202ce39,2026-11-18 23:56:08 +0530,referenced by M3/scripts/run_Test1_payload_estimation.m
+M3/06_RESULTS_MAT/Test9_coulomb_smoothing_mismatch_log.txt,text/log,M3,text/log,,,M3/scripts/run_Test9_coulomb_smoothing_mismatch.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,referenced by M3/scripts/run_Test9_coulomb_smoothing_mismatch.py
+M3/06_RESULTS_MAT/Test9_coulomb_smoothing_mismatch_results.mat,MAT data,M3,data/results archive,,,M3/scripts/run_Test9_coulomb_smoothing_mismatch.m; M3/scripts/run_Test9_coulomb_smoothing_mismatch.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M3/scripts/run_Test9_coulomb_smoothing_mismatch.m, M3/scripts/run_Test9_coulomb_smoothing_mismatch.py"
+M3/M2_LoadInjection.slxc,.slxc,M3,.slxc,,,,no,ignored,,,location only
+M3/README.md,documentation,M3,M3 — 30 Hz Discrete Momentum Observer Suite,,,,yes,clean,0dd6fa9,2026-11-18 16:12:13 +0530,location only
+M3/audit_registers/Literature To M2 M3 Mapping.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/audit_registers/M3_FILE_MIGRATION_REGISTER.xlsx,spreadsheet,M3,spreadsheet,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/audit_registers/Phase0_Audit_Registers.xlsx,spreadsheet,M3,spreadsheet,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/experiments/M3_discrete_30Hz_verification.mat,MAT data,M3,data/results archive,,,M3/scripts/build_M3_DiscreteObserver_30Hz.m; M3/scripts/run_MS03_IND1_on_P08B.m; M3/scripts/run_Test1_payload_estimation.m; M4/scripts/run_MS04_IND1_noise_on_P08B.m; audit_verify_readonly.m; papers/paper1_identifiability_gmo/generate_figures.py; papers/paper1_identifiability_gmo/generate_paper1_figures.m,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by M3/scripts/build_M3_DiscreteObserver_30Hz.m, M3/scripts/run_MS03_IND1_on_P08B.m, M3/scripts/run_Test1_payload_estimation.m ..."
+M3/experiments/M3_observer_audit_results.mat,MAT data,M3,data/results archive,,,M3/scripts/m3_observer_suite.m,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,referenced by M3/scripts/m3_observer_suite.m
+M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat,MAT data,M3,data/results archive,,,M4/scripts/run_MS04_IND1_noise_on_P08B.m,yes,clean,0dd6fa9,2026-11-18 16:12:13 +0530,referenced by M4/scripts/run_MS04_IND1_noise_on_P08B.m
+M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.png,figure,M3,figure,,,,yes,clean,0dd6fa9,2026-11-18 16:12:13 +0530,location only
+M3/experiments/ind1_p08b/MS03_IND1_SPEC.md,documentation,M3,MS03-IND1 — M3 30 Hz observer on independent Simscape data (MS02P08B rev 2),,,,yes,clean,6f6ed82,2026-11-18 16:07:09 +0530,location only
+M3/experiments/ind1_p08b/MS03_IND1_log_20261118_160926.txt,text/log,M3,text/log,,,,yes,clean,0dd6fa9,2026-11-18 16:12:13 +0530,location only
+M3/m2_audit_archive/M2 Current State Audit.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/m2_audit_archive/M2 Formal Identifiability Report.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/m2_audit_archive/M2 P05 Configuration Sweep Report.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/m2_audit_archive/M2 P06 Geometry Station Report.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/m2_audit_archive/M2 P07 Model Perturbation Report.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/m2_audit_archive/M2_EXPERIMENT_REGISTER.xlsx,spreadsheet,M3,spreadsheet,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/m2_audit_archive/m2_formal_identifiability_svd.m,MATLAB script/function,"shared(M1,M2)","M2_FORMAL_IDENTIFIABILITY_SVD  Formal SVD, conditioning & subspace-angle suite for M2.",M1/scripts/shovel_params.m,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,"content: M1x1, M2x1"
+M3/m2_audit_archive/m2_p05_config_sweep.m,MATLAB script/function,"shared(M1,M2)",M2_P05_CONFIG_SWEEP  Package P05 configuration-space observability & sweep suite.,M1/scripts/shovel_params.m; M2/model/M2_LoadInjection.slx; M2/scripts/recover_load.m,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,"content: M2x4, M1x2"
+M3/m2_audit_archive/m2_p07_model_perturbation.m,MATLAB script/function,"shared(M1,M2)",M2_P07_MODEL_PERTURBATION  Package P07 model-error fingerprint & attribution suite.,M1/scripts/shovel_params.m,M2/experiments/07_model_perturbation/M2_p07_perturbation_results.mat,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,"content: M2x3, M1x2"
+M3/m2_audit_archive/m2_p08_held_out_validation.m,MATLAB script/function,"shared(M1,M2)",M2_P08_HELD_OUT_VALIDATION  Package P08 cross-trajectory held-out validation suite.,,M2/experiments/08_held_out/M2_p08_held_out_results.mat,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,"content: M2x3, M1x1"
+M3/model/M3_DiscreteObserver_30Hz.slx,Simulink/Simscape model,M3,Simulink/Simscape model,,,M3/scripts/build_M3_DiscreteObserver_30Hz.m; forensic_audit_and_verify_all.m,yes,clean,4038576,2026-11-17 20:24:01 +0530,"referenced by M3/scripts/build_M3_DiscreteObserver_30Hz.m, forensic_audit_and_verify_all.m"
+M3/reports/Changelog.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/reports/M3 Code Audit Report.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/reports/M3 Code To Report Discrepancy Log.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/reports/M3 Validation Protocol.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/reports/M3_LaneB_Momentum_Observer_Report (1).pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/reports/Master Research Status.md,documentation,M3,"Master Research Status: Electric Cable Shovel Digital Twin (`M1`, `M2`, and `M3`)",,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/reports/Master Research Status.pdf,PDF,M3,PDF,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/reports/m3_audit_results.json,JSON,M3,JSON,,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,location only
+M3/scripts/build_M3_DiscreteObserver_30Hz.m,MATLAB script/function,"shared(M1,M2,M3)",BUILD_M3_DISCRETEOBSERVER_30HZ  Builds M3/model/M3_DiscreteObserver_30Hz.slx and verifies 30 Hz FOH & KF-GMO observers.,M1/scripts/shovel_params.m; M1/scripts/shovel_params_wk20.m; M2/model/M2_TorqueDriven.slx; M3/model/M3_DiscreteObserver_30Hz.slx,,,yes,clean,4038576,2026-11-17 20:24:01 +0530,"content: M3x6, M1x5, M2x3"
+M3/scripts/m3_observer_30Hz.m,MATLAB script/function,M3,"M3_OBSERVER_30HZ  M3 30 Hz momentum observer (Branch B exact FOH, and KF-GMO) on given samples.",,,,yes,clean,6f6ed82,2026-11-18 16:07:09 +0530,location only
+M3/scripts/m3_observer_suite.m,MATLAB script/function,"shared(M1,M2)",M3_OBSERVER_SUITE Milestone M3 (Lane B) Generalized Momentum Observer Suite,M1/scripts/shovel_params.m; M2/scripts/recover_load.m,,,yes,clean,18e6c88,2026-11-14 18:58:00 +0530,"content: M2x4, M1x1"
+M3/scripts/run_MS03_IND1_on_P08B.m,MATLAB script/function,"shared(M2,M3)",RUN_MS03_IND1_ON_P08B  MS03-IND1: the M3 30 Hz observer on independent Simscape data.,M1/scripts/shovel_params.m; M3/scripts/m3_observer_30Hz.m,,,yes,clean,6f6ed82,2026-11-18 16:07:09 +0530,"content: M3x12, M2x9, M1x2"
+M3/scripts/run_Test1_payload_estimation.m,MATLAB script/function,"shared(M1,M2,M3)",RUN_TEST1_PAYLOAD_ESTIMATION  Milestone 2 Batch 1 Deliverable: Test 1,M1/scripts/shovel_params.m; M3/scripts/m3_observer_30Hz.m,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M3x4, M1x2, M2x2"
+M3/scripts/run_Test9_coulomb_smoothing_mismatch.m,MATLAB script/function,"shared(M1,M3)",RUN_TEST9_COULOMB_SMOOTHING_MISMATCH  Milestone 3 Protocol: Coulomb Smoothing Regularizer Mismatch Test.,M3/scripts/run_Test9_coulomb_smoothing_mismatch.py,M3/06_RESULTS_MAT/Test9_coulomb_smoothing_mismatch_results.mat,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M3x3, M1x1"
+M3/scripts/run_Test9_coulomb_smoothing_mismatch.py,Python,M3,Milestone 3 Protocol: Test 9 Coulomb Smoothing Regularizer Mismatch Test,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,content: M3x1
+M3/slprj/sim/varcache/M2_LoadInjection/checksumOfCache.mat,MAT data,M3,data/results archive,,,,no,ignored,,,location only
+M3/slprj/sim/varcache/M2_LoadInjection/tmwinternal/simulink_cache.xml,.xml,M3,.xml,,,,no,ignored,,,location only
+M3/slprj/sim/varcache/M2_LoadInjection/varInfo.mat,MAT data,M3,data/results archive,,,,no,ignored,,,location only
+M4/00_design/M4_LITERATURE_REVIEW_AND_EXPERIMENT_DESIGN.html,HTML,M4,HTML,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+M4/00_design/M4_LITERATURE_REVIEW_AND_EXPERIMENT_DESIGN.md,documentation,M4,"MILESTONE 4 (M4): SENSOR NOISE, UNCERTAINTY & ERRORS-IN-VARIABLES",,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+M4/00_design/M4_LITERATURE_REVIEW_AND_EXPERIMENT_DESIGN.pdf,PDF,M4,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+M4/experiments/01_quantization/MS04P01_output.txt,text/log,M4,text/log,,,M4/scripts/drivers/execute_MS04P01.m; M4/scripts/run_MS04P01_QuantizationSweep.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M4/scripts/drivers/execute_MS04P01.m, M4/scripts/run_MS04P01_QuantizationSweep.py"
+M4/experiments/01_quantization/MS04P01_quantization_results.mat,MAT data,M4,data/results archive,,,M4/scripts/run_MS04P01_QuantizationSweep.m; M4/scripts/run_MS04P01_QuantizationSweep.py; audit_verify_readonly.m; forensic_audit_and_verify_all.m,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M4/scripts/run_MS04P01_QuantizationSweep.m, M4/scripts/run_MS04P01_QuantizationSweep.py, audit_verify_readonly.m ..."
+M4/experiments/02_awgn/MS04P02_awgn_results.mat,MAT data,M4,data/results archive,,,M4/scripts/run_MS04P02_AWGNSweep.m; audit_verify_readonly.m,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by M4/scripts/run_MS04P02_AWGNSweep.m, audit_verify_readonly.m"
+M4/experiments/02_awgn/MS04P02_output.txt,text/log,M4,text/log,,,M4/scripts/drivers/execute_MS04P02.m,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,referenced by M4/scripts/drivers/execute_MS04P02.m
+M4/experiments/03_eiv_bias/MS04P03_eiv_results.mat,MAT data,M4,data/results archive,,,M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.m; M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.m, M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.py"
+M4/experiments/03_eiv_bias/MS04P03_output.txt,text/log,M4,text/log,,,M4/scripts/drivers/execute_MS04P03.m; M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M4/scripts/drivers/execute_MS04P03.m, M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.py"
+M4/experiments/04_harmonics/MS04P04_harmonics_results.mat,MAT data,M4,data/results archive,,,M4/scripts/run_MS04P04_InverterHarmonics.m; M4/scripts/run_MS04P04_InverterHarmonics.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M4/scripts/run_MS04P04_InverterHarmonics.m, M4/scripts/run_MS04P04_InverterHarmonics.py"
+M4/experiments/04_harmonics/MS04P04_output.txt,text/log,M4,text/log,,,M4/scripts/drivers/execute_MS04P04.m; M4/scripts/run_MS04P04_InverterHarmonics.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M4/scripts/drivers/execute_MS04P04.m, M4/scripts/run_MS04P04_InverterHarmonics.py"
+M4/experiments/05_ablation/MS04P05_ablation_results.mat,MAT data,M4,data/results archive,,,M4/scripts/run_MS04P05_FilterAblation.m; M4/scripts/run_MS04P05_LeadInvestigation.m; M4/scripts/run_MS04P05_LeadInvestigation.py; audit_verify_readonly.m; verification/e2e/tests/test_tier1_features.py,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by M4/scripts/run_MS04P05_FilterAblation.m, M4/scripts/run_MS04P05_LeadInvestigation.m, M4/scripts/run_MS04P05_LeadInvestigation.py ..."
+M4/experiments/05_ablation/MS04P05_lead_investigation_report.txt,text/log,M4,text/log,,,M4/scripts/run_MS04P05_LeadInvestigation.m; M4/scripts/run_MS04P05_LeadInvestigation.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M4/scripts/run_MS04P05_LeadInvestigation.m, M4/scripts/run_MS04P05_LeadInvestigation.py"
+M4/experiments/05_ablation/MS04P05_lead_investigation_results.mat,MAT data,M4,data/results archive,,,M4/scripts/run_MS04P05_LeadInvestigation.m; M4/scripts/run_MS04P05_LeadInvestigation.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M4/scripts/run_MS04P05_LeadInvestigation.m, M4/scripts/run_MS04P05_LeadInvestigation.py"
+M4/experiments/05_ablation/MS04P05_output.txt,text/log,M4,text/log,,,M4/scripts/drivers/execute_MS04P05.m,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,referenced by M4/scripts/drivers/execute_MS04P05.m
+M4/experiments/06_heldout/MS04P06_heldout_results.mat,MAT data,M4,data/results archive,,,M4/scripts/run_MS04P06_HeldOutValidation.m; M4/scripts/run_MS04P06_HeldOutValidation.py; verification/e2e/tests/test_tier1_features.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M4/scripts/run_MS04P06_HeldOutValidation.m, M4/scripts/run_MS04P06_HeldOutValidation.py, verification/e2e/tests/test_tier1_features.py"
+M4/experiments/06_heldout/MS04P06_output.txt,text/log,M4,text/log,,,M4/scripts/drivers/execute_MS04P06.m; M4/scripts/run_MS04P06_HeldOutValidation.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M4/scripts/drivers/execute_MS04P06.m, M4/scripts/run_MS04P06_HeldOutValidation.py"
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.mat,MAT data,M4,data/results archive,,,,yes,clean,2fd00f4,2026-11-18 16:44:53 +0530,location only
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.png,figure,M4,figure,,,,yes,clean,2fd00f4,2026-11-18 16:44:53 +0530,location only
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_182422.mat,MAT data,M4,data/results archive,,,,yes,clean,30e0688,2026-11-18 18:42:17 +0530,location only
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_182422.png,figure,M4,figure,,,,yes,clean,30e0688,2026-11-18 18:42:17 +0530,location only
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_182450.mat,MAT data,M4,data/results archive,,,,yes,clean,30e0688,2026-11-18 18:42:17 +0530,location only
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_182450.png,figure,M4,figure,,,,yes,clean,30e0688,2026-11-18 18:42:17 +0530,location only
+M4/experiments/ind1_p08b_noise/MS04_IND1_SPEC.md,documentation,M4,"MS04-IND1 — Sensor noise and encoder steps on the M3 observer, on MS02P08B Simscape data",,,,yes,clean,1afd1e3,2026-11-18 16:30:04 +0530,location only
+M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_164446.txt,text/log,M4,text/log,,,,yes,clean,2fd00f4,2026-11-18 16:44:53 +0530,location only
+M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_182422.txt,text/log,M4,text/log,,,,yes,clean,30e0688,2026-11-18 18:42:17 +0530,location only
+M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_182450.txt,text/log,M4,text/log,,,,yes,clean,30e0688,2026-11-18 18:42:17 +0530,location only
+M4/reports/M4_FINAL_EXPERIMENTAL_VERIFICATION_REPORT.html,HTML,M4,HTML,,,,yes,clean,e841d16,2026-11-14 19:07:48 +0530,location only
+M4/reports/M4_FINAL_EXPERIMENTAL_VERIFICATION_REPORT.md,documentation,M4,"MILESTONE 4: SENSOR NOISE, UNCERTAINTY & ERRORS-IN-VARIABLES (EIV)",,,,yes,clean,e841d16,2026-11-14 19:07:48 +0530,location only
+M4/reports/M4_FINAL_EXPERIMENTAL_VERIFICATION_REPORT.pdf,PDF,M4,PDF,,,,yes,clean,e841d16,2026-11-14 19:07:48 +0530,location only
+M4/scripts/drivers/execute_MS04P01.m,MATLAB script/function,M4,M4/scripts/execute_MS04P01.m,M4/scripts/run_MS04P01_QuantizationSweep.py,M4/experiments/01_quantization/MS04P01_output.txt,,yes,clean,2998cf3,2026-11-14 19:13:04 +0530,content: M4x8
+M4/scripts/drivers/execute_MS04P02.m,MATLAB script/function,M4,M4/scripts/execute_MS04P02.m,M4/scripts/run_MS04P02_AWGNSweep.m,M4/experiments/02_awgn/MS04P02_output.txt,,yes,clean,2998cf3,2026-11-14 19:13:04 +0530,content: M4x8
+M4/scripts/drivers/execute_MS04P03.m,MATLAB script/function,M4,M4/scripts/execute_MS04P03.m,M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.py,M4/experiments/03_eiv_bias/MS04P03_output.txt,,yes,clean,2998cf3,2026-11-14 19:13:04 +0530,content: M4x8
+M4/scripts/drivers/execute_MS04P04.m,MATLAB script/function,M4,M4/scripts/execute_MS04P04.m,M4/scripts/run_MS04P04_InverterHarmonics.py,M4/experiments/04_harmonics/MS04P04_output.txt,,yes,clean,2998cf3,2026-11-14 19:13:04 +0530,content: M4x8
+M4/scripts/drivers/execute_MS04P05.m,MATLAB script/function,M4,M4/scripts/execute_MS04P05.m,M4/scripts/run_MS04P05_FilterAblation.m,M4/experiments/05_ablation/MS04P05_output.txt,,yes,clean,2998cf3,2026-11-14 19:13:04 +0530,content: M4x8
+M4/scripts/drivers/execute_MS04P06.m,MATLAB script/function,M4,M4/scripts/execute_MS04P06.m,M4/scripts/run_MS04P06_HeldOutValidation.py,M4/experiments/06_heldout/MS04P06_output.txt,,yes,clean,2998cf3,2026-11-14 19:13:04 +0530,content: M4x8
+M4/scripts/run_MS04P01_QuantizationSweep.m,MATLAB script/function,"shared(M1,M4)",RUN_MS04P01_QUANTIZATIONSWEEP  Milestone 4 Protocol P01: Two-Tier Resolver Quantization Sweep.,M1/scripts/shovel_params.m; M4/scripts/run_MS04P01_QuantizationSweep.py,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"content: M4x5, M1x4"
+M4/scripts/run_MS04P01_QuantizationSweep.py,Python,M4,Milestone 4 Protocol P01: Two-Tier Resolver Quantization Sweep (Python Execution Runner),,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,content: M4x7
+M4/scripts/run_MS04P02_AWGNSweep.m,MATLAB script/function,"shared(M1,M4)",RUN_MS04P02_AWGNSWEEP  Milestone 4 Protocol P02: Fu-Style Proportional AWGN Sweep.,M1/scripts/shovel_params.m,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"content: M1x4, M4x4"
+M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.m,MATLAB script/function,"shared(M1,M4)",RUN_MS04P03_MONTECARLO_EIV_BIAS  Milestone 4 Protocol P03: Monte Carlo EIV Bias & Instrumental Variables (IDIM-IV).,M1/scripts/shovel_params.m; M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.py,,,yes,clean,ff450a4,2026-11-11 11:52:09 +0530,"content: M4x5, M1x4"
+M4/scripts/run_MS04P03_MonteCarlo_EIV_Bias.py,Python,M4,Milestone 4 Protocol P03: Monte Carlo EIV Bias & Instrumental Variables (IDIM-IV) Redo,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,content: M4x7
+M4/scripts/run_MS04P04_InverterHarmonics.m,MATLAB script/function,"shared(M1,M4)",RUN_MS04P04_INVERTERHARMONICS  Milestone 4 Protocol P04: Inverter Drive Torque Ripple & 30 Hz Aliasing Analysis.,M1/scripts/shovel_params.m; M4/scripts/run_MS04P04_InverterHarmonics.py,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"content: M4x5, M1x4"
+M4/scripts/run_MS04P04_InverterHarmonics.py,Python,M4,Milestone 4 Protocol P04: VFD Drive Harmonics Continuous Sweep (0 to 60 Hz),,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,content: M4x7
+M4/scripts/run_MS04P05_FilterAblation.m,MATLAB script/function,"shared(M1,M4)",RUN_MS04P05_FILTERABLATION  Milestone 4 Protocol P05: Estimator Filtering Ablation Study.,M1/scripts/shovel_params.m,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"content: M1x4, M4x4"
+M4/scripts/run_MS04P05_LeadInvestigation.m,MATLAB script/function,M4,RUN_MS04P05_LEADINVESTIGATION  Milestone 4 Protocol P05: -333 ms Lead Anomaly Resolution.,M4/scripts/run_MS04P05_LeadInvestigation.py,M4/experiments/05_ablation/MS04P05_lead_investigation_results.mat,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M4x10, M1x1"
+M4/scripts/run_MS04P05_LeadInvestigation.py,Python,M4,Milestone 4 Protocol P05: Lead Root Cause Analysis (-333 ms Lead Anomaly Resolution),M4/scripts/run_MS04P05_FilterAblation.m,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,content: M4x9
+M4/scripts/run_MS04P06_HeldOutValidation.m,MATLAB script/function,"shared(M1,M4)",RUN_MS04P06_HELDOUTVALIDATION  Milestone 4 Protocol P06: Held-Out Machine Verification & Field Readiness.,M1/scripts/shovel_params.m; M1/scripts/shovel_params_wk20.m; M4/scripts/run_MS04P06_HeldOutValidation.py,,,yes,clean,929e4b9,2026-11-17 20:06:20 +0530,"content: M1x7, M4x5"
+M4/scripts/run_MS04P06_HeldOutValidation.py,Python,M4,Milestone 4 Protocol P06: Held-Out Machine Validation Redo Under Strictly Matched Conditions,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,content: M4x7
+M4/scripts/run_MS04_IND1_noise_on_P08B.m,MATLAB script/function,"shared(M2,M3,M4)","RUN_MS04_IND1_NOISE_ON_P08B  MS04-IND1: sensor noise and encoder quantisation on the M3 observer,",M1/scripts/shovel_params.m; M3/scripts/m3_observer_30Hz.m,,,yes,clean,1afd1e3,2026-11-18 16:30:04 +0530,"content: M4x9, M3x8, M2x4, M1x2"
+M4_README.md,documentation,M4,"M4 — Sensor Noise, Uncertainty & Errors-in-Variables (EIV)",,,,yes,clean,558b95e,2026-11-18 17:20:39 +0530,filename + content
+M5/00_design/MS05_SPECIFICATION.md,documentation,M5,Milestone 5 Technical Specification: Electromechanical Drive Dynamics & Inverter-Fed Telemetry,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+M5/experiments/MS05P01_motor_foc_results.mat,MAT data,M5,data/results archive,,,M5/scripts/motor_foc_wk20.m; forensic_audit_m5.m,yes,clean,d5d4c7a,2026-11-16 20:01:26 +0530,"referenced by M5/scripts/motor_foc_wk20.m, forensic_audit_m5.m"
+M5/experiments/MS05P02_drivetrain_results.mat,MAT data,M5,data/results archive,,,M5/scripts/drivetrain_transmission.m; audit_verify_readonly.m; forensic_audit_m5.m,yes,clean,f5b66d9,2026-11-16 20:04:03 +0530,"referenced by M5/scripts/drivetrain_transmission.m, audit_verify_readonly.m, forensic_audit_m5.m"
+M5/experiments/MS05P03_observer_results.mat,MAT data,M5,data/results archive,,,M5/scripts/electromechanical_gmo.m; M5/scripts/generate_paper2_figures.m; forensic_audit_m5.m,yes,clean,1277cd8,2026-11-16 20:39:29 +0530,"referenced by M5/scripts/electromechanical_gmo.m, M5/scripts/generate_paper2_figures.m, forensic_audit_m5.m"
+M5/experiments/MS05P04_benchmark_summary.mat,MAT data,M5,data/results archive,,,M5/scripts/generate_paper2_figures.m; M5/scripts/run_MS05_Verification_Suite.m; audit_verify_readonly.m; forensic_audit_m5.m,yes,clean,1277cd8,2026-11-16 20:39:29 +0530,"referenced by M5/scripts/generate_paper2_figures.m, M5/scripts/run_MS05_Verification_Suite.m, audit_verify_readonly.m ..."
+M5/reports/M5_ELECTROMECHANICAL_VERIFICATION_REPORT.md,documentation,M5,Milestone 5 Verification Report: Electromechanical Drive Dynamics & Inverter Telemetry,,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,location only
+M5/scripts/drivetrain_transmission.m,MATLAB script/function,"shared(M1,M5)","DRIVETRAIN_TRANSMISSION  WK-20 Drivetrain Gearbox, Directional Efficiency & Cable Reeving.",M1/scripts/shovel_params_wk20.m,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,"content: M5x7, M1x2"
+M5/scripts/electromechanical_gmo.m,MATLAB script/function,"shared(M1,M5)",ELECTROMECHANICAL_GMO  Spong Extended Momentum Disturbance Observer for WK-20.,M1/scripts/shovel_params_wk20.m,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,"content: M5x7, M1x2"
+M5/scripts/generate_paper2_figures.m,MATLAB script/function,"shared(M1,M5)",GENERATE_PAPER2_FIGURES  Generates publication-quality figures for Milestone 5 (Paper 2).,,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,"content: M5x5, M1x1"
+M5/scripts/motor_foc_wk20.m,MATLAB script/function,"shared(M1,M5)",MOTOR_FOC_WK20  CRRC Yongji AC Induction Motor & Siemens S120 Inverter FOC Model for WK-20.,M1/scripts/shovel_params_wk20.m,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,"content: M5x7, M1x2"
+M5/scripts/run_MS05_Verification_Suite.m,MATLAB script/function,M5,RUN_MS05_VERIFICATION_SUITE  Milestone 5 Electromechanical Drive Dynamics Benchmark.,M1/scripts/shovel_params_wk20.m; M5/scripts/electromechanical_gmo.m; M5/scripts/motor_foc_wk20.m,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,"content: M5x12, M1x2"
+M5_FORENSIC_AUDIT_RECEIPT.txt,text/log,"shared(root,verification)",text/log,,,audit_verify_readonly.m; forensic_audit_m5.m; verification/e2e/tests/test_tier1_features.py; verification/e2e/tests/test_tier2_boundaries.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by audit_verify_readonly.m, forensic_audit_m5.m, verification/e2e/tests/test_tier1_features.py ..."
+M6/00_design/MS06_SPECIFICATION.md,documentation,M6,Milestone 6 Specification: 3D 4-DOF Swing-Coupled Dynamics & Dynamic Hoist Wire-Rope Compliance,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+M6/experiments/MS06P01_4dof_dynamics_results.mat,MAT data,M6,data/results archive,,,M6/scripts/kinematics_dynamics_4dof.m,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,referenced by M6/scripts/kinematics_dynamics_4dof.m
+M6/experiments/MS06P02_elastic_rope_results.mat,MAT data,M6,data/results archive,,,M6/forensic_audit_m6.m; M6/scripts/elastic_rope_subsystem.m,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,"referenced by M6/forensic_audit_m6.m, M6/scripts/elastic_rope_subsystem.m"
+M6/experiments/MS06P03_4dof_observer_results.mat,MAT data,M6,data/results archive,,,M6/forensic_audit_m6.m; M6/scripts/observer_4dof_gmo.m,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,"referenced by M6/forensic_audit_m6.m, M6/scripts/observer_4dof_gmo.m"
+M6/experiments/MS06P04_swing_payload_summary.mat,MAT data,M6,data/results archive,,,M6/forensic_audit_m6.m; M6/scripts/run_MS06_Verification_Suite.m,yes,clean,75746d3,2026-11-17 14:38:42 +0530,"referenced by M6/forensic_audit_m6.m, M6/scripts/run_MS06_Verification_Suite.m"
+M6/experiments/Test10_unmodelled_dynamics_log.txt,text/log,M6,text/log,,,M6/scripts/run_Test10_unmodelled_dynamics.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,referenced by M6/scripts/run_Test10_unmodelled_dynamics.py
+M6/experiments/Test10_unmodelled_dynamics_results.mat,MAT data,M6,data/results archive,,,M6/scripts/run_Test10_unmodelled_dynamics.m; M6/scripts/run_Test10_unmodelled_dynamics.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M6/scripts/run_Test10_unmodelled_dynamics.m, M6/scripts/run_Test10_unmodelled_dynamics.py"
+M6/forensic_audit_m6.m,MATLAB script/function,M6,FORENSIC_AUDIT_M6  Rigorous 7-Gate Automated Forensic Verification Suite for Milestone 6.,M1/scripts/shovel_params_wk20.m; M6/model/FourDOFShovelSimulator_M6.slx; M6/scripts/kinematics_dynamics_4dof.m; M6/scripts/run_MS06_Verification_Suite.m,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M6x13, M1x2"
+M6/model/FourDOFShovelSimulator_M6.slx,Simulink/Simscape model,M6,Simulink/Simscape model,,,M6/forensic_audit_m6.m; M6/scripts/build_FourDOFShovelSimulator_M6.m,yes,clean,75746d3,2026-11-17 14:38:42 +0530,"referenced by M6/forensic_audit_m6.m, M6/scripts/build_FourDOFShovelSimulator_M6.m"
+M6/reports/M6_3D_4DOF_VERIFICATION_REPORT.md,documentation,M6,"Milestone 6 Verification Report: 3D 4-DOF Variational Dynamics, Hoist Wire-Rope Compliance & Dual-Layer Decoupled Observer",,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,location only
+M6/reports/figures/figure1_3d_kinematics_closure.png,figure,M6,figure,,,M6/scripts/generate_paper3_figures.m,yes,clean,75746d3,2026-11-17 14:38:42 +0530,referenced by M6/scripts/generate_paper3_figures.m
+M6/reports/figures/figure2_centrifugal_coriolis_decoupling.png,figure,M6,figure,,,M6/scripts/generate_paper3_figures.m,yes,clean,75746d3,2026-11-17 14:38:42 +0530,referenced by M6/scripts/generate_paper3_figures.m
+M6/reports/figures/figure3_rope_bounce_rejection.png,figure,M6,figure,,,M6/scripts/generate_paper3_figures.m,yes,clean,75746d3,2026-11-17 14:38:42 +0530,referenced by M6/scripts/generate_paper3_figures.m
+M6/reports/figures/figure4_dual_channel_payload_id.png,figure,M6,figure,,,M6/scripts/generate_paper3_figures.m,yes,clean,75746d3,2026-11-17 14:38:42 +0530,referenced by M6/scripts/generate_paper3_figures.m
+M6/scripts/build_FourDOFShovelSimulator_M6.m,MATLAB script/function,"shared(M1,M6)",BUILD_FOURDOFSHOVELSIMULATOR_M6  Programmatic Simscape Upgrader for Milestone 6.,M1/model/FourDOFShovelSimulator.slx; M6/model/FourDOFShovelSimulator_M6.slx,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,"content: M1x2, M6x2"
+M6/scripts/elastic_rope_subsystem.m,MATLAB script/function,"shared(M1,M6)",ELASTIC_ROPE_SUBSYSTEM  Dynamic Hoist Wire-Rope Elasticity & Compliance for WK-20.,M1/scripts/shovel_params_wk20.m,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,"content: M6x7, M1x2"
+M6/scripts/generate_paper3_figures.m,MATLAB script/function,"shared(M1,M6)",GENERATE_PAPER3_FIGURES  Export Publication-Quality Figures for Paper 3 (IEEE TRO / MSSP).,M1/scripts/shovel_params_wk20.m; M6/scripts/kinematics_dynamics_4dof.m,,,yes,clean,b1bef3b,2026-11-18 14:40:10 +0530,"content: M6x3, M1x2"
+M6/scripts/kinematics_dynamics_4dof.m,MATLAB script/function,"shared(M1,M6)",KINEMATICS_DYNAMICS_4DOF  3D 4-DOF Euler-Lagrange Dynamics & Passivity for WK-20.,M1/scripts/shovel_params_wk20.m,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,"content: M6x7, M1x2"
+M6/scripts/observer_4dof_gmo.m,MATLAB script/function,M6,OBSERVER_4DOF_GMO  Dual-Layer De Luca-Spong 4-DOF Momentum Observer for WK-20.,M1/scripts/shovel_params_wk20.m; M6/scripts/elastic_rope_subsystem.m; M6/scripts/kinematics_dynamics_4dof.m,,,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,"content: M6x10, M1x2"
+M6/scripts/run_MS06_Verification_Suite.m,MATLAB script/function,M6,RUN_MS06_VERIFICATION_SUITE  Integrated 4-Case Verification Suite for Milestone 6.,M1/scripts/shovel_params_wk20.m; M6/model/FourDOFShovelSimulator_M6.slx; M6/scripts/elastic_rope_subsystem.m; M6/scripts/kinematics_dynamics_4dof.m; M6/scripts/observer_4dof_gmo.m,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,"content: M6x9, M1x2"
+M6/scripts/run_Test10_unmodelled_dynamics.m,MATLAB script/function,"shared(M1,M6)",RUN_TEST10_UNMODELLED_DYNAMICS  Milestone 6 Protocol: Test 10 Unmodelled Dynamics Benchmark.,M6/scripts/run_Test10_unmodelled_dynamics.py,M6/experiments/Test10_unmodelled_dynamics_results.mat,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M6x3, M1x1"
+M6/scripts/run_Test10_unmodelled_dynamics.py,Python,M6,Milestone 6 Protocol: Test 10 Unmodelled Dynamics Benchmark,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,content: M6x1
+M6_FORENSIC_AUDIT_RECEIPT.txt,text/log,"shared(M6,root,verification)",text/log,,,M6/forensic_audit_m6.m; audit_verify_readonly.m; verification/e2e/tests/test_tier1_features.py; verification/e2e/tests/test_tier2_boundaries.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by M6/forensic_audit_m6.m, audit_verify_readonly.m, verification/e2e/tests/test_tier1_features.py ..."
+MT-189_Review_Nov2026_CMPDI_Format.pptx,PowerPoint,other,PowerPoint,,,,no,ignored,,,location only
+MT-189_Review_Nov2026_CMPDI_Format_with_Mech (1).pptx,PowerPoint,other,PowerPoint,,,,no,ignored,,,location only
+MT-189_Review_Nov2026_CMPDI_Format_with_Mech.pptx,PowerPoint,other,PowerPoint,,,,no,ignored,,,location only
+README.md,documentation,shared,shovel-dynamics,,,,yes,clean,d0044ad,2026-09-02 12:18:45 +0530,project-wide record
+RESEARCH_PROTOCOL/AI_COLLABORATION_PROTOCOL.md,documentation,other,AI Collaboration Protocol,,,,yes,clean,49ef5f7,2026-09-07 19:58:14 +0530,location only
+RESEARCH_PROTOCOL/CLAIMS_INTEGRITY_PROTOCOL.md,documentation,other,Claims Integrity Protocol,,,,yes,clean,e296fec,2026-09-05 20:28:03 +0530,location only
+RESEARCH_PROTOCOL/CODE_EXPLAINABILITY_PROTOCOL.md,documentation,other,Code Explainability Protocol,,,,yes,clean,e296fec,2026-09-05 20:28:03 +0530,location only
+RESEARCH_PROTOCOL/EXPERIMENT_DEFENSIBILITY_PROTOCOL.md,documentation,other,Experiment Defensibility Protocol,,,,yes,clean,e296fec,2026-09-05 20:28:03 +0530,location only
+RESEARCH_PROTOCOL/README.md,documentation,other,Research Protocol,,,,yes,clean,5b367de,2026-09-05 21:43:00 +0530,location only
+_safety_backups/M2_LoadInjection_HEAD_460d872.slx,Simulink/Simscape model,other,Simulink/Simscape model,,,,no,ignored,,,location only
+_safety_backups/M2_LoadInjection_modified_20261109_backup.slx,Simulink/Simscape model,other,Simulink/Simscape model,,,,no,ignored,,,location only
+_safety_backups/ShovelSimulatorr2025b_M1C_before_adding_fc4.slx,Simulink/Simscape model,shared(scratch),Simulink/Simscape model,,,scratch/m1c_canvas_tools/add_prismatic_coulomb.m,no,ignored,,,referenced by scratch/m1c_canvas_tools/add_prismatic_coulomb.m
+_safety_backups/ShovelSimulatorr2025b_M1C_before_wiring_fc4.slx,Simulink/Simscape model,other,Simulink/Simscape model,,,,no,ignored,,,location only
+assets/README.md,documentation,other,,,,,yes,clean,55e3ab8,2026-07-28 13:34:38 +0530,location only
+assets/letterhead/.gitkeep,none,other,,,,,yes,clean,3d508d5,2026-07-28 13:28:31 +0530,location only
+assets/logos/.gitkeep,none,other,,,,,yes,clean,3d508d5,2026-07-28 13:28:31 +0530,location only
+assets/logos/desktop.ini,.ini,other,.ini,,,,no,ignored,,,location only
+assets/logos/iitkharagpurlogo.png,figure,other,figure,,,,yes,clean,fdc6bb6,2026-07-30 11:37:11 +0530,location only
+assets/logos/material_dynamics_lab_logo.png,figure,other,figure,,,,yes,clean,fdc6bb6,2026-07-30 11:37:11 +0530,location only
+assets/templates/.gitkeep,none,other,,,,,yes,clean,3d508d5,2026-07-28 13:28:31 +0530,location only
+audit/AUDIT_REGISTER_M1_M6.md,documentation,other,Audit Register M1–M6,,,,no,untracked,,,location only
+audit/m2_checks/m2_recompute.py,Python,M2,"Audit check for M2 (2026-11-19). Read-only: opens saved M2 result files, writes nothing.",M2/experiments/02_known_load/M2_100kN_0p1111Hz_sp1p50.mat,,,no,untracked,,,content: M2x2
+audit/m2_checks/m2_recompute_output_20261119.txt,text/log,other,text/log,,,,no,untracked,,,location only
+audit_verify_readonly.m,MATLAB script/function,"shared(M1,M2,M4,M5,M6)",AUDIT_VERIFY_READONLY  Strictly read-only 8-gate research verification harness.,M1/scripts/shovel_params.m; M1/scripts/shovel_params_wk20.m; M6/scripts/kinematics_dynamics_4dof.m,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M4x10, M5x8, M2x5, M1x3"
+claims.md,documentation,shared,"claims.md — Every number, with its source, written down at first use",,,,yes,clean,887fb8b,2026-11-18 20:10:37 +0530,project-wide record
+forensic_audit_and_verify_all.m,MATLAB script/function,"shared(M1,M2,M3,M4)","FORENSIC_AUDIT_AND_VERIFY_ALL [DEPRECATED / SUPERSEDED per Rule 4, 2026-11-17].",M1/model/ShovelSimulatorr2025b_M1C.slx; M1/scripts/shovel_params.m; M2/model/M2_LoadInjection.slx; M2/model/M2_TorqueDriven.slx; M2/scripts/build_M2_TorqueDriven.m; M3/model/M3_DiscreteObserver_30Hz.slx; M3/scripts/build_M3_DiscreteObserver_30Hz.m; papers/paper1_identifiability_gmo/generate_paper1_figures.m; verification/e2e/harness/models.py,,,yes,clean,b830d54,2026-11-18 10:56:25 +0530,"content: M2x7, M4x6, M3x5, M1x4"
+forensic_audit_m5.m,MATLAB script/function,M5,FORENSIC_AUDIT_M5 Independent 5-Gate Verification & Figure Export Suite for Milestone 5.,M1/scripts/shovel_params_wk20.m; M5/scripts/generate_paper2_figures.m,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M5x59, M1x2"
+meetings/01_Baseline_v3_Sept2026/CMPDI_Progress_v3_Baseline_39Slides.pptx,PowerPoint,other,PowerPoint,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/02_TextUpdate_v4_Nov2026/CMPDI_Progress_v4_TextUpdate_51Slides.pptx,PowerPoint,other,PowerPoint,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/03_Final_Research_ProDeck_v5/CMPDI_Progress_v5_Final_Research_ProDeck.pptx,PowerPoint,other,PowerPoint,,,,yes,clean,1319d2a,2026-11-13 20:05:31 +0530,location only
+meetings/03_Final_Research_ProDeck_v5/README_DECK_GUIDE.md,documentation,other,CMPDI Project MT-189: Presentation Version & Storage Guide,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/CMPDI_Data_Requirements_Shovel_Phase.docx,Word doc,other,Word doc,,,,yes,clean,67680e6,2026-07-08 12:13:47 +0530,location only
+meetings/CMPDI_Research_Progress_Suhail_Majeed_Sheikh_Nov2026 - Copy.pptx,PowerPoint,other,PowerPoint,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+meetings/CMPDI_Research_Progress_Suhail_Majeed_Sheikh_Nov2026_Final_ProDeck.pptx,PowerPoint,other,PowerPoint,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/CMPDI_Research_Progress_Suhail_Majeed_Sheikh_Nov2026_v3.pptx,PowerPoint,other,PowerPoint,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+meetings/CMPDI_Research_Progress_Suhail_Majeed_Sheikh_Nov2026_v4_Updated.pptx,PowerPoint,other,PowerPoint,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/CMPDI_Research_Progress_Suhail_Majeed_Sheikh_Nov2026_v5_Research_Deck.pptx,PowerPoint,other,PowerPoint,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/NCL Electric_Data_Requirements_Updated.docx,Word doc,other,Word doc,,,,yes,clean,928ce86,2026-07-27 16:49:27 +0530,location only
+meetings/Presentation_Coal_India_March_2026.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+meetings/README_VERSIONS_GUIDE.md,documentation,other,CMPDI Project MT-189: Presentation Version & Storage Guide,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/Revised_Proposal.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+meetings/figures_generated/eq_M1C_friction.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/eq_M3_EIV_IDIM_IV.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/eq_M3_GMO.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/eq_M5_adaptive_gate.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/fig_M3_SVD_spectrum.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/fig_P01_quantization_comparison.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/fig_P03_EIV_bias_comparison.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/fig_P04_inverter_aliasing.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/fig_P06_boulder_impact_lag.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/fig_P06_machineB_wk20.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/simscape_m1c_canvas_annotated.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/simscape_m2_canvas_annotated.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/simulink_canvas_M1C_thumbnail.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+meetings/figures_generated/simulink_canvas_M2_thumbnail.png,figure,other,figure,,,,yes,clean,1cac241,2026-11-12 19:38:29 +0530,location only
+papers/paper1_identifiability_gmo/README.md,documentation,other,Paper 1: Analytical Identifiability Geometry and Two-Branch Discrete Generalized Momentum Observer for Electric Rope Shovels,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig1a_machine.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig1a_machine_300dpi.png,figure,shared(M1),figure,,,M1/comms/figures_src/fig1a_machine.py,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,referenced by M1/comms/figures_src/fig1a_machine.py
+papers/paper1_identifiability_gmo/figures/fig1b_abstraction.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig1b_abstraction_300dpi.png,figure,shared(M1),figure,,,M1/comms/figures_src/fig1b_abstraction.py,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,referenced by M1/comms/figures_src/fig1b_abstraction.py
+papers/paper1_identifiability_gmo/figures/fig_discrete_foh_tracking.pdf,PDF,other,PDF,,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig_discrete_foh_tracking.png,figure,shared(papers),figure,,,papers/paper1_identifiability_gmo/generate_figures.py; papers/paper1_identifiability_gmo/generate_paper1_figures.m,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by papers/paper1_identifiability_gmo/generate_figures.py, papers/paper1_identifiability_gmo/generate_paper1_figures.m"
+papers/paper1_identifiability_gmo/figures/fig_identifiability_svd.pdf,PDF,other,PDF,,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig_identifiability_svd.png,figure,shared(papers),figure,,,papers/paper1_identifiability_gmo/generate_figures.py; papers/paper1_identifiability_gmo/generate_paper1_figures.m,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by papers/paper1_identifiability_gmo/generate_figures.py, papers/paper1_identifiability_gmo/generate_paper1_figures.m"
+papers/paper1_identifiability_gmo/figures/fig_kfgmo_noise_suppression.pdf,PDF,other,PDF,,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig_kfgmo_noise_suppression.png,figure,shared(papers),figure,,,papers/paper1_identifiability_gmo/generate_figures.py; papers/paper1_identifiability_gmo/generate_paper1_figures.m,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by papers/paper1_identifiability_gmo/generate_figures.py, papers/paper1_identifiability_gmo/generate_paper1_figures.m"
+papers/paper1_identifiability_gmo/figures/fig_skeleton_2dof.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig_skeleton_2dof_300dpi.png,figure,other,figure,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig_skeleton_3d.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig_skeleton_3d_300dpi.png,figure,other,figure,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig_torquedriven_deflection.pdf,PDF,other,PDF,,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,location only
+papers/paper1_identifiability_gmo/figures/fig_torquedriven_deflection.png,figure,shared(papers),figure,,,papers/paper1_identifiability_gmo/generate_figures.py; papers/paper1_identifiability_gmo/generate_paper1_figures.m,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"referenced by papers/paper1_identifiability_gmo/generate_figures.py, papers/paper1_identifiability_gmo/generate_paper1_figures.m"
+papers/paper1_identifiability_gmo/generate_figures.py,Python,"shared(M2,M3)",,,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"content: M3x2, M2x1"
+papers/paper1_identifiability_gmo/generate_paper1_figures.m,MATLAB script/function,"shared(M2,M3)",GENERATE_PAPER1_FIGURES  Generates publication figures for Paper 1 (IEEE TMECH).,,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,"content: M3x2, M2x1"
+papers/paper1_identifiability_gmo/paper1_tmech.tex,LaTeX,other,LaTeX,,,,yes,clean,fc749e2,2026-11-16 15:41:36 +0530,location only
+papers/paper1_identifiability_gmo/references.bib,bibliography,other,bibliography,,,,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,location only
+papers/paper2_electromechanical_drive/figures/fig1_foc_and_power_balance.pdf,PDF,other,PDF,,,,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,location only
+papers/paper2_electromechanical_drive/figures/fig1_foc_and_power_balance.png,figure,shared(M5),figure,,,M5/scripts/generate_paper2_figures.m,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,referenced by M5/scripts/generate_paper2_figures.m
+papers/paper2_electromechanical_drive/figures/fig2_spong_observer_and_impact.pdf,PDF,other,PDF,,,,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,location only
+papers/paper2_electromechanical_drive/figures/fig2_spong_observer_and_impact.png,figure,shared(M5),figure,,,M5/scripts/generate_paper2_figures.m,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,referenced by M5/scripts/generate_paper2_figures.m
+papers/paper2_electromechanical_drive/figures/fig3_thermal_drift_detuning.pdf,PDF,other,PDF,,,,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,location only
+papers/paper2_electromechanical_drive/figures/fig3_thermal_drift_detuning.png,figure,shared(M5),figure,,,M5/scripts/generate_paper2_figures.m,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,referenced by M5/scripts/generate_paper2_figures.m
+papers_library/010_cable_shovel_trajectory_optimisation.pdf,PDF,other,PDF,,,,yes,clean,43f08bf,2026-08-25 10:47:54 +0530,location only
+papers_library/01_payload_dynamic_rosoli2014.pdf,PDF,other,PDF,,,,yes,clean,c9d42e1,2026-07-23 14:58:06 +0530,location only
+papers_library/01_ubc_2013_spring_rasuli_abdol.pdf,PDF,other,PDF,,,,yes,clean,c9d42e1,2026-07-23 14:58:06 +0530,location only
+papers_library/02_Mechanics_Frimpong2008.pdf,PDF,other,PDF,,,,yes,clean,c9d42e1,2026-07-23 14:58:06 +0530,location only
+papers_library/03_Native_HPINN_Tao Fu_2022.pdf,PDF,other,PDF,,,,yes,clean,c9d42e1,2026-07-23 14:58:06 +0530,location only
+papers_library/04_Active_Front_End_Peralta2026.pdf,PDF,other,PDF,,,,yes,clean,c9d42e1,2026-07-23 14:58:06 +0530,location only
+papers_library/05_Mechanics_Frimpong2004.pdf,PDF,other,PDF,,,,yes,clean,c9d42e1,2026-07-23 14:58:06 +0530,location only
+"papers_library/06_STRESS_MODELLING _BOOM_JOINT_Frimpong, 2006.pdf",PDF,other,PDF,,,,yes,clean,c9d42e1,2026-07-23 14:58:06 +0530,location only
+papers_library/07_CNN-BiLSTMLong2005.pdf,PDF,other,PDF,,,,yes,clean,c9d42e1,2026-07-23 14:58:06 +0530,location only
+papers_library/08_machines-10-01203-v2.pdf,PDF,other,PDF,,,,yes,clean,43f08bf,2026-08-25 10:47:54 +0530,location only
+papers_library/09_scientific_report_shovel_downtime.pdf,PDF,other,PDF,,,,yes,clean,43f08bf,2026-08-25 10:47:54 +0530,location only
+papers_library/1(a)_Cable_Shovel_Complete_Analysis-1.docx,Word doc,other,Word doc,,,,yes,clean,c9d42e1,2026-07-23 14:58:06 +0530,location only
+papers_library/PhD_Research_Master.zip,archive,other,archive,,,,yes,clean,c9d42e1,2026-07-23 14:58:06 +0530,location only
+papers_library/findings_for_later_milestones.md,documentation,other,Findings Parked for Later Milestones,,,,yes,clean,43f08bf,2026-08-25 10:47:54 +0530,location only
+papers_library/paper_ranking_estimation.md,documentation,other,Estimation-Theory Papers — Two Rankings,,,,yes,clean,38f5c86,2026-08-21 15:57:55 +0530,location only
+papers_library/papers.md,documentation,other,Papers,,,,yes,clean,38f5c86,2026-08-21 15:57:55 +0530,location only
+papers_library/papers_library.bib,bibliography,other,bibliography,,,,yes,clean,da8c4e4,2026-11-17 12:21:52 +0530,location only
+reference/3. AMLOHRI WK-20 TZ ROPE SHOVEL - Technical Specifications (1).docx,Word doc,other,Word doc,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+reference/EKATWA_internship_report.pdf,PDF,other,PDF,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+reference/Top_50_Target_Journals_for_Mining_AI_PHM.docx,Word doc,other,Word doc,,,,yes,clean,267acb2,2026-08-21 16:10:37 +0530,location only
+reference/media_asset_utilization_plan.md,documentation,other,Taiyuan Heavy Industry (TZ) WK-20 Electric Rope Shovel: Master Media Asset Utilization Plan & Engineering Parameter Roadmap,,,,yes,clean,a9ff55b,2026-11-16 19:30:45 +0530,location only
+reference/mtex-6.0.0.zip,archive,other,archive,,,,no,ignored,,,location only
+research_log.md,documentation,shared,Research Log — Shovel Dynamics (Project IIT/SRIC/R/AEH/2026/104),,,,yes,clean,7f3e81a,2026-11-18 19:18:14 +0530,project-wide record
+scratch/__pycache__/convert_md_to_html.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+scratch/analysis_scripts/export_csv.m,MATLAB script/function,M1,,M1/experiments/coulomb_friction_verification_data.mat,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,content: M1x3
+scratch/analysis_scripts/svd_calc.ps1,PowerShell,other,PowerShell,,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,location only
+scratch/check_sid65.py,Python,M1,,M1/model/ShovelSimulatorr2025b_M1C.slx,,,no,ignored,,,content: M1x2
+scratch/check_slx.py,Python,M1,,M1/model/ShovelSimulatorr2025b_M1C.slx,,,no,ignored,,,content: M1x2
+scratch/compare_decks.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/deck_dump.txt,text/log,other,text/log,,,,no,ignored,,,location only
+scratch/deck_tools/inspect_deck.py,Python,other,,,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,location only
+scratch/deck_tools/inspect_slide48.py,Python,other,,,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,location only
+scratch/deck_tools/inspect_slides_detail.py,Python,other,,,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,location only
+scratch/deck_tools/search_slides.py,Python,other,,,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,location only
+scratch/deck_tools/update_presentation.py,Python,other,,,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,location only
+scratch/deck_tools/verify_deck.py,Python,other,,,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,location only
+scratch/diff_slides.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/doc_tools/build_professional_docx.ps1,PowerShell,other,PowerShell,,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,location only
+scratch/doc_tools/convert_md_to_html.py,Python,M1,<!DOCTYPE html>,M1/comms/figures_src/layout.py,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,content: M1x1
+scratch/dump_15_to_20.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/dump_5_to_9.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/export_paper3_figures.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/get_headings.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/get_slides_11_14.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/get_titles.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/inspect_pptx.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/inspect_slide_shapes.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/laptop_screen_crop.jpg,.jpg,other,.jpg,,,,no,ignored,,,location only
+scratch/laptop_terminal.jpg,.jpg,other,.jpg,,,,no,ignored,,,location only
+scratch/m1_troubleshooting/fix_and_simulate_log.txt,text/log,shared(scratch),text/log,,,scratch/m1_troubleshooting/fix_and_simulate_m1c.m,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,referenced by scratch/m1_troubleshooting/fix_and_simulate_m1c.m
+scratch/m1_troubleshooting/fix_and_simulate_m1c.m,MATLAB script/function,M1,Inspect ports of MATLAB Function1,M1/model/ShovelSimulatorr2025b_M1C.slx,scratch/m1_troubleshooting/fix_and_simulate_log.txt,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,content: M1x3
+scratch/m1_troubleshooting/test_v5_simulation.m,MATLAB script/function,M1,,M1/model/ShovelSimulatorr2025b.slx,scratch/m1_troubleshooting/test_v5_simulation_log.txt,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,content: M1x3
+scratch/m1_troubleshooting/test_v5_simulation_log.txt,text/log,shared(scratch),text/log,,,scratch/m1_troubleshooting/test_v5_simulation.m,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,referenced by scratch/m1_troubleshooting/test_v5_simulation.m
+scratch/m1_troubleshooting/verification_exec_log.txt,text/log,shared(scratch),text/log,,,scratch/run_coulomb_verification.m,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,referenced by scratch/run_coulomb_verification.m
+scratch/m1_troubleshooting/verify_m1c_simulation.m,MATLAB script/function,M1,Configure short simulation run (5 seconds) to test velocity reversal,M1/model/ShovelSimulatorr2025b_M1C.slx,scratch/m1_troubleshooting/verify_m1c_simulation_log.txt,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,content: M1x3
+scratch/m1_troubleshooting/verify_m1c_simulation_log.txt,text/log,shared(scratch),text/log,,,scratch/m1_troubleshooting/verify_m1c_simulation.m,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,referenced by scratch/m1_troubleshooting/verify_m1c_simulation.m
+scratch/m1c_canvas_tools/add_prismatic_coulomb.m,MATLAB script/function,M1,scratch/add_prismatic_coulomb.m,M1/model/ShovelSimulatorr2025b_M1C.slx; _safety_backups/ShovelSimulatorr2025b_M1C_before_adding_fc4.slx,scratch/m1c_canvas_tools/add_prismatic_coulomb_log.txt,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,content: M1x2
+scratch/m1c_canvas_tools/add_prismatic_coulomb_log.txt,text/log,shared(scratch),text/log,,,scratch/m1c_canvas_tools/add_prismatic_coulomb.m,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,referenced by scratch/m1c_canvas_tools/add_prismatic_coulomb.m
+scratch/m1c_canvas_tools/apply_translational_friction.m,MATLAB script/function,M1,scratch/apply_translational_friction.m,M1/model/ShovelSimulatorr2025b_M1C.slx,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,content: M1x2
+scratch/m1c_canvas_tools/check_m1c_log.txt,text/log,shared(scratch),text/log,,,scratch/m1c_canvas_tools/check_m1c_model.m,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,referenced by scratch/m1c_canvas_tools/check_m1c_model.m
+scratch/m1c_canvas_tools/check_m1c_model.m,MATLAB script/function,M1,scratch/check_m1c_model.m,M1/model/ShovelSimulatorr2025b_M1C.slx,scratch/m1c_canvas_tools/check_m1c_log.txt,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,content: M1x2
+scratch/m1c_canvas_tools/check_tf_params.m,MATLAB script/function,other,scratch/check_tf_params.m,,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,location only
+scratch/m1c_canvas_tools/render_coulomb_verification_plot.ps1,PowerShell,other,PowerShell,,,,yes,clean,7e892f3,2026-11-14 18:50:06 +0530,location only
+scratch/run_coulomb_verification.m,MATLAB script/function,M1,Batch simulation settings,M1/model/ShovelSimulatorr2025b_M1C.slx,,,yes,clean,c9af369,2026-11-13 19:40:06 +0530,content: M1x5
+scratch/test_matlab.log,.log,other,.log,,,,no,ignored,,,location only
+scratch/test_matlab_exec.m,MATLAB script/function,other,,,,,no,ignored,,,location only
+scratch/test_ocr.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/test_ocr2.ps1,PowerShell,other,PowerShell,,,,no,ignored,,,location only
+scratch/test_scipy.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_jitprj/sJwiwQjlrx3lgfED0vKAiFG.l,.l,other,.l,,,,no,ignored,,,location only
+slprj/_jitprj/sJwiwQjlrx3lgfED0vKAiFG.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_jitprj/snxl9nDqNssiKSMkhNj2ARB.l,.l,other,.l,,,,no,ignored,,,location only
+slprj/_jitprj/snxl9nDqNssiKSMkhNj2ARB.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_jitprj/sqXkkDVQOtUvFzy9e1OsJtC.l,.l,other,.l,,,,no,ignored,,,location only
+slprj/_jitprj/sqXkkDVQOtUvFzy9e1OsJtC.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_sfprj/EMLReport/sJwiwQjlrx3lgfED0vKAiFG.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_sfprj/EMLReport/snxl9nDqNssiKSMkhNj2ARB.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_sfprj/EMLReport/sqXkkDVQOtUvFzy9e1OsJtC.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_sfprj/ShovelSimulatorr2025b_M1C/_self/sfun/info/binfo.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_sfprj/ShovelSimulatorr2025b_M1C/amsi_serial.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_sfprj/precompile/hOvEGjk2yH8saazfBc0rOH.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_sfprj/precompile/nTGW5AJrPDdqwyHFwvczVB.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/_sfprj/precompile/rc1wIW0SainlPOxANqVvVF.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/sim/varcache/M2_LoadInjection/checksumOfCache.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/sim/varcache/M2_LoadInjection/tmwinternal/simulink_cache.xml,.xml,other,.xml,,,,no,ignored,,,location only
+slprj/sim/varcache/M2_LoadInjection/varInfo.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/sim/varcache/M2_LoadInjection_P05/checksumOfCache.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/sim/varcache/M2_LoadInjection_P05/tmwinternal/simulink_cache.xml,.xml,other,.xml,,,,no,ignored,,,location only
+slprj/sim/varcache/M2_LoadInjection_P05/varInfo.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/sim/varcache/M2_TorqueDriven_Validation/checksumOfCache.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+slprj/sim/varcache/M2_TorqueDriven_Validation/tmwinternal/simulink_cache.xml,.xml,other,.xml,,,,no,ignored,,,location only
+slprj/sim/varcache/M2_TorqueDriven_Validation/varInfo.mat,MAT data,other,data/results archive,,,,no,ignored,,,location only
+stage1_results.mat,MAT data,"shared(M1,M3)",data/results archive,,,M1/scripts/validate_and_identify.m; M3/scripts/m3_observer_suite.m,no,ignored,,,"referenced by M1/scripts/validate_and_identify.m, M3/scripts/m3_observer_suite.m"
+study_notebook/PROJECT_MASTER_SYNTHESIS_AND_CURRENT_STATE.html,HTML,other,HTML,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/PROJECT_MASTER_SYNTHESIS_AND_CURRENT_STATE.md,documentation,other,COMPREHENSIVE RESEARCH SYNTHESIS & PROJECT STATE REPORT,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/PROJECT_MASTER_SYNTHESIS_AND_CURRENT_STATE.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/PROJECT_MASTER_SYNTHESIS_AND_CURRENT_STATE_Fixed.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/PROJECT_MASTER_SYNTHESIS_AND_CURRENT_STATE_Professional.docx,Word doc,other,Word doc,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_01.docx,Word doc,other,Word doc,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_01.html,HTML,other,HTML,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_01.md,documentation,other,VOLUME I: ADVANCED MATHEMATICAL FOUNDATIONS,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_01.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_01_LargeNotebook.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_01_Professional.docx,Word doc,other,Word doc,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_02.html,HTML,other,HTML,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_02.md,documentation,other,VOLUME I: ADVANCED MATHEMATICAL FOUNDATIONS,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_02.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_02_Professional.docx,Word doc,other,Word doc,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_03.html,HTML,other,HTML,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_03.md,documentation,other,VOLUME I: ADVANCED MATHEMATICAL FOUNDATIONS,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_03.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_03_Professional.docx,Word doc,other,Word doc,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_04.html,HTML,other,HTML,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_04.md,documentation,other,VOLUME I: ADVANCED MATHEMATICAL FOUNDATIONS,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_04.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_04_Professional.docx,Word doc,other,Word doc,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_05.html,HTML,other,HTML,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_05.md,documentation,other,VOLUME I: ADVANCED MATHEMATICAL FOUNDATIONS,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_05.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_01_Chapter_05_Professional.docx,Word doc,other,Word doc,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_02_Chapter_06.html,HTML,other,HTML,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_02_Chapter_06.md,documentation,other,VOLUME II: RIGID-BODY & MULTIBODY DYNAMICS OF THE SHOVEL SYSTEM,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_02_Chapter_06.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_02_Chapter_06_Professional.docx,Word doc,other,Word doc,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_02_Chapter_07.html,HTML,other,HTML,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_02_Chapter_07.md,documentation,other,VOLUME II: RIGID-BODY & MULTIBODY DYNAMICS OF THE SHOVEL SYSTEM,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_02_Chapter_07.pdf,PDF,other,PDF,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/Volume_02_Chapter_07_Professional.docx,Word doc,other,Word doc,,,,yes,clean,cdb6b2e,2026-11-10 20:16:09 +0530,location only
+study_notebook/~$lume_01_Chapter_01.docx,Word doc,other,Word doc,,,,no,ignored,,,location only
+verification/e2e/__pycache__/run_all_e2e_tests.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/harness/__init__.py,Python,other,End-to-End Opaque-Box Test Harness for shovel-dynamics.,verification/e2e/harness/fixtures.py; verification/e2e/harness/invariants.py; verification/e2e/harness/models.py; verification/e2e/harness/reporter.py; verification/e2e/harness/runner.py,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/harness/__pycache__/__init__.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/harness/__pycache__/fixtures.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/harness/__pycache__/invariants.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/harness/__pycache__/models.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/harness/__pycache__/reporter.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/harness/__pycache__/runner.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/harness/fixtures.py,Python,"shared(M1,M2)",Dataset fixtures and provenance checking for shovel-dynamics E2E verification.,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M2x2, M1x1"
+verification/e2e/harness/invariants.py,Python,other,Physical and mathematical invariant assertion engine for shovel-dynamics.,verification/e2e/harness/fixtures.py,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/harness/models.py,Python,"shared(M1,M3,M4)","Planar multi-body dynamics, discrete observers, parameter regressors, and noise models.",M1/scripts/shovel_params.m; M1/scripts/shovel_params_wk20.m; M3/scripts/m3_observer_30Hz.m,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M1x2, M3x1, M4x1"
+verification/e2e/harness/reporter.py,Python,other,Report and execution receipt generator for E2E testing.,verification/e2e/harness/runner.py,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/harness/runner.py,Python,other,"Test registration, filtering, execution engine, and assertion framework.",verification/e2e/tests/__init__.py,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/results/e2e_audit_t5_receipt.json,JSON,other,JSON,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/results/e2e_audit_t5_report.md,documentation,other,End-to-End Test Suite Execution Report,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/results/e2e_final_receipt.json,JSON,other,JSON,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/results/e2e_final_report.md,documentation,other,End-to-End Test Suite Execution Report,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/results/e2e_test_receipt.json,JSON,shared(verification),JSON,,,verification/e2e/harness/reporter.py; verification/e2e/run_all_e2e_tests.py,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"referenced by verification/e2e/harness/reporter.py, verification/e2e/run_all_e2e_tests.py"
+verification/e2e/results/e2e_test_report.md,documentation,other,End-to-End Test Suite Execution Report,,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/run_all_e2e_tests.py,Python,other,Unified CLI Test Runner for shovel-dynamics End-to-End Opaque-Box Test Suite.,verification/e2e/harness/reporter.py; verification/e2e/harness/runner.py; verification/e2e/tests/test_tier1_features.py; verification/e2e/tests/test_tier2_boundaries.py; verification/e2e/tests/test_tier3_pairwise.py; verification/e2e/tests/test_tier4_scenarios.py,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/tests/__init__.py,Python,other,"Test suite package containing Tier 1, Tier 2, Tier 3, and Tier 4 test suites.",,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only
+verification/e2e/tests/__pycache__/__init__.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/tests/__pycache__/test_tier1_features.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/tests/__pycache__/test_tier2_boundaries.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/tests/__pycache__/test_tier3_pairwise.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/tests/__pycache__/test_tier4_scenarios.cpython-314.pyc,.pyc,other,.pyc,,,,no,ignored,,,location only
+verification/e2e/tests/test_tier1_features.py,Python,M4,Tier 1 Tests: Feature Coverage (Isolated Happy Path).,M6/forensic_audit_m6.m; audit_verify_readonly.m; forensic_audit_and_verify_all.m; forensic_audit_m5.m; verification/e2e/harness/fixtures.py; verification/e2e/harness/invariants.py; verification/e2e/harness/models.py; verification/e2e/harness/runner.py,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M4x21, M6x6, M2x5, M3x5"
+verification/e2e/tests/test_tier2_boundaries.py,Python,"shared(M2,M5,M6)","Tier 2 Tests: Boundary, Corner, Negative, and Extreme Limit Cases.",verification/e2e/harness/fixtures.py; verification/e2e/harness/invariants.py; verification/e2e/harness/models.py; verification/e2e/harness/runner.py,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M5x8, M6x5, M2x3, M1x1"
+verification/e2e/tests/test_tier3_pairwise.py,Python,"shared(M4,M5,M6)",Tier 3 Tests: Pairwise Combinatorial Cross-Feature Interactions.,verification/e2e/harness/fixtures.py; verification/e2e/harness/invariants.py; verification/e2e/harness/models.py; verification/e2e/harness/runner.py,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,"content: M5x1, M6x1, M4x1"
+verification/e2e/tests/test_tier4_scenarios.py,Python,other,Tier 4 Tests: Real-World Operational Excavation Scenarios.,verification/e2e/harness/fixtures.py; verification/e2e/harness/invariants.py; verification/e2e/harness/models.py; verification/e2e/harness/runner.py,,,yes,clean,202ce39,2026-11-18 23:56:08 +0530,location only

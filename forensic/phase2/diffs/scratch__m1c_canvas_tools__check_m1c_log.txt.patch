@@ -1,0 +1,75 @@
+
+==== 7e892f39736b1a2b0209324ddae5f05d4fa89bea
+Author: sonu037
+AuthorDate: 2026-11-14T18:50:06+05:30
+CommitDate: 2026-11-14T18:50:06+05:30
+
+    chore(repo): organize scratch scripts and M1 troubleshooting files into dedicated subdirectories
+
+---
+ scratch/{ => m1c_canvas_tools}/check_m1c_log.txt | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scratch/check_m1c_log.txt b/scratch/m1c_canvas_tools/check_m1c_log.txt
+similarity index 100%
+rename from scratch/check_m1c_log.txt
+rename to scratch/m1c_canvas_tools/check_m1c_log.txt
+
+==== 1cac2415f25d5be1edd042e355dcf33c67fdc3c2
+Author: sonu037
+AuthorDate: 2026-11-12T19:38:29+05:30
+CommitDate: 2026-11-12T19:38:29+05:30
+
+    feat(meetings): finalize v5.0 research presentation deck and organize version archives
+
+---
+ scratch/check_m1c_log.txt | 41 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+diff --git a/scratch/check_m1c_log.txt b/scratch/check_m1c_log.txt
+new file mode 100644
+index 0000000..694ac5a
+--- /dev/null
++++ b/scratch/check_m1c_log.txt
+@@ -0,0 +1,41 @@
++Loading model: C:\Users\IIT KGP\MATLAB Drive\shovel-dynamics\M1\model\ShovelSimulatorr2025b_M1C.slx
++Model loaded successfully: ShovelSimulatorr2025b_M1C
++Total blocks: 40
++  Block: ShovelSimulatorr2025b_M1C/Prismatic
++Joint | Type: SimscapeMultibodyBlock
++    SenseConstraintForce: off
++    SenseTotalForce: off
++    DampingCoefficient: 1473.0
++    DampingCoefficient_conf: compiletime
++    DampingCoefficientUnits: N/(m/s)
++    LowerLimitDamping: 1e3
++    LowerLimitDamping_conf: compiletime
++    LowerLimitDampingUnits: N/(m/s)
++    UpperLimitDamping: 1e3
++    UpperLimitDamping_conf: compiletime
++    UpperLimitDampingUnits: N/(m/s)
++    SenseTorqueForce: on
++    SenseLowerLimitTorqueForce: off
++    SenseUpperLimitTorqueForce: off
++  Block: ShovelSimulatorr2025b_M1C/Revolute Joint | Type: SimscapeMultibodyBlock
++    SenseConstraintForce: off
++    SenseTotalForce: on
++    DampingCoefficient: 66.322512
++    DampingCoefficient_conf: compiletime
++    DampingCoefficientUnits: N*m/(deg/s)
++    LowerLimitDamping: 10
++    LowerLimitDamping_conf: compiletime
++    LowerLimitDampingUnits: N*m/(deg/s)
++    UpperLimitDamping: 10
++    UpperLimitDamping_conf: compiletime
++    UpperLimitDampingUnits: N*m/(deg/s)
++    SenseTorqueForce: on
++    SenseLowerLimitTorqueForce: off
++    SenseUpperLimitTorqueForce: off
++  Block: ShovelSimulatorr2025b_M1C/Rotational Friction | Type: SimscapeBlock
++    brkwy_trq: 340
++    brkwy_trq_unit: N*m
++    brkwy_trq_conf: compiletime
++    Col_trq: 340
++    Col_trq_unit: N*m
++    Col_trq_conf: compiletime

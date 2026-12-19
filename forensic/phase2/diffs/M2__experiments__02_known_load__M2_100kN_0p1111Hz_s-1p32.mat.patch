@@ -1,0 +1,46 @@
+
+==== 01c2a44866ff62cf7cef063c616eb8b2abe3858e
+Author: sonu037
+AuthorDate: 2026-08-25T18:59:25+05:30
+CommitDate: 2026-08-25T18:59:25+05:30
+
+    M2: report 1-R^2 directly from ssRes/ssTot; re-run all cases; collapse ratio 57.3301 with full precision
+
+---
+ .../02_known_load/M2_100kN_0p1111Hz_s-1p32.mat     | Bin 483768 -> 484360 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat
+index ba6f69f..6a9c438 100644
+Binary files a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat and b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat differ
+
+==== 33fb3bfb0021383d20fbbecfbd31ee6b3c0ce0b0
+Author: sonu037
+AuthorDate: 2026-08-25T16:22:15+05:30
+CommitDate: 2026-08-25T16:22:15+05:30
+
+    M2 module 06: station confounding collapses from R2=0.9973 to 0.99995 when crowd stroke narrows to the operational band
+
+---
+ .../02_known_load/M2_100kN_0p1111Hz_s-1p32.mat     | Bin 483768 -> 483768 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat
+index 4ca0760..ba6f69f 100644
+Binary files a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat and b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat differ
+
+==== 04328fdcd53f2e6cd991f2e14ea89bd536658683
+Author: sonu037
+AuthorDate: 2026-08-25T16:18:10+05:30
+CommitDate: 2026-08-25T16:18:10+05:30
+
+    M2: log applied force as outF, pin output times; clean module 01 floor and module 02 recovery runs
+
+---
+ .../02_known_load/M2_100kN_0p1111Hz_s-1p32.mat         | Bin 0 -> 483768 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat
+new file mode 100644
+index 0000000..4ca0760
+Binary files /dev/null and b/M2/experiments/02_known_load/M2_100kN_0p1111Hz_s-1p32.mat differ

@@ -33,8 +33,8 @@ Made by the lab PC's autosave job. Each holds one commit (or a series) of files 
 | Branch | Tip | Base | Holds | Found elsewhere? | What to do |
 |---|---|---|---|---|---|
 | `autosave` | eaad28e | main 9534145 | 6 snapshots, 1-2 Dec, 426 paths: `wk20_build` and `c1_495hr_build` CAD, structural options 1b/1c, `machine_c_4100xpc`, `audit/m2_checks` | No | Triage by area; CAD is outside the papers' scope |
-| `autosave-wt/dynamic-modelling-milestones-772013` | 0976287 | fe25cbd | `field_data/2026-10-08_DSO-Capture/`: 103 oscilloscope files, 82,989,285 bytes (crowd 8 Oct, hoist 9 Oct) | No | D6: commit with a provenance README (gap G5) |
-| `autosave-wt/m2-audit-findings-305062` | d07ff82 | 0cdf5c6 | `forensic/` phases 0-8 of 19 Nov, 311 files, 3,652,326 bytes | No | D6: commit with a provenance README |
+| `autosave-wt/dynamic-modelling-milestones-772013` | 0976287 | fe25cbd | `field_data/2026-10-08_DSO-Capture/`: 103 oscilloscope files, 82,989,285 bytes (crowd 8 Oct, hoist 9 Oct) | Committed on this branch 19 Dec (D6), blobs unchanged; `field_data/README.md` | Nothing more |
+| `autosave-wt/m2-audit-findings-305062` | d07ff82 | 0cdf5c6 | `forensic/` phases 0-8 of 19 Nov, 311 files, 3,652,326 bytes | Committed on this branch 19 Dec (D6), blobs unchanged; `forensic/PROVENANCE.md` | Nothing more |
 | `autosave-wt/intelligent-ardinghelli-786208` | a54ad87 | | 5 files | Yes: already an ancestor of the chain | Nothing |
 | `autosave-wt/mtex-library-evaluation-318fe3` | 40404e0 | main 9534145 | 4 snapshots, 69 files under `structural/` and machine B | No | Outside the papers' scope; leave |
 | `claude/mtex-library-evaluation-318fe3` | 9534145 | | Same as `main` | | Nothing |

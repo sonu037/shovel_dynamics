@@ -1,0 +1,32 @@
+
+==== 267acb27a2fb1089e97ab5e05024fa97098d61b9
+Author: sonu037
+AuthorDate: 2026-08-21T16:10:37+05:30
+CommitDate: 2026-08-21T16:10:37+05:30
+
+    Reorganise repository by milestone: M1 frozen under M1/, M2 structure created, shared resources at root
+
+---
+ {comms => M1/comms}/PI_pack/Figure_Register.xlsx | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/comms/PI_pack/Figure_Register.xlsx b/M1/comms/PI_pack/Figure_Register.xlsx
+similarity index 100%
+rename from comms/PI_pack/Figure_Register.xlsx
+rename to M1/comms/PI_pack/Figure_Register.xlsx
+
+==== 365e57826ad8d583ac369e868e8cd9cc9e7adc87
+Author: sonu037
+AuthorDate: 2026-07-16T14:04:28+05:30
+CommitDate: 2026-07-16T14:04:28+05:30
+
+    comms pipeline actually filed: equations master+renderer, deck content map, figure register, architecture figure, PI export (intended in 92073ab)
+
+---
+ comms/PI_pack/Figure_Register.xlsx | Bin 0 -> 5978 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/comms/PI_pack/Figure_Register.xlsx b/comms/PI_pack/Figure_Register.xlsx
+new file mode 100644
+index 0000000..802f75f
+Binary files /dev/null and b/comms/PI_pack/Figure_Register.xlsx differ

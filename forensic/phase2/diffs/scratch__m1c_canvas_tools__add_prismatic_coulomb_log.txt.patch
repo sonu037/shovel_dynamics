@@ -1,0 +1,42 @@
+
+==== 7e892f39736b1a2b0209324ddae5f05d4fa89bea
+Author: sonu037
+AuthorDate: 2026-11-14T18:50:06+05:30
+CommitDate: 2026-11-14T18:50:06+05:30
+
+    chore(repo): organize scratch scripts and M1 troubleshooting files into dedicated subdirectories
+
+---
+ scratch/{ => m1c_canvas_tools}/add_prismatic_coulomb_log.txt | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/scratch/add_prismatic_coulomb_log.txt b/scratch/m1c_canvas_tools/add_prismatic_coulomb_log.txt
+similarity index 100%
+rename from scratch/add_prismatic_coulomb_log.txt
+rename to scratch/m1c_canvas_tools/add_prismatic_coulomb_log.txt
+
+==== 1cac2415f25d5be1edd042e355dcf33c67fdc3c2
+Author: sonu037
+AuthorDate: 2026-11-12T19:38:29+05:30
+CommitDate: 2026-11-12T19:38:29+05:30
+
+    feat(meetings): finalize v5.0 research presentation deck and organize version archives
+
+---
+ scratch/add_prismatic_coulomb_log.txt | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/scratch/add_prismatic_coulomb_log.txt b/scratch/add_prismatic_coulomb_log.txt
+new file mode 100644
+index 0000000..d6f9b30
+--- /dev/null
++++ b/scratch/add_prismatic_coulomb_log.txt
+@@ -0,0 +1,8 @@
++Created safety backup at: C:\Users\IIT KGP\MATLAB Drive\shovel-dynamics\_safety_backups\ShovelSimulatorr2025b_M1C_before_adding_fc4.slx
++Loaded model: ShovelSimulatorr2025b_M1C
++Adding Translational Friction block from fl_lib...
++Block added: ShovelSimulatorr2025b_M1C/Translational Friction
++Error: Translational
++Friction block (mask) does not have a parameter named 'Col_force'
++  File: C:\Users\IIT KGP\MATLAB Drive\shovel-dynamics\M1\scripts\execute_add_prismatic_coulomb.m, Line: 29, Name: execute_add_prismatic_coulomb
++  File: C:\Program Files\MATLAB\R2025b\toolbox\matlab\lang\run.m, Line: 112, Name: run

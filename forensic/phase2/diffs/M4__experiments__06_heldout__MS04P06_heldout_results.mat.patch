@@ -1,0 +1,61 @@
+
+==== 202ce39f38dd3dfe9de2d83dcc48594a8272ea65
+Author: sonu037
+AuthorDate: 2026-11-18T23:56:08+05:30
+CommitDate: 2026-11-18T23:56:08+05:30
+
+    feat(backlog): complete Batch 0, Batch 1 (Tests 1-2), Batch 2 (Tests 3-10), and 160-test E2E verification suite
+
+---
+ .../06_heldout/MS04P06_heldout_results.mat           | Bin 2428 -> 93504 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M4/experiments/06_heldout/MS04P06_heldout_results.mat b/M4/experiments/06_heldout/MS04P06_heldout_results.mat
+index f3cd137..d182c8c 100644
+Binary files a/M4/experiments/06_heldout/MS04P06_heldout_results.mat and b/M4/experiments/06_heldout/MS04P06_heldout_results.mat differ
+
+==== 2053bd1f3dd15c809b569c2a78604956b766eaaa
+Author: sonu037
+AuthorDate: 2026-11-13T18:38:31+05:30
+CommitDate: 2026-11-13T18:38:31+05:30
+
+    feat(M1C/M5): wire prismatic Coulomb friction on canvas and resolve MS04P06 boulder impact phase lag
+
+---
+ M4/experiments/06_heldout/MS04P06_heldout_results.mat | Bin 2295 -> 2428 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M4/experiments/06_heldout/MS04P06_heldout_results.mat b/M4/experiments/06_heldout/MS04P06_heldout_results.mat
+index e6b5169..f3cd137 100644
+Binary files a/M4/experiments/06_heldout/MS04P06_heldout_results.mat and b/M4/experiments/06_heldout/MS04P06_heldout_results.mat differ
+
+==== d196a758d6674d873fc6a99bc8b808e377a9f21f
+Author: sonu037
+AuthorDate: 2026-11-11T11:29:37+05:30
+CommitDate: 2026-11-11T11:29:37+05:30
+
+    Audit reconciliation: resolve acceptance gate inconsistencies, align WK-20 priors, and update Paper 1 draft claims
+
+---
+ M4/experiments/06_heldout/MS04P06_heldout_results.mat | Bin 2297 -> 2295 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M4/experiments/06_heldout/MS04P06_heldout_results.mat b/M4/experiments/06_heldout/MS04P06_heldout_results.mat
+index 1de12c2..e6b5169 100644
+Binary files a/M4/experiments/06_heldout/MS04P06_heldout_results.mat and b/M4/experiments/06_heldout/MS04P06_heldout_results.mat differ
+
+==== cdb6b2e95a70c65bbd9bc9f078875e26bf7ca3d3
+Author: sonu037
+AuthorDate: 2026-11-10T20:16:09+05:30
+CommitDate: 2026-11-10T20:16:09+05:30
+
+    Milestone 4 complete suite execution, Master Synthesis, and Study Notebook Volumes I & II
+
+---
+ M4/experiments/06_heldout/MS04P06_heldout_results.mat | Bin 0 -> 2297 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M4/experiments/06_heldout/MS04P06_heldout_results.mat b/M4/experiments/06_heldout/MS04P06_heldout_results.mat
+new file mode 100644
+index 0000000..1de12c2
+Binary files /dev/null and b/M4/experiments/06_heldout/MS04P06_heldout_results.mat differ

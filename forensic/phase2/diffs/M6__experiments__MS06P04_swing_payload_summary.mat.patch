@@ -1,0 +1,31 @@
+
+==== 75746d3b276fe21cd609d32ff0e2f31be915ae24
+Author: sonu037
+AuthorDate: 2026-11-17T14:38:42+05:30
+CommitDate: 2026-11-17T14:38:42+05:30
+
+    feat(m6): integrate 4-DOF Simscape model, export publication figures, and finalize verification report
+
+---
+ M6/experiments/MS06P04_swing_payload_summary.mat | Bin 752 -> 746 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M6/experiments/MS06P04_swing_payload_summary.mat b/M6/experiments/MS06P04_swing_payload_summary.mat
+index dc8ae6d..8639c36 100644
+Binary files a/M6/experiments/MS06P04_swing_payload_summary.mat and b/M6/experiments/MS06P04_swing_payload_summary.mat differ
+
+==== da8c4e42ee8ae0dbd0380e6868fe0a87bfa9814f
+Author: sonu037
+AuthorDate: 2026-11-17T12:21:52+05:30
+CommitDate: 2026-11-17T12:21:52+05:30
+
+    feat(m6): complete 3D 4-DOF dynamics, hoist compliance, and dual-layer observer suite
+
+---
+ M6/experiments/MS06P04_swing_payload_summary.mat | Bin 0 -> 752 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M6/experiments/MS06P04_swing_payload_summary.mat b/M6/experiments/MS06P04_swing_payload_summary.mat
+new file mode 100644
+index 0000000..dc8ae6d
+Binary files /dev/null and b/M6/experiments/MS06P04_swing_payload_summary.mat differ

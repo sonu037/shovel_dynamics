@@ -1,0 +1,341 @@
+
+==== f718a48bf5e8cd7721ad8a2b2ebef4c5e69d4133
+Author: sonu037
+AuthorDate: 2026-11-18T18:39:46+05:30
+CommitDate: 2026-11-18T18:39:46+05:30
+
+    Revert "chore: ignore matlab_pref/ and run_matlab.bat helper files"
+
+---
+ .gitignore | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/.gitignore b/.gitignore
+index 1dd638d..ae20fba 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -15,9 +15,6 @@ _safety_backups/
+ **/_safety_backups/
+ .matlab_pref/
+ .matlab_prefs/
+-matlab_pref/
+-run_matlab.bat
+-matlab_output.log
+ scratch/
+ _temp_audit_head/
+ _temp_audit_mod/
+
+==== 833bd045396c8ac693725d1cb3643ebd4bb02bbf
+Author: sonu037
+AuthorDate: 2026-11-18T18:24:41+05:30
+CommitDate: 2026-11-18T18:24:41+05:30
+
+    chore: ignore matlab_pref/ and run_matlab.bat helper files
+
+---
+ .gitignore | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+index ae20fba..1dd638d 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -15,6 +15,9 @@ _safety_backups/
+ **/_safety_backups/
+ .matlab_pref/
+ .matlab_prefs/
++matlab_pref/
++run_matlab.bat
++matlab_output.log
+ scratch/
+ _temp_audit_head/
+ _temp_audit_mod/
+
+==== 83f29c254dbf4b41ebcabc32a9075af144ae36c8
+Author: sonu037
+AuthorDate: 2026-11-18T12:33:20+05:30
+CommitDate: 2026-11-18T12:33:20+05:30
+
+    feat(m2): commit built M2_TorqueDriven_Validation.slx model and receipt
+
+---
+ .gitignore | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+index f46dee0..ae20fba 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -29,3 +29,7 @@ reference/*.zip
+ reference/Photos_and_Videos/
+ reference/Photos_and_Videos/**
+ stage1_results.mat
++
++# Working presentation drafts in root
++MT-189_Review_Nov2026_CMPDI_Format*.pptx
++
+
+==== d9d2e3ace09c5e1ae338d42d183a6c3a52405649
+Author: sonu037
+AuthorDate: 2026-11-16T15:50:00+05:30
+CommitDate: 2026-11-16T15:50:00+05:30
+
+    chore(git): ignore large reference zips, media directories, and transient outputs
+
+---
+ .gitignore | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+index 3f2aed0..f46dee0 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -23,3 +23,9 @@ M3/slprj/
+ M3/*.slxc
+ **/slprj/
+ **/*.slxc
++
++# Large reference archives (>100MB)
++reference/*.zip
++reference/Photos_and_Videos/
++reference/Photos_and_Videos/**
++stage1_results.mat
+
+==== fc749e207d92d7a2782933ce674b9b9f19ad3273
+Author: sonu037
+AuthorDate: 2026-11-16T15:41:36+05:30
+CommitDate: 2026-11-16T15:41:36+05:30
+
+    fix(forensic-audit): resolve DEF-01 through DEF-07 with 7/7 passing gates
+
+---
+ .gitignore | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+index bd893ac..3f2aed0 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -14,6 +14,8 @@ desktop.ini
+ _safety_backups/
+ **/_safety_backups/
+ .matlab_pref/
++.matlab_prefs/
++scratch/
+ _temp_audit_head/
+ _temp_audit_mod/
+ *.log
+
+==== cdb6b2e95a70c65bbd9bc9f078875e26bf7ca3d3
+Author: sonu037
+AuthorDate: 2026-11-10T20:16:09+05:30
+CommitDate: 2026-11-10T20:16:09+05:30
+
+    Milestone 4 complete suite execution, Master Synthesis, and Study Notebook Volumes I & II
+
+---
+ .gitignore | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/.gitignore b/.gitignore
+index 3faafea..bd893ac 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -9,7 +9,15 @@ page-*.jpg
+ ~$*
+ __pycache__/
+ desktop.ini
+-desktop.ini
+ 
+-*.slxc
+-slprj/
++# Transient cache & safety backups
++_safety_backups/
++**/_safety_backups/
++.matlab_pref/
++_temp_audit_head/
++_temp_audit_mod/
++*.log
++M3/slprj/
++M3/*.slxc
++**/slprj/
++**/*.slxc
+
+==== 90bad390385506c53a70ffd7ef5a1942c5f5d367
+Author: sonu037
+AuthorDate: 2026-08-29T14:40:13+05:30
+CommitDate: 2026-08-29T14:40:13+05:30
+
+    Preserve Case 01 working figures under M2/figures/working with provenance README; ignore Simulink build artifacts
+
+---
+ .gitignore | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+index 33d29ce..3faafea 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -10,3 +10,6 @@ page-*.jpg
+ __pycache__/
+ desktop.ini
+ desktop.ini
++
++*.slxc
++slprj/
+
+==== 8b62fbf2a732d293db2e066ea453077419dd7679
+Author: sonu037
+AuthorDate: 2026-07-28T13:46:34+05:30
+CommitDate: 2026-07-28T13:46:34+05:30
+
+    Add IIT KGP logo to assets
+
+---
+ .gitignore | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+index fe2a9c0..33d29ce 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -8,3 +8,5 @@ page-*.jpg
+ **/.MATLABDriveTag
+ ~$*
+ __pycache__/
++desktop.ini
++desktop.ini
+
+==== 3d508d53a636a6e169938a7d99f9a05b61903643
+Author: sonu037
+AuthorDate: 2026-07-28T13:28:31+05:30
+CommitDate: 2026-07-28T13:28:31+05:30
+
+    Add assets/ for official logos, letterhead, templates; ignore __pycache__
+
+---
+ .gitignore | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.gitignore b/.gitignore
+index 7863e0e..fe2a9c0 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -7,3 +7,4 @@ page-*.jpg
+ .MATLABDriveTag
+ **/.MATLABDriveTag
+ ~$*
++__pycache__/
+
+==== c9d42e17b921da24220f26fec1a0254e563fe3c3
+Author: sonu037
+AuthorDate: 2026-07-23T14:58:06+05:30
+CommitDate: 2026-07-23T14:59:49+05:30
+
+    Papers library filed (incl. Rasuli thesis); FIG-B4 archived + registered; log entry
+
+---
+ .gitignore | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.gitignore b/.gitignore
+index 63feed2..7863e0e 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -6,3 +6,4 @@ page-*.jpg
+ *.slx.original
+ .MATLABDriveTag
+ **/.MATLABDriveTag
++~$*
+
+==== 8ace957659520fb3611c718b0939dda9b4f0da2b
+Author: sonu037
+AuthorDate: 2026-07-22T17:59:29+05:30
+CommitDate: 2026-07-22T17:59:29+05:30
+
+    Cleanup: untrack sync junk; file answered doubt register
+
+---
+ .gitignore | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/.gitignore b/.gitignore
+index b768a3a..63feed2 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -3,4 +3,6 @@ slprj/
+ *.asv
+ *.autosave
+ page-*.jpg
+-.MATLABDriveTag*.slx.original
++*.slx.original
++.MATLABDriveTag
++**/.MATLABDriveTag
+
+==== 88c9894fbd087b5d0cc51c61af3d1c1e2020c6eb
+Author: sonu037
+AuthorDate: 2026-07-22T17:51:49+05:30
+CommitDate: 2026-07-22T17:51:49+05:30
+
+    shipdayModel verified state + answered doubt register filed
+
+---
+ .gitignore | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.gitignore b/.gitignore
+index a998095..b768a3a 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -3,4 +3,4 @@ slprj/
+ *.asv
+ *.autosave
+ page-*.jpg
+-.MATLABDriveTag
+\ No newline at end of file
++.MATLABDriveTag*.slx.original
+
+==== 554b0781aca32f85d489106b5b23f686f4904d80
+Author: sonu037
+AuthorDate: 2026-07-08T13:15:55+05:30
+CommitDate: 2026-07-08T13:15:55+05:30
+
+    chore: ignore MATLAB Drive sync tags; remove junk folder
+
+---
+ .gitignore | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.gitignore b/.gitignore
+index ca64725..a998095 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -3,3 +3,4 @@ slprj/
+ *.asv
+ *.autosave
+ page-*.jpg
++.MATLABDriveTag
+\ No newline at end of file
+
+==== 67680e68f53cc053aa098da5ad4dfa845e553d0e
+Author: sonu037
+AuthorDate: 2026-07-08T12:13:47+05:30
+CommitDate: 2026-07-08T12:13:47+05:30
+
+    Stage 1 complete: 2-DOF model validated, all parameters identified exactly
+
+---
+ .gitignore | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..ca64725
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,5 @@
++*.slxc
++slprj/
++*.asv
++*.autosave
++page-*.jpg

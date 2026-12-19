@@ -1,0 +1,32 @@
+
+==== 4fe0621cadcbcc8cd8c2579399ccb0102a4cb911
+Author: sonu037
+AuthorDate: 2026-08-28T18:33:12+05:30
+CommitDate: 2026-08-28T18:33:43+05:30
+
+    M2 rev 24 + Bi-band identifiability run: correct s_dm to full derivative, split rho_station/rho_LM; station confounding at 1-R2=3.00e-05 within Bi operational band, 89.8x below wide stroke
+
+---
+ .../00_archive/M2_case01_100kN_SUPERSEDED.mat}              | Bin
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_case01_100kN.mat b/M2/experiments/00_archive/M2_case01_100kN_SUPERSEDED.mat
+similarity index 100%
+rename from M2/model/M2_case01_100kN.mat
+rename to M2/experiments/00_archive/M2_case01_100kN_SUPERSEDED.mat
+
+==== 43f08bf95bbe56295f329c252a53b34293b24ae1
+Author: sonu037
+AuthorDate: 2026-08-25T10:47:54+05:30
+CommitDate: 2026-08-25T10:47:54+05:30
+
+    Literature findings filed: M2 design implications, later-milestone parking, claims rows from Bi 2020, Feng 2022, Fu 2022, Raza 2017
+
+---
+ M2/model/M2_case01_100kN.mat | Bin 0 -> 390 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/M2/model/M2_case01_100kN.mat b/M2/model/M2_case01_100kN.mat
+new file mode 100644
+index 0000000..c06fe55
+Binary files /dev/null and b/M2/model/M2_case01_100kN.mat differ

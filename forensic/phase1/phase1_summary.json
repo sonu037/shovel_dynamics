@@ -1,0 +1,38 @@
+{
+ "n_files": 633,
+ "by_milestone": {
+  "M1": 101,
+  "M2": 146,
+  "M3": 38,
+  "M4": 44,
+  "M5": 8,
+  "M6": 17,
+  "other": 218,
+  "shared": 4,
+  "shared(M1)": 2,
+  "shared(M1,M2)": 9,
+  "shared(M1,M2,M3)": 2,
+  "shared(M1,M2,M3,M4)": 1,
+  "shared(M1,M2,M4,M5,M6)": 1,
+  "shared(M1,M3)": 2,
+  "shared(M1,M3,M4)": 1,
+  "shared(M1,M4)": 6,
+  "shared(M1,M5)": 4,
+  "shared(M1,M6)": 5,
+  "shared(M2,M3)": 3,
+  "shared(M2,M3,M4)": 1,
+  "shared(M2,M5,M6)": 1,
+  "shared(M4,M5,M6)": 1,
+  "shared(M5)": 3,
+  "shared(M6,root,verification)": 2,
+  "shared(papers)": 4,
+  "shared(root,verification)": 1,
+  "shared(scratch)": 7,
+  "shared(verification)": 1
+ },
+ "by_status": {
+  "clean": 530,
+  "ignored": 100,
+  "untracked": 3
+ }
+}

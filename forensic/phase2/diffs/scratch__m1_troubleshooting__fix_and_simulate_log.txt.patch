@@ -1,0 +1,32 @@
+
+==== 7e892f39736b1a2b0209324ddae5f05d4fa89bea
+Author: sonu037
+AuthorDate: 2026-11-14T18:50:06+05:30
+CommitDate: 2026-11-14T18:50:06+05:30
+
+    chore(repo): organize scratch scripts and M1 troubleshooting files into dedicated subdirectories
+
+---
+ scratch/m1_troubleshooting/fix_and_simulate_log.txt | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/scratch/m1_troubleshooting/fix_and_simulate_log.txt b/scratch/m1_troubleshooting/fix_and_simulate_log.txt
+new file mode 100644
+index 0000000..8a2ed8e
+--- /dev/null
++++ b/scratch/m1_troubleshooting/fix_and_simulate_log.txt
+@@ -0,0 +1,14 @@
++1. Loading model: ShovelSimulatorr2025b_M1C...
++2. Inspecting ShovelSimulatorr2025b_M1C/MATLAB Function1...
++Deleted floating Math Function block.
++Deleted floating block: Translational Friction
++Deleted floating block: Rotational Friction
++Deleted floating block: Rotational Multibody Interface
++Deleted floating block: Rotational Multibody Interface1
++Deleted floating block: External Force and Torque2
++Connecting External Force and Torque1 to crowd stick...
++Saving model...
++3. Running full 30-second simulation of M1C in MATLAB...
++[Warning: 'Input Port 1' of block 'ShovelSimulatorr2025b_M1C/MATLAB Function1' is not connected.] 
++[> In fix_and_simulate_m1c (line 73)
++In run (line 112)] 
