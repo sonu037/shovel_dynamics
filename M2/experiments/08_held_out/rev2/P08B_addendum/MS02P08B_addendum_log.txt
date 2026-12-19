@@ -1,0 +1,90 @@
+MS02P08B addendum  20261219_142045  commit c4e031df4c1a411de38853053259097b8aca53df  clean 1  MATLAB 26.2.0.3468271 (R2026b) Update 2  smoke 0
+A1 MS02P08B_simscape_20261118_130959.mat  5eaa1131f51257e72b24b2596a83598d -> PASS
+A1 M2_TorqueDriven_Validation.slx  902455804eb0efb7f6f341e74b52bc7b -> PASS
+A1 run_MS02P08B_simscape.m  5149809b39da9edd274211bb7da5fa44 -> PASS
+
+--- Part B: new simulation by run_MS02P08B_simscape (unchanged, nothing saved by it)
+MS02P08B  20261219_085046  commit c4e031df4c1a411de38853053259097b8aca53df
+   truth constants match shovel_params.m
+G0 plant read-back: Md 54300.0  c -1.3200  Izz 287900.0  fv3 3800.00  fv4 1473.0  fc3 340.0  fc4 480.0  g 9.80665  -> PASS
+
+=== Case E0: q3 = +45 +/- 15 deg, d4 = 8.75 +/- 2 m, omega = 0.314 rad/s ===
+   simulated 65.0 s in 7.2 s wall time
+   G1 force peak      100.0 kN (F0_y 100.0)                       -> PASS
+   G2 trajectory      q3 mid +45.00 deg, half 15.01; d4 mid 8.750 m, half 2.001 -> PASS
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4)                        -> PASS
+   G4 identity        max err 2.73e-12 of peak Q3, 3.78e-15 of F0_y        -> PASS
+   control  Fy error  bias -0.0000 kN, rms 0.0000 kN
+   G5 mismatch Fy err bias +21.90 kN (pred +21.9), rms 21.90 kN (pred 21.9) -> PASS
+
+=== Case E1: q3 = -12 +/- 9 deg, d4 = 7.325 +/- 0.275 m, omega = 0.510 rad/s ===
+   simulated 65.0 s in 4.7 s wall time
+   G1 force peak      100.0 kN (F0_y 100.0)                       -> PASS
+   G2 trajectory      q3 mid -12.00 deg, half 9.02; d4 mid 7.325 m, half 0.275 -> PASS
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4)                        -> PASS
+   G4 identity        max err 2.15e-12 of peak Q3, 1.13e-15 of F0_y        -> PASS
+   control  Fy error  bias -0.0000 kN, rms 0.0000 kN
+   G5 mismatch Fy err bias +21.32 kN (pred +21.3), rms 21.32 kN (pred 21.3) -> PASS
+
+OVERALL: PASS
+
+G0-G5 of run_MS02P08B_simscape in Part B -> PASS
+
+== Part A, case E0, 18001 samples from t = 5 s
+   error    bias [kN]     RMS [kN]
+   none       -0.0000       0.0000
+   Md        +19.1275      19.1404
+   Izz        -0.0041       0.0781
+   c          +2.6417       2.6849
+   all       +21.8971      21.8997
+   interaction (all minus the three alone): bias +0.1321 kN
+   A2 same as the P08B script, all together: largest difference 0.00e+00 kN
+   P2 interaction = 0.05 x (c alone), every sample: largest difference 3.02e-13 kN
+   P1 largest difference from prediction: bias 0.0007, RMS 0.0007 kN
+
+== Part A, case E1, 18001 samples from t = 5 s
+   error    bias [kN]     RMS [kN]
+   none       -0.0000       0.0000
+   Md        +18.1326      18.1332
+   Izz        +0.0074       0.0974
+   c          +3.0290       3.0341
+   all       +21.3204      21.3247
+   interaction (all minus the three alone): bias +0.1514 kN
+   A2 same as the P08B script, all together: largest difference 0.00e+00 kN
+   P2 interaction = 0.05 x (c alone), every sample: largest difference 2.32e-13 kN
+   P1 largest difference from prediction: bias 0.0004, RMS 0.0007 kN
+
+== Part B, case E0, 18001 samples from t = 5 s
+   error    bias [kN]     RMS [kN]
+   none       -0.0000       0.0000
+   Md        +19.1275      19.1404
+   Izz        -0.0041       0.0781
+   c          +2.6417       2.6849
+   all       +21.8971      21.8997
+   interaction (all minus the three alone): bias +0.1321 kN
+   A2 same as the P08B script, all together: largest difference 0.00e+00 kN
+   P2 interaction = 0.05 x (c alone), every sample: largest difference 3.22e-13 kN
+   P1 largest difference from prediction: bias 0.0007, RMS 0.0007 kN
+
+== Part B, case E1, 18001 samples from t = 5 s
+   error    bias [kN]     RMS [kN]
+   none       -0.0000       0.0000
+   Md        +18.1326      18.1332
+   Izz        +0.0074       0.0974
+   c          +3.0290       3.0341
+   all       +21.3204      21.3247
+   interaction (all minus the three alone): bias +0.1514 kN
+   A2 same as the P08B script, all together: largest difference 0.00e+00 kN
+   P2 interaction = 0.05 x (c alone), every sample: largest difference 2.48e-13 kN
+   P1 largest difference from prediction: bias 0.0004, RMS 0.0007 kN
+
+Part B minus Part A, E0: largest difference 1.310e-11 kN
+
+Part B minus Part A, E1: largest difference 1.067e-11 kN
+
+A2 -> PASS
+P1 -> PASS
+P2 -> PASS
+P3 -> PASS
+P4 -> PASS
+Saved /MATLAB Drive/shovel_dynamics/M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat
