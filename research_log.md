@@ -2825,6 +2825,26 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - P08B addendum (audit next step 6): one-at-a-time Simscape decomposition. It needs its own spec and approval.
 ---
+
+## 2026-12-19 — MS02P08B addendum frozen and run on MATLAB Online: one-at-a-time split of the load error
+
+**What was done:**
+- Smoke check of the draft plan (f61dde1) on the laptop stopped at the start of E0: MATLAB used 23.6 GB on a 7.8 GB machine. Nothing frozen. The user asked to move to MATLAB Online.
+- Smoke check on MATLAB Online failed at A1: the plan held the MD5 of a CRLF working copy of run_MS02P08B_simscape.m (e50b035a), the git blob is LF (5149809b); converting the blob to CRLF gives e50b035a exactly. Amendment 1 (fccaad4, approved by the user 08:41 UTC) recorded the LF hash and the MATLAB Online platform; nothing else changed.
+- Smoke check 2 passed from fccaad4. Spec frozen in c4e031d (approved 08:49 UTC). One run from clean c4e031d at 14:20 local, MATLAB Online R2026b Update 2, Linux, from an empty temporary folder. Outputs downloaded from MATLAB Drive with matching MD5 and committed in 1f2d531.
+
+**Key result:**
+- A0-A2, G0-G5 and P1-P4 PASS. Fy bias, E0 / E1: Md +19.1275 / +18.1326 kN, c +2.6417 / +3.0290, Izz -0.0041 / +0.0074, all +21.8971 / +21.3204; interaction +0.1321 / +0.1514 = 0.05 x the c part at every sample.
+- New simulation (R2026b U2, Linux) minus the 18 Nov signals (R2025b U5): at most 1.31e-11 kN.
+- Model-difference result: same equations in plant and estimator, noise-free, two slow motions.
+
+**Decisions & why:**
+- The A1 hash was corrected before the freeze, as a decision of the user, because the content of the file is unchanged and the proof is exact; predictions and tolerances were not touched.
+- The fast-motion case (1.36 rad/s) stays out; it needs its own plan.
+
+**Next step:**
+- Bring the four 3 Dec P03/P04 audit logs from the E: drive into the repository with their source recorded; then paper 1 fixes.
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
