@@ -1,0 +1,295 @@
+{
+ "_about": "Experiment table of the R0 batch (SPEC.md in this folder). Read by run_R0_batch.m and compare_R0.py. run_commit: the commit the archived run was made from; the script runs there again, unchanged. results_commit: the commit that archived its outputs (unchanged since). files: every output the script writes into outdir. model_md5: MD5 of each model at run_commit, as printed in the archived log. x_gates: script checks that compare with a file made on R2025b (SPEC.md, class X).",
+ "batch": "R0-M1M2-26b",
+ "sparse": [
+  "/M1/",
+  "/M2/"
+ ],
+ "experiments": [
+  {
+   "id": "M1-CLOSE",
+   "run_commit": "7e26ebaee9b672e118c4c732be05532654bab9ac",
+   "results_commit": "1c6699f8fc553ebf96019e0f7ac5ad6b87b1ca14",
+   "dir": "M1/scripts",
+   "fn": "run_M1_closure",
+   "arg": "",
+   "script": true,
+   "outdir": "M1/experiments/2026-12-02_m1_closure",
+   "files": [
+    "M1_closure_log.txt",
+    "M1_closure_summary.mat",
+    "run_A_M1.mat",
+    "run_B_M1_gradient.mat",
+    "run_C_M1C_tanh.mat",
+    "run_D_M1C_sign.mat"
+   ],
+   "models": [
+    "M1/model/ShovelSimulatorr2025b.slx",
+    "M1/model/ShovelSimulatorr2025b_M1C.slx"
+   ],
+   "model_md5": [
+    {
+     "path": "M1/model/ShovelSimulatorr2025b.slx",
+     "md5": "6d413436914c49c679a0817ab24cda59"
+    },
+    {
+     "path": "M1/model/ShovelSimulatorr2025b_M1C.slx",
+     "md5": "bb18f3b07a06b3697d110ff5c8c6f626"
+    }
+   ],
+   "x_gates": []
+  },
+  {
+   "id": "MS02P01-rev2",
+   "run_commit": "523a944981e2d74219e35a3f6cf49dc2a66dec8a",
+   "results_commit": "e5ff8b15dfc809374c9b4df15de473d55cdccb71",
+   "dir": "M2/scripts",
+   "fn": "run_MS02P01_rev2",
+   "arg": "",
+   "script": true,
+   "outdir": "M2/experiments/01_zero_force/rev2",
+   "files": [
+    "MS02P01_rev2_A.mat",
+    "MS02P01_rev2_B.mat",
+    "MS02P01_rev2_log.txt",
+    "MS02P01_rev2_summary.mat"
+   ],
+   "models": [
+    "M2/model/M2_LoadInjection.slx",
+    "M2/model/M2_LoadInjection_ExactDamping.slx"
+   ],
+   "model_md5": [
+    {
+     "path": "M2/model/M2_LoadInjection.slx",
+     "md5": "f17dcb99da107e28bae416fc79d4f5ec"
+    },
+    {
+     "path": "M2/model/M2_LoadInjection_ExactDamping.slx",
+     "md5": "571cf954b3c76445b9fd5c36b7ced60c"
+    }
+   ],
+   "x_gates": [
+    "A1"
+   ]
+  },
+  {
+   "id": "MS02P02-rev2",
+   "run_commit": "f3353b41505ad83b0da14433c5ea4d761ff40b35",
+   "results_commit": "0a9414e468d3b11452db38810f2c63d94d59456c",
+   "dir": "M2/scripts",
+   "fn": "run_MS02P02_rev2",
+   "arg": "",
+   "script": true,
+   "outdir": "M2/experiments/02_known_load/rev2",
+   "files": [
+    "MS02P02_rev2_A.mat",
+    "MS02P02_rev2_B.mat",
+    "MS02P02_rev2_Bp.mat",
+    "MS02P02_rev2_C.mat",
+    "MS02P02_rev2_D.mat",
+    "MS02P02_rev2_log.txt",
+    "MS02P02_rev2_summary.mat"
+   ],
+   "models": [
+    "M2/model/M2_LoadInjection.slx",
+    "M2/model/M2_LoadInjection_ExactDamping.slx",
+    "M2/model/M2_LoadInjection_Fxy.slx"
+   ],
+   "model_md5": [
+    {
+     "path": "M2/model/M2_LoadInjection.slx",
+     "md5": "f17dcb99da107e28bae416fc79d4f5ec"
+    },
+    {
+     "path": "M2/model/M2_LoadInjection_ExactDamping.slx",
+     "md5": "571cf954b3c76445b9fd5c36b7ced60c"
+    },
+    {
+     "path": "M2/model/M2_LoadInjection_Fxy.slx",
+     "md5": "0f2f8a8b9ac527bfa58c28401acdb829"
+    }
+   ],
+   "x_gates": [
+    "A1"
+   ]
+  },
+  {
+   "id": "MS02P02-rev3",
+   "run_commit": "7c99be744b15e2f9f86d36b738dddcfbebe34784",
+   "results_commit": "134a3ef8ea84f8f650e3fd3c76f8b5a50367fbd8",
+   "dir": "M2/scripts",
+   "fn": "run_MS02P02_rev3",
+   "arg": "run",
+   "script": false,
+   "outdir": "M2/experiments/02_known_load/rev3",
+   "files": [
+    "MS02P02_rev3_E0.mat",
+    "MS02P02_rev3_E1.mat",
+    "MS02P02_rev3_E2.mat",
+    "MS02P02_rev3_E3.mat",
+    "MS02P02_rev3_E4.mat",
+    "MS02P02_rev3_E5.mat",
+    "MS02P02_rev3_N3.mat",
+    "MS02P02_rev3_N4.mat",
+    "MS02P02_rev3_N5.mat",
+    "MS02P02_rev3_log.txt",
+    "MS02P02_rev3_summary.mat"
+   ],
+   "models": [
+    "M2/model/M2_LoadInjection_FxInd.slx",
+    "M2/model/M2_LoadInjection_Fxy.slx"
+   ],
+   "model_md5": [
+    {
+     "path": "M2/model/M2_LoadInjection_FxInd.slx",
+     "md5": "82a781c43d406676067c98714d78d511"
+    },
+    {
+     "path": "M2/model/M2_LoadInjection_Fxy.slx",
+     "md5": "0f2f8a8b9ac527bfa58c28401acdb829"
+    }
+   ],
+   "x_gates": [
+    "P1"
+   ]
+  },
+  {
+   "id": "MS02P03-rev2",
+   "run_commit": "34eacb2297ec2891dd444c6976d7e5182c4ddaac",
+   "results_commit": "4fc28a85957d8fe1cc88088f07c2038da5ac9897",
+   "dir": "M2/scripts",
+   "fn": "run_MS02P03_rev2",
+   "arg": "run",
+   "script": false,
+   "outdir": "M2/experiments/03_amplitude_sweep/rev2",
+   "files": [
+    "MS02P03_rev2_ED_1000kN.mat",
+    "MS02P03_rev2_ED_100kN.mat",
+    "MS02P03_rev2_ED_10kN.mat",
+    "MS02P03_rev2_ED_200kN.mat",
+    "MS02P03_rev2_ED_500kN.mat",
+    "MS02P03_rev2_ED_50kN.mat",
+    "MS02P03_rev2_FXY_XY_1000kN.mat",
+    "MS02P03_rev2_FXY_XY_100kN.mat",
+    "MS02P03_rev2_FXY_XY_10kN.mat",
+    "MS02P03_rev2_FXY_XY_200kN.mat",
+    "MS02P03_rev2_FXY_XY_500kN.mat",
+    "MS02P03_rev2_FXY_XY_50kN.mat",
+    "MS02P03_rev2_FXY_X_1000kN.mat",
+    "MS02P03_rev2_FXY_X_100kN.mat",
+    "MS02P03_rev2_FXY_X_10kN.mat",
+    "MS02P03_rev2_FXY_X_200kN.mat",
+    "MS02P03_rev2_FXY_X_500kN.mat",
+    "MS02P03_rev2_FXY_X_50kN.mat",
+    "MS02P03_rev2_ORIG_1000kN.mat",
+    "MS02P03_rev2_ORIG_100kN.mat",
+    "MS02P03_rev2_ORIG_10kN.mat",
+    "MS02P03_rev2_ORIG_200kN.mat",
+    "MS02P03_rev2_ORIG_500kN.mat",
+    "MS02P03_rev2_ORIG_50kN.mat",
+    "MS02P03_rev2_log.txt",
+    "MS02P03_rev2_summary.mat"
+   ],
+   "models": [
+    "M2/model/M2_LoadInjection.slx",
+    "M2/model/M2_LoadInjection_ExactDamping.slx",
+    "M2/model/M2_LoadInjection_Fxy.slx"
+   ],
+   "model_md5": [
+    {
+     "path": "M2/model/M2_LoadInjection.slx",
+     "md5": "f17dcb99da107e28bae416fc79d4f5ec"
+    },
+    {
+     "path": "M2/model/M2_LoadInjection_ExactDamping.slx",
+     "md5": "571cf954b3c76445b9fd5c36b7ced60c"
+    },
+    {
+     "path": "M2/model/M2_LoadInjection_Fxy.slx",
+     "md5": "0f2f8a8b9ac527bfa58c28401acdb829"
+    }
+   ],
+   "x_gates": [
+    "P1",
+    "P6"
+   ]
+  },
+  {
+   "id": "MS02P04-rev2",
+   "run_commit": "ad906085b9ed436082d567f3ab95f3efb228a565",
+   "results_commit": "2f3882caaf0a5c7f01707a5cd00d849e0b4b8794",
+   "dir": "M2/scripts",
+   "fn": "run_MS02P04_rev2",
+   "arg": "run",
+   "script": false,
+   "outdir": "M2/experiments/04_frequency_sweep/rev2",
+   "files": [
+    "MS02P04_rev2_ED_N_w0p314.mat",
+    "MS02P04_rev2_ED_N_w0p500.mat",
+    "MS02P04_rev2_ED_N_w0p700.mat",
+    "MS02P04_rev2_ED_N_w1p000.mat",
+    "MS02P04_rev2_ED_N_w1p360.mat",
+    "MS02P04_rev2_ED_W_w0p314.mat",
+    "MS02P04_rev2_ED_W_w0p500.mat",
+    "MS02P04_rev2_ED_W_w0p700.mat",
+    "MS02P04_rev2_ED_W_w1p000.mat",
+    "MS02P04_rev2_ED_W_w1p360.mat",
+    "MS02P04_rev2_FXY_XY_N_w0p314.mat",
+    "MS02P04_rev2_FXY_XY_N_w0p500.mat",
+    "MS02P04_rev2_FXY_XY_N_w0p700.mat",
+    "MS02P04_rev2_FXY_XY_N_w1p000.mat",
+    "MS02P04_rev2_FXY_XY_N_w1p360.mat",
+    "MS02P04_rev2_FXY_XY_W_w0p314.mat",
+    "MS02P04_rev2_FXY_XY_W_w0p500.mat",
+    "MS02P04_rev2_FXY_XY_W_w0p700.mat",
+    "MS02P04_rev2_FXY_XY_W_w1p000.mat",
+    "MS02P04_rev2_FXY_XY_W_w1p360.mat",
+    "MS02P04_rev2_FXY_X_N_w0p314.mat",
+    "MS02P04_rev2_FXY_X_N_w0p500.mat",
+    "MS02P04_rev2_FXY_X_N_w0p700.mat",
+    "MS02P04_rev2_FXY_X_N_w1p000.mat",
+    "MS02P04_rev2_FXY_X_N_w1p360.mat",
+    "MS02P04_rev2_FXY_X_W_w0p314.mat",
+    "MS02P04_rev2_FXY_X_W_w0p500.mat",
+    "MS02P04_rev2_FXY_X_W_w0p700.mat",
+    "MS02P04_rev2_FXY_X_W_w1p000.mat",
+    "MS02P04_rev2_FXY_X_W_w1p360.mat",
+    "MS02P04_rev2_ORIG_N_w0p314.mat",
+    "MS02P04_rev2_ORIG_N_w0p500.mat",
+    "MS02P04_rev2_ORIG_N_w0p700.mat",
+    "MS02P04_rev2_ORIG_N_w1p000.mat",
+    "MS02P04_rev2_ORIG_N_w1p360.mat",
+    "MS02P04_rev2_ORIG_W_w0p314.mat",
+    "MS02P04_rev2_ORIG_W_w0p500.mat",
+    "MS02P04_rev2_ORIG_W_w0p700.mat",
+    "MS02P04_rev2_ORIG_W_w1p000.mat",
+    "MS02P04_rev2_ORIG_W_w1p360.mat",
+    "MS02P04_rev2_log.txt",
+    "MS02P04_rev2_summary.mat"
+   ],
+   "models": [
+    "M2/model/M2_LoadInjection.slx",
+    "M2/model/M2_LoadInjection_ExactDamping.slx",
+    "M2/model/M2_LoadInjection_Fxy.slx"
+   ],
+   "model_md5": [
+    {
+     "path": "M2/model/M2_LoadInjection.slx",
+     "md5": "f17dcb99da107e28bae416fc79d4f5ec"
+    },
+    {
+     "path": "M2/model/M2_LoadInjection_ExactDamping.slx",
+     "md5": "571cf954b3c76445b9fd5c36b7ced60c"
+    },
+    {
+     "path": "M2/model/M2_LoadInjection_Fxy.slx",
+     "md5": "0f2f8a8b9ac527bfa58c28401acdb829"
+    }
+   ],
+   "x_gates": [
+    "P1",
+    "P2"
+   ]
+  }
+ ]
+}
