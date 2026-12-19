@@ -1,7 +1,9 @@
 # MS02P08B addendum: how much of the load error comes from each wrong parameter
 
-**DRAFT, 19 December 2026. Not approved, not frozen, not run.** It needs Suhail's approval. After the
-freeze this file is not edited; results and any failed prediction go in `RESULTS.md` in this folder.
+**FROZEN, 2026-12-19, before the full run.** Approved by Suhail, who typed "yes" on 2026-12-19, 08:49 UTC.
+Smoke check 2 passed on MATLAB Online from `fccaad4` with no file changed (log outside the repository:
+`/MATLAB Drive/p08b_logs/p08b_smoke_online_2.txt`, MD5 `4134a169e864145a1dbe7ff9f454d2d3`). This file is not
+edited after the freeze; results and any failed prediction go in `RESULTS.md` in this folder.
 
 **Protocol followed:** `RESEARCH_PROTOCOL/`, as far as it is readable. `CLAIMS_INTEGRITY_PROTOCOL.md`
 stops in section 9 and `CODE_EXPLAINABILITY_PROTOCOL.md` stops in section 6 (truncated in git), so
