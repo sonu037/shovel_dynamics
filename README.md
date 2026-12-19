@@ -13,6 +13,9 @@ Layout:
                     Stage 1 report. Start at M1/M1_CLOSURE.md
 - M2/               active: 00_design, 00_archive, 01..08 experiments,
                     scripts, figures, model. See M2_README.md
+- registry/         the single index (19 Dec 2026): experiments, runs, files,
+                    figures, quotable numbers, branches, papers. Start at
+                    registry/README.md; check with registry/tools/check_registry.py
 - papers_library/   papers.md, .bib, rankings
 - meetings/         CMPDI docs, minutes
 - reference/        source material

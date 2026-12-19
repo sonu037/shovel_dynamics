@@ -1,0 +1,136 @@
+path,exp_id,format,bytes,git_blob,first_commit,made_by,provenance,paper_use,notes
+M1/comms/equations/png/eqCore_black.png,M1-COMMS,png,39806,cb2093a8970bd09d1198b3e496c7ffc85461a71d,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqCore_navy.png,M1-COMMS,png,40724,b2ec945948199c6030c169f5ff8de176b8d37ad9,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqCrowd_black.png,M1-COMMS,png,70337,37726307f9ea21255b666537a4dc82ff29786b27,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqCrowd_navy.png,M1-COMMS,png,72353,510d84cd9e5394afad113c2dfcc48e8684488b2d,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqEL_black.png,M1-COMMS,png,39288,3411ac852d015246afd144623c34691cd5195cdc,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqEL_navy.png,M1-COMMS,png,40473,e25dde8a3b05494039290d63ed6c59b56160b08f,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqHPINN_black.png,M1-COMMS,png,40869,0155cd9cc4ac5a7cb996072a703a0d7e3c5ca9b8,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqHPINN_navy.png,M1-COMMS,png,42198,d65f803d26f21ed0beffc6a7fb8e9fd3e5bf57a7,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqLS_black.png,M1-COMMS,png,54212,23e09d533b4c3fe6a0efd0e515e3a94752e057d4,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqLS_navy.png,M1-COMMS,png,55798,2e434ab9abe579f8d30556c0cf679ceb5264396c,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqLever_black.png,M1-COMMS,png,66993,3b4b6ac27ad0df13efabdef0d71021a39ad8a8d5,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqLever_navy.png,M1-COMMS,png,69184,75ed29d249ea691d855330a39085e9a638300eb8,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqManip_black.png,M1-COMMS,png,69563,55caa9b19089b85e556d17d46be09fe337b8c426,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqManip_navy.png,M1-COMMS,png,71459,ca7123326de5bb422d50a05a79de25fc2e2d9e22,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqMetrics_black.png,M1-COMMS,png,126775,46a378b9494f24b3cde2450df7d115a13424a9ae,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqMetrics_navy.png,M1-COMMS,png,131215,fbfcc298ce68b13b384965e7f75a108204855d48,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqRegressor_black.png,M1-COMMS,png,66406,d68a64cb7e79344f57eb12ca1e686f96461c1a06,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqRegressor_navy.png,M1-COMMS,png,68314,2ba0f5bc24e6ef7726467dd9be69edd908b611b5,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqSaddle_black.png,M1-COMMS,png,89542,ad622d955b17788c12eaea8d02858c63acb0ffa0,d9d2e3a,,schematic,,Equation image.
+M1/comms/equations/png/eqSaddle_navy.png,M1-COMMS,png,92224,2815b5f810fac922ba7610bfb90202fd3a018ab5,d9d2e3a,,schematic,,Equation image.
+M1/comms/figures/fig1a_machine.pdf,M1-COMMS,pdf,40801,522dbb8593c0859190f4fcc378a3ea951a9e36fe,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/comms/figures/fig1a_machine_300dpi.png,M1-COMMS,png,665815,dfbf6607bd9d952ca067805dfba98ee00404c385,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/comms/figures/fig1b_abstraction.pdf,M1-COMMS,pdf,58504,6e38e89b873de83172937e6573cd655a185f7ae7,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/comms/figures/fig1b_abstraction_300dpi.png,M1-COMMS,png,377630,84e8804b8079f3461e696a8b2bfe13be9938b47c,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/comms/figures/fig_skeleton_2dof.pdf,M1-COMMS,pdf,46144,4a25f08bb6636d3a71212ece7dbdc1eba0fc45d1,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/comms/figures/fig_skeleton_2dof_300dpi.png,M1-COMMS,png,381049,305c427c346b0032e521778b85f5878b8e986db9,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/comms/figures/fig_skeleton_3d.pdf,M1-COMMS,pdf,44180,a2a38be521e55a4474964697f408b24eceb6d97b,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/comms/figures/fig_skeleton_3d_300dpi.png,M1-COMMS,png,370627,9e893a417691b7d170cdd4fa6d19ba0d8f83a090,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/comms/figures_src/fig_architecture.pdf,M1-COMMS,pdf,39089,bf5e79b7dc2abc8e662de3b0c70ad6b4d12ce93e,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/comms/figures_src/fig_architecture.svg,M1-COMMS,svg,2952,09f573b3c375f8b854bafe7a9947ac7a2b952a8c,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/comms/figures_src/fig_architecture_300dpi.png,M1-COMMS,png,181118,f4b8f13e6439f81c692875db086c310b12115aaf,d9d2e3a,,unverified,,Communication material; check before reuse.
+M1/experiments/2026-07-07_stage1_final/figures/fig_A3_excitation.pdf,M1-S1,pdf,16964,0ff9bbd038c06948542df6fb8dc2f3c9da91248f,d9d2e3a,M1/scripts/make_stage1_figures.m,unverified,,Superseded record (M1-S1).
+M1/experiments/2026-07-07_stage1_final/figures/fig_B1_revolute_validation.pdf,M1-S1,pdf,23726,a0b594b5c33ff2503c0ec95ecc196e3757384ad1,d9d2e3a,M1/scripts/make_stage1_figures.m,unverified,,Superseded record (M1-S1).
+M1/experiments/2026-07-07_stage1_final/figures/fig_B2_prismatic_validation.pdf,M1-S1,pdf,19114,cbb8e7de910803ecf7d3eaf3d94308c58ddc96a7,d9d2e3a,M1/scripts/make_stage1_figures.m,unverified,,Superseded record (M1-S1).
+M1/experiments/2026-07-07_stage1_final/figures/fig_B3_identification_ci.pdf,M1-S1,pdf,12228,65a3f787ad889fce6a0596cc8a2692b748e11f48,d9d2e3a,M1/scripts/make_stage1_figures.m,unverified,,Superseded record (M1-S1).
+M1/experiments/2026-07-07_stage1_final/figures/fig_B4_residual_channel.pdf,M1-S1,pdf,23299,df66e7333fd398b0aa1b7cfed0ed4d2841a00d19,d9d2e3a,M1/scripts/make_stage1_figures.m,unverified,,Superseded record (M1-S1).
+M1/experiments/2026-07-07_stage1_final/figures/fig_C1_gradient_vs_sensed.pdf,M1-S1,pdf,29141,51e7d0651338bed53bd90e890e09aad08b0a125f,d9d2e3a,M1/scripts/make_stage1_figures.m,unverified,,Superseded record (M1-S1).
+M1/experiments/2026-07-15_trim_ablation/fig_A.png,M1-TRIM,png,139299,6a72a77ccec47f123f235f2326efe055cf9d0e06,d9d2e3a,,unverified,,No plotting script committed.
+M1/experiments/2026-07-15_trim_ablation/fig_B.png,M1-TRIM,png,97054,c6a6039c8e8b3d8e180cad445073fb717f99a97e,d9d2e3a,,unverified,,No plotting script committed.
+M1/experiments/2026-07-15_trim_ablation/fig_C.pdf,M1-TRIM,pdf,190298,651dd13ce5a9f094653aea5b01e49d0d69786f30,d9d2e3a,,unverified,,No plotting script committed.
+M1/experiments/coulomb_friction_verification.png,M1-COULOMB,png,62556,914ad7cdc9dd70c95f5fc42f2289bba850cebc15,d9d2e3a,,unverified,,"No script, log or README."
+M1/thesis/figures/fishbone_thesis.pdf,M1-COMMS,pdf,20148,c5e375af7f6769e09d01c9b3ecfdc92684d0d861,d9d2e3a,,unverified,,
+M1/thesis/figures/fishbone_thesis.svg,M1-COMMS,svg,3748,be34deb09198261948f04f2f32b40d07d2bdca15,d9d2e3a,,unverified,,
+M1/thesis/figures/fishbone_thesis_300dpi.png,M1-COMMS,png,207338,7affe4b3058fc2c8635f18a2953b7169bfe571d3,d9d2e3a,,unverified,,
+M1/thesis_figures/fig_architecture.pdf,M1-COMMS,pdf,39089,bf5e79b7dc2abc8e662de3b0c70ad6b4d12ce93e,d9d2e3a,,schematic,,Architecture drawing.
+M1/thesis_figures/fig_architecture_300dpi.png,M1-COMMS,png,181118,f4b8f13e6439f81c692875db086c310b12115aaf,d9d2e3a,,schematic,,Architecture drawing.
+M2/audit/MS02P03_P04_audit_2026-12-03/old_deck_figures/M2g_P03_collapse.png,AUD-MS02P03P04,png,178405,fa671ca627ccae6cd0cd7903d8f9fbde6032bc26,ee4955c,,not-from-data,,Old deck figures drawn by uncommitted matplotlib scripts; kept as audit evidence.
+M2/audit/MS02P03_P04_audit_2026-12-03/old_deck_figures/M2g_P04_admissibility.png,AUD-MS02P03P04,png,92722,38631fcc74163e22e718deb33fab6a1f1dde0052,ee4955c,,not-from-data,,Old deck figures drawn by uncommitted matplotlib scripts; kept as audit evidence.
+M2/audit/MS02P03_P04_audit_2026-12-03/old_deck_figures/M2g_P04_trajectories.png,AUD-MS02P03P04,png,443904,b63578028d042d023cd8db686a1e7112781405e9,ee4955c,,not-from-data,,Old deck figures drawn by uncommitted matplotlib scripts; kept as audit evidence.
+M2/audit/MS02P03_P04_audit_2026-12-03/old_deck_figures/P03_from_receipts.png,AUD-MS02P03P04,png,145347,c3ba1027b66b0dc3dc4e9ea5080c9c03f04e74ad,ee4955c,,not-from-data,,Old deck figures drawn by uncommitted matplotlib scripts; kept as audit evidence.
+M2/audit/MS02P03_P04_audit_2026-12-03/old_deck_figures/P04_from_receipts.png,AUD-MS02P03P04,png,205888,03156b90bfeb3c961d0c5ee994dabcf2c16d4738,ee4955c,,not-from-data,,Old deck figures drawn by uncommitted matplotlib scripts; kept as audit evidence.
+M2/experiments/05_configuration_sweep/rev2/MS02P05_map1_20261118_145954.png,MS02P05-run1118,png,63481,d433d83ef4e4efebe60129873e842b5d7a59c1e8,d28d698,M2/scripts/run_MS02P05_configuration.m,run-script,,Maps written by the run.
+M2/experiments/05_configuration_sweep/rev2/MS02P05_map2_20261118_145954.png,MS02P05-run1118,png,41384,10f8ff97e1fb209d7149ebeb31c255a1a94a0e4e,d28d698,M2/scripts/run_MS02P05_configuration.m,run-script,,Maps written by the run.
+M2/experiments/05_configuration_sweep/rev2/MS02P05_map3_20261118_145954.png,MS02P05-run1118,png,151449,83e076c93b25a039203b0bca8eff7b9c34bc475e,d28d698,M2/scripts/run_MS02P05_configuration.m,run-script,,Maps written by the run.
+M2/experiments/05_configuration_sweep/rev2/MS02P05_map4_20261118_145954.png,MS02P05-run1118,png,50205,d293af1739beda7bd70181dac6c6c53591725b98,d28d698,M2/scripts/run_MS02P05_configuration.m,run-script,,Maps written by the run.
+M2/experiments/06_identifiability/rev2/MS02P06_rev2_F1_angle_vs_Ln.pdf,MS02P06-rev2,pdf,38476,a571b016b1ec9e89a181e9677682cfc12354e491,6eeb535,M2/scripts/plot_MS02P06_rev2.m,from-data,,MS02P06_rev2_figures_log.txt in folder.
+M2/experiments/06_identifiability/rev2/MS02P06_rev2_F1_angle_vs_Ln.png,MS02P06-rev2,png,110428,0bff39bbe021309ce8c5184bb890467acbf42ee5,6eeb535,M2/scripts/plot_MS02P06_rev2.m,from-data,,MS02P06_rev2_figures_log.txt in folder.
+M2/experiments/06_identifiability/rev2/MS02P06_rev2_F2_kappa_vs_Ln.pdf,MS02P06-rev2,pdf,39710,c4bf54a46836f4113282c019b12596001d8989b5,6eeb535,M2/scripts/plot_MS02P06_rev2.m,from-data,,MS02P06_rev2_figures_log.txt in folder.
+M2/experiments/06_identifiability/rev2/MS02P06_rev2_F2_kappa_vs_Ln.png,MS02P06-rev2,png,101661,3acfac97a2d17d65a653ef5e26849b3bca9e9ca6,6eeb535,M2/scripts/plot_MS02P06_rev2.m,from-data,,MS02P06_rev2_figures_log.txt in folder.
+M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F1_Izz_vs_dc.pdf,MS02P07-rev2,pdf,28704,d419e2f3571abca5f8293840854122dab0458f54,029e0ff,M2/scripts/plot_MS02P07_rev2.m,from-data,,MS02P07_rev2_figures_log.txt in folder.
+M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F1_Izz_vs_dc.png,MS02P07-rev2,png,123437,1a7c55b1b82c5fc1ae789524f76778c624e0b65b,029e0ff,M2/scripts/plot_MS02P07_rev2.m,from-data,,MS02P07_rev2_figures_log.txt in folder.
+M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F2_bias_vs_dc.pdf,MS02P07-rev2,pdf,28312,449bca4cb83aa91cfb67694e41edd4e8fab26a43,029e0ff,M2/scripts/plot_MS02P07_rev2.m,from-data,,MS02P07_rev2_figures_log.txt in folder.
+M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F2_bias_vs_dc.png,MS02P07-rev2,png,119557,404b7f902a39aa2b9a6d874b002c97be32bc2199,029e0ff,M2/scripts/plot_MS02P07_rev2.m,from-data,,MS02P07_rev2_figures_log.txt in folder.
+M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F3_error_vs_Ln.pdf,MS02P07-rev2,pdf,28635,a6a8cf4ab4850338c85e0f5342eb90a4a2220167,029e0ff,M2/scripts/plot_MS02P07_rev2.m,from-data,,MS02P07_rev2_figures_log.txt in folder.
+M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F3_error_vs_Ln.png,MS02P07-rev2,png,74153,2f1b2c6dc03c11c38ea84ca9dd374756c5a82872,029e0ff,M2/scripts/plot_MS02P07_rev2.m,from-data,,MS02P07_rev2_figures_log.txt in folder.
+M2/figures/M2_fig1_station_confounding.fig,M2-FIGS-LEGACY,fig,169536,c21d739db96c60a906160d41054a6701a4a120d4,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig1_station_confounding.pdf,M2-FIGS-LEGACY,pdf,513947,15e876bb6afb7c1ce7982e485822944058f862f9,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig1_station_confounding.png,M2-FIGS-LEGACY,png,499886,3ef1011b3518ed6d80852d9af11dcace4aa23b57,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig2_recovery_error.fig,M2-FIGS-LEGACY,fig,25045,5dc7325e09600b63426158374fb3d669c676a27b,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig2_recovery_error.pdf,M2-FIGS-LEGACY,pdf,77182,23bb9dfa9c74cb21a609b2c60f60d8f1cf8f8cc8,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig2_recovery_error.png,M2-FIGS-LEGACY,png,117258,b4e8d5111235dd76fc409594463f95fa5acf3b64,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig3_verification.fig,M2-FIGS-LEGACY,fig,303052,b07e4091d5a36347f94aa204c922f60e42573b4b,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig3_verification.pdf,M2-FIGS-LEGACY,pdf,229014,03fde3c38d18c02e3caae3691c958af2a4125e0f,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig3_verification.png,M2-FIGS-LEGACY,png,357065,698a505df1d886ee0a163f6d1a8f674ef08d2c41,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig4_rho_prediction_vs_measurement.fig,M2-FIGS-LEGACY,fig,21692,4db63fb396b3238d1c7c93cfd40150af8e5c8921,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig4_rho_prediction_vs_measurement.pdf,M2-FIGS-LEGACY,pdf,26001,07edcb0666a434aa6f2a53d6c61f62837e399139,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/M2_fig4_rho_prediction_vs_measurement.png,M2-FIGS-LEGACY,png,162372,08986a5ee3e6d102c7566d2e9c57afcd864cea0b,d9d2e3a,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/P03_P04/F1_P03_error_vs_amplitude.pdf,AUD-MS02P03P04,pdf,111406,cc2205480d82c010ec0e1c494c9b49efc66be3f5,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F1_P03_error_vs_amplitude.png,AUD-MS02P03P04,png,226145,0cbe1ff1be455e991ec00a74d273d270dff0146b,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F2_P03_collapse.pdf,AUD-MS02P03P04,pdf,318615,13eee3cabeb752c8df04972ac0ec78156b199645,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F2_P03_collapse.png,AUD-MS02P03P04,png,157011,f74bc5d915e6b974d7e13374b242745a0febeed3,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F3_P04_vertical_separability.pdf,AUD-MS02P03P04,pdf,48982,cd8759bf6caec38df38ee83b310aea3241c9703a,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F3_P04_vertical_separability.png,AUD-MS02P03P04,png,109142,fbddb3d6a69cc2c17263be278554667825173a76,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F4_P04_horizontal_vs_vertical.pdf,AUD-MS02P03P04,pdf,66888,76a95d946b9180f4841fac0dd2145148ec59c0e6,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F4_P04_horizontal_vs_vertical.png,AUD-MS02P03P04,png,132492,a189a6d1beee29a07db864bdb0f6c3c88daa7e9d,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F5_P04_crowd_trajectories.pdf,AUD-MS02P03P04,pdf,295144,cdddaa1039d6a0f6d63a19fd4dc5280d5d67f6b3,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F5_P04_crowd_trajectories.png,AUD-MS02P03P04,png,304357,03af638d8d590e25206e39ec30cd81cac8e3bed3,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F6_P04_admissibility.pdf,AUD-MS02P03P04,pdf,23589,190219fe9536bb5cf3bcf582e2fd84c45236876b,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F6_P04_admissibility.png,AUD-MS02P03P04,png,120499,1069dc905631e07664d5c98c4a1c818756475a91,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F7_P04_error_vs_omega.pdf,AUD-MS02P03P04,pdf,72219,6d8baadab6b4927ec46d4313b82774881d181b20,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F7_P04_error_vs_omega.png,AUD-MS02P03P04,png,109519,b9aba875562f2acedbc370330e4b07eec09e1e2e,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F8_P03_crowd_and_two_channel.pdf,AUD-MS02P03P04,pdf,67720,b0b3e99ce47b4ba512faa1dd3daa0de74ae0832c,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/P03_P04/F8_P03_crowd_and_two_channel.png,AUD-MS02P03P04,png,195603,e8d0ed2757a790a4941e23bcecfaa4562d0b4439,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/working/M2case01_accelerations.fig,M2-FIGS-LEGACY,fig,31680,decb3d5ffff4c75d7500b03a05c2b9334e0a14a0,d9d2e3a,,unverified,,Working figures (README in folder).
+M2/figures/working/M2case01_analytical_JTF.fig,M2-FIGS-LEGACY,fig,33079,f45dbe6c1b5d6e180c000789fb97a017cc5fea51,d9d2e3a,,unverified,,Working figures (README in folder).
+M2/figures/working/M2case01_kinematic_trajectory.fig,M2-FIGS-LEGACY,fig,59721,e0fba40a53ea5be52fe7eb338e4e073db8930de7,d9d2e3a,,unverified,,Working figures (README in folder).
+M2/figures/working/M2case01_measured_efforts.fig,M2-FIGS-LEGACY,fig,33120,41747f8fd0a757158967a89996cbe4526c32d81f,d9d2e3a,,unverified,,Working figures (README in folder).
+M2/figures/working/M2case01_measured_vs_M1model.fig,M2-FIGS-LEGACY,fig,63936,3c2cf955199def360d81318a63ce5bf5708a2987,d9d2e3a,,unverified,,Working figures (README in folder).
+M2/figures/working/M2case01_normalized_recovery.fig,M2-FIGS-LEGACY,fig,49764,1a512f894c651763494ac79303d0ca83b953dd8b,d9d2e3a,,unverified,,Working figures (README in folder).
+M2/figures/working/M2case01_residual_regression.fig,M2-FIGS-LEGACY,fig,28696,7ff2b47fcdc672ea6e7c2f8adf8a604b11933755,d9d2e3a,,unverified,,Working figures (README in folder).
+M2/figures/working/M2case01_residual_vs_JTF.fig,M2-FIGS-LEGACY,fig,56765,bde2e8117c3f94602ed95908270142201b86dbb6,d9d2e3a,,unverified,,Working figures (README in folder).
+M2/figures/working/M2case01_residuals.fig,M2-FIGS-LEGACY,fig,33030,6861be5c249cb30732ab02416e7551b6f80bedc2,d9d2e3a,,unverified,,Working figures (README in folder).
+M3/audit_registers/Literature To M2 M3 Mapping.pdf,M3-REPORTS,pdf,193152,151894243295a16507f824a558f917f18fabc5eb,d9d2e3a,,unverified,,
+M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.png,MS03-IND1,png,241037,25dd41c9600fdf77e257b82705690902e2211872,0dd6fa9,M3/scripts/run_MS03_IND1_on_P08B.m,run-script,,
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.png,MS04-IND1,png,74138,b7e468c6c37d1e4347d18e59caf4e9b3595a85f8,2fd00f4,M4/scripts/run_MS04_IND1_noise_on_P08B.m,run-script,,164446 is the official run; 182422 and 182450 are DIRTY reruns kept as a record.
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_182422.png,MS04-IND1,png,74221,9f8f8c48bfa6997e95b9ffb30f9607f2d8258d76,30e0688,M4/scripts/run_MS04_IND1_noise_on_P08B.m,run-script,,164446 is the official run; 182422 and 182450 are DIRTY reruns kept as a record.
+M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_182450.png,MS04-IND1,png,74544,89304a29712d73ad338c24aa36b2052a6ade9b08,30e0688,M4/scripts/run_MS04_IND1_noise_on_P08B.m,run-script,,164446 is the official run; 182422 and 182450 are DIRTY reruns kept as a record.
+deck/figures/equations/M1_0.png,PAPER1,png,43301,f099d16834f74bd8a476da6bc8245b2c0ac04137,7ef3f04,deck/build_deck.py,schematic,,Equation image.
+deck/figures/equations/MS02P01_0.png,PAPER1,png,54659,ef7d0a58cea20d6fc9bc6f8481e3a6edcff14d5f,7ef3f04,deck/build_deck.py,schematic,,Equation image.
+deck/figures/equations/MS02P02_0.png,PAPER1,png,45363,a1eb8640b1d6503d304c12d2012eb241346450d4,7ef3f04,deck/build_deck.py,schematic,,Equation image.
+deck/figures/m1_closure_param_errors.png,PAPER1,png,125310,b664fc796d022ded0f4179f3b38cb7033020d18f,9fe1c3b,deck/make_deck_figures.m,from-data,,Numbers checked against register.json before each deck build.
+deck/figures/ms02p01_floor.png,PAPER1,png,170284,ca77bf5e0e52ff36819e16b0f66b811aed62ca4e,9fe1c3b,deck/make_deck_figures.m,from-data,,Numbers checked against register.json before each deck build.
+deck/figures/ms02p02_fxy.png,PAPER1,png,265335,ed9dbeebde84c33935438dcd577badce1075b99c,9fe1c3b,deck/make_deck_figures.m,from-data,,Numbers checked against register.json before each deck build.
+papers/paper1_identifiability_gmo/figures/fig1a_machine.pdf,PAPER1,pdf,40801,522dbb8593c0859190f4fcc378a3ea951a9e36fe,d9d2e3a,,schematic,,Machine and abstraction drawings.
+papers/paper1_identifiability_gmo/figures/fig1a_machine_300dpi.png,PAPER1,png,665815,dfbf6607bd9d952ca067805dfba98ee00404c385,d9d2e3a,,schematic,,Machine and abstraction drawings.
+papers/paper1_identifiability_gmo/figures/fig1b_abstraction.pdf,PAPER1,pdf,58504,6e38e89b873de83172937e6573cd655a185f7ae7,d9d2e3a,,schematic,,Machine and abstraction drawings.
+papers/paper1_identifiability_gmo/figures/fig1b_abstraction_300dpi.png,PAPER1,png,377630,84e8804b8079f3461e696a8b2bfe13be9938b47c,d9d2e3a,,schematic,,Machine and abstraction drawings.
+papers/paper1_identifiability_gmo/figures/fig_discrete_foh_tracking.pdf,PAPER1,pdf,62026,f7374cb9d30cb596f0f0f73fac8babe58d6cf764,d9d2e3a,papers/paper1_identifiability_gmo/generate_figures.py (also generate_paper1_figures.m),unverified,,Audit of 3 Dec: paper 1 figures 1 and 4 are not drawn from data. Rebuild from RESULTS.json.
+papers/paper1_identifiability_gmo/figures/fig_discrete_foh_tracking.png,PAPER1,png,226254,a973cf43e0faa48823f0708e092ee950121322bd,d9d2e3a,papers/paper1_identifiability_gmo/generate_figures.py (also generate_paper1_figures.m),unverified,,Audit of 3 Dec: paper 1 figures 1 and 4 are not drawn from data. Rebuild from RESULTS.json.
+papers/paper1_identifiability_gmo/figures/fig_identifiability_svd.pdf,PAPER1,pdf,48059,c485bcfdb11cf271a4696adf8b6889b0bb1193b3,d9d2e3a,papers/paper1_identifiability_gmo/generate_figures.py (also generate_paper1_figures.m),unverified,,Audit of 3 Dec: paper 1 figures 1 and 4 are not drawn from data. Rebuild from RESULTS.json.
+papers/paper1_identifiability_gmo/figures/fig_identifiability_svd.png,PAPER1,png,184074,f0b9fd5b3fd6df50df0dc91f6e5cf3cad74683f0,d9d2e3a,papers/paper1_identifiability_gmo/generate_figures.py (also generate_paper1_figures.m),unverified,,Audit of 3 Dec: paper 1 figures 1 and 4 are not drawn from data. Rebuild from RESULTS.json.
+papers/paper1_identifiability_gmo/figures/fig_kfgmo_noise_suppression.pdf,PAPER1,pdf,101907,570a7a019f3e5d1c74eb050e25428f6f8e3e7c77,d9d2e3a,papers/paper1_identifiability_gmo/generate_figures.py (also generate_paper1_figures.m),unverified,,Audit of 3 Dec: paper 1 figures 1 and 4 are not drawn from data. Rebuild from RESULTS.json.
+papers/paper1_identifiability_gmo/figures/fig_kfgmo_noise_suppression.png,PAPER1,png,259155,0eab62098f8634e174f5e38eb82cda1ee5e3bc02,d9d2e3a,papers/paper1_identifiability_gmo/generate_figures.py (also generate_paper1_figures.m),unverified,,Audit of 3 Dec: paper 1 figures 1 and 4 are not drawn from data. Rebuild from RESULTS.json.
+papers/paper1_identifiability_gmo/figures/fig_skeleton_2dof.pdf,PAPER1,pdf,46144,4a25f08bb6636d3a71212ece7dbdc1eba0fc45d1,d9d2e3a,,schematic,,Skeleton drawing.
+papers/paper1_identifiability_gmo/figures/fig_skeleton_2dof_300dpi.png,PAPER1,png,381049,305c427c346b0032e521778b85f5878b8e986db9,d9d2e3a,,schematic,,Skeleton drawing.
+papers/paper1_identifiability_gmo/figures/fig_skeleton_3d.pdf,PAPER1,pdf,44180,a2a38be521e55a4474964697f408b24eceb6d97b,d9d2e3a,,schematic,,Skeleton drawing.
+papers/paper1_identifiability_gmo/figures/fig_skeleton_3d_300dpi.png,PAPER1,png,370627,9e893a417691b7d170cdd4fa6d19ba0d8f83a090,d9d2e3a,,schematic,,Skeleton drawing.
+papers/paper1_identifiability_gmo/figures/fig_torquedriven_deflection.pdf,PAPER1,pdf,90117,8aa9d4a98be042d2564656ef1c0382d680c5a21d,d9d2e3a,papers/paper1_identifiability_gmo/generate_figures.py (also generate_paper1_figures.m),unverified,,Audit of 3 Dec: paper 1 figures 1 and 4 are not drawn from data. Rebuild from RESULTS.json.
+papers/paper1_identifiability_gmo/figures/fig_torquedriven_deflection.png,PAPER1,png,163491,fdf549f07b6e35ee9e9269ba36e1df6e6d849464,d9d2e3a,papers/paper1_identifiability_gmo/generate_figures.py (also generate_paper1_figures.m),unverified,,Audit of 3 Dec: paper 1 figures 1 and 4 are not drawn from data. Rebuild from RESULTS.json.
+papers/paper2_electromechanical_drive/figures/fig1_foc_and_power_balance.pdf,PAPER2-DRAFT,pdf,47104,d09cc42d8a3a6f25206887f397254bb92eb0cddc,da8c4e4,M5/scripts/generate_paper2_figures.m,unverified,,M5 is a frozen draft model.
+papers/paper2_electromechanical_drive/figures/fig1_foc_and_power_balance.png,PAPER2-DRAFT,png,168697,3310a32ee67fad7068c7327a7dc1c9322d3c6309,da8c4e4,M5/scripts/generate_paper2_figures.m,unverified,,M5 is a frozen draft model.
+papers/paper2_electromechanical_drive/figures/fig2_spong_observer_and_impact.pdf,PAPER2-DRAFT,pdf,35062,154177a8132d7a747c79e9f6c7a28bdf3f1404ca,da8c4e4,M5/scripts/generate_paper2_figures.m,unverified,,M5 is a frozen draft model.
+papers/paper2_electromechanical_drive/figures/fig2_spong_observer_and_impact.png,PAPER2-DRAFT,png,143121,99bb042813f97c793a9b4559560c5b6c8ea0ff24,da8c4e4,M5/scripts/generate_paper2_figures.m,unverified,,M5 is a frozen draft model.
+papers/paper2_electromechanical_drive/figures/fig3_thermal_drift_detuning.pdf,PAPER2-DRAFT,pdf,32794,e11f9739f96fa90cf3f750a5134af75e9f73be81,da8c4e4,M5/scripts/generate_paper2_figures.m,unverified,,M5 is a frozen draft model.
+papers/paper2_electromechanical_drive/figures/fig3_thermal_drift_detuning.png,PAPER2-DRAFT,png,162373,2bdb73402c214fe7b11e41b9edbc767ed48ea81a,da8c4e4,M5/scripts/generate_paper2_figures.m,unverified,,M5 is a frozen draft model.

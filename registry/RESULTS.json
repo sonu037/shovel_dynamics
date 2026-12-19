@@ -1,0 +1,781 @@
+{
+ "_rules": [
+  "One entry per number a paper, deck or claims row may quote. The number must be read from the archived file named in 'check', never typed from memory.",
+  "registry/tools/check_registry.py verifies every check; any mismatch fails the check (exit code 1).",
+  "Field paths: MATLAB names joined by '.', struct/cell elements as (k), numeric elements as [k]; k is 1-based (MATLAB order).",
+  "value checks: |got - value| <= atol + rtol*|value|; 'den' divides the field by a second field. all_true/all_false: every element under the field.",
+  "Add entries in the 'record' step of an experiment, in the same commit as its RESULTS.md and claims row. Never edit a value to make a check pass: a failing check is a finding."
+ ],
+ "entries": [
+  {
+   "id": "R001",
+   "exp_id": "M1-CLOSE",
+   "claims_key": "M1 reproduced at HEAD (closure case A)",
+   "quantity": "Izz identified, case B",
+   "unit": "kg m^2",
+   "source_doc": "deck/register.json",
+   "check": {
+    "type": "value",
+    "file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat",
+    "field": "S.Izz_B",
+    "value": 125803.6,
+    "rtol": 1e-06
+   }
+  },
+  {
+   "id": "R002",
+   "exp_id": "M1-CLOSE",
+   "claims_key": "M1C friction-law mismatch: sign column on a tanh plant (case D)",
+   "quantity": "fv3 relative error, case D (sign column on tanh plant)",
+   "unit": "1",
+   "source_doc": "deck/register.json",
+   "check": {
+    "type": "value",
+    "file": "M1/experiments/2026-12-02_m1_closure/M1_closure_summary.mat",
+    "field": "S.errD[4]",
+    "value": 0.0363,
+    "rtol": 0.01
+   }
+  },
+  {
+   "id": "R003",
+   "exp_id": "MS02P01-rev2",
+   "claims_key": "MS02P01 rev2: what sets the zero-force floor",
+   "quantity": "q3 zero-force floor, original damping",
+   "unit": "N m",
+   "source_doc": "RESULTS in log; deck/register.json",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat",
+    "field": "S.floorA[1]",
+    "value": 1.99955e-06,
+    "rtol": 1e-05
+   }
+  },
+  {
+   "id": "R004",
+   "exp_id": "MS02P01-rev2",
+   "claims_key": "MS02P01 rev2: what sets the zero-force floor",
+   "quantity": "q3 zero-force floor, exact damping",
+   "unit": "N m",
+   "source_doc": "deck/register.json",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/01_zero_force/rev2/MS02P01_rev2_summary.mat",
+    "field": "S.floorB[1]",
+    "value": 1.862645e-09,
+    "rtol": 1e-05
+   }
+  },
+  {
+   "id": "R005",
+   "exp_id": "MS02P02-rev2",
+   "claims_key": "MS02P02 rev2: recovery with a horizontal force",
+   "quantity": "q3 1-R^2 when Fx is dropped from J'F (control D2)",
+   "unit": "1",
+   "source_doc": "deck/register.json",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/02_known_load/rev2/MS02P02_rev2_summary.mat",
+    "field": "S.D2_oneMinusR2",
+    "value": 0.925,
+    "rtol": 0.001
+   }
+  },
+  {
+   "id": "R006",
+   "exp_id": "MS02P02-rev2",
+   "claims_key": "",
+   "quantity": "all gates and predictions pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/02_known_load/rev2/MS02P02_rev2_summary.mat",
+    "field": "S.pass"
+   }
+  },
+  {
+   "id": "R007",
+   "exp_id": "MS02P02-rev3",
+   "claims_key": "",
+   "quantity": "P1-P5 pass",
+   "unit": "",
+   "source_doc": "M2/experiments/02_known_load/rev3/RESULTS.md",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/02_known_load/rev3/MS02P02_rev3_summary.mat",
+    "field": "S.pass"
+   }
+  },
+  {
+   "id": "R008",
+   "exp_id": "MS02P02-rev3",
+   "claims_key": "",
+   "quantity": "gate G1 pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/02_known_load/rev3/MS02P02_rev3_summary.mat",
+    "field": "S.G1"
+   }
+  },
+  {
+   "id": "R009",
+   "exp_id": "MS02P02-rev3",
+   "claims_key": "",
+   "quantity": "gate G2 pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/02_known_load/rev3/MS02P02_rev3_summary.mat",
+    "field": "S.G2"
+   }
+  },
+  {
+   "id": "R010",
+   "exp_id": "MS02P02-rev3",
+   "claims_key": "",
+   "quantity": "run commit recorded in the result",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/02_known_load/rev3/MS02P02_rev3_summary.mat",
+    "field": "S.commit",
+    "value": "7c99be7"
+   }
+  },
+  {
+   "id": "R011",
+   "exp_id": "MS02P03-rev2",
+   "claims_key": "MS02P03 rev2: amplitude sweep with the horizontal force",
+   "quantity": "max |error| q3, original model, 10 kN",
+   "unit": "N m",
+   "source_doc": "M2/figures/P03_P04/FIGURES.md (F1)",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/03_amplitude_sweep/rev2/MS02P03_rev2_summary.mat",
+    "field": "S.ORIG.maxErr_q3[1]",
+    "value": 1.999448e-06,
+    "rtol": 1e-06
+   }
+  },
+  {
+   "id": "R012",
+   "exp_id": "MS02P03-rev2",
+   "claims_key": "MS02P03 rev2: amplitude sweep with the horizontal force",
+   "quantity": "max |error| q3, Fx = Fy, 1000 kN",
+   "unit": "N m",
+   "source_doc": "M2/figures/P03_P04/FIGURES.md (F1)",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/03_amplitude_sweep/rev2/MS02P03_rev2_summary.mat",
+    "field": "S.FXY_XY.maxErr_q3[6]",
+    "value": 7.916e-09,
+    "rtol": 0.001
+   }
+  },
+  {
+   "id": "R013",
+   "exp_id": "MS02P03-rev2",
+   "claims_key": "",
+   "quantity": "P1-P9 pass",
+   "unit": "",
+   "source_doc": "M2/experiments/03_amplitude_sweep/rev2/RESULTS.md",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/03_amplitude_sweep/rev2/MS02P03_rev2_summary.mat",
+    "field": "S.pass"
+   }
+  },
+  {
+   "id": "R014",
+   "exp_id": "MS02P04-rev2",
+   "claims_key": "MS02P04 rev2: frequency sweep with recorded trajectory, whole periods and horizontal load",
+   "quantity": "R_dyn(1.36)/R_dyn(pi/10), whole periods, wide stroke",
+   "unit": "1",
+   "source_doc": "claims.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/04_frequency_sweep/rev2/MS02P04_rev2_summary.mat",
+    "field": "S.ORIG_W.periods(5).R_dyn",
+    "value": 18.633,
+    "den": "S.ORIG_W.periods(1).R_dyn",
+    "atol": 0.0005
+   }
+  },
+  {
+   "id": "R015",
+   "exp_id": "MS02P04-rev2",
+   "claims_key": "MS02P04 rev2: frequency sweep with recorded trajectory, whole periods and horizontal load",
+   "quantity": "R_dyn(1.36)/R_dyn(pi/10), whole periods, narrow stroke",
+   "unit": "1",
+   "source_doc": "claims.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/04_frequency_sweep/rev2/MS02P04_rev2_summary.mat",
+    "field": "S.ORIG_N.periods(5).R_dyn",
+    "value": 18.662,
+    "den": "S.ORIG_N.periods(1).R_dyn",
+    "atol": 0.0005
+   }
+  },
+  {
+   "id": "R016",
+   "exp_id": "MS02P04-rev2",
+   "claims_key": "MS02P04 rev2: frequency sweep with recorded trajectory, whole periods and horizontal load",
+   "quantity": "1 - r(s_load, s_full), wide, pi/10, whole periods",
+   "unit": "1",
+   "source_doc": "M2/figures/P03_P04/FIGURES.md (F3)",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/04_frequency_sweep/rev2/MS02P04_rev2_summary.mat",
+    "field": "S.ORIG_W.periods(1).one_minus_r_full",
+    "value": 0.21,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R017",
+   "exp_id": "MS02P04-rev2",
+   "claims_key": "MS02P04 rev2: frequency sweep with recorded trajectory, whole periods and horizontal load",
+   "quantity": "1 - r(s_load, s_full), wide, 1.36 rad/s, whole periods",
+   "unit": "1",
+   "source_doc": "M2/figures/P03_P04/FIGURES.md (F3)",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/04_frequency_sweep/rev2/MS02P04_rev2_summary.mat",
+    "field": "S.ORIG_W.periods(5).one_minus_r_full",
+    "value": 0.0007746,
+    "rtol": 0.001
+   }
+  },
+  {
+   "id": "R018",
+   "exp_id": "MS02P04-rev2",
+   "claims_key": "",
+   "quantity": "P1-P10 pass",
+   "unit": "",
+   "source_doc": "M2/experiments/04_frequency_sweep/rev2/RESULTS.md",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/04_frequency_sweep/rev2/MS02P04_rev2_summary.mat",
+    "field": "S.pass"
+   }
+  },
+  {
+   "id": "R019",
+   "exp_id": "MS02P06-rev2",
+   "claims_key": "MS02P06 rev2: angle between the load column and the nuisance columns",
+   "quantity": "angle, saddle only, wide stroke, vertical load",
+   "unit": "deg",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/06_identifiability/rev2/MS02P06_rev2_results.mat",
+    "field": "RES.WIDE.saddle.V.angle_deg",
+    "value": 0.001449,
+    "atol": 5e-07
+   }
+  },
+  {
+   "id": "R020",
+   "exp_id": "MS02P06-rev2",
+   "claims_key": "MS02P06 rev2: angle between the load column and the nuisance columns",
+   "quantity": "kappa (unit-norm columns), saddle only, wide, vertical",
+   "unit": "1",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/06_identifiability/rev2/MS02P06_rev2_results.mat",
+    "field": "RES.WIDE.saddle.V.kappa_unit",
+    "value": 93924.0,
+    "atol": 0.5
+   }
+  },
+  {
+   "id": "R021",
+   "exp_id": "MS02P06-rev2",
+   "claims_key": "",
+   "quantity": "gates pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/06_identifiability/rev2/MS02P06_rev2_results.mat",
+    "field": "RES.gates"
+   }
+  },
+  {
+   "id": "R022",
+   "exp_id": "MS02P06-rev2",
+   "claims_key": "",
+   "quantity": "run from a clean commit",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_false",
+    "file": "M2/experiments/06_identifiability/rev2/MS02P06_rev2_results.mat",
+    "field": "RES.dirty"
+   }
+  },
+  {
+   "id": "R023",
+   "exp_id": "MS02P06-rev2",
+   "claims_key": "",
+   "quantity": "run commit recorded in the result",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/06_identifiability/rev2/MS02P06_rev2_results.mat",
+    "field": "RES.commit",
+    "value": "714e3fa"
+   }
+  },
+  {
+   "id": "R024",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "",
+   "quantity": "case 46 is the wide calibration set",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.cases(46).set",
+    "value": "CAL_W"
+   }
+  },
+  {
+   "id": "R025",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "",
+   "quantity": "case 46 is saddle only",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.cases(46).choice",
+    "value": "S"
+   }
+  },
+  {
+   "id": "R026",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "MS02P07 rev2: effect of a wrong COG lever arm c on a least-squares identifier and on the recovered load",
+   "quantity": "case 46 dc",
+   "unit": "m",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.cases(46).dc",
+    "value": 0.1,
+    "rtol": 1e-12
+   }
+  },
+  {
+   "id": "R027",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "MS02P07 rev2: effect of a wrong COG lever arm c on a least-squares identifier and on the recovered load",
+   "quantity": "identified I_zz, saddle only, wide, dc = +0.10 m (true 287,900)",
+   "unit": "kg m^2",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.cases(46).theta[2]",
+    "value": -127392,
+    "atol": 0.5
+   }
+  },
+  {
+   "id": "R028",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "",
+   "quantity": "case 56 is calibrated on both trajectories",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.cases(56).set",
+    "value": "CAL_W+CAL_N"
+   }
+  },
+  {
+   "id": "R029",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "",
+   "quantity": "case 56 is saddle only",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.cases(56).choice",
+    "value": "S"
+   }
+  },
+  {
+   "id": "R030",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "MS02P07 rev2: effect of a wrong COG lever arm c on a least-squares identifier and on the recovered load",
+   "quantity": "identified I_zz, saddle only, both trajectories, dc = +0.10 m",
+   "unit": "kg m^2",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.cases(56).theta[2]",
+    "value": 45732,
+    "atol": 0.5
+   }
+  },
+  {
+   "id": "R031",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "MS02P07 rev2: effect of a wrong COG lever arm c on a least-squares identifier and on the recovered load",
+   "quantity": "held-out Fy bias, saddle only, both trajectories, dc = +0.10 m",
+   "unit": "kN",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.cases(56).pooled.Fy_bias",
+    "value": -3.604,
+    "atol": 0.0005
+   }
+  },
+  {
+   "id": "R032",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "MS02P07 rev2: effect of a wrong COG lever arm c on a least-squares identifier and on the recovered load",
+   "quantity": "calibration window start",
+   "unit": "s",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.calWindow[1]",
+    "value": 10,
+    "atol": 0
+   }
+  },
+  {
+   "id": "R033",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "MS02P07 rev2: effect of a wrong COG lever arm c on a least-squares identifier and on the recovered load",
+   "quantity": "calibration window end",
+   "unit": "s",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.calWindow[2]",
+    "value": 30,
+    "atol": 0
+   }
+  },
+  {
+   "id": "R034",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "",
+   "quantity": "gates pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.gates"
+   }
+  },
+  {
+   "id": "R035",
+   "exp_id": "MS02P07-rev2",
+   "claims_key": "",
+   "quantity": "run from a clean commit",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_false",
+    "file": "M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_results.mat",
+    "field": "RES.dirty"
+   }
+  },
+  {
+   "id": "R036",
+   "exp_id": "MS02-TEST2-rev2",
+   "claims_key": "Test2 rev2: clean re-run of the committed Test2 least-squares script on the saved MS02P08B rev2 30 Hz data",
+   "quantity": "Izz relative error, E0",
+   "unit": "1",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/Test2_rev2/Test2_rev2_results.mat",
+    "field": "RESULTS.cases.E0.rel_errors.Izz",
+    "value": 8e-06,
+    "atol": 5e-07
+   }
+  },
+  {
+   "id": "R037",
+   "exp_id": "MS02-TEST2-rev2",
+   "claims_key": "Test2 rev2: clean re-run of the committed Test2 least-squares script on the saved MS02P08B rev2 30 Hz data",
+   "quantity": "fv3 relative error, E0",
+   "unit": "1",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/Test2_rev2/Test2_rev2_results.mat",
+    "field": "RESULTS.cases.E0.rel_errors.fv3",
+    "value": 0.000362,
+    "atol": 5e-07
+   }
+  },
+  {
+   "id": "R038",
+   "exp_id": "MS02-TEST2-rev2",
+   "claims_key": "Test2 rev2: clean re-run of the committed Test2 least-squares script on the saved MS02P08B rev2 30 Hz data",
+   "quantity": "pooled residual RMS, E0 (N m and N mixed)",
+   "unit": "mixed",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/Test2_rev2/Test2_rev2_results.mat",
+    "field": "RESULTS.cases.E0.res_rms",
+    "value": 10.96,
+    "atol": 0.005
+   }
+  },
+  {
+   "id": "R039",
+   "exp_id": "MS02-TEST2-rev2",
+   "claims_key": "",
+   "quantity": "all gates pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/08_held_out/rev2/Test2_rev2/Test2_rev2_results.mat",
+    "field": "RESULTS.all_pass"
+   }
+  },
+  {
+   "id": "R040",
+   "exp_id": "MS02-TEST2-rev2",
+   "claims_key": "",
+   "quantity": "run from a clean commit",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_false",
+    "file": "M2/experiments/08_held_out/rev2/Test2_rev2/Test2_rev2_results.mat",
+    "field": "RESULTS.dirty"
+   }
+  },
+  {
+   "id": "R041",
+   "exp_id": "MS02P08B-rev2",
+   "claims_key": "MS02P08B Rev 2: load recovery on a torque-driven Simscape plant under parameter mismatch",
+   "quantity": "Fy bias, wrong parameters, E0",
+   "unit": "kN",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat",
+    "field": "R.cases.E0.mismatch_bias_kN",
+    "value": 21.9,
+    "atol": 0.005
+   }
+  },
+  {
+   "id": "R042",
+   "exp_id": "MS02P08B-rev2",
+   "claims_key": "MS02P08B Rev 2: load recovery on a torque-driven Simscape plant under parameter mismatch",
+   "quantity": "Fy bias, wrong parameters, E1",
+   "unit": "kN",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat",
+    "field": "R.cases.E1.mismatch_bias_kN",
+    "value": 21.32,
+    "atol": 0.005
+   }
+  },
+  {
+   "id": "R043",
+   "exp_id": "MS02P08B-rev2",
+   "claims_key": "MS02P08B Rev 2: load recovery on a torque-driven Simscape plant under parameter mismatch",
+   "quantity": "Fy rms, wrong parameters, E0",
+   "unit": "kN",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat",
+    "field": "R.cases.E0.mismatch_rms_kN",
+    "value": 21.9,
+    "atol": 0.005
+   }
+  },
+  {
+   "id": "R044",
+   "exp_id": "MS02P08B-rev2",
+   "claims_key": "",
+   "quantity": "gates G0-G5 pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat",
+    "field": "R.meta.allPass"
+   }
+  },
+  {
+   "id": "R045",
+   "exp_id": "MS02P08B-rev2",
+   "claims_key": "",
+   "quantity": "run from a clean commit",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_false",
+    "file": "M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat",
+    "field": "R.meta.dirty"
+   }
+  },
+  {
+   "id": "R046",
+   "exp_id": "MS03-IND1",
+   "claims_key": "MS03-IND1: M3 observer on independent Simscape data (MS02P08B rev 2, 30 Hz)",
+   "quantity": "Branch B Fy bias, wrong parameters, E0",
+   "unit": "kN",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat",
+    "field": "R.results.E0.mismatch.B_bias_kN",
+    "value": 21.768,
+    "atol": 0.0005
+   }
+  },
+  {
+   "id": "R047",
+   "exp_id": "MS03-IND1",
+   "claims_key": "MS03-IND1: M3 observer on independent Simscape data (MS02P08B rev 2, 30 Hz)",
+   "quantity": "Branch B Fy rms, true parameters, E0 (observer lag)",
+   "unit": "kN",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat",
+    "field": "R.results.E0.control.B_rms_kN",
+    "value": 2.468,
+    "atol": 0.0005
+   }
+  },
+  {
+   "id": "R048",
+   "exp_id": "MS03-IND1",
+   "claims_key": "MS03-IND1: M3 observer on independent Simscape data (MS02P08B rev 2, 30 Hz)",
+   "quantity": "KF-GMO Fy bias, wrong parameters, E0",
+   "unit": "kN",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat",
+    "field": "R.results.E0.mismatch.KF_bias_kN",
+    "value": 21.71,
+    "atol": 0.0005
+   }
+  },
+  {
+   "id": "R049",
+   "exp_id": "MS03-IND1",
+   "claims_key": "",
+   "quantity": "gate G1 pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat",
+    "field": "R.G1.pass"
+   }
+  },
+  {
+   "id": "R050",
+   "exp_id": "MS03-IND1",
+   "claims_key": "",
+   "quantity": "gate G2 pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat",
+    "field": "R.G2.pass"
+   }
+  },
+  {
+   "id": "R051",
+   "exp_id": "MS03-IND1",
+   "claims_key": "",
+   "quantity": "run from a clean commit",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_false",
+    "file": "M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat",
+    "field": "R.dirty"
+   }
+  },
+  {
+   "id": "R052",
+   "exp_id": "MS04-IND1",
+   "claims_key": "MS04-IND1: sensor noise and encoder steps on independent Simscape data",
+   "quantity": "Branch B noise-induced Fy rms, N4 12-bit motor encoder, E0",
+   "unit": "kN",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.mat",
+    "field": "R.results.E0.N4.B_noise_kN",
+    "value": 0.805,
+    "atol": 0.0005
+   }
+  },
+  {
+   "id": "R053",
+   "exp_id": "MS04-IND1",
+   "claims_key": "MS04-IND1: sensor noise and encoder steps on independent Simscape data",
+   "quantity": "Branch B noise-induced Fy rms, N3 12-bit joint encoder, E0",
+   "unit": "kN",
+   "source_doc": "",
+   "check": {
+    "type": "value",
+    "file": "M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.mat",
+    "field": "R.results.E0.N3.B_noise_kN",
+    "value": 196.9,
+    "atol": 0.05
+   }
+  },
+  {
+   "id": "R054",
+   "exp_id": "MS04-IND1",
+   "claims_key": "",
+   "quantity": "official run from a clean commit",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_false",
+    "file": "M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.mat",
+    "field": "R.dirty"
+   }
+  }
+ ]
+}
