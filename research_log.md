@@ -2805,6 +2805,26 @@ not deleted, with the supersession recorded in place.
 - P08 audit items. Simulink, Simscape and Simscape Multibody are still not installed on the laptop, so no new model run is possible there yet.
 
 ---
+
+## 2026-12-19 — Test2 rev2 frozen and run: clean re-run of the committed calibration script
+
+**What was done:**
+- Simulink, Simscape and Simscape Multibody installed in R2026b Update 3 on the laptop (18 December, campus licence). Copies of two M2 models load there; M2_LoadInjection also compiles. Nothing has been simulated there yet.
+- Spec for Test2 rev2 written (audit finding 10, next step 7), approved by the user (07:03 UTC) and frozen in 58cb7b7. One run at 12:34 local from clean 58cb7b7; outputs c59236c. Script unchanged, called with Save false and RequireClean true.
+- Two read-only scripts added beside the results: where the stored residual comes from, and a comparison with the 18 Nov result file. Claims row added; old Test2 row and M2_README annotated; nothing deleted.
+
+**Key result:**
+- All gates PASS; every printed digit equals the 234814 log. Largest relative difference in an identified parameter beyond the printed digits: 2.5e-11.
+- Provenance run and consistency check only: known load added back, same equations in plant and fit, no noise.
+- In E0, 69.8 % of the squared residual is one sample, the last one (one-sided difference at t = 65 s).
+
+**Decisions & why:**
+- Save false: with Save true the script opens its log before the clean check, so it always marks itself [DIRTY], and it overwrites the old result file.
+- 11 script defects are listed in SPEC.md and not fixed, because the run had to use the script as committed.
+
+**Next step:**
+- P08B addendum (audit next step 6): one-at-a-time Simscape decomposition. It needs its own spec and approval.
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
