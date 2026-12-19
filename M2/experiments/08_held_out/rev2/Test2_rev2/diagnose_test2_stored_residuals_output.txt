@@ -1,0 +1,22 @@
+source stamp 20261118_234814, MATLAB 25.2.0.3177638 (R2025b) Update 5
+
+== E0, 1801 samples per channel
+rms res3 1.819 N m, rms res4 15.392 N, saddle share of SSE 0.0138
+share of SSE in the last sample (t = 65.0000 s): 0.6979
+crowd velocity reversals: 38 rows within 3 samples, share of crowd SSE 1.0000
+saddle velocity reversals: 34 rows within 3 samples, share of saddle SSE 0.9805
+without the last sample: reversal rows hold 0.9999 (crowd) and 0.8970 (saddle) of the SSE left
+largest friction: saddle viscous 313.0 and Coulomb 340.0 N m; crowd viscous 926.4 and Coulomb 480.0 N
+
+== E1, 1801 samples per channel
+rms res3 4.275 N m, rms res4 9.133 N, saddle share of SSE 0.1797
+share of SSE in the last sample (t = 65.0000 s): 0.1179
+crowd velocity reversals: 60 rows within 3 samples, share of crowd SSE 0.9943
+saddle velocity reversals: 60 rows within 3 samples, share of saddle SSE 0.3468
+without the last sample: reversal rows hold 0.9960 (crowd) and 0.9853 (saddle) of the SSE left
+largest friction: saddle viscous 305.3 and Coulomb 340.0 N m; crowd viscous 206.9 and Coulomb 480.0 N
+
+Residual RMS at which gate G6 (R2 > 0.9999) would start to fail:
+E0: 11469 N/Nm (run gave 10.96)
+E1: 16126 N/Nm (run gave 7.13)
+combined: 13993 N/Nm (run gave 9.25)
