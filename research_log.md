@@ -2853,7 +2853,7 @@ not deleted, with the supersession recorded in place.
 - Master plan for re-auditing and rerunning every milestone (Claude Doc "Master plan: re-audit and rerun of every milestone for Q1 papers") approved by the user, with decisions D1-D7 as recommended (19 Dec, 09:09-09:10 UTC). Phase 0 (organise, no runs) started.
 - D1: `registry/` added as the single index: EXPERIMENTS.csv (62 rows), RUNS.csv (30 run attempts, including failed attempts, smokes and dirty reruns), RESULTS.json (73 checks), ARTEFACTS.csv and FIGURES.csv (generated from the committed tree), BRANCHES.md, PAPERS.md, README.md, and tools to build and check it. No experiment folder was moved or edited.
 - D6: `field_data/2026-10-08_DSO-Capture/` (103 files) and `forensic/` (311 files), which existed only on lab-PC autosave branches, committed with the same paths and git blobs as autosave commits 0976287 and d07ff82, with provenance notes.
-- D5: completions of CLAIMS_INTEGRITY_PROTOCOL.md (from inside section 9) and CODE_EXPLAINABILITY_PROTOCOL.md (from inside section 6) drafted for the user's approval; not in the repository yet.
+- D5: completions of CLAIMS_INTEGRITY_PROTOCOL.md (sections 9 end to 19) and CODE_EXPLAINABILITY_PROTOCOL.md (sections 6 end to 17) drafted, approved by the user as written (decision card, 12:09 UTC) and appended unchanged, with a dated note at the top of each file. Each new rule names the past incident it comes from.
 
 **Key result:**
 - `registry/tools/check_registry.py` passes: every path, commit, spec, log and claims key it names exists, and all 73 numbers and flags in RESULTS.json equal the values read from their archived .mat files (v5 and v7.3). A deliberately wrong value and a wrong field both make it fail.
@@ -2865,7 +2865,7 @@ not deleted, with the supersession recorded in place.
 - The registry branch starts at the tip of the audited chain (4d7b194, P08B addendum recorded), so it can index the chain's experiments.
 
 **Next step:**
-- User approval of the protocol drafts (D5); D2 pull request of the audited chain into main (the P08B addendum is now recorded); then Phase 1 (R0 batch of M1 and P01-P04 on MATLAB Online, P05 audit).
+- D2 pull request of the audited chain into main (the P08B addendum is now recorded); then Phase 1 (R0 batch of M1 and P01-P04 on MATLAB Online, P05 audit).
 ---
 ## TEMPLATE — copy for each new session
 
