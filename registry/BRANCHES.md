@@ -16,7 +16,7 @@ Decision D2: one pull request takes `claude/m2-p08b-addendum` into `main` once i
 | `claude/m2-p06-rev2` | 6eeb535 | 35 | 18 Dec | MS02P06 rev2 (freeze 714e3fa, run dc7bbac, results 6eeb535) |
 | `claude/m2-p07-rev2` | 029e0ff | 44 | 18 Dec | P08 Part A records fix c5e36df; MS02P07 rev2 (freeze 132aeaa, run 92c39b1, results 029e0ff) |
 | `claude/m2-test2-rev2` | 43ea12d | 48 | 19 Dec | Test2 rev2 (freeze 58cb7b7, run c59236c, results 43ea12d) |
-| `claude/m2-p08b-addendum` | 1f2d531 | 52 | 19 Dec | P08B addendum (freeze c4e031d, run 1f2d531); RESULTS.md pending in the M2 audit thread |
+| `claude/m2-p08b-addendum` | 4d7b194 | 53 | 19 Dec | P08B addendum (freeze c4e031d, run 1f2d531, results 4d7b194) |
 | `claude/project-thread-v4af3g` | this branch | | 19 Dec | `registry/` (this folder) on top of the chain |
 
 ## Side branches with work not on the chain

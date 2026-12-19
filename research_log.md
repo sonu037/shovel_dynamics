@@ -2851,12 +2851,12 @@ not deleted, with the supersession recorded in place.
 
 **What was done:**
 - Master plan for re-auditing and rerunning every milestone (Claude Doc "Master plan: re-audit and rerun of every milestone for Q1 papers") approved by the user, with decisions D1-D7 as recommended (19 Dec, 09:09-09:10 UTC). Phase 0 (organise, no runs) started.
-- D1: `registry/` added as the single index: EXPERIMENTS.csv (62 rows), RUNS.csv (30 run attempts, including failed attempts, smokes and dirty reruns), RESULTS.json (54 checks), ARTEFACTS.csv and FIGURES.csv (generated from the committed tree), BRANCHES.md, PAPERS.md, README.md, and tools to build and check it. No experiment folder was moved or edited.
+- D1: `registry/` added as the single index: EXPERIMENTS.csv (62 rows), RUNS.csv (30 run attempts, including failed attempts, smokes and dirty reruns), RESULTS.json (73 checks), ARTEFACTS.csv and FIGURES.csv (generated from the committed tree), BRANCHES.md, PAPERS.md, README.md, and tools to build and check it. No experiment folder was moved or edited.
 - D6: `field_data/2026-10-08_DSO-Capture/` (103 files) and `forensic/` (311 files), which existed only on lab-PC autosave branches, committed with the same paths and git blobs as autosave commits 0976287 and d07ff82, with provenance notes.
 - D5: completions of CLAIMS_INTEGRITY_PROTOCOL.md (from inside section 9) and CODE_EXPLAINABILITY_PROTOCOL.md (from inside section 6) drafted for the user's approval; not in the repository yet.
 
 **Key result:**
-- `registry/tools/check_registry.py` passes: every path, commit, spec, log and claims key it names exists, and all 54 numbers and flags in RESULTS.json equal the values read from their archived .mat files (v5 and v7.3). A deliberately wrong value and a wrong field both make it fail.
+- `registry/tools/check_registry.py` passes: every path, commit, spec, log and claims key it names exists, and all 73 numbers and flags in RESULTS.json equal the values read from their archived .mat files (v5 and v7.3). A deliberately wrong value and a wrong field both make it fail.
 - Today every result is verification (VER-MM or VER-IND); nothing is validation yet.
 
 **Decisions & why:**

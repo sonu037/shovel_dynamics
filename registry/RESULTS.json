@@ -652,6 +652,278 @@
   },
   {
    "id": "R046",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "",
+   "quantity": "column 2 of bias_kN is the 'Md' case",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.label(2)",
+    "value": "Md"
+   }
+  },
+  {
+   "id": "R047",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "",
+   "quantity": "column 3 of bias_kN is the 'Izz' case",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.label(3)",
+    "value": "Izz"
+   }
+  },
+  {
+   "id": "R048",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "",
+   "quantity": "column 4 of bias_kN is the 'c' case",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.label(4)",
+    "value": "c"
+   }
+  },
+  {
+   "id": "R049",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "",
+   "quantity": "column 5 of bias_kN is the 'all' case",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.label(5)",
+    "value": "all"
+   }
+  },
+  {
+   "id": "R050",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "MS02P08B addendum: one-at-a-time split of the Fy error",
+   "quantity": "Fy error bias, Md alone wrong, E0",
+   "unit": "kN",
+   "source_doc": "M2/experiments/08_held_out/rev2/P08B_addendum/RESULTS.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.A.E0.bias_kN[2]",
+    "value": 19.1275,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R051",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "MS02P08B addendum: one-at-a-time split of the Fy error",
+   "quantity": "Fy error bias, Izz alone wrong, E0",
+   "unit": "kN",
+   "source_doc": "M2/experiments/08_held_out/rev2/P08B_addendum/RESULTS.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.A.E0.bias_kN[3]",
+    "value": -0.0041,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R052",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "MS02P08B addendum: one-at-a-time split of the Fy error",
+   "quantity": "Fy error bias, c alone wrong, E0",
+   "unit": "kN",
+   "source_doc": "M2/experiments/08_held_out/rev2/P08B_addendum/RESULTS.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.A.E0.bias_kN[4]",
+    "value": 2.6417,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R053",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "MS02P08B addendum: one-at-a-time split of the Fy error",
+   "quantity": "Fy error bias, all three wrong, E0",
+   "unit": "kN",
+   "source_doc": "M2/experiments/08_held_out/rev2/P08B_addendum/RESULTS.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.A.E0.bias_kN[5]",
+    "value": 21.8971,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R054",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "MS02P08B addendum: one-at-a-time split of the Fy error",
+   "quantity": "Fy error bias, Md alone wrong, E1",
+   "unit": "kN",
+   "source_doc": "M2/experiments/08_held_out/rev2/P08B_addendum/RESULTS.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.A.E1.bias_kN[2]",
+    "value": 18.1326,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R055",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "MS02P08B addendum: one-at-a-time split of the Fy error",
+   "quantity": "Fy error bias, Izz alone wrong, E1",
+   "unit": "kN",
+   "source_doc": "M2/experiments/08_held_out/rev2/P08B_addendum/RESULTS.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.A.E1.bias_kN[3]",
+    "value": 0.0074,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R056",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "MS02P08B addendum: one-at-a-time split of the Fy error",
+   "quantity": "Fy error bias, c alone wrong, E1",
+   "unit": "kN",
+   "source_doc": "M2/experiments/08_held_out/rev2/P08B_addendum/RESULTS.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.A.E1.bias_kN[4]",
+    "value": 3.029,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R057",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "MS02P08B addendum: one-at-a-time split of the Fy error",
+   "quantity": "Fy error bias, all three wrong, E1",
+   "unit": "kN",
+   "source_doc": "M2/experiments/08_held_out/rev2/P08B_addendum/RESULTS.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.A.E1.bias_kN[5]",
+    "value": 21.3204,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R058",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "MS02P08B addendum: one-at-a-time split of the Fy error",
+   "quantity": "interaction term, E0",
+   "unit": "kN",
+   "source_doc": "M2/experiments/08_held_out/rev2/P08B_addendum/RESULTS.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.A.E0.interaction_bias_kN",
+    "value": 0.1321,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R059",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "MS02P08B addendum: one-at-a-time split of the Fy error",
+   "quantity": "interaction term, E1",
+   "unit": "kN",
+   "source_doc": "M2/experiments/08_held_out/rev2/P08B_addendum/RESULTS.md",
+   "check": {
+    "type": "value",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.A.E1.interaction_bias_kN",
+    "value": 0.1514,
+    "atol": 5e-05
+   }
+  },
+  {
+   "id": "R060",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "",
+   "quantity": "A0-A2 and runner gates pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.gates"
+   }
+  },
+  {
+   "id": "R061",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "",
+   "quantity": "P1-P4 pass",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.predictions"
+   }
+  },
+  {
+   "id": "R062",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "",
+   "quantity": "run from a clean commit",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_true",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.clean"
+   }
+  },
+  {
+   "id": "R063",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "",
+   "quantity": "full run, not a smoke",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "all_false",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.smoke"
+   }
+  },
+  {
+   "id": "R064",
+   "exp_id": "MS02P08B-ADD",
+   "claims_key": "",
+   "quantity": "run commit recorded in the result",
+   "unit": "",
+   "source_doc": "",
+   "check": {
+    "type": "startswith",
+    "file": "M2/experiments/08_held_out/rev2/P08B_addendum/MS02P08B_addendum_results.mat",
+    "field": "A.commit",
+    "value": "c4e031d"
+   }
+  },
+  {
+   "id": "R065",
    "exp_id": "MS03-IND1",
    "claims_key": "MS03-IND1: M3 observer on independent Simscape data (MS02P08B rev 2, 30 Hz)",
    "quantity": "Branch B Fy bias, wrong parameters, E0",
@@ -666,7 +938,7 @@
    }
   },
   {
-   "id": "R047",
+   "id": "R066",
    "exp_id": "MS03-IND1",
    "claims_key": "MS03-IND1: M3 observer on independent Simscape data (MS02P08B rev 2, 30 Hz)",
    "quantity": "Branch B Fy rms, true parameters, E0 (observer lag)",
@@ -681,7 +953,7 @@
    }
   },
   {
-   "id": "R048",
+   "id": "R067",
    "exp_id": "MS03-IND1",
    "claims_key": "MS03-IND1: M3 observer on independent Simscape data (MS02P08B rev 2, 30 Hz)",
    "quantity": "KF-GMO Fy bias, wrong parameters, E0",
@@ -696,7 +968,7 @@
    }
   },
   {
-   "id": "R049",
+   "id": "R068",
    "exp_id": "MS03-IND1",
    "claims_key": "",
    "quantity": "gate G1 pass",
@@ -709,7 +981,7 @@
    }
   },
   {
-   "id": "R050",
+   "id": "R069",
    "exp_id": "MS03-IND1",
    "claims_key": "",
    "quantity": "gate G2 pass",
@@ -722,7 +994,7 @@
    }
   },
   {
-   "id": "R051",
+   "id": "R070",
    "exp_id": "MS03-IND1",
    "claims_key": "",
    "quantity": "run from a clean commit",
@@ -735,7 +1007,7 @@
    }
   },
   {
-   "id": "R052",
+   "id": "R071",
    "exp_id": "MS04-IND1",
    "claims_key": "MS04-IND1: sensor noise and encoder steps on independent Simscape data",
    "quantity": "Branch B noise-induced Fy rms, N4 12-bit motor encoder, E0",
@@ -750,7 +1022,7 @@
    }
   },
   {
-   "id": "R053",
+   "id": "R072",
    "exp_id": "MS04-IND1",
    "claims_key": "MS04-IND1: sensor noise and encoder steps on independent Simscape data",
    "quantity": "Branch B noise-induced Fy rms, N3 12-bit joint encoder, E0",
@@ -765,7 +1037,7 @@
    }
   },
   {
-   "id": "R054",
+   "id": "R073",
    "exp_id": "MS04-IND1",
    "claims_key": "",
    "quantity": "official run from a clean commit",

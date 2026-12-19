@@ -31,7 +31,7 @@ and the draft mixes in observer results that belong to paper B; it is rebuilt fr
 | Where load is separable from a dipper-mass error across configurations (q3 = 0 blind spot for vertical load only) | MS02P05-run1118, MS02P03-rev2 (grid) | P05 not yet re-audited |
 | Load column vs nuisance columns: angle and conditioning; the crowd channel helps | MS02P06-rev2 | Audited; 36 values not checkable (job 138 log lost) |
 | A wrong COG lever arm c shifts identified I_zz with trajectory-dependent size and biases the load | MS02P07-rev2 | Audited |
-| Under parameter mismatch the load bias is about +21.9 kN on an independent Simscape plant | MS02P08B-rev2, MS02P08B-ADD | Audited (rev2); addendum run done, records pending |
+| Under parameter mismatch the load bias is about +21.9 kN on an independent Simscape plant, almost all from the mass error | MS02P08B-rev2, MS02P08B-ADD | Audited |
 | The same with a horizontal load | MS02-HLOAD | Planned (R2) |
 | Holds on a rope/rack-driven plant, with intervals, on Machine B | G1, G3, G4 | Planned |
 
