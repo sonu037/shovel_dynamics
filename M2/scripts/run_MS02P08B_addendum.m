@@ -48,7 +48,7 @@ function A = run_MS02P08B_addendum(varargin)
     % ---- A1 input files
     files = { fullfile(rev2, 'MS02P08B_simscape_20261118_130959.mat'),            '5eaa1131f51257e72b24b2596a83598d'
               fullfile(root, 'M2', 'model', 'M2_TorqueDriven_Validation.slx'),    '902455804eb0efb7f6f341e74b52bc7b'
-              fullfile(here, 'run_MS02P08B_simscape.m'),                          'e50b035a4878d47d3436c286f1c3d1b1' };
+              fullfile(here, 'run_MS02P08B_simscape.m'),                          '5149809b39da9edd274211bb7da5fa44' };
     A1 = true;
     for i = 1:size(files, 1)
         h = local_md5(files{i,1}); ok = strcmp(h, files{i,2}); A1 = A1 && ok;

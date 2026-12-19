@@ -22,7 +22,7 @@ that calculation (job 137) is not in this repository; its result table is.
 1. How much bias and RMS error in F_y does each wrong parameter cause alone, using the full 300 Hz
    Simscape signals and the sensed acceleration?
 2. Do the three parts add up to the combined error, and if not, why?
-3. Does a new simulation on this laptop (MATLAB R2026b) reproduce the 18 November run (R2025b)?
+3. Does a new simulation on MATLAB Online (R2026b) reproduce the 18 November run (R2025b)?
 
 ## One simulation per motion is enough
 
@@ -69,7 +69,7 @@ derivative; a hat marks an estimator value.
   300 Hz logging, window 5 to 65 s (18,001 samples), friction values: all as in the frozen
   `MS02P08B_SPEC.md`.
 - **Compared, not varied on purpose:** Part A (signals of 18 November, R2025b Update 5) and Part B (new
-  simulation, R2026b Update 3, another computer).
+  simulation, MATLAB Online, R2026b Update 2 (26.2.0.3468271), Linux).
 - **Baseline:** the case with no wrong parameter, where e should be zero.
 
 ## Input
@@ -78,8 +78,8 @@ derivative; a hat marks an estimator value.
 |---|---|
 | `M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat` (clean run `f433c76`) | `5eaa1131f51257e72b24b2596a83598d` |
 | `M2/model/M2_TorqueDriven_Validation.slx` (unchanged) | `902455804eb0efb7f6f341e74b52bc7b` |
-| `M2/scripts/run_MS02P08B_simscape.m` (unchanged; LF line endings) | `e50b035a4878d47d3436c286f1c3d1b1` |
-| `M2/scripts/run_MS02P08B_addendum.m` (new, written for this plan) | `2e71a731a6cab32e87640a44312f81c8` |
+| `M2/scripts/run_MS02P08B_simscape.m` (unchanged; git blob, LF line endings) | `5149809b39da9edd274211bb7da5fa44` |
+| `M2/scripts/run_MS02P08B_addendum.m` (new, written for this plan) | `5ce52a8c07e30de24e990310fc0ebad1` |
 
 ## Method
 
@@ -96,15 +96,16 @@ derivative; a hat marks an estimator value.
 ### Steps after approval
 
 1. **Smoke check** from the draft commit: `run_MS02P08B_addendum('SmokeTest', true)`. It simulates 2 s,
-   uses Part B only, saves nothing, and checks only G3, G4 and A2. This is also the first simulation of
-   this model on the laptop.
+   uses Part B only, saves nothing, and checks only G3, G4 and A2. It runs on MATLAB Online, from
+   `/MATLAB Drive/shovel_dynamics` (Amendment 1).
 2. If the smoke check passes with no change to any file: freeze commit (only the status paragraph
    changes). If a change is needed, stop and report before the freeze.
 3. **One full run** from the clean freeze commit. MATLAB is started in an empty temporary folder, so that
    Simulink's cache files do not enter the repository:
 
-```powershell
-& "C:\Program Files\MATLAB\R2026b\bin\matlab.exe" -batch "addpath('C:\shovel-dynamics\shovel_dynamics\M2\scripts'); run_MS02P08B_addendum;"
+```matlab
+d = tempname; mkdir(d); cd(d);
+addpath('/MATLAB Drive/shovel_dynamics/M2/scripts'); run_MS02P08B_addendum;
 ```
 
 The console output is captured outside the repository and then stored here as
@@ -206,3 +207,47 @@ mid-stroke, against about 0.10 kN in E0. This is an estimate, not a prediction.
 
 `RESULTS.md`, log, result file, a new claims row with a dated note in the MS02P08B rev2 row (old text
 kept), a dated note in `M2_README.md` and an entry in `research_log.md`. No figure is planned.
+
+## Amendment 1 (2026-12-19, before freeze)
+
+Nothing was frozen and no result existed when this was written. Predictions, tolerances, gates, method,
+cases and the P08B script are unchanged.
+
+**(a) Platform.** Suhail approved the plan of commit `f61dde1` on 2026-12-19, 07:12 UTC. The smoke check
+was then started on the laptop (12:44 local time, R2026b Update 3). A0, A1 and G0 printed, and MATLAB
+stopped at the start of the E0 simulation: Windows recorded 23.6 GB of memory used by MATLAB, on a computer
+with 7.8 GB of RAM. G3, G4 and A2 were not evaluated and nothing was saved. The cause of the memory growth
+is not known; a copy of the model compiled on the same laptop below 5 GB. Suhail asked to move the work to
+MATLAB Online.
+
+**(b) Smoke check on MATLAB Online.** Clean clone at `f61dde1`, R2026b Update 2 (26.2.0.3468271), Linux,
+started 20261219_140308 (time printed by the script). A1 failed, so no simulation ran and nothing was
+saved. Values as reported from that console; the full log is not stored here:
+
+| File | MD5 found | A1 |
+|---|---|---|
+| `MS02P08B_simscape_20261118_130959.mat` | `5eaa1131f51257e72b24b2596a83598d` | PASS |
+| `M2_TorqueDriven_Validation.slx` | `902455804eb0efb7f6f341e74b52bc7b` | PASS |
+| `run_MS02P08B_simscape.m` | `5149809b39da9edd274211bb7da5fa44` | FAIL, plan had `e50b035a4878d47d3436c286f1c3d1b1` |
+
+**(c) Cause and proof.** The plan recorded the hash of the laptop's working copy, which has CRLF line
+endings. The file stored in git has LF. Checked on the laptop on 2026-12-19:
+
+- The git blob at `f61dde1` and at `f433c76` (the 18 November run) is the same: 17,394 bytes, no CR, MD5
+  `5149809b39da9edd274211bb7da5fa44`.
+- Changing every LF of that blob to CRLF gives exactly `e50b035a4878d47d3436c286f1c3d1b1`.
+- The laptop working copy has that same CRLF hash.
+
+So the code is identical and only the recorded hash was wrong.
+
+**(d) Changes.**
+
+1. The A1 hash of `run_MS02P08B_simscape.m` is now that of the git blob, here and in
+   `run_MS02P08B_addendum.m`. The hash of `run_MS02P08B_addendum.m` changes with it (before:
+   `2e71a731a6cab32e87640a44312f81c8`).
+2. Part B, the smoke check and the full run use MATLAB Online instead of the laptop, so the start command
+   changes. The smoke check is started again from the commit that contains this amendment.
+
+Consequence: A1 now fails on a working copy with CRLF line endings, such as the one on the laptop.
+
+**(e) Approval.** Suhail typed "yes" on 2026-12-19, 08:41 UTC. The freeze is a separate, later commit.
