@@ -1,7 +1,7 @@
 # Test2 rev2: one clean, traceable run of the committed Test2 calibration script
 
-**DRAFT, 19 December 2026. Not approved, not frozen, not run.** It needs Suhail's approval, then a
-freeze commit, then one run. After the freeze this file is not edited; results and any failed
+**FROZEN, 19 December 2026.** Approved by Suhail (07:03 UTC) as drafted in commit `a90cfc7`; only this
+status paragraph differs. Committed before the run and not edited after it; results and any failed
 prediction go in `RESULTS.md` in this folder.
 
 **What this is:** a provenance re-run. The same committed script is run once, on the same saved input
