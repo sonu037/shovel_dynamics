@@ -1,6 +1,6 @@
 # R0-M1M2-26b: reproduce the M1 closure and MS02P01 to P04 on MATLAB R2026b
 
-**Status: DRAFT, waiting for Suhail's typed yes (master plan decision D3). Not frozen; nothing has been run.**
+**FROZEN SPECIFICATION** (20 Dec 2026, after Suhail's typed approval; see section 14). Draft `6ae972c`; nothing run before the freeze.
 **Date:** 2026-12-19. **Batch ID:** `R0-M1M2-26b`. **Run kind:** R0 (reproduce: nothing changes).
 **Plan:** master plan "Full re-audit and rerun of all milestones", Phase 1, step 1 (approved 19 Dec, D1 to D7).
 **Folder:** `reproduction/R0_2026b_M1M2/` (this spec, `experiments.json`, `run_R0_batch.m`, `compare_R0.py`,
@@ -249,5 +249,9 @@ files must keep these blob hashes.
 
 ## 14. Approval
 
-- Draft sent to Suhail: 2026-12-19, with the hash of the commit that adds this file.
-- Approval (typed yes, D3): _pending_.
+- Draft sent to Suhail: 2026-12-19, commit `6ae972c` (this file as drafted, and the four files of section 13).
+- Approval (D3): Suhail typed "continue" in the project chat on 2026-12-20 at 16:00:53 UTC (21:30 IST), in reply
+  to the request for a typed yes on this draft; it reached this thread through the coordinator with his message
+  copied verbatim. Taken as the D3 approval: it covers the freeze, the smoke and the run, provided the smoke
+  passes with no file changed. Any change comes back to him.
+- Frozen by the commit that changes this section and the status line, and nothing else (parent `6ae972c`).
