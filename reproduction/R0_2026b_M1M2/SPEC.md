@@ -1,6 +1,7 @@
 # R0-M1M2-26b: reproduce the M1 closure and MS02P01 to P04 on MATLAB R2026b
 
 **FROZEN SPECIFICATION** (20 Dec 2026, after Suhail's typed approval; see section 14). Draft `6ae972c`; nothing run before the freeze.
+**Amendment 1** (20 Dec 2026, section 15): two driver defects found after the first run's technical stop; driver fixed, smoke repeated, the run starts again from the first experiment.
 **Date:** 2026-12-19. **Batch ID:** `R0-M1M2-26b`. **Run kind:** R0 (reproduce: nothing changes).
 **Plan:** master plan "Full re-audit and rerun of all milestones", Phase 1, step 1 (approved 19 Dec, D1 to D7).
 **Folder:** `reproduction/R0_2026b_M1M2/` (this spec, `experiments.json`, `run_R0_batch.m`, `compare_R0.py`,
@@ -255,3 +256,64 @@ files must keep these blob hashes.
   copied verbatim. Taken as the D3 approval: it covers the freeze, the smoke and the run, provided the smoke
   passes with no file changed. Any change comes back to him.
 - Frozen by the commit that changes this section and the status line, and nothing else (parent `6ae972c`).
+
+## 15. Amendment 1 (20 Dec 2026): two driver defects found after the first run's technical stop
+
+**What happened (attempt 1).** The run started at 22:42:49 IST (stamp `20261220_224249`) in a fresh MATLAB
+Online session at `811cc66`. R0-G0 passed. M1-CLOSE ran to its end: the closure script's own summary reads
+"G2 PASS | A FAIL | B PASS | C PASS | D PASS" (case A: prismatic RMSE 8.2262e-11 N against the archived
+8.1639e-11 N, criterion ±5e-15 N; `run_M1_closure.m` lines 58 to 62 at `7e26eba`). That is a result and is
+reported as a failure in `RESULTS.md` (section 10). While MS02P01-rev2 was building its worktree, the laptop's
+wired USB network adapter dropped (Windows network log: 22:56:26 for 2 s, 22:57:14 for 30 s, 23:01:18 for 2 s)
+and MATLAB Online ended the session ("Session Disconnected"). No MS02P01 script had started. This is a technical
+stop (section 10). Checking `out/` before the restart showed two defects in `run_R0_batch.m`.
+
+**Defect 1: the "written by this run" flag compares two clocks.** The driver took `t0 = datenum(datetime('now'))`
+and compared it with `dir(...).datenum` of each output. MATLAB Online gives `datetime('now')` in the browser's
+time zone (IST, UTC+5:30) and `dir` dates in the server's (UTC). Test in a fresh session, 20 Dec 23:08:45 IST: a
+file written just after `t0` has a `dir` date 5.5000 h before `t0`. So every output reads "not written by this
+run", every experiment ends "all copies verified: FAIL", every worktree is kept, and gate C0 (section 6) cannot
+pass for any experiment, whatever the science. Attempt 1 shows exactly this for M1-CLOSE. The first smoke showed
+it too (its `MANIFEST.csv` has `written_this_run` = 0 for the six dummy files, which were written after `t0`),
+but no smoke rule checked that column, and it was missed.
+
+**Defect 2: the batch log and `MANIFEST.csv` were lost when the session ended.** Both were written through file
+handles opened at the start and closed at the end. On MATLAB Drive, a file still open when the session ended
+kept the content it had when opened: after the stop, `out/R0_batch_run_log.txt` and `out/MANIFEST.csv` are 0
+bytes, dated at their opening (22:42:50 and 22:49:22 IST), and so is the open console of MS02P01-rev2, while the
+closed files (the six M1-CLOSE outputs and its console, 7,600 bytes) are whole. The M1-CLOSE MD5 rows are lost.
+
+**The change (`run_R0_batch.m` only; the diff is in the amendment commit).**
+1. `t0` is read from the file-system clock: a small file is written in the driver's working folder in `tempdir`
+   just before each script runs, its `dir` date is `t0`, and it is deleted (`r0_fsnow`). One clock then dates
+   `t0` and the outputs. The pre-flight log gains one line with the three clocks (`datetime('now')`, UTC and the
+   file-system clock). Test before the change, 23:11:57 IST, in `tempdir`: a file written 1.5 s after the marker
+   reads written (+2.000 s), a file written 3 s before it reads not written (−3.000 s); with the old `t0` both
+   read not written. `dir` dates are whole seconds; the 2 s margin of the frozen driver is unchanged.
+2. The batch log and `MANIFEST.csv` are opened, appended and closed for every line (`r0_append`), so every line
+   written is on MATLAB Drive even if the session ends. The per-experiment console (`diary`) stays as it was: the
+   console of an experiment that is running when a session ends can still be lost, and its log lines are not.
+
+Nothing else changes: `experiments.json`, `compare_R0.py`, the six committed scripts and their run commits, the
+models and their MD5s, the gates, the bounds of sections 6 and 7, and the predictions of section 9 are as frozen.
+Section 13's blobs stay for those four files; `run_R0_batch.m` gets the blob recorded in the amendment commit.
+
+**Attempt 1 is a record, not part of the comparison.** Its `out/` folder is moved, unchanged, to
+`/MATLAB Drive/r0_logs/R0_run_attempt1_STOPPED_20261220_224249/` before the new smoke, and is committed with the
+results as `attempt1_stopped/` in this folder. Its M1-CLOSE outputs are compared with the new M1-CLOSE outputs
+as an observation of repeatability (same platform, same commit), reported only.
+
+**After this amendment.**
+1. Smoke again, as in section 5. In addition to section 5's rule, it passes only if its `MANIFEST.csv` shows
+   `written_this_run` = 1 for the six dummy files (the direct test of change 1) and its log and manifest are
+   complete on MATLAB Drive.
+2. Before the run: the laptop's network adapter reseated (or Wi-Fi used) and memory freed.
+3. The run starts again from the first experiment (M1-CLOSE) in a fresh session: `run_R0_batch('run')`.
+   Section 10 applies to this run as written: one restart after a technical stop, and a second technical stop
+   comes back to Suhail.
+
+**Approval.** Asked in the Phase 1 thread on 20 Dec 2026 at 17:41 UTC for a typed choice between this amendment
+(A: fix both defects as a written amendment, smoke again, run all six again from the start; no experiment,
+model, script or bound changes) and a restart at MS02P01-rev2 with no file changed (B). Suhail typed "a" in that
+thread at 17:45:23 UTC (23:15 IST). Taken as approval of this amendment: it covers the amendment commit, the
+move of attempt 1's `out/`, the repeated smoke and the run. Any further change comes back to him.

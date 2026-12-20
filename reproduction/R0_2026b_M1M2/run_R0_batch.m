@@ -23,6 +23,11 @@ function run_R0_batch(mode, startAt)
 %     run_R0_batch('run')          the frozen run, all six experiments in order.
 %     run_R0_batch('run', ID)      restart at experiment ID after a technical stop
 %                                  (SPEC.md, "If the session stops").
+%
+%   AMENDMENT 1 (SPEC.md section 15, after the first run's technical stop on
+%   20 Dec 2026): t0 is read from the file-system clock (r0_fsnow), and the
+%   batch log and MANIFEST.csv are opened, appended and closed for every line
+%   (r0_append). Nothing else changed.
 
 arguments
     mode    (1,:) char {mustBeMember(mode, {'smoke','run'})}
@@ -44,15 +49,17 @@ mdls  = {'ShovelSimulatorr2025b','ShovelSimulatorr2025b_M1C','M2_LoadInjection',
 if strcmp(mode, 'run'), outroot = fullfile(here, 'out');
 else,                   outroot = fullfile(tempdir, ['R0_smoke_' stamp]); end
 if ~isfolder(outroot), mkdir(outroot); end
-blog = fopen(fullfile(outroot, ['R0_batch_' mode '_log.txt']), 'a');
-say  = @(varargin) r0_say(blog, varargin{:});
+blogf = fullfile(outroot, ['R0_batch_' mode '_log.txt']);   % appended and closed per line (amendment 1)
+say  = @(varargin) r0_say(blogf, varargin{:});
 cwd0 = pwd; p0 = path;
-cleanup = onCleanup(@() r0_finish(cwd0, p0, blog));
+cleanup = onCleanup(@() r0_finish(cwd0, p0));
 work = tempname; mkdir(work); cd(work);              % Simulink side files land in tempdir
 
 %% R0-G0 pre-flight (both modes)
 say('R0 batch (%s)  %s\n', mode, stamp);
 say('MATLAB %s | computer %s | tempdir %s | working folder %s\n', version, computer, tempdir, work);
+say('Clocks: datetime now %s | UTC %s | file-system clock %s (dir date of a new file; t0 uses it)\n', ...
+    char(datetime('now')), char(datetime('now', 'TimeZone', 'UTC')), datestr(r0_fsnow(work), 'dd-mmm-yyyy HH:MM:SS'));
 v = ver; vn = {v.Name};
 need = {'Simulink','Simscape','Simscape Multibody'};
 g0.release  = contains(version, 'R2026b');
@@ -103,10 +110,9 @@ if ~isempty(startAt)
     assert(isscalar(k0), 'R0:startAt', 'Unknown experiment %s.', startAt);
     assert(strcmp(mode, 'run'), 'R0:startAt', 'A restart point is only for the run.');
 end
-manf = fullfile(outroot, 'MANIFEST.csv'); newman = ~isfile(manf);
-man = fopen(manf, 'a');
-if newman
-    fprintf(man, 'exp_id,file,kind,git_status,written_this_run,bytes,md5_worktree,md5_copy,copy_ok\n');
+manf = fullfile(outroot, 'MANIFEST.csv');                 % appended and closed per row (amendment 1)
+if ~isfile(manf)
+    r0_append(manf, 'exp_id,file,kind,git_status,written_this_run,bytes,md5_worktree,md5_copy,copy_ok\n');
 end
 for k = k0:numel(E)
     e = E(k); files = cellstr(e.files); models = cellstr(e.models);
@@ -123,7 +129,7 @@ for k = k0:numel(E)
         say('%s R0-G1 MD5 %-40s %s -> %s\n', e.id, e.model_md5(i).path, h, r0_pf(okm));
     end
     r0_reset(p0, mdls, names);
-    t0 = datenum(datetime('now')); tic; ok = mok;
+    t0 = r0_fsnow(work); tic; ok = mok;                  % file-system clock, as dir() dates the outputs (amendment 1)
     if ~mok
         say('%s R0-G1 FAIL: a model differs from the archived run; the script is not run.\n', e.id);
     elseif strcmp(mode, 'run')
@@ -141,7 +147,7 @@ for k = k0:numel(E)
     secs = toc;
     r0_reset(p0, mdls, names);
     [rows, allok] = r0_collect(wt, e, files, dest, t0, strcmp(mode, 'run'));
-    for r = 1:size(rows, 1), fprintf(man, '%s,%s,%s,%s,%d,%d,%s,%s,%d\n', e.id, rows{r,:}); end
+    for r = 1:size(rows, 1), r0_append(manf, '%s,%s,%s,%s,%d,%d,%s,%s,%d\n', e.id, rows{r,:}); end
     say('%s %s in %.1f s; %d files copied to %s; all copies verified: %s\n', e.id, ...
         r0_pf(ok), secs, size(rows, 1), dest, r0_pf(allok));
     diary off;
@@ -156,7 +162,6 @@ for k = k0:numel(E)
         say('%s outputs of the stopped attempt moved to %s_STOPPED_%s\n', e.id, dest, stamp);
     end
 end
-fclose(man);
 r0_git(repo, 'worktree prune');
 say('\nR0 batch (%s) finished %s. Outputs: %s\n', mode, char(datetime('now')), outroot);
 end
@@ -287,9 +292,27 @@ md = java.security.MessageDigest.getInstance('MD5'); md.update(b);
 h = lower(reshape(dec2hex(typecast(md.digest(), 'uint8'), 2)', 1, []));
 end
 
-function r0_say(fid, varargin), fprintf(varargin{:}); fprintf(fid, varargin{:}); end
+function r0_say(f, varargin), fprintf(varargin{:}); r0_append(f, varargin{:}); end
+
+function r0_append(f, varargin)
+% Opens, appends one line and closes (amendment 1). On MATLAB Drive a file still
+% open when the session ends was kept empty (first run, 20 Dec 2026); a closed
+% file was kept whole.
+fid = fopen(f, 'a');
+if fid < 0, error('R0:log', 'Cannot open %s for appending.', f); end
+fprintf(fid, varargin{:}); fclose(fid);
+end
+
+function t = r0_fsnow(folder)
+% Now, on the clock dir() uses for file dates (amendment 1). MATLAB Online gives
+% datetime('now') in the browser's time zone (IST) but dir() dates in the
+% server's (UTC), so t0 is the dir() date of a file written here and deleted.
+f = [tempname(folder) '.clk'];
+fid = fopen(f, 'w'); fprintf(fid, 'clock'); fclose(fid);
+d = dir(f); t = d.datenum; delete(f);
+end
 function s = r0_pf(b), if b, s = 'PASS'; else, s = 'FAIL'; end, end
 function s = r0_ifempty(x, d), if isempty(x), s = d; else, s = x; end, end
-function r0_finish(cwd0, p0, blog) %#ok<INUSD>
+function r0_finish(cwd0, p0)
 diary off; fclose('all'); path(p0); cd(cwd0);
 end
