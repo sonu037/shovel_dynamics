@@ -2921,6 +2921,36 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - User's typed yes on the rev3 spec; then lock, smoke, run on MATLAB Online, transfer, comparison, records.
 ---
+## 2026-12-21 — MS02P05 rev3 run on R2026b: the 18 Nov P05 run reproduces
+
+**What was done:**
+- After the user's typed yes (13:29 UTC), locked the rev3 spec (`c5475c5`; the laptop pushed). On MATLAB Online
+  R2026b Update 2: clone moved to the lock commit (the untracked R0 `out/` copy moved out first), tree clean,
+  PNG check, smoke (13:59 UTC, PASS, nothing saved, tree clean), then the run in a fresh session (stamp
+  `20261221_140241`, 14:02 to 14:10 UTC). Outputs zipped with an MD5 list, downloaded, checked and pushed by the
+  laptop (`d522434`). Comparison `compare_P05_rev3.py --lock c5475c5` in the cloud.
+
+**Key result:**
+- Script: (a) to (d) PASS, P1 to P6 HOLD, OVERALL acceptance PASS. Comparison: K0 to K4 PASS, so the 18 Nov run
+  is reproduced; Part 1 maps and predictions identical; largest summary difference 1.34e-14 relative (a (d)
+  condition number of 2110), largest signal difference 5.24e-16 of peak, in `tau3_meas`/`f4_meas` only.
+  Predictions Q1 to Q3, Q5, Q6 hold; Q4's "about 1e-15" is refuted for that condition number (SVD round-off grows
+  with the condition number; not foreseen in the spec).
+- The baseline equals the R0 batch's MS02P02-rev2 case A bit for bit: two runs of the same model on R2026b,
+  a day apart, agree exactly.
+
+**Problems:**
+- MATLAB Drive served `MS02P05_map3_…png` as empty in the run session for at least 5 minutes although `dir` gave
+  150,000 bytes (map1 and map2 for about a minute); a new session read it in full. Lesson: hash and copy outputs
+  in a new session, never right after writing them on MATLAB Drive.
+- The run script's own `diary` replaces any diary started before it; the console record of a saving run is its
+  log file.
+
+**Next step:**
+- Commit the records (this entry, `rev3/RUN_RECORD.md`, `RESULTS.md`, comparison, registry) through the laptop;
+  then the MS02-HLOAD build, lock, smoke and run. The P05 audit's status change still waits for the user's
+  agreement.
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

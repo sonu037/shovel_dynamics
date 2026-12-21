@@ -169,3 +169,15 @@ d̈4 about ±0.2 m/s². Fig. 9 (swing): θ3 from −22 to −18 deg. All agree w
   and any criterion with a fixed absolute tolerance (like M1-CLOSE case A, ±5e-15 N) must be named in
   the spec as one that may fail for that reason alone.
 - R2 (optional, for paper A): a Simscape check of the mass-error columns near q3 = 0 (P05-3).
+
+## Dated note, 21 Dec 2026: rerun result (MS02P05 rev3)
+
+Suhail chose the R1 revision (card, 09:11 UTC) and approved its spec with a typed yes (13:29 UTC). rev3
+(`M2/experiments/05_configuration_sweep/rev3/`, locked `c5475c5`, outputs `d522434`) changes only the reference
+of acceptance (a), to the original model run in the same session. On MATLAB Online R2026b Update 2 the run
+passes its own acceptance ((a) to (d), P1 to P6; "OVERALL acceptance: PASS") and the frozen comparison with the
+18 Nov run passes all gates K0 to K4: the 18 Nov results reproduce to round-off (summary numbers within
+1.34e-14 relative, physics signals within 5.24e-16 of peak; no Simscape file bit-identical). Against the R2025b
+file, exactly the two 1−R² metrics of finding P05-10 differ. This answers the reproducibility gap of finding
+P05-6 (P05 now re-run and reproduced, with the rev3 change to (a)). The findings, their wording and section 7's
+status proposal are unchanged and still wait for Suhail's agreement. Details: `rev3/RESULTS.md`.
