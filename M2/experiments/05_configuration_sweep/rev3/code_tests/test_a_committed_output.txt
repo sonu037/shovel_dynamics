@@ -1,0 +1,49 @@
+##### C1 committed (a), read-back = R2026b result (prediction for an unchanged R0 rerun)
+
+   (a) read-back vs M2_100kN_0p1111Hz_sp1p50, printed digits:
+       q3.slope                 base -1.000000        read-back -1.000000        identical
+       q3.intercept             base -0.000           read-back -0.000           identical
+       q3.R2                    base 1.000000         read-back 1.000000         identical
+       q3.oneMinusR2            base 7.673389e-24     read-back 7.673420e-24     DIFFERENT
+       q3.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       q3.relMaxErr             base 2.724e-12        read-back 2.724e-12        identical
+       q3.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       q3.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       q3.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       d4.slope                 base -1.000000        read-back -1.000000        identical
+       d4.intercept             base 0.000            read-back 0.000            identical
+       d4.R2                    base 1.000000         read-back 1.000000         identical
+       d4.oneMinusR2            base 1.852886e-30     read-back 1.630673e-30     DIFFERENT
+       d4.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       d4.relMaxErr             base 3.868e-15        read-back 3.868e-15        identical
+       d4.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       d4.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       d4.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       control A_q3 = 10: 1-R^2 q3 3.221577e-24 (base 7.673389e-24) -> differs; slopes -1.000000 / -1.000000
+   (a) -> FAIL
+   STOP (spec failure interpretation (a)): parameter not connected or the copy differs.
+   Spot checks are not run.
+##### C2 committed (a), read-back = 18 Nov R2025b file (as archived)
+
+   (a) read-back vs M2_100kN_0p1111Hz_sp1p50, printed digits:
+       q3.slope                 base -1.000000        read-back -1.000000        identical
+       q3.intercept             base -0.000           read-back -0.000           identical
+       q3.R2                    base 1.000000         read-back 1.000000         identical
+       q3.oneMinusR2            base 7.673389e-24     read-back 7.673389e-24     identical
+       q3.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       q3.relMaxErr             base 2.724e-12        read-back 2.724e-12        identical
+       q3.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       q3.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       q3.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       d4.slope                 base -1.000000        read-back -1.000000        identical
+       d4.intercept             base 0.000            read-back 0.000            identical
+       d4.R2                    base 1.000000         read-back 1.000000         identical
+       d4.oneMinusR2            base 1.852886e-30     read-back 1.852886e-30     identical
+       d4.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       d4.relMaxErr             base 3.868e-15        read-back 3.868e-15        identical
+       d4.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       d4.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       d4.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       control A_q3 = 10: 1-R^2 q3 3.221577e-24 (base 7.673389e-24) -> differs; slopes -1.000000 / -1.000000
+   (a) -> PASS
+##### committed (a) fails on the R2026b result and passes on the archived one: PASS

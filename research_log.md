@@ -2905,6 +2905,22 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - User's typed yes on the spec; then build, lock, smoke, run. P05 R0 rerun spec.
 ---
+## 2026-12-21 — MS02P05 rerun: the committed script cannot reach its spot checks on R2026b; rev3 (R1) spec drafted
+
+**What was done:**
+- Checked what an unchanged rerun of P05 (`15d918e`) would do on MATLAB Online R2026b. Its acceptance (a) compares the read-back with the R2025b file `M2_100kN_0p1111Hz_sp1p50.mat` in all 18 printed metrics and, if any differs, skips all ten spot checks. On R2025b the read-back equals MS02P02-rev2 case A bit for bit; the R0 batch ran that case on R2026b.
+- Ran the committed (a) block in GNU Octave on the R0 result: q3 1 - R^2 prints 7.673420e-24 against 7.673389e-24, d4 1.630673e-30 against 1.852886e-30, then "(a) -> FAIL" and "Spot checks are not run." Added as audit finding P05-10.
+- The user chose the corrected rerun (card, 09:11 UTC) over an unchanged rerun or none. Drafted `M2/experiments/05_configuration_sweep/rev3/SPEC.md`, `M2/scripts/run_MS02P05_rev3.m` (the committed text; only (a)'s reference changes, to the original model run in the same session; the R2025b comparison is kept as a report), `compare_P05_rev3.py` (gates K0-K4, reusing the R0 batch's bounds) with 22 planted-change tests, and Octave tests of the new and the committed (a) block (`code_tests/`).
+
+**Key result:**
+- P05's check (a) tests the platform, not the model copy: two round-off digits decide whether Part 2 runs. Any criterion that compares printed round-off digits with a file from another platform has the same flaw (as M1-CLOSE case A in the R0 batch).
+
+**Decisions & why:**
+- Change only the reference of (a); everything else, including the rule that a failed (a) stops Part 2, stays as frozen in module 05. Every P05 input is unchanged since `15d918e` except `recover_load.m` (two options P05 never sets) and `shovel_params.m` (flags only).
+
+**Next step:**
+- User's typed yes on the rev3 spec; then lock, smoke, run on MATLAB Online, transfer, comparison, records.
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

@@ -1,0 +1,186 @@
+
+##### S1 same-platform R2026b (baseline = read-back = R0 P02rev2 A)
+   rev3 reference for (a): M2_LoadInjection run in this session with the settings above
+
+   (a) read-back vs M2_LoadInjection run in this session (rev3), printed digits:
+       q3.slope                 base -1.000000        read-back -1.000000        identical
+       q3.intercept             base -0.000           read-back -0.000           identical
+       q3.R2                    base 1.000000         read-back 1.000000         identical
+       q3.oneMinusR2            base 7.673420e-24     read-back 7.673420e-24     identical
+       q3.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       q3.relMaxErr             base 2.724e-12        read-back 2.724e-12        identical
+       q3.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       q3.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       q3.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       d4.slope                 base -1.000000        read-back -1.000000        identical
+       d4.intercept             base 0.000            read-back 0.000            identical
+       d4.R2                    base 1.000000         read-back 1.000000         identical
+       d4.oneMinusR2            base 1.630673e-30     read-back 1.630673e-30     identical
+       d4.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       d4.relMaxErr             base 3.868e-15        read-back 3.868e-15        identical
+       d4.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       d4.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       d4.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       control A_q3 = 10: 1-R^2 q3 3.221577e-24 (base 7.673420e-24) -> differs; slopes -1.000000 / -1.000000
+       read-back signals and time base equal to the baseline run: yes, bit for bit (reported)
+   rev3 report, not a gate: read-back vs M2_100kN_0p1111Hz_sp1p50 (R2025b file), printed digits:
+       q3.slope                 file -1.000000        read-back -1.000000        identical
+       q3.intercept             file -0.000           read-back -0.000           identical
+       q3.R2                    file 1.000000         read-back 1.000000         identical
+       q3.oneMinusR2            file 7.673389e-24     read-back 7.673420e-24     DIFFERENT
+       q3.NRMSE_pct             file 0.0000           read-back 0.0000           identical
+       q3.relMaxErr             file 2.724e-12        read-back 2.724e-12        identical
+       q3.peakMagErr_pct        file 0.0000           read-back 0.0000           identical
+       q3.peakTimeErr_s         file 0.000000         read-back 0.000000         identical
+       q3.impliedLag_s          file 0.000000         read-back 0.000000         identical
+       d4.slope                 file -1.000000        read-back -1.000000        identical
+       d4.intercept             file 0.000            read-back 0.000            identical
+       d4.R2                    file 1.000000         read-back 1.000000         identical
+       d4.oneMinusR2            file 1.852886e-30     read-back 1.630673e-30     DIFFERENT
+       d4.NRMSE_pct             file 0.0000           read-back 0.0000           identical
+       d4.relMaxErr             file 3.868e-15        read-back 3.868e-15        identical
+       d4.peakMagErr_pct        file 0.0000           read-back 0.0000           identical
+       d4.peakTimeErr_s         file 0.000000         read-back 0.000000         identical
+       d4.impliedLag_s          file 0.000000         read-back 0.000000         identical
+   (a) -> PASS
+##### expected pass=1 sigSame=1 sameR2025b=0; got 1 1 0 -> PASS
+
+##### S2 lab PC R2025b (baseline = P02rev2 A, read-back = 18 Nov)
+   rev3 reference for (a): M2_LoadInjection run in this session with the settings above
+
+   (a) read-back vs M2_LoadInjection run in this session (rev3), printed digits:
+       q3.slope                 base -1.000000        read-back -1.000000        identical
+       q3.intercept             base -0.000           read-back -0.000           identical
+       q3.R2                    base 1.000000         read-back 1.000000         identical
+       q3.oneMinusR2            base 7.673389e-24     read-back 7.673389e-24     identical
+       q3.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       q3.relMaxErr             base 2.724e-12        read-back 2.724e-12        identical
+       q3.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       q3.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       q3.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       d4.slope                 base -1.000000        read-back -1.000000        identical
+       d4.intercept             base 0.000            read-back 0.000            identical
+       d4.R2                    base 1.000000         read-back 1.000000         identical
+       d4.oneMinusR2            base 1.852886e-30     read-back 1.852886e-30     identical
+       d4.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       d4.relMaxErr             base 3.868e-15        read-back 3.868e-15        identical
+       d4.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       d4.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       d4.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       control A_q3 = 10: 1-R^2 q3 3.221577e-24 (base 7.673389e-24) -> differs; slopes -1.000000 / -1.000000
+       read-back signals and time base equal to the baseline run: yes, bit for bit (reported)
+   rev3 report, not a gate: read-back vs M2_100kN_0p1111Hz_sp1p50 (R2025b file), printed digits:
+       q3.slope                 file -1.000000        read-back -1.000000        identical
+       q3.intercept             file -0.000           read-back -0.000           identical
+       q3.R2                    file 1.000000         read-back 1.000000         identical
+       q3.oneMinusR2            file 7.673389e-24     read-back 7.673389e-24     identical
+       q3.NRMSE_pct             file 0.0000           read-back 0.0000           identical
+       q3.relMaxErr             file 2.724e-12        read-back 2.724e-12        identical
+       q3.peakMagErr_pct        file 0.0000           read-back 0.0000           identical
+       q3.peakTimeErr_s         file 0.000000         read-back 0.000000         identical
+       q3.impliedLag_s          file 0.000000         read-back 0.000000         identical
+       d4.slope                 file -1.000000        read-back -1.000000        identical
+       d4.intercept             file 0.000            read-back 0.000            identical
+       d4.R2                    file 1.000000         read-back 1.000000         identical
+       d4.oneMinusR2            file 1.852886e-30     read-back 1.852886e-30     identical
+       d4.NRMSE_pct             file 0.0000           read-back 0.0000           identical
+       d4.relMaxErr             file 3.868e-15        read-back 3.868e-15        identical
+       d4.peakMagErr_pct        file 0.0000           read-back 0.0000           identical
+       d4.peakTimeErr_s         file 0.000000         read-back 0.000000         identical
+       d4.impliedLag_s          file 0.000000         read-back 0.000000         identical
+   (a) -> PASS
+##### expected pass=1 sigSame=1 sameR2025b=1; got 1 1 1 -> PASS
+
+##### S3 negative: R2026b baseline vs R2025b read-back
+   rev3 reference for (a): M2_LoadInjection run in this session with the settings above
+
+   (a) read-back vs M2_LoadInjection run in this session (rev3), printed digits:
+       q3.slope                 base -1.000000        read-back -1.000000        identical
+       q3.intercept             base -0.000           read-back -0.000           identical
+       q3.R2                    base 1.000000         read-back 1.000000         identical
+       q3.oneMinusR2            base 7.673420e-24     read-back 7.673389e-24     DIFFERENT
+       q3.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       q3.relMaxErr             base 2.724e-12        read-back 2.724e-12        identical
+       q3.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       q3.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       q3.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       d4.slope                 base -1.000000        read-back -1.000000        identical
+       d4.intercept             base 0.000            read-back 0.000            identical
+       d4.R2                    base 1.000000         read-back 1.000000         identical
+       d4.oneMinusR2            base 1.630673e-30     read-back 1.852886e-30     DIFFERENT
+       d4.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       d4.relMaxErr             base 3.868e-15        read-back 3.868e-15        identical
+       d4.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       d4.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       d4.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       control A_q3 = 10: 1-R^2 q3 3.221577e-24 (base 7.673420e-24) -> differs; slopes -1.000000 / -1.000000
+       read-back signals and time base equal to the baseline run: no (reported)
+   rev3 report, not a gate: read-back vs M2_100kN_0p1111Hz_sp1p50 (R2025b file), printed digits:
+       q3.slope                 file -1.000000        read-back -1.000000        identical
+       q3.intercept             file -0.000           read-back -0.000           identical
+       q3.R2                    file 1.000000         read-back 1.000000         identical
+       q3.oneMinusR2            file 7.673389e-24     read-back 7.673389e-24     identical
+       q3.NRMSE_pct             file 0.0000           read-back 0.0000           identical
+       q3.relMaxErr             file 2.724e-12        read-back 2.724e-12        identical
+       q3.peakMagErr_pct        file 0.0000           read-back 0.0000           identical
+       q3.peakTimeErr_s         file 0.000000         read-back 0.000000         identical
+       q3.impliedLag_s          file 0.000000         read-back 0.000000         identical
+       d4.slope                 file -1.000000        read-back -1.000000        identical
+       d4.intercept             file 0.000            read-back 0.000            identical
+       d4.R2                    file 1.000000         read-back 1.000000         identical
+       d4.oneMinusR2            file 1.852886e-30     read-back 1.852886e-30     identical
+       d4.NRMSE_pct             file 0.0000           read-back 0.0000           identical
+       d4.relMaxErr             file 3.868e-15        read-back 3.868e-15        identical
+       d4.peakMagErr_pct        file 0.0000           read-back 0.0000           identical
+       d4.peakTimeErr_s         file 0.000000         read-back 0.000000         identical
+       d4.impliedLag_s          file 0.000000         read-back 0.000000         identical
+   (a) -> FAIL
+##### expected pass=0 sigSame=0 sameR2025b=1; got 0 0 1 -> PASS
+
+##### S4 negative: control equal to read-back
+   rev3 reference for (a): M2_LoadInjection run in this session with the settings above
+
+   (a) read-back vs M2_LoadInjection run in this session (rev3), printed digits:
+       q3.slope                 base -1.000000        read-back -1.000000        identical
+       q3.intercept             base -0.000           read-back -0.000           identical
+       q3.R2                    base 1.000000         read-back 1.000000         identical
+       q3.oneMinusR2            base 7.673420e-24     read-back 7.673420e-24     identical
+       q3.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       q3.relMaxErr             base 2.724e-12        read-back 2.724e-12        identical
+       q3.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       q3.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       q3.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       d4.slope                 base -1.000000        read-back -1.000000        identical
+       d4.intercept             base 0.000            read-back 0.000            identical
+       d4.R2                    base 1.000000         read-back 1.000000         identical
+       d4.oneMinusR2            base 1.630673e-30     read-back 1.630673e-30     identical
+       d4.NRMSE_pct             base 0.0000           read-back 0.0000           identical
+       d4.relMaxErr             base 3.868e-15        read-back 3.868e-15        identical
+       d4.peakMagErr_pct        base 0.0000           read-back 0.0000           identical
+       d4.peakTimeErr_s         base 0.000000         read-back 0.000000         identical
+       d4.impliedLag_s          base 0.000000         read-back 0.000000         identical
+       control A_q3 = 10: 1-R^2 q3 7.673420e-24 (base 7.673420e-24) -> SAME; slopes -1.000000 / -1.000000
+       read-back signals and time base equal to the baseline run: yes, bit for bit (reported)
+   rev3 report, not a gate: read-back vs M2_100kN_0p1111Hz_sp1p50 (R2025b file), printed digits:
+       q3.slope                 file -1.000000        read-back -1.000000        identical
+       q3.intercept             file -0.000           read-back -0.000           identical
+       q3.R2                    file 1.000000         read-back 1.000000         identical
+       q3.oneMinusR2            file 7.673389e-24     read-back 7.673420e-24     DIFFERENT
+       q3.NRMSE_pct             file 0.0000           read-back 0.0000           identical
+       q3.relMaxErr             file 2.724e-12        read-back 2.724e-12        identical
+       q3.peakMagErr_pct        file 0.0000           read-back 0.0000           identical
+       q3.peakTimeErr_s         file 0.000000         read-back 0.000000         identical
+       q3.impliedLag_s          file 0.000000         read-back 0.000000         identical
+       d4.slope                 file -1.000000        read-back -1.000000        identical
+       d4.intercept             file 0.000            read-back 0.000            identical
+       d4.R2                    file 1.000000         read-back 1.000000         identical
+       d4.oneMinusR2            file 1.852886e-30     read-back 1.630673e-30     DIFFERENT
+       d4.NRMSE_pct             file 0.0000           read-back 0.0000           identical
+       d4.relMaxErr             file 3.868e-15        read-back 3.868e-15        identical
+       d4.peakMagErr_pct        file 0.0000           read-back 0.0000           identical
+       d4.peakTimeErr_s         file 0.000000         read-back 0.000000         identical
+       d4.impliedLag_s          file 0.000000         read-back 0.000000         identical
+   (a) -> FAIL
+##### expected pass=0 sigSame=1 sameR2025b=0; got 0 1 0 -> PASS
+
+ALL SCENARIOS AS EXPECTED: PASS
