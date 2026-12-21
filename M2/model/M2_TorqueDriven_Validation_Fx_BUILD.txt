@@ -1,0 +1,9 @@
+MS02-HLOAD model build receipt
+Built:         2026-12-21 14:46:30
+MATLAB:        26.2.0.3468271 (R2026b) Update 2
+Builder:       M2/scripts/build_M2_TorqueDriven_Validation_Fx.m
+Source:        M2/model/M2_TorqueDriven_Validation.slx  MD5 902455804eb0efb7f6f341e74b52bc7b
+Output:        M2/model/M2_TorqueDriven_Validation_Fx.slx  MD5 914cb8650740ae769e4fadf6e2493b35
+Changes:       Sine Wave Fx (F0_x, omega_Fx, phi_Fx) + Fz zero -> Force Mux [Fx;Fy;0] -> Converter2;
+               External Force and Torque EnableForceY off, EnableForce on (World);
+               outF <- outF Mux [Fx;Fy]. Nothing else.

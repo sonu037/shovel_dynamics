@@ -1,9 +1,19 @@
 # MS02-HLOAD: the P08B closed-loop plant with a horizontal bail force
 
-**DRAFT, 2026-12-21, for Suhail's typed approval. Nothing has been built or run.** After approval the
-lock commit adds only the built model copy, its receipt and the filled status paragraph below
-("Steps after approval"). This file is not edited after the lock; results and any failed prediction
-go in `RESULTS.md` in this folder.
+**LOCKED SPECIFICATION** (21 Dec 2026, after Suhail's typed yes). Draft `13a0bdc`; nothing was run
+before the lock. **Approval (D3):** Suhail typed "yes" in the project chat on 2026-12-21 at 13:29:05 UTC
+(18:59 IST), in reply to the request for "yes to both" (MS02P05 rev3 and this experiment); it covers
+the build, this lock commit, the smoke check and the run (section 10), provided the build passes its
+own checks and the smoke passes with no file changed. Any change comes back to him. **Build (section
+10, step 1):** `build_M2_TorqueDriven_Validation_Fx.m` (MD5 `f038da04baf803d166306d88dd7ef350`) run on
+MATLAB Online, MATLAB 26.2.0.3468271 (R2026b) Update 2, from a git worktree of draft `13a0bdc` at
+`/tmp/hload_build`, from an empty temporary folder; all its checks passed and it wrote the receipt at
+2026-12-21 14:46:30 UTC (receipt time). Model copy `M2/model/M2_TorqueDriven_Validation_Fx.slx`
+(126,657 bytes, MD5 `914cb8650740ae769e4fadf6e2493b35`); receipt
+`M2/model/M2_TorqueDriven_Validation_Fx_BUILD.txt` (606 bytes, MD5 `ad5af3d1f5fc5695e117fbceea954aac`);
+console `/MATLAB Drive/hload_logs/build_console_20261221.txt`. The lock commit adds only these two files
+and fills this paragraph and the last row of section 6. This file is not edited after the lock;
+results and any failed prediction go in `RESULTS.md` in this folder.
 
 **Plan:** master plan (Claude Doc "Master plan: re-audit and rerun of every milestone", approved
 19 Dec 2026), Phase 1, item "P06 to P08B with a horizontal load", run kind R2 (new experiment),
@@ -127,7 +137,7 @@ shovel loads.
 | `M2/scripts/build_M2_TorqueDriven_Validation_Fx.m` (new) | `f038da04baf803d166306d88dd7ef350` | builds the copy |
 | `M2/scripts/run_MS02_HLOAD.m` (new) | `63baee14fcbe67ffbd971fed29f49dca` | this experiment |
 | `M2/experiments/08_held_out/hload/hload_predict.py` (new) | `143e4c2edd74c48489974bd8b2c3713a` | predictions (section 8) |
-| `M2/model/M2_TorqueDriven_Validation_Fx.slx` and `_BUILD.txt` | filled in at the lock step | the copy and its receipt |
+| `M2/model/M2_TorqueDriven_Validation_Fx.slx` and `_BUILD.txt` (built 2026-12-21, lock commit) | `914cb8650740ae769e4fadf6e2493b35` and `ad5af3d1f5fc5695e117fbceea954aac` | the copy and its receipt |
 
 **The copy** (`build_M2_TorqueDriven_Validation_Fx.m`) makes exactly the force-path changes that
 `build_M2_LoadInjection_Fxy.m` made for MS02P02 rev2 (changes 2 to 4 there), with the F_x frequency
