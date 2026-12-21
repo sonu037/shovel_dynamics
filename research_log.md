@@ -2887,6 +2887,24 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - P05 audit to the user; MS02-HLOAD spec (P08B-class plant with a horizontal load; the P08B model has no F_x input); statuses of the 19 Nov M1 findings.
 ---
+## 2026-12-21 — MS02-HLOAD spec drafted: the P08B closed-loop plant with a horizontal bail force
+
+**What was done:**
+- Phase 1 item "P06 to P08B with a horizontal load". Checked first which of these still lack F_x: P06 rev2 and P07 rev2 already carry it; P08B (the VER-IND closed-loop test) does not, and its model cannot: the External Force block has only the Y input, and F0_x is set but used by no block (read from the .slx XML).
+- Drafted `M2/experiments/08_held_out/hload/SPEC.md`, the builder `build_M2_TorqueDriven_Validation_Fx.m` (the Fxy/FxInd force-path changes on the P08B plant, nothing else) and `run_MS02_HLOAD.m` (loads V, XY, X on motions E0, E1; estimators S saddle-only and T two-channel; five wrong-value sets; gates G0-G4, H0, H1, B0; predictions P1-P5).
+- Predictions from `hload_predict.py`, a Python integration of the same closed loop: with load V it reproduces the P08B addendum's Simscape values to all four printed decimals. Run-script arithmetic checked in GNU Octave on those signals, including three faults that must fail (`code_tests/`).
+
+**Key result (predicted, not yet run):**
+- S with true values errs by exactly -F_x tan q3: RMS 85.5 kN and peak 173 kN in E0 for a 100 kN F_x; 17.5 and 38 kN in E1.
+- T recovers both components exactly with true values. With the P08B wrong values its errors do not depend on the load: E0 F_y +24.15, F_x +2.19 kN; E1 F_y +21.59, F_x -1.09 kN.
+- For a mass error T's F_y error exceeds S's (r/s cos^2 q3 + sin^2 q3 >= r/s): the crowd channel removes the F_x confusion, not the mass error.
+
+**Decisions & why:**
+- Draft only; build, lock, smoke and run wait for the user's typed yes (D3). The model copy is built on MATLAB Online after approval and committed in the lock step, so the spec cannot carry its MD5 yet; the run script checks the copy against its receipt.
+
+**Next step:**
+- User's typed yes on the spec; then build, lock, smoke, run. P05 R0 rerun spec.
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

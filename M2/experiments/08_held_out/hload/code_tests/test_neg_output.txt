@@ -1,0 +1,32 @@
+--- N1: plant applied +Fx but log says -Fx (sign convention wrong)
+   G1 force log       max|Fx - cmd| 3.68e-10 N, max|Fy - cmd| 0.00e+00 N; peaks 100.0 / 100.0 kN -> PASS
+   G2 trajectory      q3 mid +45.001 deg, half 15.010; d4 mid 8.7507 m, half 2.0005 -> PASS
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4) -> PASS
+   G4 identity        max err 1.46e+00 of peak Q3, 1.72e+00 of 100 kN (Q4) -> FAIL
+   T identity         max|Fy_T - Fy| 1.510e-07 N, max|Fx_T - Fx| 2.000e+05 N
+   S identity         max|e_S + Fx tan q3| 3.466e+05 N
+   errors in kN, bias / RMS / max|e|:
+   none S Fy   +31.1093 /   85.4950 /  173.2755 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx   -15.5467 /  143.6421 /  200.0000
+   Md   S Fy   +50.2367 /   94.5517 /  192.7520 | T Fy   +22.6678 /   22.7136 /   24.4066 | T Fx   -12.0563 /  143.7463 /  204.2469
+   Izz  S Fy   +31.1052 /   85.4329 /  173.1539 | T Fy    +0.0119 /    0.0405 /    0.0783 | T Fx   -15.5449 /  143.6138 /  199.9838
+   c    S Fy   +33.7510 /   86.1260 /  175.2319 | T Fy    +1.4001 /    1.5728 /    2.5012 | T Fx   -16.7849 /  143.6119 /  201.2129
+   all  S Fy   +53.0064 /   95.6493 /  194.6845 | T Fy   +24.1498 /   24.1587 /   24.8903 | T Fx   -13.3546 /  143.6541 /  202.6817
+pass 0 G4 0
+   P1 S error = -Fx tan q3 within 1 N: FAIL | P2 T exact within 0.1 N: FAIL | P3 table within 0.005 kN (max diff 143.64210 kN): FAIL
+--- N2: measured saddle torque 0.1 % high
+   G1 force log       max|Fx - cmd| 0.00e+00 N, max|Fy - cmd| 0.00e+00 N; peaks 100.0 / 100.0 kN -> PASS
+   G2 trajectory      q3 mid +45.001 deg, half 15.010; d4 mid 8.7507 m, half 2.0005 -> PASS
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4) -> PASS
+   G4 identity        max err 2.69e-03 of peak Q3, 8.73e-16 of 100 kN (Q4) -> FAIL
+   T identity         max|Fy_T - Fy| 3.726e+02 N, max|Fx_T - Fx| 2.570e+02 N
+   S identity         max|e_S + Fx tan q3| 5.311e+02 N
+   errors in kN, bias / RMS / max|e|:
+   none S Fy   +30.7552 /   85.4274 /  173.0605 | T Fy    -0.1859 /    0.2102 /    0.3726 | T Fx    +0.1651 /    0.1710 /    0.2570
+   Md   S Fy   +49.8827 /   94.4192 /  192.5370 | T Fy   +22.4819 /   22.5340 /   24.3621 | T Fx    +3.6555 /    3.6989 /    4.4934
+   Izz  S Fy   +30.7511 /   85.3652 /  172.9389 | T Fy    -0.1740 /    0.1860 /    0.3064 | T Fx    +0.1669 /    0.1717 /    0.2378
+   c    S Fy   +33.3969 /   86.0478 /  175.0168 | T Fy    +1.2142 /    1.3675 /    2.2464 | T Fx    -1.0731 /    1.0927 /    1.3333
+   all  S Fy   +52.6523 /   95.5078 /  194.4696 | T Fy   +23.9639 /   23.9755 /   24.8456 | T Fx    +2.3572 /    2.3791 /    2.9322
+pass 0 G4 0
+   P1 S error = -Fx tan q3 within 1 N: FAIL | P2 T exact within 0.1 N: FAIL | P3 table within 0.005 kN (max diff 0.35405 kN): FAIL
+--- N3: copy differs from P08B plant by 1e-5 in q3
+   H1 copy = P08B plant: grid 1, max rel diff q3 1.00e-05 d4 0.00e+00 q3dd 0.00e+00 d4dd 0.00e+00 tau3 0.00e+00 f4 0.00e+00 Fy 0.00e+00, max|Fx| 0 -> FAIL

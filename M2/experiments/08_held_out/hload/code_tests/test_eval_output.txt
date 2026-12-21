@@ -1,0 +1,102 @@
+
+=== E0_V
+   G1 force log       max|Fx - cmd| 0.00e+00 N, max|Fy - cmd| 0.00e+00 N; peaks 0.0 / 100.0 kN -> PASS
+   G2 trajectory      q3 mid +45.001 deg, half 15.008; d4 mid 8.7504 m, half 2.0008 -> PASS
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4) -> PASS
+   G4 identity        max err 2.73e-12 of peak Q3, 8.73e-16 of 100 kN (Q4) -> PASS
+   T identity         max|Fy_T - Fy| 1.510e-07 N, max|Fx_T - Fx| 1.385e-07 N
+   S identity         max|e_S + Fx tan q3| 2.771e-07 N
+   errors in kN, bias / RMS / max|e|:
+   none S Fy    -0.0000 /    0.0000 /    0.0000 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    +0.0000 /    0.0000 /    0.0000
+   Md   S Fy   +19.1275 /   19.1404 /   19.8480 | T Fy   +22.6678 /   22.7136 /   24.4062 | T Fx    +3.4905 /    3.5324 /    4.2864
+   Izz  S Fy    -0.0041 /    0.0781 /    0.1217 | T Fy    +0.0119 /    0.0405 /    0.0783 | T Fx    +0.0018 /    0.0351 /    0.0527
+   c    S Fy    +2.6417 /    2.6849 /    3.3347 | T Fy    +1.4001 /    1.5728 /    2.5013 | T Fx    -1.2382 /    1.2587 /    1.4599
+   all  S Fy   +21.8971 /   21.8997 /   22.3709 | T Fy   +24.1498 /   24.1587 /   24.8902 | T Fx    +2.1922 /    2.2129 /    2.7251
+   H1 copy = P08B plant: grid 1, max rel diff q3 0.00e+00 d4 0.00e+00 q3dd 0.00e+00 d4dd 0.00e+00 tau3 0.00e+00 f4 0.00e+00 Fy 0.00e+00, max|Fx| 0 -> PASS
+   P1 S error = -Fx tan q3 within 1 N: PASS | P2 T exact within 0.1 N: PASS | P3 table within 0.005 kN (max diff 0.00000 kN): PASS
+   P5 V on the copy = P08B addendum Part B within 0.001 kN (max diff 0.00004 kN): PASS
+   n window 18001  pass 1
+
+=== E0_XY
+   G1 force log       max|Fx - cmd| 0.00e+00 N, max|Fy - cmd| 0.00e+00 N; peaks 100.0 / 100.0 kN -> PASS
+   G2 trajectory      q3 mid +45.001 deg, half 15.010; d4 mid 8.7507 m, half 2.0005 -> PASS
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4) -> PASS
+   G4 identity        max err 1.38e-12 of peak Q3, 8.73e-16 of 100 kN (Q4) -> PASS
+   T identity         max|Fy_T - Fy| 1.510e-07 N, max|Fx_T - Fx| 1.385e-07 N
+   S identity         max|e_S + Fx tan q3| 2.772e-07 N
+   errors in kN, bias / RMS / max|e|:
+   none S Fy   +31.1093 /   85.4950 /  173.2755 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    +0.0000 /    0.0000 /    0.0000
+   Md   S Fy   +50.2367 /   94.5517 /  192.7520 | T Fy   +22.6678 /   22.7136 /   24.4066 | T Fx    +3.4904 /    3.5323 /    4.2866
+   Izz  S Fy   +31.1052 /   85.4329 /  173.1539 | T Fy    +0.0119 /    0.0405 /    0.0783 | T Fx    +0.0018 /    0.0351 /    0.0527
+   c    S Fy   +33.7510 /   86.1260 /  175.2319 | T Fy    +1.4001 /    1.5728 /    2.5012 | T Fx    -1.2382 /    1.2586 /    1.4601
+   all  S Fy   +53.0064 /   95.6493 /  194.6845 | T Fy   +24.1498 /   24.1587 /   24.8903 | T Fx    +2.1922 /    2.2129 /    2.7253
+   P1 S error = -Fx tan q3 within 1 N: PASS | P2 T exact within 0.1 N: PASS | P3 table within 0.005 kN (max diff 0.00000 kN): PASS
+   n window 18001  pass 1
+
+=== E0_X
+   G1 force log       max|Fx - cmd| 0.00e+00 N, max|Fy - cmd| 0.00e+00 N; peaks 100.0 / 0.0 kN -> PASS
+   G2 trajectory      q3 mid +45.003 deg, half 15.005; d4 mid 8.7501 m, half 1.9998 -> PASS
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4) -> PASS
+   G4 identity        max err 1.92e-12 of peak Q3, 8.73e-16 of 100 kN (Q4) -> PASS
+   T identity         max|Fy_T - Fy| 1.509e-07 N, max|Fx_T - Fx| 1.384e-07 N
+   S identity         max|e_S + Fx tan q3| 2.769e-07 N
+   errors in kN, bias / RMS / max|e|:
+   none S Fy   -11.3210 /   76.6042 /  170.5801 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    +0.0000 /    0.0000 /    0.0000
+   Md   S Fy    +7.8065 /   75.9900 /  151.1014 | T Fy   +22.6679 /   22.7137 /   24.4053 | T Fx    +3.4903 /    3.5322 /    4.2859
+   Izz  S Fy   -11.3251 /   76.6294 /  170.7014 | T Fy    +0.0119 /    0.0405 /    0.0781 | T Fx    +0.0018 /    0.0351 /    0.0527
+   c    S Fy    -8.6793 /   76.4108 /  168.6229 | T Fy    +1.4001 /    1.5728 /    2.5006 | T Fx    -1.2382 /    1.2586 /    1.4599
+   all  S Fy   +10.5761 /   76.5045 /  149.1677 | T Fy   +24.1499 /   24.1588 /   24.8885 | T Fx    +2.1921 /    2.2128 /    2.7247
+   P1 S error = -Fx tan q3 within 1 N: PASS | P2 T exact within 0.1 N: PASS | P3 table within 0.005 kN (max diff 0.00000 kN): PASS
+   n window 18001  pass 1
+
+=== E1_V
+   G1 force log       max|Fx - cmd| 0.00e+00 N, max|Fy - cmd| 0.00e+00 N; peaks 0.0 / 100.0 kN -> PASS
+   G2 trajectory      q3 mid -11.999 deg, half 9.017; d4 mid 7.3248 m, half 0.2752 -> PASS
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4) -> PASS
+   G4 identity        max err 2.15e-12 of peak Q3, 4.37e-16 of 100 kN (Q4) -> PASS
+   T identity         max|Fy_T - Fy| 2.165e-07 N, max|Fx_T - Fx| 5.545e-08 N
+   S identity         max|e_S + Fx tan q3| 2.268e-07 N
+   errors in kN, bias / RMS / max|e|:
+   none S Fy    -0.0000 /    0.0000 /    0.0000 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    -0.0000 /    0.0000 /    0.0000
+   Md   S Fy   +18.1326 /   18.1332 /   18.3022 | T Fy   +18.5948 /   18.6012 /   19.3106 | T Fx    -1.7476 /    1.8786 /    2.6294
+   Izz  S Fy    +0.0074 /    0.0974 /    0.1477 | T Fy    +0.0026 /    0.0909 /    0.1296 | T Fx    +0.0111 /    0.0239 /    0.0495
+   c    S Fy    +3.0290 /    3.0341 /    3.2742 | T Fy    +2.8543 /    2.8546 /    2.9038 | T Fx    +0.6193 /    0.7047 /    1.0961
+   all  S Fy   +21.3204 /   21.3247 /   21.8877 | T Fy   +21.5944 /   21.6030 /   22.4343 | T Fx    -1.0861 /    1.1336 /    1.4293
+   H1 copy = P08B plant: grid 1, max rel diff q3 0.00e+00 d4 0.00e+00 q3dd 0.00e+00 d4dd 0.00e+00 tau3 0.00e+00 f4 0.00e+00 Fy 0.00e+00, max|Fx| 0 -> PASS
+   P1 S error = -Fx tan q3 within 1 N: PASS | P2 T exact within 0.1 N: PASS | P3 table within 0.005 kN (max diff 0.00000 kN): PASS
+   P5 V on the copy = P08B addendum Part B within 0.001 kN (max diff 0.00004 kN): PASS
+   n window 18001  pass 1
+
+=== E1_XY
+   G1 force log       max|Fx - cmd| 0.00e+00 N, max|Fy - cmd| 0.00e+00 N; peaks 100.0 / 100.0 kN -> PASS
+   G2 trajectory      q3 mid -12.000 deg, half 9.019; d4 mid 7.3250 m, half 0.2755 -> PASS
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4) -> PASS
+   G4 identity        max err 1.92e-12 of peak Q3, 4.37e-16 of 100 kN (Q4) -> PASS
+   T identity         max|Fy_T - Fy| 2.166e-07 N, max|Fx_T - Fx| 5.549e-08 N
+   S identity         max|e_S + Fx tan q3| 2.269e-07 N
+   errors in kN, bias / RMS / max|e|:
+   none S Fy    -2.5158 /   17.5145 /   38.2850 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    -0.0000 /    0.0000 /    0.0000
+   Md   S Fy   +15.6168 /   23.3170 /   51.6820 | T Fy   +18.5948 /   18.6011 /   19.3104 | T Fx    -1.7476 /    1.8786 /    2.6298
+   Izz  S Fy    -2.5084 /   17.5003 /   38.1384 | T Fy    +0.0026 /    0.0909 /    0.1296 | T Fx    +0.0111 /    0.0239 /    0.0495
+   c    S Fy    +0.5132 /   17.3169 /   36.6340 | T Fy    +2.8543 /    2.8546 /    2.9040 | T Fx    +0.6194 /    0.7047 /    1.0963
+   all  S Fy   +18.8046 /   25.5385 /   55.2053 | T Fy   +21.5944 /   21.6030 /   22.4344 | T Fx    -1.0861 /    1.1336 /    1.4294
+   P1 S error = -Fx tan q3 within 1 N: PASS | P2 T exact within 0.1 N: PASS | P3 table within 0.005 kN (max diff 0.00000 kN): PASS
+   n window 18001  pass 1
+
+=== E1_X
+   G1 force log       max|Fx - cmd| 0.00e+00 N, max|Fy - cmd| 0.00e+00 N; peaks 100.0 / 0.0 kN -> PASS
+   G2 trajectory      q3 mid -12.001 deg, half 9.002; d4 mid 7.3249 m, half 0.2755 -> PASS
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4) -> PASS
+   G4 identity        max err 6.36e-12 of peak Q3, 4.37e-16 of 100 kN (Q4) -> PASS
+   T identity         max|Fy_T - Fy| 2.160e-07 N, max|Fx_T - Fx| 5.531e-08 N
+   S identity         max|e_S + Fx tan q3| 2.262e-07 N
+   errors in kN, bias / RMS / max|e|:
+   none S Fy    +1.9975 /   17.5325 /   38.3838 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    -0.0000 /    0.0000 /    0.0000
+   Md   S Fy   +20.1302 /   26.6339 /   56.6830 | T Fy   +18.5948 /   18.6012 /   19.3071 | T Fx    -1.7477 /    1.8786 /    2.6276
+   Izz  S Fy    +2.0050 /   17.5478 /   38.5309 | T Fy    +0.0027 /    0.0909 /    0.1291 | T Fx    +0.0111 /    0.0239 /    0.0493
+   c    S Fy    +5.0265 /   18.1548 /   41.6574 | T Fy    +2.8543 /    2.8546 /    2.9038 | T Fx    +0.6194 /    0.7048 /    1.0955
+   all  S Fy   +23.3180 /   29.1458 /   60.2675 | T Fy   +21.5945 /   21.6031 /   22.4307 | T Fx    -1.0862 /    1.1336 /    1.4282
+   P1 S error = -Fx tan q3 within 1 N: PASS | P2 T exact within 0.1 N: PASS | P3 table within 0.005 kN (max diff 0.00000 kN): PASS
+   n window 18001  pass 1
+P4 E0: T errors with wrong values, largest spread over V, XY, X 0.00017 kN (limit 0.002) -> PASS
+P4 E1: T errors with wrong values, largest spread over V, XY, X 0.00007 kN (limit 0.002) -> PASS
