@@ -1054,8 +1054,8 @@ reference/EKATWA_internship_report.pdf,reference,,document,16650998,8f451f6f079b
 reference/Top_50_Target_Journals_for_Mining_AI_PHM.docx,reference,,document,37669,155c1e3ada0e2cb0d4c0f74478fa85f149b9c990,,d9d2e3a,2026-11-16
 reference/media_asset_utilization_plan.md,reference,,document,101360,c886fe7ccf75141c3245179422ee589caf88a44c,,a9ff55b,2026-11-16
 reproduction/R0_2026b_M1M2/R0_TRANSFER_MD5.txt,reproduction,R0-M1M2-26b,other,13183,32ce86050231b4c0030884c871eb2dfa0c176d72,,4733979,2026-12-21
-reproduction/R0_2026b_M1M2/RESULTS.md,reproduction,R0-M1M2-26b,results-md,8409,3a9522bf51df873a581a0f6c144d5b32f42122ee,,989375e,2026-12-21
-reproduction/R0_2026b_M1M2/RUN_RECORD.md,reproduction,R0-M1M2-26b,document,14284,00b4e409868819a2d0ca4c758c07e12674aabf3d,,989375e,2026-12-21
+reproduction/R0_2026b_M1M2/RESULTS.md,reproduction,R0-M1M2-26b,results-md,8502,0ed4b5df35b71d130109b62579f9d1baba656151,,d96cd2a,2026-12-21
+reproduction/R0_2026b_M1M2/RUN_RECORD.md,reproduction,R0-M1M2-26b,document,15760,40f014ba4c52f837148d52f624393586dbe5270e,,d96cd2a,2026-12-21
 reproduction/R0_2026b_M1M2/SPEC.md,reproduction,R0-M1M2-26b,spec,35501,ce1062bce0dae5a04b80885826603344811953e2,,6ae972c,2026-12-19
 reproduction/R0_2026b_M1M2/attempt1_stopped/M1-CLOSE/M1-CLOSE_console.txt,reproduction,R0-M1M2-26b,other,7600,fb825a26338adcfe9b040c629f0342ab16aa6550,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/attempt1_stopped/M1-CLOSE/M1_closure_log.txt,reproduction,R0-M1M2-26b,log,899,d8761d22f45cbce35f3f4ea7075fd02d88e3344e,,4733979,2026-12-21
@@ -1069,8 +1069,8 @@ reproduction/R0_2026b_M1M2/attempt1_stopped/MS02P01-rev2/MS02P01-rev2_console.tx
 reproduction/R0_2026b_M1M2/attempt1_stopped/R0_batch_run_log.txt,reproduction,R0-M1M2-26b,log,0,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/compare_R0.py,reproduction,R0-M1M2-26b,script,17154,e1a0cbedf726fe14192d838ec367d4c7610f2192,,6ae972c,2026-12-19
 reproduction/R0_2026b_M1M2/compare_R0_tests.md,reproduction,R0-M1M2-26b,document,10191,35a1bf0166481318d137698a6c1cc1240137a703,,6ae972c,2026-12-19
-reproduction/R0_2026b_M1M2/comparison/fields.csv,reproduction,R0-M1M2-26b,data,1443583,a2396ed5cf26c35ed7eb95bb933fb89b57904d2d,,989375e,2026-12-21
-reproduction/R0_2026b_M1M2/comparison/summary.md,reproduction,R0-M1M2-26b,document,9608,9a16cabad1abe495dd6d0600c7951a53ee9f7968,,989375e,2026-12-21
+reproduction/R0_2026b_M1M2/comparison/fields.csv,reproduction,R0-M1M2-26b,data,1443583,a2396ed5cf26c35ed7eb95bb933fb89b57904d2d,,d96cd2a,2026-12-21
+reproduction/R0_2026b_M1M2/comparison/summary.md,reproduction,R0-M1M2-26b,document,9608,9a16cabad1abe495dd6d0600c7951a53ee9f7968,,d96cd2a,2026-12-21
 reproduction/R0_2026b_M1M2/experiments.json,reproduction,R0-M1M2-26b,data,8506,b0ff60175de892c66ca4e35c58d2c51761691867,,6ae972c,2026-12-19
 reproduction/R0_2026b_M1M2/out/M1-CLOSE/M1-CLOSE_console.txt,reproduction,R0-M1M2-26b,other,7600,9a060943de47850efec667cc9b51a5a9254012f8,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/out/M1-CLOSE/M1_closure_log.txt,reproduction,R0-M1M2-26b,log,899,fc15d2948d3601ac5388944f428ee02fc46bf09c,,4733979,2026-12-21

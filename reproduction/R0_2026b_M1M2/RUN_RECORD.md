@@ -153,8 +153,10 @@ Values read from the screen during the run (the console files in `out/` are the 
   fc3 −2.5313 %.
 - MS02P01-rev2: case A max|e3| 1.999550e-06 and max|e4| 2.910383e-10, both equal to the archive as printed;
   case B max|e3| 1.862645e-09 N m; relative q3 floor 6.555e-16.
-- MS02P02-rev2 A1 (digit match against the archive): slopes, maxAbsErr equal; intercepts, 1−R² and NRMSE differ
-  in the trailing digits (e.g. q3 intercept −2.4638322929e-07 against −2.4637584443e-07).
+- MS02P02-rev2 A1 (digit match against the archive): q3 slope and both maxAbsErr PASS; the d4 slope FAILS
+  (both print −1.0000000000e+00, so they differ beyond the printed digits; `MS02P02_rev2_log.txt` line 19); the
+  intercepts, 1−R² and NRMSE differ in the trailing digits (e.g. q3 intercept −2.4638322929e-07 against
+  −2.4637584443e-07). (Corrected after `d96cd2a`; see section 10.)
 - MS02P02-rev3 P1: new E0 against archived rev2 D, max difference 1.63e-09 N m (tau3, e_tau3), 2.33e-10 N (f4,
   e_f4), 0 for the kinematics.
 - MS02P03-rev2: P3 FXY_XY 1000 kN max error 7.916e-09 N m (bound 1e-8, equal to the archive); P6 saddle against
@@ -170,7 +172,8 @@ against the archived runs is set out by `compare_R0.py` and `RESULTS.md`, not he
   `R0_TRANSFER_MD5.txt` (MD5, bytes and path of each of the 142 files, by `Simulink.getFileChecksum`); zipped to
   `R0_M1M2_26b_results_20261221.zip`: 31,537,781 bytes, MD5 `8417a837b6f5554c5bc9c1873d52abc6`; 142 files,
   42,296,741 bytes unzipped (`out/` 104, `attempt1_stopped/` 10, `smoke_logs/` 28). Copy in
-  `/MATLAB Drive/r0_logs/` (same size and MD5), downloaded with Chrome (Files panel) at about 13:25.
+  `/MATLAB Drive/r0_logs/` (same size and MD5), downloaded with Chrome (Files panel); the file on the laptop is
+  dated 13:15:41 IST and was checked there by 13:17. (Corrected after `d96cd2a`; see section 10.)
 - Laptop (Remote Control session, 21 Dec, approved by Suhail's "CONTINUE" with spec step 4): the downloaded zip
   has the same size and MD5; unzipped to a new folder outside the repository: 143 files (the 142 listed and the
   list), every listed file the same size and MD5, no unlisted file. `out/MANIFEST.csv`: 96 rows, each file's MD5
@@ -193,3 +196,16 @@ against the archived runs is set out by `compare_R0.py` and `RESULTS.md`, not he
   pass for all six; C4 fails for M1-CLOSE (`S.pass.A` false). Results: `RESULTS.md`.
 - Repeatability (section 15): `compare_R0.py --pair` of attempt 1 against attempt 2 for the five M1-CLOSE `.mat`
   files: identical except the `date` string.
+
+## 10. Corrections after commit `d96cd2a` (21 Dec 2026)
+
+Found by the laptop check of `d96cd2a` at its push (21 Dec, about 13:50 IST). None changes a result, a gate or a
+prediction verdict.
+
+| Where | Text in `d96cd2a` | Corrected | Evidence |
+|---|---|---|---|
+| Section 7, MS02P02-rev2 | "slopes, maxAbsErr equal" | q3 slope and both maxAbsErr pass; the d4 slope fails beyond the printed digits | `out/MS02P02-rev2/MS02P02_rev2_log.txt` line 19, "A  d4 slope ... FAIL" |
+| Section 8, zip download | "at about 13:25" | file dated 13:15:41 IST on the laptop, checked by 13:17 | laptop file time of `R0_M1M2_26b_results_20261221.zip` |
+| `RESULTS.md`, P7 row | P02 rev2 A1 differences listed without the d4 slope | d4 slope added | same log line |
+| `registry/EXPERIMENTS.csv`, M1-CLOSE note | "R001, R002 and the 374-point solver grid reproduce exactly or within 1e-13" | grid exactly; R001 within 8.6e-14 relative; R002 within 1.2e-13 absolute (3.3e-12 relative) | `comparison/summary.md` lines 17 and 18 |
+| `registry/ARTEFACTS.csv` | four new files listed with commit `989375e`, a local commit replaced before the push | first commit `d96cd2a` | `git log --diff-filter=A` |
