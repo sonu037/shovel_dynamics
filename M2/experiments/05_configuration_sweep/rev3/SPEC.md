@@ -1,6 +1,6 @@
 # MS02P05 rev3 (R1): configuration maps and Simscape spot checks on MATLAB R2026b, with a same-session reference for the read-back
 
-**DRAFT** (21 Dec 2026), for Suhail's typed yes. Nothing has been run.
+**LOCKED SPECIFICATION** (21 Dec 2026, after Suhail's typed yes; section 13). Draft `acd552d`; nothing was run before the lock.
 **Date:** 2026-12-21. **ID:** `MS02P05-rev3`. **Run kind:** R1 (corrected revision of `MS02P05-run1118`).
 **Plan:** master plan "Full re-audit and rerun of all milestones", Phase 1, P05 ("decide after audit").
 **Decision:** Suhail chose "Corrected rerun (R1)" on 21 Dec 2026 at 09:11:51 UTC (card "Choose how to rerun
@@ -180,6 +180,12 @@ in the research log.
 
 ## 13. Approval
 
-- Draft sent to Suhail: 2026-12-21.
-- Approval: (pending; a typed yes covers the lock commit, the smoke and the run, provided the smoke passes with
-  no file changed. Any change comes back to him.)
+- Draft sent to Suhail: 2026-12-21, commit `acd552d` (this file as drafted and the files of section 12), message
+  in the thread "Close M1 and M2 (Phase 1)" at about 11:16 UTC.
+- Approval (D3): Suhail typed "yes" in the project chat on 2026-12-21 at 13:29:05 UTC (18:59 IST), in reply to
+  the summary that said the P05 rev3 rerun and the horizontal-load test both wait on his "yes to both"; it reached
+  this thread through the coordinator with his message copied verbatim. Taken as the approval of this spec and
+  of MS02-HLOAD: it covers the lock commit, the smoke and the run, provided the smoke passes with no file
+  changed. Any change comes back to him.
+- Locked by the commit that changes only the status line and this section (parent `9a40ecd`); every file of
+  section 12 keeps its blob.
