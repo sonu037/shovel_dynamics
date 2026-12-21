@@ -1,0 +1,148 @@
+
+==== MS02P02-rev2  (run)  21-Dec-2026 12:39:34
+MS02P02-rev2 worktree /tmp/r0wt_MS02P02_rev2_20261221_121937 at run commit f3353b41505ad83b0da14433c5ea4d761ff40b35: clean, none of the 7 outputs present
+MS02P02-rev2 R0-G1 MD5 M2/model/M2_LoadInjection.slx            f17dcb99da107e28bae416fc79d4f5ec -> PASS
+MS02P02-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_ExactDamping.slx 571cf954b3c76445b9fd5c36b7ced60c -> PASS
+MS02P02-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_Fxy.slx        0f2f8a8b9ac527bfa58c28401acdb829 -> PASS
+MS02P02 rev2  21-Dec-2026 12:45:10
+MATLAB 26.2.0.3468271 (R2026b) Update 2
+G0 commit f3353b41505ad83b0da14433c5ea4d761ff40b35
+G0 PASS: repository clean
+G1 MD5 M2_LoadInjection = f17dcb99da107e28bae416fc79d4f5ec
+G1 MD5 M2_LoadInjection_ExactDamping = 571cf954b3c76445b9fd5c36b7ced60c
+G1 MD5 M2_LoadInjection_Fxy = 0f2f8a8b9ac527bfa58c28401acdb829
+G1 receipts match: PASS
+
+============================================================
+  MS02P02_rev2_A
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : unknown (unknown)
+
+                           q3 channel     d4 channel
+slope (expect -1)           -1.000000      -1.000000
+intercept                      -0.000          0.000
+R^2                          1.000000       1.000000
+1 - R^2 (direct)         7.673420e-24   1.630673e-30
+NRMSE (%)                      0.0000         0.0000
+max err / peak ref          2.724e-12      3.868e-15
+peak mag err (%)               0.0000         0.0000
+peak time err (s)            0.000000       0.000000
+implied lag (s)              0.000000       0.000000
+============================================================
+
+============================================================
+  MS02P02_rev2_B
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : unknown (unknown)
+
+                           q3 channel     d4 channel
+slope (expect -1)           -1.000000      -1.000000
+intercept                      -0.000          0.000
+R^2                          1.000000       1.000000
+1 - R^2 (direct)         1.150993e-30   1.630673e-30
+NRMSE (%)                      0.0000         0.0000
+max err / peak ref          2.695e-15      3.868e-15
+peak mag err (%)               0.0000         0.0000
+peak time err (s)            0.000000       0.000000
+implied lag (s)              0.000000       0.000000
+============================================================
+
+============================================================
+  MS02P02_rev2_Bp
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : unknown (unknown)
+
+                           q3 channel     d4 channel
+slope (expect -1)           -1.000000      -1.000000
+intercept                      -0.000          0.000
+R^2                          1.000000       1.000000
+1 - R^2 (direct)         1.150993e-30   1.630673e-30
+NRMSE (%)                      0.0000         0.0000
+max err / peak ref          2.695e-15      3.868e-15
+peak mag err (%)               0.0000         0.0000
+peak time err (s)            0.000000       0.000000
+implied lag (s)              0.000000       0.000000
+============================================================
+
+============================================================
+  MS02P02_rev2_C
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : unknown (unknown)
+
+                           q3 channel     d4 channel
+slope (expect -1)           -1.000000      -1.000000
+intercept                      -0.000          0.000
+R^2                          1.000000       1.000000
+1 - R^2 (direct)         8.079946e-31   2.028972e-30
+NRMSE (%)                      0.0000         0.0000
+max err / peak ref          1.869e-15      3.371e-15
+peak mag err (%)               0.0000         0.0000
+peak time err (s)            0.000000       0.000000
+implied lag (s)              0.000000       0.000000
+============================================================
+
+============================================================
+  MS02P02_rev2_D
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : unknown (unknown)
+
+                           q3 channel     d4 channel
+slope (expect -1)           -1.000000      -1.000000
+intercept                       0.000          0.000
+R^2                          1.000000       1.000000
+1 - R^2 (direct)         7.297351e-30   6.452748e-31
+NRMSE (%)                      0.0000         0.0000
+max err / peak ref          5.223e-15      2.470e-15
+peak mag err (%)               0.0000         0.0000
+peak time err (s)            0.000000       0.000000
+implied lag (s)              0.000000       0.000000
+============================================================
+G2 A  applied max|Fx| 0.0000 kN, max|Fy| 100.0000 kN (requested 0 / 100) -> PASS
+G2 B  applied max|Fx| 0.0000 kN, max|Fy| 100.0000 kN (requested 0 / 100) -> PASS
+G2 Bp applied max|Fx| 0.0000 kN, max|Fy| 100.0000 kN (requested 0 / 100) -> PASS
+G2 C  applied max|Fx| 100.0000 kN, max|Fy| 0.0000 kN (requested 100 / 0) -> PASS
+G2 D  applied max|Fx| 100.0000 kN, max|Fy| 100.0000 kN (requested 100 / 100) -> PASS
+A  q3 slope      -1.0000000000e+00  archive -1.0000000000e+00  PASS
+A  q3 intercept  -2.4638322929e-07  archive -2.4637584443e-07  FAIL
+A  q3 oneMinusR2 7.6734204473e-24  archive 7.6733893735e-24  FAIL
+A  q3 maxAbsErr  1.9997823983e-06  archive 1.9997823983e-06  PASS
+A  q3 NRMSE_pct  9.7066050941e-11  archive 9.7065911730e-11  FAIL
+A  d4 slope      -1.0000000000e+00  archive -1.0000000000e+00  FAIL
+A  d4 intercept  4.9707707909e-11  archive 4.7672565903e-11  FAIL
+A  d4 oneMinusR2 1.6306726536e-30  archive 1.8528855528e-30  FAIL
+A  d4 maxAbsErr  3.3469405025e-10  archive 3.3469405025e-10  PASS
+A  d4 NRMSE_pct  5.1465215825e-14  archive 5.0687316989e-14  FAIL
+A1 -> FAIL
+B  slope -1.0000000 -1.0000000 | 1-R2 1.151e-30 1.631e-30 | max err 1.979e-09 N m 3.347e-10 N | max err/peak 2.695e-15 3.868e-15
+Bp slope -1.0000000 -1.0000000 | 1-R2 1.151e-30 1.631e-30 | max err 1.979e-09 N m 3.347e-10 N | max err/peak 2.695e-15 3.868e-15
+C  slope -1.0000000 -1.0000000 | 1-R2 8.080e-31 2.029e-30 | max err 1.979e-09 N m 2.910e-10 N | max err/peak 1.869e-15 3.371e-15
+D  slope -1.0000000 -1.0000000 | 1-R2 7.297e-30 6.453e-31 | max err 2.328e-09 N m 3.492e-10 N | max err/peak 5.223e-15 2.470e-15
+B1 PASS | Bp1 (identical to B: tau3 1 e3 1 q3 1) PASS | C1 PASS | D1 PASS
+D2 control (Fx dropped): q3 slope 0.1080, 1-R2 9.2491e-01 -> PASS
+SUMMARY G1 PASS G2 PASS | A1 FAIL B1 PASS Bp1 PASS C1 PASS D1 PASS D2 PASS
+MS02P02-rev2 PASS in 35.9 s; 7 files copied to /MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M1M2/out/MS02P02-rev2; all copies verified: PASS

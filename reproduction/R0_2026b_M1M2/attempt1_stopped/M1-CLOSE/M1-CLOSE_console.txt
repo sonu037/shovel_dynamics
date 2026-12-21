@@ -1,0 +1,150 @@
+
+==== M1-CLOSE  (run)  20-Dec-2026 22:49:22
+M1-CLOSE worktree /tmp/r0wt_M1_CLOSE_20261220_224249 at run commit 7e26ebaee9b672e118c4c732be05532654bab9ac: clean, none of the 6 outputs present
+M1-CLOSE R0-G1 MD5 M1/model/ShovelSimulatorr2025b.slx       6d413436914c49c679a0817ab24cda59 -> PASS
+M1-CLOSE R0-G1 MD5 M1/model/ShovelSimulatorr2025b_M1C.slx   bb18f3b07a06b3697d110ff5c8c6f626 -> PASS
+M1 CLOSURE RUN  20-Dec-2026 22:54:50
+MATLAB 26.2.0.3468271 (R2026b) Update 2
+G0 commit 7e26ebaee9b672e118c4c732be05532654bab9ac
+G0 PASS: repository clean
+G1 MD5 ShovelSimulatorr2025b.slx     = unavailable
+G1 MD5 ShovelSimulatorr2025b_M1C.slx = unavailable
+G2 blocks: fc3=340 eps3=0.0003 fc4=480 eps4=0.002 | params: 340 0.0003 480 0.002 -> PASS
+[i] Model variant: M1 (ShovelSimulatorr2025b.slx)
+[i] v5.3 (2026-12-02) | Config: T_TRIM = 0.50 s | FORCE_GRADIENT = 0
+[i] q_3_ddot: SENSED (Simscape b port)
+[i] d_4_ddot: SENSED (Simscape a port)
+[i] Trim: kept 365 of 374 samples (t > 0.50 s)
+
+=== FORWARD VALIDATION: REVOLUTE (saddle) equation ===
+  R^2 = 1.000000   RMSE = 0 Nm   NRMSE = 0.00 %
+[i] Coulomb regressor column: sign(q_d)
+
+=== IDENTIFICATION (OLS) ===
+  cond(Y) raw           : 2.44e+04
+  cond(Y) column-scaled : 82.2   (>1e3 => excitation-limited)
+  Fit R^2               : 1.000000
+
+  param              estimate      +-95%% CI    truth (P.*)
+  m [kg]              54300.0            0.0          54300
+  c [m]               -1.3200         0.0000          -1.32
+  Izz [kgm^2]          287900              0         287900
+  fv3 [Nms/rad]         3800.0            0.0           3800
+  fc3 [Nm]                0.0            0.0 0 (not in model)
+
+  Read the CIs, not the point estimates: a CI spanning the truth
+  AND a CI comparable to the estimate itself both mean "this
+  trajectory cannot identify that parameter". Expect m and c to be
+  tight (gravity ~2.5 MNm excites them) and Izz/fv3 to be loose
+  under FORCE_GRADIENT or correlated excitation (same frequency
+  AND phase on both joints).
+
+=== FORWARD VALIDATION: PRISMATIC (crowd) equation ===
+  R^2 = 1.000000   RMSE = 0 N   NRMSE = 0.00 %
+
+[i] Run record saved to /tmp/r0wt_M1_CLOSE_20261220_224249/M1/experiments/2026-12-02_m1_closure/run_A_M1.mat (v5.3 (2026-12-02) | M1 | T_TRIM=0.50 | FG=0)
+A  N=365 RMSE 1.3516e-06 Nm / 8.2262e-11 N | m 54300.000000 c -1.32000000 Izz 287900.0000 fv3 3800.000024 fc3 9.429e-13 | max rel vs 2026-07-30 1.29e-13 -> FAIL
+[i] Model variant: M1 (ShovelSimulatorr2025b.slx)
+[i] v5.3 (2026-12-02) | Config: T_TRIM = 0.50 s | FORCE_GRADIENT = 1
+[i] q_3_ddot: gradient() FORCED (C1 reproduction mode)
+[i] d_4_ddot: gradient() FORCED (C1 reproduction mode)
+[i] Trim: kept 365 of 374 samples (t > 0.50 s)
+
+=== FORWARD VALIDATION: REVOLUTE (saddle) equation ===
+  R^2 = 0.999391   RMSE = 3620 Nm   NRMSE = 0.79 %
+[i] Coulomb regressor column: sign(q_d)
+
+=== IDENTIFICATION (OLS) ===
+  cond(Y) raw           : 2.49e+04
+  cond(Y) column-scaled : 87.2   (>1e3 => excitation-limited)
+  Fit R^2               : 0.999928
+
+  param              estimate      +-95%% CI    truth (P.*)
+  m [kg]              54306.4           98.4          54300
+  c [m]               -1.3178         0.0130          -1.32
+  Izz [kgm^2]          125804          53945         287900
+  fv3 [Nms/rad]         6476.0         5113.6           3800
+  fc3 [Nm]              -32.0          284.3 0 (not in model)
+
+  Read the CIs, not the point estimates: a CI spanning the truth
+  AND a CI comparable to the estimate itself both mean "this
+  trajectory cannot identify that parameter". Expect m and c to be
+  tight (gravity ~2.5 MNm excites them) and Izz/fv3 to be loose
+  under FORCE_GRADIENT or correlated excitation (same frequency
+  AND phase on both joints).
+
+=== FORWARD VALIDATION: PRISMATIC (crowd) equation ===
+  R^2 = 0.999960   RMSE = 384 N   NRMSE = 0.22 %
+
+[i] Run record saved to /tmp/r0wt_M1_CLOSE_20261220_224249/M1/experiments/2026-12-02_m1_closure/run_B_M1_gradient.mat (v5.3 (2026-12-02) | M1 | T_TRIM=0.50 | FG=1)
+B  Izz 125803.6 (-56.30 % vs truth; -0.00 % vs 125,804) m 54306.4 c -1.3178 fv3 6476.0 fc3 -32.0 fwd NRMSE 0.789 % -> PASS
+[i] Model variant: M1C (ShovelSimulatorr2025b_M1C.slx)
+[i] v5.3 (2026-12-02) | Config: T_TRIM = 0.50 s | FORCE_GRADIENT = 0
+[i] q_3_ddot: SENSED (Simscape b port)
+[i] d_4_ddot: SENSED (Simscape a port)
+[i] Trim: kept 365 of 374 samples (t > 0.50 s)
+
+=== FORWARD VALIDATION: REVOLUTE (saddle) equation ===
+  R^2 = 1.000000   RMSE = 0 Nm   NRMSE = 0.00 %
+[i] Coulomb regressor column: tanh(q_d/0.0003)
+
+=== IDENTIFICATION (OLS) ===
+  cond(Y) raw           : 2.49e+04
+  cond(Y) column-scaled : 87.2   (>1e3 => excitation-limited)
+  Fit R^2               : 1.000000
+
+  param              estimate      +-95%% CI    truth (P.*)
+  m [kg]              54300.0            0.0          54300
+  c [m]               -1.3200         0.0000          -1.32
+  Izz [kgm^2]          287900              0         287900
+  fv3 [Nms/rad]         3800.0            0.0           3800
+  fc3 [Nm]              340.0            0.0            340
+
+  Read the CIs, not the point estimates: a CI spanning the truth
+  AND a CI comparable to the estimate itself both mean "this
+  trajectory cannot identify that parameter". Expect m and c to be
+  tight (gravity ~2.5 MNm excites them) and Izz/fv3 to be loose
+  under FORCE_GRADIENT or correlated excitation (same frequency
+  AND phase on both joints).
+
+=== FORWARD VALIDATION: PRISMATIC (crowd) equation ===
+  R^2 = 1.000000   RMSE = 0 N   NRMSE = 0.00 %
+
+[i] Run record saved to /tmp/r0wt_M1_CLOSE_20261220_224249/M1/experiments/2026-12-02_m1_closure/run_C_M1C_tanh.mat (v5.3 (2026-12-02) | M1C | T_TRIM=0.50 | FG=0)
+C  grid same as A: 1 | N=365 RMSE 1.3516e-06 Nm / 8.1125e-11 N | rel err m 2.7e-15 c 6.2e-15 Izz 1.3e-13 fv3 6.4e-09 fc3 -3.6e-13 -> PASS
+[i] Model variant: M1C (ShovelSimulatorr2025b_M1C.slx)
+[i] v5.3 (2026-12-02) | Config: T_TRIM = 0.50 s | FORCE_GRADIENT = 0
+[i] q_3_ddot: SENSED (Simscape b port)
+[i] d_4_ddot: SENSED (Simscape a port)
+[i] Trim: kept 365 of 374 samples (t > 0.50 s)
+
+=== FORWARD VALIDATION: REVOLUTE (saddle) equation ===
+  R^2 = 1.000000   RMSE = 0 Nm   NRMSE = 0.00 %
+[i] Coulomb regressor column: sign(q_d)
+
+=== IDENTIFICATION (OLS) ===
+  cond(Y) raw           : 2.49e+04
+  cond(Y) column-scaled : 87.2   (>1e3 => excitation-limited)
+  Fit R^2               : 1.000000
+
+  param              estimate      +-95%% CI    truth (P.*)
+  m [kg]              54299.4            1.6          54300
+  c [m]               -1.3199         0.0002          -1.32
+  Izz [kgm^2]          287470            876         287900
+  fv3 [Nms/rad]         3937.8           83.0           3800
+  fc3 [Nm]              331.4            4.6            340
+
+  Read the CIs, not the point estimates: a CI spanning the truth
+  AND a CI comparable to the estimate itself both mean "this
+  trajectory cannot identify that parameter". Expect m and c to be
+  tight (gravity ~2.5 MNm excites them) and Izz/fv3 to be loose
+  under FORCE_GRADIENT or correlated excitation (same frequency
+  AND phase on both joints).
+
+=== FORWARD VALIDATION: PRISMATIC (crowd) equation ===
+  R^2 = 1.000000   RMSE = 0 N   NRMSE = 0.00 %
+
+[i] Run record saved to /tmp/r0wt_M1_CLOSE_20261220_224249/M1/experiments/2026-12-02_m1_closure/run_D_M1C_sign.mat (v5.3 (2026-12-02) | M1C | T_TRIM=0.50 | FG=0)
+D  rel err m -0.0010% c -0.0056% Izz -0.1494% fv3 +3.6258% fc3 -2.5313% -> PASS
+SUMMARY G2 PASS | A FAIL | B PASS | C PASS | D PASS
+M1-CLOSE PASS in 50.3 s; 6 files copied to /MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M1M2/out/M1-CLOSE; all copies verified: FAIL

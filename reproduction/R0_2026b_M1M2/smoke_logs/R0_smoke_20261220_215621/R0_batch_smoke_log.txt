@@ -1,0 +1,88 @@
+R0 batch (smoke)  20261220_215621
+MATLAB 26.2.0.3468271 (R2026b) Update 2 | computer GLNXA64 | tempdir /tmp/ | working folder /tmp/tpdd0cfd35_3a03_4de5_a6d3_3a640b4a6e45
+R0-G0 M1-CLOSE      run commit 7e26eba, results commit 1c6699f, both in HEAD history -> PASS
+R0-G0 MS02P01-rev2  run commit 523a944, results commit e5ff8b1, both in HEAD history -> PASS
+R0-G0 MS02P02-rev2  run commit f3353b4, results commit 0a9414e, both in HEAD history -> PASS
+R0-G0 MS02P02-rev3  run commit 7c99be7, results commit 134a3ef, both in HEAD history -> PASS
+R0-G0 MS02P03-rev2  run commit 34eacb2, results commit 4fc28a8, both in HEAD history -> PASS
+R0-G0 MS02P04-rev2  run commit ad90608, results commit 2f3882c, both in HEAD history -> PASS
+R0-G0 HEAD 811cc66bf2f747b37fca56acfe27256bcab4b739 | git "git version 2.53.0" | products Simscape, Simscape Multibody, Simulink | free in tempdir 8.90868e+07 kB
+R0-G0 release   PASS
+R0-G0 products  PASS
+R0-G0 licence   PASS
+R0-G0 java      PASS
+R0-G0 git       PASS
+R0-G0 clean     PASS
+R0-G0 commits   PASS
+R0-G0 noShadow  PASS
+R0-G0 noModels  PASS
+R0-G0 space     PASS
+R0-G0 frozen    PASS
+
+==== M1-CLOSE  (smoke)  20-Dec-2026 21:57:33
+M1-CLOSE worktree /tmp/r0wt_M1_CLOSE_20261220_215621 at run commit 7e26ebaee9b672e118c4c732be05532654bab9ac: clean, none of the 6 outputs present
+M1-CLOSE R0-G1 MD5 M1/model/ShovelSimulatorr2025b.slx       6d413436914c49c679a0817ab24cda59 -> PASS
+M1-CLOSE R0-G1 MD5 M1/model/ShovelSimulatorr2025b_M1C.slx   bb18f3b07a06b3697d110ff5c8c6f626 -> PASS
+M1-CLOSE smoke model ShovelSimulatorr2025b          from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | RefineOutputTimes | warning: none
+M1-CLOSE smoke model ShovelSimulatorr2025b_M1C      from worktree 1 | Solver ode15s, compiled ode15s | RelTol 1e-3 | StopTime 30.0 | RefineOutputTimes | warning: none
+M1-CLOSE smoke worktree after loading: clean
+M1-CLOSE PASS in 54.5 s; 1 files copied to /tmp/R0_smoke_20261220_215621/M1-CLOSE; all copies verified: PASS
+M1-CLOSE worktree removed
+
+==== MS02P01-rev2  (smoke)  20-Dec-2026 22:04:42
+MS02P01-rev2 worktree /tmp/r0wt_MS02P01_rev2_20261220_215621 at run commit 523a944981e2d74219e35a3f6cf49dc2a66dec8a: clean, none of the 4 outputs present
+MS02P01-rev2 R0-G1 MD5 M2/model/M2_LoadInjection.slx            f17dcb99da107e28bae416fc79d4f5ec -> PASS
+MS02P01-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_ExactDamping.slx 571cf954b3c76445b9fd5c36b7ced60c -> PASS
+MS02P01-rev2 smoke model M2_LoadInjection               from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P01-rev2 smoke model M2_LoadInjection_ExactDamping  from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P01-rev2 smoke worktree after loading: clean
+MS02P01-rev2 PASS in 34.9 s; 1 files copied to /tmp/R0_smoke_20261220_215621/MS02P01-rev2; all copies verified: PASS
+MS02P01-rev2 worktree removed
+
+==== MS02P02-rev2  (smoke)  20-Dec-2026 22:11:21
+MS02P02-rev2 worktree /tmp/r0wt_MS02P02_rev2_20261220_215621 at run commit f3353b41505ad83b0da14433c5ea4d761ff40b35: clean, none of the 7 outputs present
+MS02P02-rev2 R0-G1 MD5 M2/model/M2_LoadInjection.slx            f17dcb99da107e28bae416fc79d4f5ec -> PASS
+MS02P02-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_ExactDamping.slx 571cf954b3c76445b9fd5c36b7ced60c -> PASS
+MS02P02-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_Fxy.slx        0f2f8a8b9ac527bfa58c28401acdb829 -> PASS
+MS02P02-rev2 smoke model M2_LoadInjection               from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P02-rev2 smoke model M2_LoadInjection_ExactDamping  from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P02-rev2 smoke model M2_LoadInjection_Fxy           from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P02-rev2 smoke worktree after loading: clean
+MS02P02-rev2 PASS in 30.5 s; 1 files copied to /tmp/R0_smoke_20261220_215621/MS02P02-rev2; all copies verified: PASS
+MS02P02-rev2 worktree removed
+
+==== MS02P02-rev3  (smoke)  20-Dec-2026 22:17:51
+MS02P02-rev3 worktree /tmp/r0wt_MS02P02_rev3_20261220_215621 at run commit 7c99be744b15e2f9f86d36b738dddcfbebe34784: clean, none of the 11 outputs present
+MS02P02-rev3 R0-G1 MD5 M2/model/M2_LoadInjection_FxInd.slx      82a781c43d406676067c98714d78d511 -> PASS
+MS02P02-rev3 R0-G1 MD5 M2/model/M2_LoadInjection_Fxy.slx        0f2f8a8b9ac527bfa58c28401acdb829 -> PASS
+MS02P02-rev3 smoke model M2_LoadInjection_FxInd         from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P02-rev3 smoke model M2_LoadInjection_Fxy           from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P02-rev3 smoke worktree after loading: clean
+MS02P02-rev3 PASS in 33.8 s; 1 files copied to /tmp/R0_smoke_20261220_215621/MS02P02-rev3; all copies verified: PASS
+MS02P02-rev3 worktree removed
+
+==== MS02P03-rev2  (smoke)  20-Dec-2026 22:25:31
+MS02P03-rev2 worktree /tmp/r0wt_MS02P03_rev2_20261220_215621 at run commit 34eacb2297ec2891dd444c6976d7e5182c4ddaac: clean, none of the 26 outputs present
+MS02P03-rev2 R0-G1 MD5 M2/model/M2_LoadInjection.slx            f17dcb99da107e28bae416fc79d4f5ec -> PASS
+MS02P03-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_ExactDamping.slx 571cf954b3c76445b9fd5c36b7ced60c -> PASS
+MS02P03-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_Fxy.slx        0f2f8a8b9ac527bfa58c28401acdb829 -> PASS
+MS02P03-rev2 smoke model M2_LoadInjection               from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P03-rev2 smoke model M2_LoadInjection_ExactDamping  from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P03-rev2 smoke model M2_LoadInjection_Fxy           from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P03-rev2 smoke worktree after loading: clean
+MS02P03-rev2 PASS in 33.0 s; 1 files copied to /tmp/R0_smoke_20261220_215621/MS02P03-rev2; all copies verified: PASS
+MS02P03-rev2 worktree removed
+
+==== MS02P04-rev2  (smoke)  20-Dec-2026 22:33:02
+MS02P04-rev2 worktree /tmp/r0wt_MS02P04_rev2_20261220_215621 at run commit ad906085b9ed436082d567f3ab95f3efb228a565: clean, none of the 42 outputs present
+MS02P04-rev2 R0-G1 MD5 M2/model/M2_LoadInjection.slx            f17dcb99da107e28bae416fc79d4f5ec -> PASS
+MS02P04-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_ExactDamping.slx 571cf954b3c76445b9fd5c36b7ced60c -> PASS
+MS02P04-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_Fxy.slx        0f2f8a8b9ac527bfa58c28401acdb829 -> PASS
+MS02P04-rev2 smoke model M2_LoadInjection               from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P04-rev2 smoke model M2_LoadInjection_ExactDamping  from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P04-rev2 smoke model M2_LoadInjection_Fxy           from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P04-rev2 smoke worktree after loading: clean
+MS02P04-rev2 PASS in 29.6 s; 1 files copied to /tmp/R0_smoke_20261220_215621/MS02P04-rev2; all copies verified: PASS
+MS02P04-rev2 worktree removed
+
+R0 batch (smoke) finished 20-Dec-2026 22:39:00. Outputs: /tmp/R0_smoke_20261220_215621

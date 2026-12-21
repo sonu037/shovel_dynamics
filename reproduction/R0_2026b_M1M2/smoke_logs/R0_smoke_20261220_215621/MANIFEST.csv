@@ -1,0 +1,7 @@
+exp_id,file,kind,git_status,written_this_run,bytes,md5_worktree,md5_copy,copy_ok
+M1-CLOSE,M1/experiments/2026-12-02_m1_closure/R0_SMOKE_DUMMY.txt,unexpected,??,0,22,6a25685402c46827c8eec6f83d0196ad,6a25685402c46827c8eec6f83d0196ad,1
+MS02P01-rev2,M2/experiments/01_zero_force/rev2/R0_SMOKE_DUMMY.txt,unexpected,??,0,22,6a25685402c46827c8eec6f83d0196ad,6a25685402c46827c8eec6f83d0196ad,1
+MS02P02-rev2,M2/experiments/02_known_load/rev2/R0_SMOKE_DUMMY.txt,unexpected,??,0,22,6a25685402c46827c8eec6f83d0196ad,6a25685402c46827c8eec6f83d0196ad,1
+MS02P02-rev3,M2/experiments/02_known_load/rev3/R0_SMOKE_DUMMY.txt,unexpected,??,0,22,6a25685402c46827c8eec6f83d0196ad,6a25685402c46827c8eec6f83d0196ad,1
+MS02P03-rev2,M2/experiments/03_amplitude_sweep/rev2/R0_SMOKE_DUMMY.txt,unexpected,??,0,22,6a25685402c46827c8eec6f83d0196ad,6a25685402c46827c8eec6f83d0196ad,1
+MS02P04-rev2,M2/experiments/04_frequency_sweep/rev2/R0_SMOKE_DUMMY.txt,unexpected,??,0,22,6a25685402c46827c8eec6f83d0196ad,6a25685402c46827c8eec6f83d0196ad,1

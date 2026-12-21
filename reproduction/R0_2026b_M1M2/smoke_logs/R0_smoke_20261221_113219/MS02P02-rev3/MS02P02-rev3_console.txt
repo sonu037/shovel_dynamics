@@ -1,0 +1,9 @@
+
+==== MS02P02-rev3  (smoke)  21-Dec-2026 11:55:06
+MS02P02-rev3 worktree /tmp/r0wt_MS02P02_rev3_20261221_113219 at run commit 7c99be744b15e2f9f86d36b738dddcfbebe34784: clean, none of the 11 outputs present
+MS02P02-rev3 R0-G1 MD5 M2/model/M2_LoadInjection_FxInd.slx      82a781c43d406676067c98714d78d511 -> PASS
+MS02P02-rev3 R0-G1 MD5 M2/model/M2_LoadInjection_Fxy.slx        0f2f8a8b9ac527bfa58c28401acdb829 -> PASS
+MS02P02-rev3 smoke model M2_LoadInjection_FxInd         from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P02-rev3 smoke model M2_LoadInjection_Fxy           from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P02-rev3 smoke worktree after loading: clean
+MS02P02-rev3 PASS in 28.7 s; 1 files copied to /tmp/R0_smoke_20261221_113219/MS02P02-rev3; all copies verified: PASS

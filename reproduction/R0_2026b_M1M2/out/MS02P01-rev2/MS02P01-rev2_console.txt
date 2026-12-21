@@ -1,0 +1,59 @@
+
+==== MS02P01-rev2  (run)  21-Dec-2026 12:33:26
+MS02P01-rev2 worktree /tmp/r0wt_MS02P01_rev2_20261221_121937 at run commit 523a944981e2d74219e35a3f6cf49dc2a66dec8a: clean, none of the 4 outputs present
+MS02P01-rev2 R0-G1 MD5 M2/model/M2_LoadInjection.slx            f17dcb99da107e28bae416fc79d4f5ec -> PASS
+MS02P01-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_ExactDamping.slx 571cf954b3c76445b9fd5c36b7ced60c -> PASS
+MS02P01 rev2  21-Dec-2026 12:39:14
+MATLAB 26.2.0.3468271 (R2026b) Update 2
+G0 commit 523a944981e2d74219e35a3f6cf49dc2a66dec8a
+G0 PASS: repository clean
+G1 MD5 M2_LoadInjection = f17dcb99da107e28bae416fc79d4f5ec
+G1 MD5 M2_LoadInjection_ExactDamping = 571cf954b3c76445b9fd5c36b7ced60c
+G1 receipt matches both: PASS
+G2 damping A "66.322512", B "3800*pi/180"; other revolute parameters equal: 1  -> PASS
+
+============================================================
+  MS02P01_rev2_A
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : unknown (unknown)
+
+--- MODULE 01: ZERO-FORCE FLOOR ---
+q3  max|residual| = 1.999550e-06 N m   (7.037e-13 of torque scale)
+q3  rms|residual| = 1.407558e-06 N m
+d4  max|residual| = 2.910383e-10 N     (6.461e-16 of force scale)
+d4  rms|residual| = 7.918082e-11 N
+
+This is the floor. Module 02 cannot claim better.
+============================================================
+
+============================================================
+  MS02P01_rev2_B
+============================================================
+Force source     : logged applied force (outF)
+Time base        : time taken from tout
+Station offset   : +1.50 m   (s = d_4 +1.50)
+Solver           : RelTol 1e-10 / AbsTol 1e-12
+Samples          : 3001 total, 2501 after trim at 5.0 s
+Git              : unknown (unknown)
+
+--- MODULE 01: ZERO-FORCE FLOOR ---
+q3  max|residual| = 1.862645e-09 N m   (6.555e-16 of torque scale)
+q3  rms|residual| = 5.118710e-10 N m
+d4  max|residual| = 2.910383e-10 N     (6.461e-16 of force scale)
+d4  rms|residual| = 7.918082e-11 N
+
+This is the floor. Module 02 cannot claim better.
+============================================================
+A  max|e3| 1.999550e-06 (archive 1.999550e-06)  max|e4| 2.910383e-10 (archive 2.910383e-10) -> A1 PASS
+A  corr(e3,pred) 0.99999992  max|e3-pred| 2.099e-09 N m -> A2 PASS
+B  max|e3| 1.862645e-09 N m (rms 5.119e-10; 1074x below A) -> B1 PASS
+B  corr(e3,pred) 0.0238 -> B2 PASS
+B  max|e4| 2.910383e-10 N (A 2.910383e-10) -> B3 PASS
+B  relative q3 floor 6.555e-16 (A 7.037e-13)
+SUMMARY G1 PASS G2 PASS | A1 PASS A2 PASS | B1 PASS B2 PASS B3 PASS
+MS02P01-rev2 PASS in 20.5 s; 4 files copied to /MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M1M2/out/MS02P01-rev2; all copies verified: PASS

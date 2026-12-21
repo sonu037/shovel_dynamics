@@ -1,0 +1,11 @@
+
+==== MS02P03-rev2  (smoke)  21-Dec-2026 12:02:28
+MS02P03-rev2 worktree /tmp/r0wt_MS02P03_rev2_20261221_113219 at run commit 34eacb2297ec2891dd444c6976d7e5182c4ddaac: clean, none of the 26 outputs present
+MS02P03-rev2 R0-G1 MD5 M2/model/M2_LoadInjection.slx            f17dcb99da107e28bae416fc79d4f5ec -> PASS
+MS02P03-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_ExactDamping.slx 571cf954b3c76445b9fd5c36b7ced60c -> PASS
+MS02P03-rev2 R0-G1 MD5 M2/model/M2_LoadInjection_Fxy.slx        0f2f8a8b9ac527bfa58c28401acdb829 -> PASS
+MS02P03-rev2 smoke model M2_LoadInjection               from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P03-rev2 smoke model M2_LoadInjection_ExactDamping  from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P03-rev2 smoke model M2_LoadInjection_Fxy           from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | SpecifiedOutputTimes | warning: none
+MS02P03-rev2 smoke worktree after loading: clean
+MS02P03-rev2 PASS in 30.9 s; 1 files copied to /tmp/R0_smoke_20261221_113219/MS02P03-rev2; all copies verified: PASS

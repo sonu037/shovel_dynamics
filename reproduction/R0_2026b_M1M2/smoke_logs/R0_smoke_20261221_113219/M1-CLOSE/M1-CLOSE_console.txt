@@ -1,0 +1,9 @@
+
+==== M1-CLOSE  (smoke)  21-Dec-2026 11:33:20
+M1-CLOSE worktree /tmp/r0wt_M1_CLOSE_20261221_113219 at run commit 7e26ebaee9b672e118c4c732be05532654bab9ac: clean, none of the 6 outputs present
+M1-CLOSE R0-G1 MD5 M1/model/ShovelSimulatorr2025b.slx       6d413436914c49c679a0817ab24cda59 -> PASS
+M1-CLOSE R0-G1 MD5 M1/model/ShovelSimulatorr2025b_M1C.slx   bb18f3b07a06b3697d110ff5c8c6f626 -> PASS
+M1-CLOSE smoke model ShovelSimulatorr2025b          from worktree 1 | Solver VariableStepAuto, compiled VariableStepAuto | RelTol 1e-3 | StopTime 30 | RefineOutputTimes | warning: none
+M1-CLOSE smoke model ShovelSimulatorr2025b_M1C      from worktree 1 | Solver ode15s, compiled ode15s | RelTol 1e-3 | StopTime 30.0 | RefineOutputTimes | warning: none
+M1-CLOSE smoke worktree after loading: clean
+M1-CLOSE PASS in 56.6 s; 1 files copied to /tmp/R0_smoke_20261221_113219/M1-CLOSE; all copies verified: PASS
