@@ -2,6 +2,7 @@
 
 **FROZEN SPECIFICATION** (20 Dec 2026, after Suhail's typed approval; see section 14). Draft `6ae972c`; nothing run before the freeze.
 **Amendment 1** (20 Dec 2026, section 15): two driver defects found after the first run's technical stop; driver fixed, smoke repeated, the run starts again from the first experiment.
+**Amendment 2** (21 Dec 2026, section 16): records that section 8 and `experiments.json` disagree on MS02P04-rev2 P1; written after the run and before any comparison result was committed or seen by its writer; no bound, script or result changes.
 **Date:** 2026-12-19. **Batch ID:** `R0-M1M2-26b`. **Run kind:** R0 (reproduce: nothing changes).
 **Plan:** master plan "Full re-audit and rerun of all milestones", Phase 1, step 1 (approved 19 Dec, D1 to D7).
 **Folder:** `reproduction/R0_2026b_M1M2/` (this spec, `experiments.json`, `run_R0_batch.m`, `compare_R0.py`,
@@ -317,3 +318,45 @@ as an observation of repeatability (same platform, same commit), reported only.
 model, script or bound changes) and a restart at MS02P01-rev2 with no file changed (B). Suhail typed "a" in that
 thread at 17:45:23 UTC (23:15 IST). Taken as approval of this amendment: it covers the amendment commit, the
 move of attempt 1's `out/`, the repeated smoke and the run. Any further change comes back to him.
+
+## 16. Amendment 2 (21 Dec 2026): section 8 and `experiments.json` disagree on MS02P04-rev2 P1
+
+**When this was written.** After run attempt 2 (stamp `20261221_121937`, outputs committed in `4733979`). No
+`compare_R0.py` result on those outputs had been committed, and the writer of this note had run none and seen
+none. The run's own logs had been read: P04 P1 was already known to be FAIL (all ten lines,
+`out/MS02P04-rev2/MS02P04_rev2_log.txt`; PASS in the archived log at `2f3882c`). This note therefore does not
+count as a prediction.
+
+**The disagreement.** Two frozen files give different class X lists for MS02P04-rev2:
+
+| Source | Class X flags for MS02P04-rev2 |
+|---|---|
+| `experiments.json` (`x_gates`) | P1, P2 |
+| Section 8 of this spec | P2 only |
+
+For the other five experiments the two lists agree. The `experiments.json` list was not changed after a result was
+seen: its blob is `b0ff60175de892c66ca4e35c58d2c51761691867` at the draft (`6ae972c`, 19 Dec), at the freeze
+(`811cc66`), at amendment 1 (`b1ce09f`) and at `4733979`, and it is the blob printed in section 13. Section 9 has
+the same gap: its prediction P7 does not name P04 P1.
+
+**What P04 P1 requires.** Its own spec (`M2/experiments/04_frequency_sweep/rev2/SPEC.md`, prediction P1) asks for
+signals and q3 metrics identical (difference 0) to the ten 4 September files `M2_04_w<omega>.mat` and
+`M2_04n_w<omega>.mat`. That is the kind of check section 8 describes, an exact comparison with an older archived
+file, and it is the same kind as P03 P1, which section 8 lists. The likely cause is a row left out of the
+section 8 table when the draft was written.
+
+**How it is handled.**
+1. `compare_R0.py` and `experiments.json` stay as frozen. The tool reads `x_gates`, so it will report P04 P1 as
+   class X and will not count it in gate C4.
+2. `RESULTS.md` reports P04 P1 as FAIL, cites this section, and gives the C4 result for MS02P04-rev2 under both
+   readings: with P1 as class X (`experiments.json`) and with P1 counted (section 8 as written).
+3. P04 P1 is not scored under prediction P7, because no prediction was written for it.
+
+Nothing else changes: sections 6 to 10 stay as frozen, with their bounds, and so do the scripts, the models and
+the outputs of the run. This note covers P04 P1 only. In particular, the FAIL of M1-CLOSE case A is not class X in
+either file, and it stays a failure under section 10.
+
+**Approval.** Asked in the Phase 1 thread on 21 Dec 2026, in the report on commit `4733979`, whether the mismatch
+may be recorded as a dated note (amendment 2) before the comparison runs, with no bound, script or result changed.
+Suhail typed "yes" in that thread at 08:00:49 UTC (13:30 IST). It covers this note and its commit. Any further
+change comes back to him.
