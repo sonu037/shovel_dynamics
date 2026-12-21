@@ -3,6 +3,7 @@
 **FROZEN SPECIFICATION** (20 Dec 2026, after Suhail's typed approval; see section 14). Draft `6ae972c`; nothing run before the freeze.
 **Amendment 1** (20 Dec 2026, section 15): two driver defects found after the first run's technical stop; driver fixed, smoke repeated, the run starts again from the first experiment.
 **Amendment 2** (21 Dec 2026, section 16): records that section 8 and `experiments.json` disagree on MS02P04-rev2 P1; written after the run and before any comparison result was committed or seen by its writer; no bound, script or result changes.
+**Amendment 3** (21 Dec 2026, section 17): `compare_R0.py` stopped with an error on an empty text field before writing any comparison; fixed without changing any gate, bound or rule. Records which request Suhail's "yes" of 08:00:49 UTC followed, and corrects two statements of section 16.
 **Date:** 2026-12-19. **Batch ID:** `R0-M1M2-26b`. **Run kind:** R0 (reproduce: nothing changes).
 **Plan:** master plan "Full re-audit and rerun of all milestones", Phase 1, step 1 (approved 19 Dec, D1 to D7).
 **Folder:** `reproduction/R0_2026b_M1M2/` (this spec, `experiments.json`, `run_R0_batch.m`, `compare_R0.py`,
@@ -360,3 +361,78 @@ either file, and it stays a failure under section 10.
 may be recorded as a dated note (amendment 2) before the comparison runs, with no bound, script or result changed.
 Suhail typed "yes" in that thread at 08:00:49 UTC (13:30 IST). It covers this note and its commit. Any further
 change comes back to him.
+
+## 17. Amendment 3 (21 Dec 2026): the comparison tool stopped on an empty text field
+
+**Order of events (21 Dec 2026, UTC).**
+- 07:49: outputs of run attempt 2 committed and pushed from the laptop (`4733979`).
+- About 07:50: Claude (cloud session) ran `compare_R0.py --commit 811cc66`, as frozen, on those outputs. It
+  stopped with a Python error (`ValueError: The truth value of an empty array is ambiguous`, in `compare_flat`)
+  on the first M2 file it read, `MS02P01_rev2_A.mat`. The tool prints its table only at its end, so what was
+  seen was the error message alone; no comparison was written. The empty report folder it had made was deleted.
+- 07:50 to 07:53: a read-only check of field kinds only (which fields are text in one file and not in the
+  other, archive against new); the change below; its tests; and one run of the changed tool on the attempt 2
+  outputs into a scratch folder, only to check that it finishes. What was seen of that run: the number of
+  Python errors (0) and that a summary file existed. The folder was deleted unread.
+- 07:53:26: request posted in the Phase 1 thread (quoted below).
+- 08:00:49: Suhail typed "yes" in the thread.
+- 08:02:12: Claude (laptop session), which had proposed in its report on `4733979` that the P04 P1 mismatch be
+  recorded as "amendment 2", took the "yes" as the answer to that proposal and pushed section 16 (`bb1802f`).
+  The cloud session's own commit of the tool change (`e292542`, not pushed; it also carried a P04 P1 note) was
+  then no longer a fast-forward. Its tool change is carried here instead, unchanged except for the section
+  number in a comment.
+
+**The request the "yes" followed** (thread message of 07:53:26 UTC, word for word):
+
+> **Please type "yes" to approve amendment 2, so I can run the comparison.**
+>
+> The run finished at 13:07 with all six experiments. Its outputs are on GitHub, and every file was checked on
+> your laptop.
+>
+> The comparison script stopped before it compared anything. It choked on the computer-name field, which is
+> empty on MATLAB Online. The spec already says that field is allowed to differ. The fix touches only that
+> script and changes no rule or bound. I tested it without looking at any results.
+>
+> One result is already known: M1 closure case A failed again. The difference is 6e-13 N, against a 5e-15 N
+> limit.
+
+**How the approval is read.** Two proposals were put to Suhail as "amendment 2" before his "yes": the request
+above, in the thread, and the P04 P1 note, in the laptop session's report. The "yes" is recorded as approving
+both: section 16 (the note) and this section (the tool change the thread request describes). If Suhail meant
+otherwise, a dated note here will say so and the comparison is withdrawn.
+
+**Corrections to section 16** (its text is kept as committed). (1) "How it is handled", item 1, says
+`compare_R0.py` stays as frozen: it changes as described below. The rest of item 1 holds: `experiments.json` is
+unchanged, the tool reads `x_gates`, and P04 P1 is reported as class X and not counted in gate C4. (2) Its
+"Approval" says the question was asked in the Phase 1 thread: it was asked in the laptop session's report; the
+thread holds the request quoted above.
+
+**Cause.** The field `R.prov.host`. The M2 scripts fill it with `getenv('COMPUTERNAME')` (`recover_load.m`), a
+Windows variable: the archived files have `'DESKTOP-SO0ECD5'`, and on MATLAB Online (Linux) it is empty. In a
+v7.3 file MATLAB stores an empty text as an "empty" dataset, which `registry/tools/matflat.py` reads as an empty
+numeric array, so `compare_flat` compared a string with an array and Python could not decide. The read-only
+check found this field, in 80 M2 files, and no other field that is text in one file and not in the other. `host`
+has been in the `VOLATILE` set since the freeze (expected to differ). The self-test of section 6 (archive
+against itself) could not show this, because both sides are the same file.
+
+**The change (`compare_R0.py` only, `compare_flat`).** When a field is text in one file and not in the other:
+an empty array opposite a text is read as the empty text and compared as text (so `R.prov.host` becomes a
+volatile row, as the frozen rule intends); a non-empty array opposite a text is a C1 difference ("a string in
+one file and a number in the other"), where before it would have stopped the tool. `matflat.py` (shared with the
+registry checks) is not touched. Gates, bounds, the `VOLATILE` set, the R0 rules, the class X lists and the
+predictions are as frozen.
+
+**Can it change a PASS or a FAIL?** Not from FAIL to PASS. Without it the tool gives no result at all. With it,
+`R.prov.host` is a volatile row (accepted, and left out of C1 and of bit-identity), which is what the frozen
+`VOLATILE` set says. The new C1 branch can only add failures, and the read-only check showed it has nothing to
+act on in these outputs. No bound or gate is involved.
+
+**Tests (before any comparison result was seen; `compare_R0_tests.md`, test 5).** The self-test gives byte for
+byte the same `summary.md`, `fields.csv` (13,339 fields, all six PASS) and printed output before and after the
+change. Seven cases on made-up fields: a volatile text against an empty array, both ways round (volatile row, no
+C1); a non-volatile text against an empty array (C1 "string differs"); a text against a number, volatile or not
+(C1); equal texts and numbers (unchanged).
+
+**Approval.** Suhail's "yes" of 08:00:49 UTC, read as above. It covers this amendment's commit and the
+comparison run with the changed tool. Any further change comes back to him.
+

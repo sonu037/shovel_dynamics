@@ -82,6 +82,17 @@ def compare_flat(a, b, name):
         c1.append(f"{name}: field {k} only in the new file")
     for k in sorted(set(a) & set(b)):
         va, vb = a[k], b[k]
+        if isinstance(va, str) != isinstance(vb, str):
+            # Amendment 3 (SPEC.md section 17): matflat reads an empty char array of a v7.3 file as an
+            # empty numeric array, so an empty string (R.prov.host on MATLAB Online) arrives as an array.
+            # Opposite a string, an empty array is the empty string; a non-empty one is a C1 difference.
+            ea, eb = (v if isinstance(v, str) else ("" if np.asarray(v).size == 0 else None) for v in (va, vb))
+            if ea is None or eb is None:
+                c1.append(f"{name}: {k} is a string in one file and a number in the other")
+                rows.append(dict(file=name, field=k, kind="str", shape="", exact=0, max_abs_diff="",
+                                 scale="", bound="", gate="C1", ok=0))
+                continue
+            va, vb = ea, eb
         if isinstance(va, str) or isinstance(vb, str):
             same = va == vb
             if not same and leaf(k) not in VOLATILE:

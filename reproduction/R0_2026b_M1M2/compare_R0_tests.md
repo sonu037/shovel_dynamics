@@ -126,3 +126,23 @@ C3: PASS
 ```
 
 Caught. Every other field of the copy compared exact.
+
+## Test 5 (amendment 3, 21 Dec 2026): a text field that is empty in one file
+
+`R.prov.host` is `'DESKTOP-SO0ECD5'` in the archived M2 files and empty on MATLAB Online; `matflat` reads an
+empty text of a v7.3 file as an empty numeric array, and the frozen `compare_flat` stopped on it (SPEC.md
+section 17). After the change, the self-test output (`summary.md`, `fields.csv`, printed lines) is byte for byte
+the same as before. Cases on made-up fields (`compare_flat(a, b, 'T.mat')`; rows are field, gate, ok, exact):
+
+```
+U1 volatile host str vs empty -> ([('R.prov.host', 'volatile', 1, 0)], [], True)
+U2 volatile host empty vs str -> ([('R.prov.host', 'volatile', 1, 0)], [], True)
+U3 non-volatile str vs empty -> ([('R.commit', 'C1', 0, 0)], ["T.mat: string R.commit differs: 'abc' -> ''"], False)
+U4 non-volatile str vs number -> ([('R.commit', 'C1', 0, 0)], ['T.mat: R.commit is a string in one file and a number in the other'], False)
+U5 volatile str vs number -> ([('R.prov.host', 'C1', 0, 0)], ['T.mat: R.prov.host is a string in one file and a number in the other'], False)
+U6 strings equal (unchanged path) -> ([('R.commit', 'C1', 1, 1)], [], True)
+U7 numbers (unchanged path) -> ([('R.x', 'reported', 1, 0)], [], False)
+```
+
+The volatile text is accepted as intended, every other mismatch of kind is a C1 failure, and the unchanged
+paths behave as before.
