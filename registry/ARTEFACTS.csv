@@ -305,6 +305,16 @@ M2/experiments/07_model_perturbation/rev2/prototype_p07lib.py,M2,MS02P07-rev2,sc
 M2/experiments/08_held_out/M2_p08_held_out_results.mat,M2,MS02P08A,result-mat,696,20598b9f2df960303886d8a754943cb7a751afe6,v5/v7,d9d2e3a,2026-11-16
 M2/experiments/08_held_out/M2_p08_torque_driven_results.mat,M2,MS02P08-TD,result-mat,24739217,0040e8a1f7bec9c13ddf2c995e9fc46ed11049f3,v5/v7,d9d2e3a,2026-11-16
 M2/experiments/08_held_out/M2_p08_wk20_torque_driven_results.mat,M2,MS02P08-TD,result-mat,24735295,e0f39092644d5f5fe2e0c6cd935ebbe8896427a1,v5/v7,d9d2e3a,2026-11-16
+M2/experiments/08_held_out/hload/SPEC.md,M2,MS02-HLOAD,spec,19019,1906ee563a1036751728236cd9aa2df870646069,,13a0bdc,2026-12-21
+M2/experiments/08_held_out/hload/code_tests/README.md,M2,MS02-HLOAD,document,2097,75c55b6a93abe286a857342b864156f5f91f6acf,,13a0bdc,2026-12-21
+M2/experiments/08_held_out/hload/code_tests/export_sig.py,M2,MS02-HLOAD,script,1205,f61deea85865caab9d310cdbc0b79ef6a3440ea5,,13a0bdc,2026-12-21
+M2/experiments/08_held_out/hload/code_tests/extract_local_functions.py,M2,MS02-HLOAD,script,680,e5837eca98b452030333ddd636033c1940ce0f10,,13a0bdc,2026-12-21
+M2/experiments/08_held_out/hload/code_tests/test_eval.m,M2,MS02-HLOAD,script,2013,153a7528de0f6d3a397411ad64aca0d5d3423065,,13a0bdc,2026-12-21
+M2/experiments/08_held_out/hload/code_tests/test_eval_output.txt,M2,MS02-HLOAD,log,8685,2c3fc5da1b76704961d33c25929a713e46d5210a,,13a0bdc,2026-12-21
+M2/experiments/08_held_out/hload/code_tests/test_neg.m,M2,MS02-HLOAD,script,1772,62f30b321b0b7fd058149a25a829f549bcb81ca4,,13a0bdc,2026-12-21
+M2/experiments/08_held_out/hload/code_tests/test_neg_output.txt,M2,MS02-HLOAD,log,2941,e28e16d6e2eee7bb26e8e8f92d7e6708b1ef1738,,13a0bdc,2026-12-21
+M2/experiments/08_held_out/hload/hload_predict.py,M2,MS02-HLOAD,script,7100,52bd67d8a74ae2f6d8a5361bd0dfade01a32c2bd,,13a0bdc,2026-12-21
+M2/experiments/08_held_out/hload/hload_predict_output.txt,M2,MS02-HLOAD,log,7489,55d9d82a13fd2322e423e97c8a5af45e40bc80b4,,13a0bdc,2026-12-21
 M2/experiments/08_held_out/rev2/MS02P08B_SPEC.md,M2,MS02P08B-rev2,spec,13021,1ed1dff188e3592139fb01033888777885161896,,6d86cc9,2026-11-18
 M2/experiments/08_held_out/rev2/MS02P08B_log_20261118_130959.txt,M2,MS02P08B-rev2,log,1658,bec8092bd4184635152662a1e3b0760a0c607bb8,,581d494,2026-11-18
 M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat,M2,MS02P08B-rev2,result-mat,4009497,3af2a5fbaa8c20678d5e3ce5f794eb025f142f0b,v7.3-hdf5,581d494,2026-11-18
@@ -385,6 +395,7 @@ M2/scripts/build_M2_LoadInjection_Fxy.m,M2,M2-MODEL,script,7849,fbfc1eff3f4bfe00
 M2/scripts/build_M2_LoadInjection_P05.m,M2,MS02P05-run1118,script,6294,d329d3efcd1a389f65ce3efe130bbd89b91be9d4,,15d918e,2026-11-18
 M2/scripts/build_M2_TorqueDriven.m,M2,MS02P08-TD,script,21846,fa20df353c92b5eca329bdc9ceabf8ce9372930a,,d9d2e3a,2026-11-16
 M2/scripts/build_M2_TorqueDriven_Validation.m,M2,MS02P08B-rev2,script,16821,047411327ebb12ee8b12eaacfff94b536db8cb39,,6d86cc9,2026-11-18
+M2/scripts/build_M2_TorqueDriven_Validation_Fx.m,M2,MS02-HLOAD,script,9771,e5fd6abe0fb93fd17d91db462350b6342b4c2bc6,,13a0bdc,2026-12-21
 M2/scripts/p04_sensitivity_summary.m,M2,MS02P04-rev2,script,3708,29ba5e2f3f3a33fe49d55cef440de9a76c3ae993,,ad90608,2026-12-03
 M2/scripts/plot_MS02P03_P04.m,M2,AUD-MS02P03P04,script,12636,ddc28c1a7adb96e4ab6c9ea93fab498d943709b6,,becc3b3,2026-12-03
 M2/scripts/plot_MS02P06_rev2.m,M2,MS02P06-rev2,script,4474,7170f27ed35ce7816a4e07446de3229b863020b3,,6eeb535,2026-12-18
@@ -403,6 +414,7 @@ M2/scripts/run_MS02P06_rev2.m,M2,MS02P06-rev2,script,10719,a01c4fbba1849ec09047f
 M2/scripts/run_MS02P07_rev2.m,M2,MS02P07-rev2,script,13413,92ea86e8f3db9d3dc728a21b5aa3b0dd6eda1c0c,,2e459e8,2026-12-18
 M2/scripts/run_MS02P08B_addendum.m,M2,MS02P08B-ADD,script,8377,81b40dc28cbd8e8dcdadffe2533649ef3c9c8b3b,,f61dde1,2026-12-19
 M2/scripts/run_MS02P08B_simscape.m,M2,MS02P08B-rev2,script,17394,1808bdc0cc37b5bdfae22c0f6ebd7c6a4cdfda7e,,6d86cc9,2026-11-18
+M2/scripts/run_MS02_HLOAD.m,M2,MS02-HLOAD,script,25558,c2c379cbc816fcded1f8ad333ef4621dfaa67203,,13a0bdc,2026-12-21
 M2/scripts/run_Test2_simscape_calibration.m,M2,MS02-TEST2,script,19268,b49c6550cce7958ac92b2f9472b31a64ca0be51f,,202ce39,2026-11-18
 M2/scripts/sensitivity_diagnostic.m,M2,MS02P06,script,4969,42524cef73880a4e992602170b9bb62bd1210b11,,d9d2e3a,2026-11-16
 M2_README.md,(root),M2-MODEL,document,19035,e855e0185998fe30b49a26fb9db71285050e75b3,,d9d2e3a,2026-11-16
@@ -1205,7 +1217,7 @@ reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P03-rev2/unex
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P04-rev2/MS02P04-rev2_console.txt,reproduction,R0-M1M2-26b,other,1264,3860e038020d0b71b03615c57c11439c4bd59d20,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P04-rev2/unexpected/M2/experiments/04_frequency_sweep/rev2/R0_SMOKE_DUMMY.txt,reproduction,R0-M1M2-26b,other,22,fdacf3e79ec31ff66dfd2dd89fd476267567c37d,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/R0_batch_smoke_log.txt,reproduction,R0-M1M2-26b,log,8154,dab714e3c83063d8fa093ad98c1ad95e66c4febb,,4733979,2026-12-21
-research_log.md,(root),,document,217092,6c8eba3397f0b406c56c1543dcdda532b79239ab,,d9d2e3a,2026-11-16
+research_log.md,(root),,document,219030,8e96c86e80ac6d354f81f0f2e23d459cd59e2c8e,,d9d2e3a,2026-11-16
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,d9d2e3a,2026-11-16
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,d9d2e3a,2026-11-16
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,d9d2e3a,2026-11-16
