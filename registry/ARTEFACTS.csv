@@ -270,7 +270,7 @@ M2/experiments/05_configuration_sweep/rev2/MS02P05_map1_20261118_145954.png,M2,M
 M2/experiments/05_configuration_sweep/rev2/MS02P05_map2_20261118_145954.png,M2,MS02P05-run1118,figure,41384,10f8ff97e1fb209d7149ebeb31c255a1a94a0e4e,,d28d698,2026-11-18
 M2/experiments/05_configuration_sweep/rev2/MS02P05_map3_20261118_145954.png,M2,MS02P05-run1118,figure,151449,83e076c93b25a039203b0bca8eff7b9c34bc475e,,d28d698,2026-11-18
 M2/experiments/05_configuration_sweep/rev2/MS02P05_map4_20261118_145954.png,M2,MS02P05-run1118,figure,50205,d293af1739beda7bd70181dac6c6c53591725b98,,d28d698,2026-11-18
-M2/experiments/05_configuration_sweep/rev3/SPEC.md,M2,MS02P05-rev3,spec,15595,cc4ede036df92617878110778ed68a503cd97b14,,acd552d,2026-12-21
+M2/experiments/05_configuration_sweep/rev3/SPEC.md,M2,MS02P05-rev3,spec,16252,d85f622a65eabb7ffb277bc2b08c0edaeaf7e3ea,,acd552d,2026-12-21
 M2/experiments/05_configuration_sweep/rev3/code_tests/README.md,M2,MS02P05-rev3,document,2346,fd7427524ba3ed64999a9a243e0b1108a3470b6a,,acd552d,2026-12-21
 M2/experiments/05_configuration_sweep/rev3/code_tests/export_v7.py,M2,MS02P05-rev3,script,876,1ac13239f65cd4ddeb7adbd1556c4e84f8a15282,,acd552d,2026-12-21
 M2/experiments/05_configuration_sweep/rev3/code_tests/extract_a_block.py,M2,MS02P05-rev3,script,1329,f4eecc5c5723fd29a88e723ab403b29a72002958,,acd552d,2026-12-21
