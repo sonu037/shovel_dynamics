@@ -4,6 +4,7 @@ path,area,exp_id,role,bytes,git_blob,mat_format,first_commit,first_date
 FORENSIC_AUDIT_RECEIPT.txt,(root),,audit-record,6461,4cc0c6646d5f68aa188e05c3d9641ad7ddee6c7c,,d9d2e3a,2026-11-16
 LEARNING.md,(root),,document,29956,aaabed7ccead74cf6dbe2a0db1d8932b9f4a643b,,d9d2e3a,2026-11-16
 M1/M1_CLOSURE.md,M1,M1-MODEL,document,3325,b04552d65196d22389b682f013657448145e3a22,,bd29435,2026-12-02
+M1/audit/M1_findings_status_2026-12-20/STATUS.md,M1,,document,10166,86bf7da0fc1f6ded16d6bfceac36a1e1dbf9f82b,,3fd2067,2026-12-21
 M1/comms/PI_pack/Figure_Register.xlsx,M1,M1-COMMS,data,5978,802f75fd6bfd5143550d5c5fd1d01ffd360b7d6b,,d9d2e3a,2026-11-16
 M1/comms/PI_pack/Progress_Note.docx,M1,M1-COMMS,document,40844,6bf1bd2075fb29606163c324e5dce96d367e58ca,,d9d2e3a,2026-11-16
 M1/comms/PI_pack/Revision_History.docx,M1,M1-COMMS,document,37124,4e8c9189003cb49a847c3d27d9b162d1654b68e3,,d9d2e3a,2026-11-16
@@ -112,6 +113,10 @@ M2/audit/MS02P03_P04_audit_2026-12-03/recompute/110_m2_p03p04_inventory.m,M2,AUD
 M2/audit/MS02P03_P04_audit_2026-12-03/recompute/111_m2_p03p04_recompute.m,M2,AUD-MS02P03P04,script,5646,56ad2388a81898a9d03b125901338e8824a1f459,,ee4955c,2026-12-03
 M2/audit/MS02P03_P04_audit_2026-12-03/recompute/112_m2_p04_freq_window.m,M2,AUD-MS02P03P04,script,2303,d394f450236bf17ae764bd8a3c04b8f587e527f3,,ee4955c,2026-12-03
 M2/audit/MS02P03_P04_audit_2026-12-03/recompute/113_m2_p04_window_corr.m,M2,AUD-MS02P03P04,script,1475,40fd91865722b071ff6c05ccbbbdb336821237b8,,ee4955c,2026-12-03
+M2/audit/MS02P05_audit_2026-12-20/AUDIT.md,M2,,audit-record,15931,0e91e50a59a50c9d5e49721d50fc36ac69887f27,,3fd2067,2026-12-21
+M2/audit/MS02P05_audit_2026-12-20/compare_readback.py,M2,,script,881,2f418860d906514eeff6ba7f32015bb08cac640a,,3fd2067,2026-12-21
+M2/audit/MS02P05_audit_2026-12-20/recompute_part1.py,M2,,script,2818,4ae35792b21f5b406d88abefd66ecc83b11fea89,,3fd2067,2026-12-21
+M2/audit/MS02P05_audit_2026-12-20/recompute_spots.py,M2,,script,1545,796e709471f967bc0d50fcf35fab2f8021d99f63,,3fd2067,2026-12-21
 M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md,M2,AUD-MS02P06P08,audit-record,22122,080e05cbdbab85b22a252df7a3a9d497c20b07c5,,3079903,2026-12-03
 M2/experiments/00_archive/M2_case01_100kN_SUPERSEDED.mat,M2,M2-DESIGN,result-mat,390,c06fe552fc090e1a152d0b6ab50a891b42b0216f,v5/v7,d9d2e3a,2026-11-16
 M2/experiments/00_archive/README.md,M2,M2-DESIGN,document,253,9dc712edd8b9ae435ba4f29508f4f39b66841dd1,,d9d2e3a,2026-11-16
