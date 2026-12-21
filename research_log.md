@@ -2867,6 +2867,26 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - D2 pull request of the audited chain into main (the P08B addendum is now recorded); then Phase 1 (R0 batch of M1 and P01-P04 on MATLAB Online, P05 audit).
 ---
+## 2026-12-21 — R0-M1M2-26b: M1 closure and MS02P01-P04 rerun unchanged on MATLAB Online R2026b
+
+**What was done:**
+- Phase 1, step 1 of the master plan. Spec `reproduction/R0_2026b_M1M2/SPEC.md` approved by the user ("continue", 20 Dec 16:00 UTC) and locked at 811cc66. Each of the six experiments ran its committed script unchanged, in a git worktree at its original run commit, on MATLAB Online R2026b Update 2.
+- Smoke 1 passed (20 Dec). Run attempt 1 stopped after M1-CLOSE when the laptop's network connection dropped; two driver defects found (MATLAB Online dates `datetime('now')` in IST and files in UTC; logs written through open handles were lost when the session ended). Amendment 1 (b1ce09f, user typed "a"), smoke 2 passed, run attempt 2 completed on 21 Dec (stamp 20261221_121937); outputs checked by MD5 and committed in 4733979.
+- `compare_R0.py` stopped on an empty text field (R.prov.host); fixed as amendment 3 (fc7f672) after the user's "yes"; amendment 2 (bb1802f) records that SPEC section 8 omits P04 P1 from the class X list that experiments.json has.
+
+**Key result:**
+- Not reproduced by the frozen rule: five of six experiments pass every gate (C0-C4); M1-CLOSE fails C4 because its own case A check fails: crowd forward RMSE 8.2262e-11 N against 8.1639e-11 N +/- 5e-15 N. That RMSE is round-off (about 1.5e-16 of the crowd force); everything else in case A, cases B to D, the 374-point solver grid (identical) and registry numbers R001 and R002 reproduce.
+- All 18 registry checks pass; the round-off entries R003, R004, R011, R012 are identical to the archive. Largest physics-signal difference 1.2e-15 of peak (predicted near 1e-13); kinematics and all time grids identical; 0 of 90 .mat files bit-identical.
+- Predictions: P1, P2, P4 pass; P3 wrong in size (100 times smaller); P5 and P6 fail on M1 case A; P7 fails because P01 A1 stayed exactly equal.
+- Attempts 1 and 2 of M1-CLOSE are identical apart from dates: R2026b is deterministic; the difference is the platform.
+
+**Decisions & why:**
+- The case A failure is reported as a failure; no bound changed, no rerun (SPEC section 10). Whether to restate the M1 closure criterion is for the user (M1 findings, M1-13).
+- Registry: row R0-M1M2-26b (Recorded, VER-MM), four RUNS rows, dated notes on the six experiments' rows.
+
+**Next step:**
+- P05 audit to the user; MS02-HLOAD spec (P08B-class plant with a horizontal load; the P08B model has no F_x input); statuses of the 19 Nov M1 findings.
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
