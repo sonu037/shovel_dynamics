@@ -1,0 +1,117 @@
+MS04-NOISE  data: Simscape  commit d1ab829ade2a2fcaa665123d916025c61640eb25 clean True
+Python 3.13.18 numpy 2.5.5 scipy 1.18.1 Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39
+  G1 P08B MD5: PASS
+  G1 impact run gates: PASS
+  G1 30 Hz grid: PASS
+  G1 impact load as specified: PASS
+  G2 B and K3 = MS03-IND1 (max 3.2e-10 N, limit 1e-6): PASS
+  E0 done
+  E1 done
+design: w_b 20.0 rad/s, KE lam 1810.190 1/s^3, Butterworth 3.1831 Hz
+noise-free, sine load:  Fy bias / rms error [kN], gain, lag [ms] at 1/9 Hz (positive = late)
+  E0/sine/true/RAW       -0.044    0.822   0.9999    16.7
+  E0/sine/true/B         -0.129    2.468   0.9991    49.9
+  E0/sine/true/BW        -0.219    4.181   0.9996    84.7
+  E0/sine/true/KE        -0.019    0.382   1.0054     0.7
+  E0/sine/true/K3        -0.175    2.287   1.0304     8.5
+  E0/sine/wrong/RAW     +21.853   21.875   1.0018    18.8
+  E0/sine/wrong/B       +21.768   21.922   1.0010    52.2
+  E0/sine/wrong/BW      +21.678   22.101   1.0014    87.1
+  E0/sine/wrong/KE      +21.878   21.886   1.0073     2.8
+  E0/sine/wrong/K3      +21.710   21.855   1.0339    11.3
+  E1/sine/true/RAW       -0.036    0.822   1.0000    16.7
+  E1/sine/true/B         -0.107    2.463   0.9995    49.9
+  E1/sine/true/BW        -0.181    4.181   1.0002    84.8
+  E1/sine/true/KE        -0.014    0.382   1.0054     0.6
+  E1/sine/true/K3        -0.077    1.704   1.0237     5.4
+  E1/sine/wrong/RAW     +21.284   21.305   1.0011    16.5
+  E1/sine/wrong/B       +21.213   21.363   1.0006    49.6
+  E1/sine/wrong/BW      +21.139   21.557   1.0013    84.4
+  E1/sine/wrong/KE      +21.306   21.314   1.0065     0.4
+  E1/sine/wrong/K3      +21.238   21.322   1.0261     5.6
+noise-induced Fy error, rms [kN]: median [2.5 .. 97.5 %] over the records; sine load, true parameters
+  E0 RAW  V1   22.858 V2   68.573 V3  228.578 T1    1.024 T2    3.071 T3   10.236 C1   22.885 C2   68.654 C3  228.848
+  E0 B    V1    9.051 V2   27.152 V3   90.508 T1    0.715 T2    2.145 T3    7.149 C1    9.086 C2   27.259 C3   90.863
+  E0 BW   V1    3.829 V2   11.488 V3   38.293 T1    0.665 T2    1.996 T3    6.653 C1    3.890 C2   11.669 C3   38.897
+  E0 KE   V1    4.689 V2   14.067 V3   46.890 T1    0.859 T2    2.577 T3    8.590 C1    4.771 C2   14.314 C3   47.713
+  E0 K3   V1    1.308 V2    3.924 V3   13.079 T1    0.592 T2    1.777 T3    5.923 C1    1.433 C2    4.298 C3   14.328
+  E1 RAW  V1   11.107 V2   33.321 V3  111.070 T1    0.830 T2    2.491 T3    8.304 C1   11.136 C2   33.407 C3  111.356
+  E1 B    V1    4.393 V2   13.178 V3   43.928 T1    0.580 T2    1.741 T3    5.802 C1    4.431 C2   13.293 C3   44.311
+  E1 BW   V1    1.867 V2    5.600 V3   18.668 T1    0.540 T2    1.621 T3    5.404 C1    1.944 C2    5.832 C3   19.440
+  E1 KE   V1    2.274 V2    6.823 V3   22.744 T1    0.694 T2    2.083 T3    6.945 C1    2.381 C2    7.142 C3   23.807
+  E1 K3   V1    0.836 V2    2.508 V3    8.360 T1    0.513 T2    1.539 T3    5.130 C1    0.980 C2    2.939 C3    9.796
+total Fy error, rms [kN], median: sine | impact | impact, 1 s after each edge   (true ; wrong parameters)
+  C1 E0 RAW     22.90 |    22.92 |    22.22 ;    32.74 |    32.79 |    32.05
+  C1 E0 B        9.41 |     9.68 |    10.53 ;    23.96 |    24.08 |    23.64
+  C1 E0 BW       5.72 |     7.08 |    10.88 ;    22.49 |    22.87 |    22.90
+  C1 E0 KE       4.79 |     6.14 |     9.76 ;    22.47 |    22.79 |    24.03
+  C1 E0 K3       2.70 |     7.90 |    16.61 ;    21.90 |    23.16 |    27.57
+  C1 E1 RAW     11.17 |    11.20 |    11.41 ;    24.42 |    24.45 |    24.29
+  C1 E1 B        5.07 |     5.59 |     7.32 ;    21.88 |    22.02 |    21.61
+  C1 E1 BW       4.61 |     6.19 |    10.34 ;    21.66 |    22.05 |    22.06
+  C1 E1 KE       2.41 |     4.53 |     8.89 ;    21.47 |    21.80 |    23.10
+  C1 E1 K3       1.97 |     7.01 |    15.05 ;    21.35 |    22.42 |    26.17
+  C2 E0 RAW     68.66 |    68.64 |    66.11 ;    76.35 |    76.35 |    73.68
+  C2 E0 B       27.37 |    27.44 |    26.89 ;    36.37 |    36.43 |    35.39
+  C2 E0 BW      12.40 |    13.14 |    15.17 ;    25.35 |    25.72 |    25.48
+  C2 E0 KE      14.32 |    14.86 |    16.29 ;    26.66 |    26.96 |    27.70
+  C2 E0 K3       4.88 |     8.89 |    17.11 ;    22.30 |    23.53 |    27.88
+  C2 E1 RAW     33.42 |    33.40 |    33.46 ;    41.64 |    41.66 |    41.53
+  C2 E1 B       13.52 |    13.72 |    14.51 ;    25.67 |    25.78 |    25.46
+  C2 E1 BW       7.18 |     8.28 |    11.69 ;    22.44 |    22.82 |    22.86
+  C2 E1 KE       7.15 |     8.09 |    11.14 ;    22.64 |    22.95 |    24.22
+  C2 E1 K3       3.40 |     7.53 |    15.28 ;    21.53 |    22.60 |    26.31
+  C3 E0 RAW    228.85 |   228.75 |   220.36 ;   244.80 |   244.70 |   235.59
+  C3 E0 B       90.90 |    90.83 |    87.49 ;    99.21 |    99.21 |    95.45
+  C3 E0 BW      39.12 |    39.53 |    38.63 ;    46.91 |    47.28 |    45.42
+  C3 E0 KE      47.71 |    47.98 |    46.53 ;    55.25 |    55.42 |    53.85
+  C3 E0 K3      14.52 |    16.39 |    21.84 ;    26.40 |    27.40 |    31.05
+  C3 E1 RAW    111.36 |   111.23 |   111.18 ;   121.16 |   121.09 |   120.90
+  C3 E1 B       44.38 |    44.40 |    44.65 ;    52.03 |    52.05 |    51.86
+  C3 E1 BW      19.89 |    20.26 |    21.92 ;    29.93 |    30.13 |    30.29
+  C3 E1 KE      23.81 |    24.06 |    25.17 ;    33.14 |    33.36 |    34.19
+  C3 E1 K3       9.95 |    11.98 |    17.78 ;    23.55 |    24.52 |    27.95
+50 kN pulses, noise-free: delay of the 50 % crossing [ms] and overshoot [%], fast (0.05 s) and slow (0.5 s) ramps, mean of 3
+  E0/RAW  delay   16.4   16.7   overshoot    0.0    0.0
+  E0/B    delay   36.9   49.8   overshoot    0.0    0.1
+  E0/BW   delay   88.4   84.9   overshoot    4.2    0.9
+  E0/KE   delay   61.9   19.6   overshoot   36.2   12.2
+  E0/K3   delay  170.3  119.8   overshoot   40.4   29.3
+  E1/RAW  delay   16.3   16.7   overshoot    0.0    0.0
+  E1/B    delay   36.8   49.8   overshoot    0.0    0.0
+  E1/BW   delay   88.5   84.8   overshoot    4.2    0.9
+  E1/KE   delay   61.9   19.6   overshoot   36.2   12.2
+  E1/K3   delay  137.0  112.8   overshoot   39.9   28.7
+trade-off, impact load, level C2: bandwidth [rad/s]: noise / noise-free error / total [kN]
+  E0/B/5        7.85    11.37    13.82
+  E0/BW/5       2.09    17.42    17.55
+  E0/KE/5       2.27    13.26    13.45
+  E0/B/10      14.95     6.19    16.19
+  E0/BW/10      4.96     9.88    11.06
+  E0/KE/10      5.45     7.01     8.89
+  E0/B/20      27.23     3.41    27.44
+  E0/BW/20     11.72     5.89    13.14
+  E0/KE/20     14.37     3.84    14.86
+  E0/B/40      44.96     1.91    45.02
+  E0/BW/40     26.15     3.59    26.41
+  E0/KE/40     37.25     2.04    37.29
+  E1/B/5        3.89    11.33    11.98
+  E1/BW/5       1.21    17.36    17.40
+  E1/KE/5       1.39    13.19    13.27
+  E1/B/10       7.33     6.17     9.58
+  E1/BW/10      2.56     9.86    10.20
+  E1/KE/10      2.88     7.01     7.57
+  E1/B/20      13.29     3.41    13.72
+  E1/BW/20      5.81     5.87     8.28
+  E1/KE/20      7.12     3.84     8.09
+  E1/B/40      21.92     1.90    21.98
+  E1/BW/40     12.79     3.58    13.33
+  E1/KE/40     18.17     2.03    18.29
+predictions (spec section 6)
+  P1 noise-induced error, all 360 medians within 3 % of the stand-in table: largest 1.32 % -> HOLDS
+  P2 ten times the noise gives ten times the error, within 1 %: largest 0.015 % -> HOLDS
+  P3 equal bandwidth, level C2: noise BW < KE < B in at least 95 % of the records: 100.0 % -> HOLDS
+  P4 lags at 1/9 Hz within 1 ms and gains within 0.005, no estimate early: 0.00 ms, 0.0000 -> HOLDS
+  P5 every pulse: delay within 5 ms and overshoot within 3 points: 0.00 ms, 0.00 -> HOLDS
+  P6 wrong parameters, level C1: total error of B, BW, KE, K3 between 21 and 25 kN: 21.35 to 23.96 -> HOLDS
+  P7 level C2: K3 has the lowest noise, but after impacts a larger error than BW and KE -> HOLDS
