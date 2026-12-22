@@ -1,0 +1,73 @@
+R0-M3M4-26b (run)  20261222_100000
+MATLAB 26.2.0.3468271 (R2026b) Update 2 | computer GLNXA64 | tempdir /tmp/ | working folder /tmp/tp420a83bf_d2a2_46af_ac00_7cb8e94b217f
+Clocks: session 22-Dec-2026 10:00:00 | file system 22-Dec-2026 10:00:00 (outputs are dated by the file system, and so is t0)
+R0-G0 MS03-SUITE run commit fc749e2, results commit fc749e2, both in HEAD history -> PASS
+R0-G0 MS03-IND1  run commit 6f6ed82, results commit 0dd6fa9, both in HEAD history -> PASS
+R0-G0 MS04-IND1  run commit 1afd1e3, results commit 2fd00f4, both in HEAD history -> PASS
+R0-G0 HEAD eb8019e7ef94536d9851cb4d5e37afdb8c1f32ec | git "git version 2.53.0" | products Simscape, Simscape Multibody, Simulink
+R0-G0 release   PASS
+R0-G0 products  PASS
+R0-G0 licence   PASS
+R0-G0 java      PASS
+R0-G0 git       PASS
+R0-G0 clean     PASS
+R0-G0 commits   PASS
+R0-G0 noShadow  PASS
+R0-G0 noModels  PASS
+R0-G0 locked    PASS
+
+==== MS03-SUITE  (run)  22-Dec-2026 10:08:29
+MS03-SUITE worktree /tmp/r0wt_MS03_SUITE_20261222_100000 at run commit fc749e207d92d7a2782933ce674b9b9f19ad3273: clean; 3 archived output(s) deleted from the worktree; none of the outputs present
+MS03-SUITE R0-G1 MD5 e48808a9caf270f8701eb37236bba4a2 M1/scripts/shovel_params.m -> PASS
+MS03-SUITE R0-G1 MD5 24c9a409cd60beaece6becd2860c4b7d M3/scripts/build_M3_DiscreteObserver_30Hz.m -> PASS
+MS03-SUITE R0-G1 MD5 c13197505c84a6ffd24ae6b269bdc639 M2/model/M2_TorqueDriven.slx -> PASS
+MS03-SUITE PASS in 17.4 s; 4 file(s) copied to /MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M3M4/out/MS03-SUITE; outputs complete and copies verified: PASS
+MS03-SUITE worktree removed
+
+==== MS03-IND1  (run)  22-Dec-2026 10:09:56
+MS03-IND1 worktree /tmp/r0wt_MS03_IND1_20261222_100000 at run commit 6f6ed82800218b2aaa16603a57dc3a288582ccde: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS03-IND1 R0-G1 MD5 e48808a9caf270f8701eb37236bba4a2 M1/scripts/shovel_params.m -> PASS
+MS03-IND1 R0-G1 MD5 044d890238b577ed830337a22b072b94 M3/scripts/run_MS03_IND1_on_P08B.m -> PASS
+MS03-IND1 R0-G1 MD5 cefd876e902ad6dbd6e3b9fd1b5f762b M3/scripts/m3_observer_30Hz.m -> PASS
+MS03-IND1 R0-G1 MD5 5eaa1131f51257e72b24b2596a83598d M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat -> PASS
+MS03-IND1 R0-G1 MD5 8eaded91c91a592ca4219191a2617ac6 M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat -> PASS
+R0-M3M4-26b (run)  20261222_104142
+MATLAB 26.2.0.3468271 (R2026b) Update 2 | computer GLNXA64 | tempdir /tmp/ | working folder /tmp/tp92f78797_348a_4677_9519_a817db3afa81
+Clocks: session 22-Dec-2026 10:41:42 | file system 22-Dec-2026 10:41:42 (outputs are dated by the file system, and so is t0)
+R0-G0 MS03-SUITE run commit fc749e2, results commit fc749e2, both in HEAD history -> PASS
+R0-G0 MS03-IND1  run commit 6f6ed82, results commit 0dd6fa9, both in HEAD history -> PASS
+R0-G0 MS04-IND1  run commit 1afd1e3, results commit 2fd00f4, both in HEAD history -> PASS
+R0-G0 HEAD eb8019e7ef94536d9851cb4d5e37afdb8c1f32ec | git "git version 2.53.0" | products Simscape, Simscape Multibody, Simulink
+R0-G0 release   PASS
+R0-G0 products  PASS
+R0-G0 licence   PASS
+R0-G0 java      PASS
+R0-G0 git       PASS
+R0-G0 clean     PASS
+R0-G0 commits   PASS
+R0-G0 noShadow  PASS
+R0-G0 noModels  PASS
+R0-G0 locked    PASS
+
+==== MS03-IND1  (run)  22-Dec-2026 10:49:47
+MS03-IND1 worktree /tmp/r0wt_MS03_IND1_20261222_104142 at run commit 6f6ed82800218b2aaa16603a57dc3a288582ccde: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS03-IND1 R0-G1 MD5 e48808a9caf270f8701eb37236bba4a2 M1/scripts/shovel_params.m -> PASS
+MS03-IND1 R0-G1 MD5 044d890238b577ed830337a22b072b94 M3/scripts/run_MS03_IND1_on_P08B.m -> PASS
+MS03-IND1 R0-G1 MD5 cefd876e902ad6dbd6e3b9fd1b5f762b M3/scripts/m3_observer_30Hz.m -> PASS
+MS03-IND1 R0-G1 MD5 5eaa1131f51257e72b24b2596a83598d M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat -> PASS
+MS03-IND1 R0-G1 MD5 8eaded91c91a592ca4219191a2617ac6 M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat -> PASS
+MS03-IND1 PASS in 33.2 s; 3 file(s) copied to /MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M3M4/out/MS03-IND1; outputs complete and copies verified: PASS
+MS03-IND1 worktree removed
+
+==== MS04-IND1  (run)  22-Dec-2026 10:51:35
+MS04-IND1 worktree /tmp/r0wt_MS04_IND1_20261222_104142 at run commit 1afd1e3ca108661f52c84fb84ef4ff3fec554b6e: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS04-IND1 R0-G1 MD5 e48808a9caf270f8701eb37236bba4a2 M1/scripts/shovel_params.m -> PASS
+MS04-IND1 R0-G1 MD5 cc5b6037ee794fa444b400788d53f527 M4/scripts/run_MS04_IND1_noise_on_P08B.m -> PASS
+MS04-IND1 R0-G1 MD5 cefd876e902ad6dbd6e3b9fd1b5f762b M3/scripts/m3_observer_30Hz.m -> PASS
+MS04-IND1 R0-G1 MD5 5eaa1131f51257e72b24b2596a83598d M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat -> PASS
+MS04-IND1 R0-G1 MD5 8eaded91c91a592ca4219191a2617ac6 M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat -> PASS
+MS04-IND1 R0-G1 MD5 3317440c501c5bf8fb2e879e8838956b M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat -> PASS
+MS04-IND1 PASS in 31.4 s; 3 file(s) copied to /MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M3M4/out/MS04-IND1; outputs complete and copies verified: PASS
+MS04-IND1 worktree removed
+
+R0-M3M4-26b (run) finished 22-Dec-2026 10:53:15. Overall: PASS. Outputs: /MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M3M4/out

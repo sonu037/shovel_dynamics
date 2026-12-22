@@ -1,0 +1,70 @@
+   22-Dec-2026 10:39:37
+
+?? M3/experiments/ind1_p08b/MS03_IND1_log_20261222_101100.txt
+total 24
+-rw-r--r-- 1 matlab matlabgroup  2116 Dec 22 10:21 MS03_IND1_log_20261222_101100.txt
+drwxr-xr-x 2 matlab matlabgroup  4096 Dec 22 10:11 .
+-rw-r--r-- 1 matlab matlabgroup 10238 Dec 22 10:10 MS03_IND1_SPEC.md
+drwxr-xr-x 3 matlab matlabgroup  4096 Dec 22 10:10 ..
+-rwxr-x--- 1 matlab matlabgroup  644 Dec 22 10:09 out/MANIFEST.csv
+-rwxr-x--- 1 matlab matlabgroup 2382 Dec 22 10:10 out/R0_batch_run_log.txt
+
+out:
+total 2
+drwxr-x--- 2 matlab matlabgroup    0 Dec 22 10:09 .
+drwxr-x--- 2 matlab matlabgroup    0 Dec 22 10:00 ..
+-rwxr-x--- 1 matlab matlabgroup  644 Dec 22 10:09 MANIFEST.csv
+drwxr-x--- 2 matlab matlabgroup    0 Dec 22 10:09 MS03-IND1
+drwxr-x--- 2 matlab matlabgroup    0 Dec 22 10:09 MS03-SUITE
+-rwxr-x--- 1 matlab matlabgroup 2382 Dec 22 10:10 R0_batch_run_log.txt
+
+out/MS03-IND1:
+total 0
+drwxr-x--- 2 matlab matlabgroup   0 Dec 22 10:09 .
+drwxr-x--- 2 matlab matlabgroup   0 Dec 22 10:09 ..
+-rwxr-x--- 1 matlab matlabgroup 758 Dec 22 10:10 MS03-IND1_console.txt
+
+out/MS03-SUITE:
+total 2
+drwxr-x--- 2 matlab matlabgroup    0 Dec 22 10:09 .
+drwxr-x--- 2 matlab matlabgroup    0 Dec 22 10:09 ..
+drwxr-x--- 2 matlab matlabgroup    0 Dec 22 10:09 M3
+-rwxr-x--- 1 matlab matlabgroup 2616 Dec 22 10:09 MS03-SUITE_console.txt
+drwxr-x--- 2 matlab matlabgroup    0 Dec 22 10:09 unexpected
+exp_id,file,kind,written_this_run,bytes,md5_worktree,md5_copy,copy_ok
+MS03-SUITE,M3/experiments/M3_discrete_30Hz_verification.mat,expected,1,261303,f39e18057d88be0163cc4d101432fddf,f39e18057d88be0163cc4d101432fddf,1
+MS03-SUITE,M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat,expected,1,261303,f39e18057d88be0163cc4d101432fddf,f39e18057d88be0163cc4d101432fddf,1
+MS03-SUITE,M3/model/M3_DiscreteObserver_30Hz.slx,expected,1,119845,671d62de321b43c60e81e65a7b06b91d,671d62de321b43c60e81e65a7b06b91d,1
+MS03-SUITE,M3/model/M3_DiscreteObserver_30Hz.slx.r2025b,unexpected,0,185575,c13197505c84a6ffd24ae6b269bdc639,c13197505c84a6ffd24ae6b269bdc639,1
+?? reproduction/R0_2026b_M3M4/out/
+
+/MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M3M4
+clc; s='out/MS03-IND1_STOPPED_20261222_100000'; movefile('out/MS03-IND1', s); [~,o]=system(['cp -v ' w '/M3/experiments/ind1_p08b/*20261222* ' s '/ ; git -C ' w ' status --porcelain --untracked-files=all; ls -la ' s '; tail -c 1500 ' s '/*log*']); disp(o); disp(datetime('now','TimeZone','UTC')); diary off
+'/tmp/r0wt_MS03_IND1_20261222_100000/M3/experiments/ind1_p08b/MS03_IND1_log_20261222_101100.txt' -> 'out/MS03-IND1_STOPPED_20261222_100000/MS03_IND1_log_20261222_101100.txt'
+?? M3/experiments/ind1_p08b/MS03_IND1_log_20261222_101100.txt
+total 2
+drwxr-x--- 2 matlab matlabgroup    0 Dec 22 10:40 .
+drwxr-x--- 2 matlab matlabgroup    0 Dec 22 10:40 ..
+-rwxr-x--- 1 matlab matlabgroup  758 Dec 22 10:10 MS03-IND1_console.txt
+-rwxr-x--- 1 matlab matlabgroup 2116 Dec 22 10:40 MS03_IND1_log_20261222_101100.txt
+ams        B bias      B rms   B rms(lag)    KF bias     KF rms  B crowd rms KF crowd rms
+E0   control     -0.129 kN    2.468 kN      0.044 kN   -0.175 kN    2.287 kN      1.804 kN      0.449 kN
+E0   mismatch    21.768 kN   21.922 kN     21.900 kN   21.710 kN   21.855 kN     18.655 kN     18.663 kN
+E1   control     -0.107 kN    2.463 kN      0.033 kN   -0.077 kN    1.704 kN      0.799 kN      0.195 kN
+E1   mismatch    21.213 kN   21.363 kN     21.324 kN   21.238 kN   21.322 kN      6.326 kN      6.283 kN
+
+Predictions (spec; written before the run):
+       E0 control: bias -0.129 kN, rms 2.468 kN, rms vs lag-filtered truth 0.044 kN
+       E1 control: bias -0.107 kN, rms 2.463 kN, rms vs lag-filtered truth 0.033 kN
+   P1  control, Branch B: |bias| < 0.3 kN, rms 2.0-3.0 kN (pure lag 2.47 kN), rms vs lag-filtered truth < 0.2 kN -> HOLDS
+       E0 mismatch: bias 21.768 kN vs MS02P08B 21.897 kN; rms 21.922 kN vs predicted 22.036 kN
+       E1 mismatch: bias 21.213 kN vs MS02P08B 21.320 kN; rms 21.363 kN vs predicted 21.463 kN
+   P2  mismatch, Branch B: bias and rms within 10 % of the MS02P08B bias / sqrt(bias^2 + lag^2) -> HOLDS
+   P3  KF-GMO: control |bias| < 0.5 kN; mismatch bias within 10 % of Branch B -> HOLDS
+
+VALIDITY (G1 and G2): PASS. Predictions may be refuted; a refutation is a result.
+[Warning: Graphics timeout occurred. To share details of this issue with MathWorks technical support, please include that this is a graphics handshaking issue with your service
+request.] 
+
+   22-Dec-2026 10:40:21
+

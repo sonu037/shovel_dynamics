@@ -1,0 +1,26 @@
+
+==== MS03-SUITE  (run)  22-Dec-2026 10:08:29
+MS03-SUITE worktree /tmp/r0wt_MS03_SUITE_20261222_100000 at run commit fc749e207d92d7a2782933ce674b9b9f19ad3273: clean; 3 archived output(s) deleted from the worktree; none of the outputs present
+MS03-SUITE R0-G1 MD5 e48808a9caf270f8701eb37236bba4a2 M1/scripts/shovel_params.m -> PASS
+MS03-SUITE R0-G1 MD5 24c9a409cd60beaece6becd2860c4b7d M3/scripts/build_M3_DiscreteObserver_30Hz.m -> PASS
+MS03-SUITE R0-G1 MD5 c13197505c84a6ffd24ae6b269bdc639 M2/model/M2_TorqueDriven.slx -> PASS
+======================================================================
+  M3 NATIVE 30 Hz DISCRETE-TIME MOMENTUM OBSERVER & KF-GMO SUITE
+  Ts = 0.033333 s (30.0 Hz) | k_O = 20.0 s^-1 | Phi = 0.513417
+======================================================================
+
+A copy of the original file "M3_DiscreteObserver_30Hz.slx" has been created because it was last saved in an earlier version of Simulink. To recover the original version, rename the file "M3_DiscreteObserver_30Hz.slx.r2025b" as "M3_DiscreteObserver_30Hz.slx".
+
+You can turn this feature off using the <a href="matlab:Simulink.internal.showprefs">Simulink Settings</a>. Click <a href="matlab:Simulink.internal.setPreferenceFlag('SimulinkShowPersistentBackupNotification', false)">here</a> if you don't want to see this message again.
+Benchmark Case          | BrA RMSE_q3 | BrB RMSE_q3 | CovFricPct | CovLagPct  | CovRawPct  | KF RMSE3     | CovCompPct
+-----------------------------------------------------------------------------------------------------------------------
+M3_DISC_ZERO_LOAD       |    53.47 Nm |   300.43 Nm |   100.00 % |    75.37 % |    75.37 % |      1.36 Nm |   100.00 %
+M3_DISC_CONST_REV       |    53.47 Nm |   300.43 Nm |   100.00 % |    75.37 % |    75.37 % |      1.35 Nm |   100.00 %
+M3_DISC_CONST_UNI       |    51.63 Nm |   306.35 Nm |   100.00 % |    68.27 % |    68.27 % |      1.14 Nm |   100.00 %
+M3_DISC_SIN_100kN       | 16694.23 Nm | 16662.06 Nm |   100.00 % |    75.37 % |     0.80 % |  16256.20 Nm |   100.00 %
+M3_DISC_NOISY_RESOLVER  | 193154.13 Nm | 193153.00 Nm |    60.72 % |     0.27 % |     0.13 % |  36104.02 Nm |    34.22 %
+
+Saved M3 30 Hz Discrete Observer verification struct to: /tmp/r0wt_MS03_SUITE_20261222_100000/M3/experiments/M3_discrete_30Hz_verification.mat
+Synchronized archive to: /tmp/r0wt_MS03_SUITE_20261222_100000/M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat
+MS03-SUITE PASS in 17.4 s; 4 file(s) copied to /MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M3M4/out/MS03-SUITE; outputs complete and copies verified: PASS
+MS03-SUITE worktree removed

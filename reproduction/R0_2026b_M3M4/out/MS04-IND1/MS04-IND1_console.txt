@@ -1,0 +1,11 @@
+
+==== MS04-IND1  (run)  22-Dec-2026 10:51:35
+MS04-IND1 worktree /tmp/r0wt_MS04_IND1_20261222_104142 at run commit 1afd1e3ca108661f52c84fb84ef4ff3fec554b6e: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS04-IND1 R0-G1 MD5 e48808a9caf270f8701eb37236bba4a2 M1/scripts/shovel_params.m -> PASS
+MS04-IND1 R0-G1 MD5 cc5b6037ee794fa444b400788d53f527 M4/scripts/run_MS04_IND1_noise_on_P08B.m -> PASS
+MS04-IND1 R0-G1 MD5 cefd876e902ad6dbd6e3b9fd1b5f762b M3/scripts/m3_observer_30Hz.m -> PASS
+MS04-IND1 R0-G1 MD5 5eaa1131f51257e72b24b2596a83598d M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat -> PASS
+MS04-IND1 R0-G1 MD5 8eaded91c91a592ca4219191a2617ac6 M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat -> PASS
+MS04-IND1 R0-G1 MD5 3317440c501c5bf8fb2e879e8838956b M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat -> PASS
+MS04-IND1 PASS in 31.4 s; 3 file(s) copied to /MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M3M4/out/MS04-IND1; outputs complete and copies verified: PASS
+MS04-IND1 worktree removed

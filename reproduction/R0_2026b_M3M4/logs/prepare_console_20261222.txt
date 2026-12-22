@@ -1,0 +1,35 @@
+   22-Dec-2026 09:32:43
+
+26.2.0.3468271 (R2026b) Update 2
+e828cd48c7170ceece922886b922f8b039d49ce7
+STATUS_DONE
+ * branch            claude/project-thread-n7ihiq -> FETCH_HEAD
+ * [new branch]      claude/project-thread-n7ihiq -> origin/claude/project-thread-n7ihiq
+8a5c4055526d5186b97299859120fb5384184221
+/MATLAB Drive/shovel_dynamics e828cd4 (detached HEAD)
+/dev/root       116G   17G   99G  15% /tmp
+
+   22-Dec-2026 09:42:29
+
+clc; disp(datetime('now','TimeZone','UTC')); [~,o]=system('ls -la M2/experiments/08_held_out/hload; ls /MATLAB\ Drive/hload_logs; git status --porcelain --ignored | head -20; git checkout --detach eb8019e 2>&1 | tail -4; git rev-parse HEAD; git status --porcelain --untracked-files=all; echo STATUS_DONE'); disp(o); disp(datetime('now','TimeZone','UTC'))
+   22-Dec-2026 09:45:43
+
+total 32
+drwxr-x--- 2 matlab matlabgroup     0 Dec 21 15:29 .
+drwxr-x--- 2 matlab matlabgroup     0 Dec 21 13:43 ..
+-rwxr-x--- 1 matlab matlabgroup 20112 Dec 21 15:03 SPEC.md
+drwxr-x--- 2 matlab matlabgroup     0 Dec 21 13:43 code_tests
+-rwxr-x--- 1 matlab matlabgroup  7100 Dec 21 13:43 hload_predict.py
+-rwxr-x--- 1 matlab matlabgroup  7489 Dec 21 13:43 hload_predict_output.txt
+M2_TorqueDriven_Validation_Fx.slx	 MS02_HLOAD_log.txt	 build_console_20261221.txt		smoke_console_20261221.txt
+M2_TorqueDriven_Validation_Fx_BUILD.txt	 MS02_HLOAD_results.mat	 results_untracked_copy_moved_20261221	transfer_console_20261221.txt
+!! M2/scripts/M2_TorqueDriven_Validation.slxc
+!! M2/scripts/slprj/
+Previous HEAD position was e828cd4 lock(hload): MS02-HLOAD spec locked; built model copy and receipt added
+HEAD is now at eb8019e lock(R0-M3M4-26b): specification locked after Suhail's typed yes (22 Dec 2026, 08:42 UTC)
+eb8019e7ef94536d9851cb4d5e37afdb8c1f32ec
+STATUS_DONE
+
+   22-Dec-2026 09:47:04
+
+clc; diary off; diary('/MATLAB Drive/r0_m3m4_logs/smoke_console_20261222.txt'); disp(datetime('now','TimeZone','UTC')); clear; cd('/MATLAB Drive/shovel_dynamics/reproduction/R0_2026b_M3M4'); run_R0_M3M4('smoke'); disp(datetime('now','TimeZone','UTC')); diary off

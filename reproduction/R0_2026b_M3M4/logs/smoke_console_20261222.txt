@@ -1,0 +1,20 @@
+   22-Dec-2026 09:48:03
+
+R0-M3M4-26b (smoke)  20261222_094803
+MATLAB 26.2.0.3468271 (R2026b) Update 2 | computer GLNXA64 | tempdir /tmp/ | working folder /tmp/tpeca3492a_a6c3_4aca_acd0_3a706eaa7242
+Clocks: session 22-Dec-2026 09:48:03 | file system 22-Dec-2026 09:48:03 (outputs are dated by the file system, and so is t0)
+R0-G0 MS03-SUITE run commit fc749e2, results commit fc749e2, both in HEAD history -> PASS
+R0-G0 MS03-IND1  run commit 6f6ed82, results commit 0dd6fa9, both in HEAD history -> PASS
+R0-G0 MS04-IND1  run commit 1afd1e3, results commit 2fd00f4, both in HEAD history -> PASS
+R0-G0 HEAD eb8019e7ef94536d9851cb4d5e37afdb8c1f32ec | git "git version 2.53.0" | products Simscape, Simscape Multibody, Simulink
+R0-G0 release   PASS
+R0-G0 products  PASS
+R0-G0 licence   PASS
+R0-G0 java      PASS
+R0-G0 git       PASS
+R0-G0 clean     PASS
+R0-G0 commits   PASS
+R0-G0 noShadow  PASS
+R0-G0 noModels  PASS
+R0-G0 locked    PASS
+smoke: invisible figure exported, 1488 x 461 px, 29263 bytes, 7.2 s -> PASS
