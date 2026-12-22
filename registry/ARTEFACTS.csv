@@ -481,7 +481,7 @@ M3/06_RESULTS_MAT/Test1_payload_results.mat,M3,MS03-TEST1,result-mat,280248,083f
 M3/06_RESULTS_MAT/Test9_coulomb_smoothing_mismatch_log.txt,M3,MS03-TEST9,log,2091,f3d17b1e0e65d5edd1f61f4a41130038af7fe4f6,,202ce39,2026-11-18
 M3/06_RESULTS_MAT/Test9_coulomb_smoothing_mismatch_results.mat,M3,MS03-TEST9,result-mat,1632,d1e21330e8014943b0d1261d0e09cbdd64abb072,v5/v7,202ce39,2026-11-18
 M3/README.md,M3,M3-REPORTS,document,6551,f0235cf6113d30ebe02caea115829300ca1f9dff,,b830d54,2026-11-18
-M3/audit/MS03_audit_2026-12-22/AUDIT.md,M3,,audit-record,14642,72ca6445cb22cfc93b2611058e77fa1a4560856f,,aaf5eff,2026-12-22
+M3/audit/MS03_audit_2026-12-22/AUDIT.md,M3,,audit-record,15087,645830d985b257d69647ef82d086d62dd5e2774f,,aaf5eff,2026-12-22
 M3/audit/MS03_audit_2026-12-22/gmo_check.py,M3,,script,5940,cf91a8e8116a6dc1363d182e14f1d5a8e41db556,,aaf5eff,2026-12-22
 M3/audit/MS03_audit_2026-12-22/output_IND1_Test1_Test9.txt,M3,,log,2283,8ba526818ce0de422e4cdfcf9db5907b16d38ca0,,aaf5eff,2026-12-22
 M3/audit/MS03_audit_2026-12-22/output_M3_suite.txt,M3,,log,2469,3d767f11cd36eba46f3ff54e0f63c15466a50cd2,,aaf5eff,2026-12-22
@@ -1283,7 +1283,15 @@ reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P03-rev2/unex
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P04-rev2/MS02P04-rev2_console.txt,reproduction,R0-M1M2-26b,other,1264,3860e038020d0b71b03615c57c11439c4bd59d20,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P04-rev2/unexpected/M2/experiments/04_frequency_sweep/rev2/R0_SMOKE_DUMMY.txt,reproduction,R0-M1M2-26b,other,22,fdacf3e79ec31ff66dfd2dd89fd476267567c37d,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/R0_batch_smoke_log.txt,reproduction,R0-M1M2-26b,log,8154,dab714e3c83063d8fa093ad98c1ad95e66c4febb,,4733979,2026-12-21
-research_log.md,(root),,document,229384,e5b219b6af5e4496a2bcce3a4a9c84a152e2eef1,,67680e6,2026-07-08
+reproduction/R0_2026b_M3M4/SPEC.md,reproduction,,spec,12650,45cbd17d76ab16cbefc9a518055382a92220013c,,543d9cc,2026-12-22
+reproduction/R0_2026b_M3M4/code_tests/test_compare.py,reproduction,,script,5711,f91156f3af8153b0701b7251c8a6a223aaa96c57,,543d9cc,2026-12-22
+reproduction/R0_2026b_M3M4/code_tests/test_compare_output.txt,reproduction,,log,2914,b8ec9cbd269c9fa4904b6dfbd41fe3644e3ebfd9,,543d9cc,2026-12-22
+reproduction/R0_2026b_M3M4/code_tests/test_driver_octave.sh,reproduction,,script,5055,73e515b287db88beb26ecbb81d762b14274bcef2,,543d9cc,2026-12-22
+reproduction/R0_2026b_M3M4/code_tests/test_driver_octave_output.txt,reproduction,,log,21024,d3a91c2ab6dbfb04ddc127dcc4cbf9a0a7695d06,,543d9cc,2026-12-22
+reproduction/R0_2026b_M3M4/compare_R0_M3M4.py,reproduction,,script,13016,0ec52b00f9559a5a28bd58c016df5534fc247d9e,,543d9cc,2026-12-22
+reproduction/R0_2026b_M3M4/experiments.json,reproduction,,data,11899,7f14dbf3ff922458f9dc62f3eae294ad15c618db,,543d9cc,2026-12-22
+reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
+research_log.md,(root),,document,230222,ff0d803675551cea68543d699410ae2f81b027dd,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14
