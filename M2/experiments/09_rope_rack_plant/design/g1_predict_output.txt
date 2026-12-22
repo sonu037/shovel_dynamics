@@ -1,0 +1,165 @@
+Values: bias / RMS / largest, kN (moment about O3 in kN m), over one 48 s period, 14,400 samples at 300 Hz
+
+A. What the plant does
+  A1 C none  bail   q3 -40.089 to -0.069 deg, s 8.4955 to 10.0051 m, rope  334.5 to  415.3 kN, crowd at the rack  -126.1 to  +130.6 kN (2 sign changes), rope speed to 0.579, crowd speed to 0.407 m/s
+  A2 C known bail   q3 -40.160 to -0.125 deg, s 8.4951 to 10.0050 m, rope  414.2 to  505.9 kN, crowd at the rack  -131.2 to  +161.5 kN (2 sign changes), rope speed to 0.579, crowd speed to 0.407 m/s
+  A3 D none  bail   q3 -40.061 to +0.033 deg, s 8.4936 to 10.0140 m, rope  339.7 to  415.9 kN, crowd at the rack  -130.8 to  +132.6 kN (4 sign changes), rope speed to 0.916, crowd speed to 0.325 m/s
+  A4 D XY    bail   q3 -40.442 to +0.377 deg, s 8.4336 to 10.0660 m, rope  185.1 to  556.5 kN, crowd at the rack  -237.9 to  +194.1 kN (12 sign changes), rope speed to 0.930, crowd speed to 0.353 m/s
+  A5 D XY    tip    q3 -40.635 to +0.409 deg, s 8.4183 to 10.0811 m, rope  138.5 to  602.9 kN, crowd at the rack  -265.8 to  +193.4 kN (12 sign changes), rope speed to 0.941, crowd speed to 0.353 m/s
+  A6 D XY    moving q3 -40.549 to +0.362 deg, s 8.4236 to 10.0759 m, rope  156.6 to  584.5 kN, crowd at the rack  -254.7 to  +195.0 kN (12 sign changes), rope speed to 0.940, crowd speed to 0.354 m/s
+  B1 C none  bail   q3 -40.012 to +0.075 deg, s 8.4980 to 10.0018 m, rope  333.9 to  415.7 kN, crowd at the rack  -126.6 to  +131.1 kN (2 sign changes), rope speed to 0.578, crowd speed to 0.409 m/s
+  B2 C known bail   q3 -40.072 to +0.049 deg, s 8.4977 to 10.0015 m, rope  413.5 to  506.4 kN, crowd at the rack  -131.8 to  +162.2 kN (2 sign changes), rope speed to 0.579, crowd speed to 0.409 m/s
+  B3 D none  bail   q3 -40.058 to +0.055 deg, s 8.4988 to 10.0027 m, rope  338.9 to  415.3 kN, crowd at the rack  -132.0 to  +133.0 kN (4 sign changes), rope speed to 0.915, crowd speed to 0.326 m/s
+  B4 D XY    bail   q3 -40.126 to +0.244 deg, s 8.4866 to 10.0119 m, rope  179.5 to  555.7 kN, crowd at the rack  -242.8 to  +198.2 kN (12 sign changes), rope speed to 0.920, crowd speed to 0.319 m/s
+  B5 D XY    tip    q3 -40.170 to +0.259 deg, s 8.4836 to 10.0147 m, rope  136.2 to  601.6 kN, crowd at the rack  -268.4 to  +197.9 kN (12 sign changes), rope speed to 0.924, crowd speed to 0.318 m/s
+  B6 D XY    moving q3 -40.147 to +0.237 deg, s 8.4846 to 10.0138 m, rope  154.2 to  583.7 kN, crowd at the rack  -258.2 to  +199.4 kN (12 sign changes), rope speed to 0.923, crowd speed to 0.318 m/s
+  Z  D XY    bail   q3 -40.469 to +0.329 deg, s 8.4330 to 10.0665 m, rope  174.8 to  559.3 kN, crowd at the rack  -248.5 to  +187.3 kN (10 sign changes), rope speed to 0.910, crowd speed to 0.354 m/s
+
+B. Full-structure estimator with true values, told the true contact point: largest error
+  A1 F_x 2.6e-10 N, F_y 2.2e-10 N, F_along 2.3e-10 N, M_O 1.9e-09 N m
+  A2 F_x 2.8e-10 N, F_y 2.6e-10 N, F_along 2.5e-10 N, M_O 2.7e-09 N m
+  A3 F_x 2.6e-10 N, F_y 1.8e-10 N, F_along 2.3e-10 N, M_O 1.9e-09 N m
+  A4 F_x 2.6e-10 N, F_y 2.2e-10 N, F_along 2.3e-10 N, M_O 2.3e-09 N m
+  A5 F_x 2.5e-10 N, F_y 2.0e-10 N, F_along 2.3e-10 N, M_O 3.5e-09 N m
+  A6 F_x 2.6e-10 N, F_y 1.9e-10 N, F_along 2.5e-10 N, M_O 2.8e-09 N m
+  B1 F_x 2.5e-10 N, F_y 1.7e-10 N, F_along 2.3e-10 N, M_O 1.9e-09 N m
+  B2 F_x 2.8e-10 N, F_y 2.3e-10 N, F_along 2.3e-10 N, M_O 2.6e-09 N m
+  B3 F_x 2.3e-10 N, F_y 2.2e-10 N, F_along 1.7e-10 N, M_O 2.3e-09 N m
+  B4 F_x 2.5e-10 N, F_y 2.6e-10 N, F_along 2.0e-10 N, M_O 3.0e-09 N m
+  B5 F_x 2.2e-10 N, F_y 2.0e-10 N, F_along 2.1e-10 N, M_O 2.6e-09 N m
+  B6 F_x 2.8e-10 N, F_y 1.9e-10 N, F_along 2.8e-10 N, M_O 3.0e-09 N m
+  Z  F_x 2.3e-10 N, F_y 1.9e-10 N, F_along 2.3e-10 N, M_O 2.1e-09 N m
+
+C. Where the load acts (full structure, true values, layer 1). F_x error | F_y error | F_along error | M_O error
+  A5 at the tip, told the tip                +0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000
+  A5 at the tip, told the bail               -0.137 /    9.898 /   23.604 |    +0.086 /   17.103 /   31.449 |    -0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000
+  A5 at the tip, told 0.3 m too far out      +0.016 /    0.922 /    2.256 |    -0.004 /    1.781 /    2.841 |    -0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000
+  A5 at the tip, told 0.3 m too high         +0.005 /    0.450 /    0.983 |    +0.011 /    1.526 /    2.907 |    -0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000
+  A6 moving, told where it is                -0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+  A6 moving, told the tip                    +0.031 /    2.257 /    7.291 |    -0.010 /    3.850 /    9.134 |    -0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+  A6 moving, told the bail                   -0.090 /    7.564 /   17.910 |    +0.069 /   14.099 /   29.941 |    -0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+  A4 at the bail, told the bail              -0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+  A4 at the bail, told the tip               +0.081 /    7.897 /   18.846 |    -0.064 /   13.655 /   24.782 |    +0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+
+D. One structural term left out (true values, true contact point). F_x | F_y | F_along | M_O
+  A4 without sheave radius          +44.767 /   46.777 /   73.248 |   +10.040 /   12.885 /   31.547 |   +39.785 /   42.488 /   72.749 |  +184.600 /  194.494 /  307.309
+  A4 without rack moment             +0.675 /    1.786 /    5.695 |    -0.058 /    3.558 /    7.050 |    +0.000 /    0.000 /    0.000 |    +1.307 /   36.777 /   80.878
+  A4 without normal offsets          -9.093 /    9.394 /   14.206 |    +4.300 /    6.412 /   11.857 |    -9.701 /   10.092 /   14.768 |    +9.277 /   30.206 /   60.643
+  A5 without sheave radius          +42.163 /   44.947 /   74.748 |    +2.085 /    6.622 /   18.884 |   +39.775 /   42.888 /   74.441 |  +184.608 /  197.378 /  325.181
+  A5 without rack moment             +0.531 /    1.560 /    5.017 |    -0.051 /    3.013 /    6.268 |    -0.000 /    0.000 /    0.000 |    +1.290 /   39.259 /   90.367
+  A5 without normal offsets          -8.869 /    9.157 /   14.126 |    +4.530 /    5.505 /   11.632 |    -9.703 /   10.232 /   15.537 |    +9.353 /   32.763 /   70.457
+  B4 without hoist drive inertia     -0.681 /    1.570 /    6.138 |    -0.099 /    8.576 /   23.863 |    +1.173 /    4.173 /   15.862 |    +3.790 /   73.495 /  188.120
+  B4 without crowd drive inertia     -0.139 /   22.982 /   37.046 |    -0.452 /    9.579 /   26.351 |    +0.000 /   24.885 /   44.591 |    -0.000 /    8.461 /   15.161
+  B4 without drive losses            +0.667 /    9.374 /   22.011 |    -2.657 /   27.405 /   38.135 |    +1.299 /   16.454 /   34.023 |   -16.535 /  229.288 /  332.459
+  B5 without hoist drive inertia     -0.520 /    1.688 /    6.168 |    -0.413 /    7.546 /   22.480 |    +1.174 /    4.176 /   15.886 |    +3.791 /   73.594 /  187.998
+  B5 without crowd drive inertia     -0.136 /   22.150 /   36.969 |    -0.315 /   11.548 /   30.075 |    +0.000 /   24.905 /   45.373 |    -0.000 /    8.468 /   15.427
+  B5 without drive losses            +0.796 /    9.800 /   22.096 |    -2.399 /   24.818 /   40.562 |    +1.410 /   16.895 /   34.293 |   -16.125 /  232.153 /  339.326
+
+E. Motor encoders only: q3, d4 and their rates from the drum and the pinion through a rigid rope (full structure otherwise)
+  A3 F_x    -0.027 /    0.068 /    0.237 | F_y    +0.005 /    0.024 /    0.153 | q3 0.0338 deg, d4 0.20 mm, q3 rate RMS 0.092 largest 0.201 mrad/s | rope stiffness 11.37 MN/m
+  A5 F_x    -0.013 /    0.296 /    0.671 | F_y    -0.022 /    0.264 /    0.796 | q3 0.1715 deg, d4 1.02 mm, q3 rate RMS 0.921 largest 2.130 mrad/s | rope stiffness 11.37 MN/m
+  B3 F_x    -0.027 /    0.547 /    9.236 | F_y    +0.005 /    0.943 /   11.067 | q3 0.0344 deg, d4 0.20 mm, q3 rate RMS 0.234 largest 2.687 mrad/s | rope stiffness 11.37 MN/m
+  B5 F_x    -0.015 /    0.515 /    7.316 | F_y    -0.020 /    0.741 /    8.388 | q3 0.1750 deg, d4 1.04 mm, q3 rate RMS 0.944 largest 3.671 mrad/s | rope stiffness 11.37 MN/m
+
+F. Calibration on run 1 (empty) and run 2 (8,420 kg at the bail), then use on the held-out runs 3 to 6
+  true: Md 54300 kg, c -1.3200 m, Izz 287900, fv3 3800, fc3 340, fv4 1473, fc4 480, scales 1, 1, hM 0.304
+  layer A, standard, sheave centre:
+    Md 56932.1 kg, c -2.5699 m, Izz -5024289 kg m2, fv3 -881588, fc3 31750, fv4 1630, fc4 597, scales 0.91465 hoist, 1.23380 crowd
+    hM 0.0000 m, Mh 0 kg, Mc 0 kg, losses 0.0000, 0.0000 | scaled condition number 29.2, fit residual 9.722 kN
+    A1 told bail      +1.789 /    8.159 /   24.530 |    -4.846 /    9.614 /   17.668
+    A2 told bail      +4.675 /   10.606 /   30.914 |    +4.579 /   10.324 /   18.640
+    A3 told bail      +0.189 /    9.430 /   25.068 |    -4.179 /   12.294 /   26.221
+    A4 told bail      +0.227 /   18.169 /   49.227 |    -4.122 /   19.136 /   50.002
+    A5 told bail      +0.101 /   25.687 /   53.892 |    -3.980 /   13.495 /   35.030
+    A5 told tip       +0.880 /   19.648 /   49.728 |    -3.467 /   19.675 /   51.577
+    A6 told bail      +0.155 /   23.800 /   49.313 |    -4.010 /   14.370 /   39.161
+    A6 told moving    +0.728 /   19.382 /   49.480 |    -3.619 /   19.595 /   51.541
+  layer A, standard, sheave rim:
+    Md 51200.3 kg, c -0.9825 m, Izz 955026 kg m2, fv3 19504, fc3 85, fv4 1320, fc4 442, scales 0.99625 hoist, 0.92765 crowd
+    hM 0.0000 m, Mh 0 kg, Mc 0 kg, losses 0.0000, 0.0000 | scaled condition number 26.5, fit residual 1.778 kN
+    A1 told bail      +0.231 /    1.041 /    2.025 |    -0.120 /    2.097 /    3.514
+    A2 told bail      -1.240 /    1.524 /    2.754 |    +0.153 /    2.201 /    3.801
+    A3 told bail      +0.416 /    1.605 /    3.369 |    -0.216 /    2.291 /    3.929
+    A4 told bail      +0.404 /    5.340 /    9.835 |    -0.233 /    2.571 /    5.196
+    A5 told bail      +0.269 /    8.363 /   20.819 |    -0.159 /   17.458 /   33.008
+    A5 told tip       +0.319 /    4.604 /    9.272 |    -0.240 /    3.627 /    7.075
+    A6 told bail      +0.316 /    6.437 /   12.117 |    -0.174 /   14.281 /   32.038
+    A6 told moving    +0.340 /    4.573 /    9.247 |    -0.237 /    3.712 /    7.364
+  layer A, standard, rim, hoisting only:
+    Md 51104.6 kg, c -0.6526 m, Izz 4580268 kg m2, fv3 -141534, fc3 -143128, fv4 1200, fc4 552, scales 0.99550 hoist, 0.92289 crowd
+    hM 0.0000 m, Mh 0 kg, Mc 0 kg, losses 0.0000, 0.0000 | scaled condition number 234.8, fit residual 1.769 kN
+    A1 told bail      +0.188 /    0.760 /    1.589 |    -0.117 /    2.194 /    3.729
+    A2 told bail      -1.228 /    1.363 /    1.966 |    +0.152 /    2.294 /    4.063
+    A3 told bail      +2.260 /    5.878 /   29.244 |    -0.145 /    8.494 /   34.133
+    A4 told bail      +1.964 /    9.003 /   32.556 |    -0.257 /    9.260 /   38.383
+    A5 told bail      +1.405 /    9.988 /   42.037 |    -1.205 /   17.165 /   52.198
+    A5 told tip       +1.449 /    7.574 /   27.125 |    -0.230 /    7.451 /   30.854
+    A6 told bail      +1.579 /    9.085 /   36.924 |    -0.790 /   15.132 /   46.520
+    A6 told moving    +1.594 /    7.792 /   28.839 |    -0.152 /    8.004 /   33.378
+  layer A, rope and rack:
+    Md 54300.0 kg, c -1.3200 m, Izz 287900 kg m2, fv3 3800, fc3 340, fv4 1473, fc4 480, scales 1.00000 hoist, 1.00000 crowd
+    hM 0.3040 m, Mh 1000 kg, Mc 1000 kg, losses -0.0000, 0.0000 | scaled condition number 49.1, fit residual 0.000 kN
+    A1 told bail      +0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+    A2 told bail      +0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+    A3 told bail      -0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+    A4 told bail      -0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+    A5 told tip       -0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+    A6 told moving    -0.000 /    0.000 /    0.000 |    -0.000 /    0.000 /    0.000
+  layer B, standard, sheave centre:
+    Md 19406.8 kg, c -2.9800 m, Izz -59618 kg m2, fv3 812686, fc3 51948, fv4 4586, fc4 2488, scales 0.36171 hoist, 0.41541 crowd
+    hM 0.0000 m, Mh 0 kg, Mc 0 kg, losses 0.0000, 0.0000 | scaled condition number 18.6, fit residual 23.645 kN
+    B1 told bail      +2.527 /   17.802 /   36.422 |   -26.558 /   27.882 /   49.906
+    B2 told bail      +4.439 /   17.947 /   38.718 |   +27.083 /   28.634 /   47.591
+    B3 told bail      +2.430 /   11.639 /   28.325 |   -28.030 /   28.481 /   45.347
+    B4 told bail      +2.493 /   43.131 /   80.663 |   -28.137 /   55.726 /  101.318
+    B5 told bail      +2.528 /   40.716 /   77.204 |   -28.136 /   51.933 /   93.136
+    B5 told tip       +4.013 /   42.608 /   77.260 |   -23.963 /   54.187 /   99.642
+    B6 told bail      +2.513 /   41.267 /   77.253 |   -28.126 /   52.982 /   95.518
+    B6 told moving    +3.682 /   42.743 /   77.304 |   -24.805 /   54.535 /  100.083
+  layer B, standard, sheave rim:
+    Md 19917.6 kg, c -1.0216 m, Izz 1683797 kg m2, fv3 1466688, fc3 54404, fv4 4502, fc4 1962, scales 0.44901 hoist, 0.32428 crowd
+    hM 0.0000 m, Mh 0 kg, Mc 0 kg, losses 0.0000, 0.0000 | scaled condition number 17.7, fit residual 21.792 kN
+    B1 told bail      +2.660 /   16.913 /   36.382 |   -22.458 /   24.945 /   50.025
+    B2 told bail      +3.024 /   17.751 /   39.148 |   +23.006 /   26.004 /   49.111
+    B3 told bail      +2.955 /   12.840 /   30.621 |   -24.489 /   25.814 /   45.200
+    B4 told bail      +2.970 /   48.743 /   87.828 |   -24.532 /   46.332 /   85.371
+    B5 told bail      +2.982 /   46.631 /   87.784 |   -24.532 /   41.533 /   78.451
+    B5 told tip       +4.180 /   48.823 /   87.651 |   -20.954 /   44.637 /   79.341
+    B6 told bail      +2.973 /   47.107 /   87.822 |   -24.521 /   42.902 /   78.496
+    B6 told moving    +3.921 /   48.754 /   87.755 |   -21.676 /   45.127 /   79.342
+  layer B, standard, rim, hoisting only:
+    Md 23877.0 kg, c -0.5811 m, Izz 4830976 kg m2, fv3 116526, fc3 -100227, fv4 -2196, fc4 2977, scales 0.48005 hoist, 0.31141 crowd
+    hM 0.0000 m, Mh 0 kg, Mc 0 kg, losses 0.0000, 0.0000 | scaled condition number 81.8, fit residual 20.338 kN
+    B1 told bail      +2.080 /   17.624 /   35.390 |   -19.463 /   21.747 /   33.695
+    B2 told bail      +3.268 /   19.228 /   39.214 |   +20.053 /   22.390 /   39.585
+    B3 told bail      +4.020 /   14.582 /   35.177 |   -17.922 /   21.054 /   28.830
+    B4 told bail      +1.401 /   48.944 /   91.327 |   -18.042 /   39.551 /   76.867
+    B5 told bail      +1.609 /   47.442 /   91.224 |   -17.979 /   34.399 /   70.929
+    B5 told tip       +2.291 /   49.243 /   91.177 |   -14.920 /   38.535 /   75.768
+    B6 told bail      +1.489 /   47.754 /   91.343 |   -18.014 /   35.515 /   72.815
+    B6 told moving    +2.147 /   49.175 /   91.340 |   -15.520 /   38.972 /   76.533
+  layer B, rope and rack:
+    Md 54300.0 kg, c -1.3200 m, Izz 287900 kg m2, fv3 3800, fc3 340, fv4 1473, fc4 480, scales 1.00000 hoist, 1.00000 crowd
+    hM 0.3040 m, Mh 57345 kg, Mc 302396 kg, losses 0.0700, 0.0800 | scaled condition number 30.1, fit residual 0.000 kN
+    B1 told bail      +0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000
+    B2 told bail      +0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000
+    B3 told bail      -0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000
+    B4 told bail      -0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000
+    B5 told tip       -0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000
+    B6 told moving    -0.000 /    0.000 /    0.000 |    +0.000 /    0.000 /    0.000
+
+G. Parameter errors of MS02P08B (Md +5 %, Izz +10 %, c +0.05 m) in the full structure. F_x | F_y
+  A4    -1.609 /    1.895 /    2.927 |   +22.069 /   22.090 /   23.924
+  A5    -2.367 /    2.743 /    3.956 |   +19.298 /   19.408 /   22.820
+
+H. Placeholder sizes: RMS error in F_x, F_y (kN) of leaving the term out, with the plant value at 0.5, 1 and 1.5 times
+  sheave radius        x0.5:  22.836,   3.844   x1.0:  44.947,   6.622   x1.5:  66.716,   8.709
+  rack moment          x0.5:   0.770,   1.492   x1.0:   1.560,   3.013   x1.5:   2.369,   4.564
+  normal offsets       x0.5:   4.480,   2.679   x1.0:   9.157,   5.505   x1.5:  14.048,   8.480
+  hoist drive inertia  x0.5:   0.854,   3.835   x1.0:   1.688,   7.546   x1.5:   2.518,  11.240
+  crowd drive inertia  x0.5:  11.137,   5.864   x1.0:  22.150,  11.548   x1.5:  33.186,  17.236
+  drive losses         x0.5:   4.859,  12.369   x1.0:   9.800,  24.818   x1.5:  14.881,  37.491
+
+I. Numerical size
+  tolerance 1e-11 instead of 1e-9: q 5.5e-11 rad, d 8.2e-10 m, T 3.5e-03 N, Fr 4.8e-02 N
+  next period instead of this one: q 7.3e-11 rad, d 7.4e-10 m, T 4.3e-03 N, Fr 3.2e-02 N

@@ -1,0 +1,10 @@
+K1a rope force direction = derivative of a separately computed length      7.63e-08 m        bound 1e-06  PASS
+K1b rope travel = separately computed length (200 poses)                   4.44e-15 m        bound 1e-09  PASS
+K2  inertia, gravity and rack coupling = Lagrange (sympy, 500 states)      1.86e-09 N, N m   bound 1e-06  PASS
+K3  plant accelerations = Newton-Euler with reactions (300 states)         7.94e-11 SI       bound 1e-08  PASS
+K4  energy in = energy stored + lost, D motion, 60 s (rel. to swing of E)   8.42e-09 -        bound 1e-05  PASS
+K5a M1 saddle torque = rope and rack torque + load (hM = 0)                8.67e-16 rel      bound 1e-09  PASS
+K5b M1 crowd force  = rope and rack force + load (hM = 0)                  6.72e-16 rel      bound 1e-09  PASS
+K6  moment about O3 and force along the handle by cross products           9.31e-10 N, N m   bound 1e-06  PASS
+K7  closed form for a wrong contact point                                  1.26e-10 N        bound 1e-06  PASS
+DESIGN CHECKS: ALL PASS

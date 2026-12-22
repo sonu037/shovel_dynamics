@@ -1,0 +1,22 @@
+sheave centre (6.512, 6.512) m, radius 1.085 m; handle travel s = 5.89 to 10.79 m
+E0: q3 +30 to +60 deg, s 8.25 to 12.25 m | s outside the travel 41 % of the cycle, bail inside the sheave 23.6 %, rope would have to push 44 %
+    least bail-to-sheave-centre distance 0.43 m | static rope force -651362 to +4972197 kN | crowd -605942 to +4970644 kN | rope arm about the rack pitch point -5.51 to 8.91 m
+E1: q3 -21 to -3 deg, s 8.55 to 9.10 m | s outside the travel 0 % of the cycle, bail inside the sheave 0.0 %, rope would have to push 0 %
+    least bail-to-sheave-centre distance 6.87 m | static rope force +361 to +378 kN | crowd -39 to +78 kN | rope arm about the rack pitch point 7.88 to 8.82 m
+C: q3 -40 to +0 deg, s 8.50 to 10.00 m | s outside the travel 0 % of the cycle, bail inside the sheave 0.0 %, rope would have to push 0 %
+    least bail-to-sheave-centre distance 6.33 m | static rope force +333 to +416 kN | crowd -139 to +142 kN | rope arm about the rack pitch point 7.07 to 9.37 m
+D: q3 -40 to +0 deg, s 8.50 to 10.00 m | s outside the travel 0 % of the cycle, bail inside the sheave 0.0 %, rope would have to push 0 %
+    least bail-to-sheave-centre distance 6.26 m | static rope force +333 to +416 kN | crowd -140 to +142 kN | rope arm about the rack pitch point 7.06 to 9.36 m
+
+E0 with the simplest rope (Rasuli's: bail on the handle axis, sheave as a point, no rack):
+    q3  30.0 deg, s  8.25 m: rope      +314 kN, crowd      +184 kN, rope arm about O3  +7.96 m
+    q3  34.4 deg, s  8.84 m: rope      +302 kN, crowd      +263 kN, rope arm about O3  +8.76 m
+    q3  37.5 deg, s  9.25 m: rope      +295 kN, crowd      +353 kN, rope arm about O3  +9.21 m
+    q3  39.9 deg, s  9.57 m: rope      +319 kN, crowd      +479 kN, rope arm about O3  +8.63 m
+    q3  45.0 deg, s 10.25 m: rope +614610866675742848 kN, crowd +614610866675743232 kN, rope arm about O3  +0.00 m
+    q3  55.6 deg, s 11.66 m: rope      -419 kN, crowd       +88 kN, rope arm about O3  -6.35 m
+    q3  60.0 deg, s 12.25 m: rope      -354 kN, crowd      +173 kN, rope arm about O3  -7.10 m
+
+Least rope force on C and D with the worst static 100 kN sine loads (any phase, at the bail or the tip):
+    C: +115 kN
+    D: +114 kN
