@@ -24,8 +24,8 @@ Blob = first 8 characters of the git blob hash at `7e13549`. "Last commit" is th
 | File | Blob | Last commit | Written by (MAT header time, IST) |
 |---|---|---|---|
 | `M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat` and the identical copy in `M3/experiments/` | `e95d5fc2` | `fc749e2` 16 Nov | `build_M3_DiscreteObserver_30Hz.m`, 16 Nov 15:24:55. No commit, dirty flag or MATLAB version stored; no log kept |
-| `M3/experiments/M3_observer_audit_results.mat`, `M3/reports/m3_audit_results.json` | `39a0cb7b`, `e4dfb2a7` | `18e6c88`; first in this repository `d9d2e3a` | `m3_observer_suite.m`, 9 Nov 16:49:25. Marked "PRELIMINARY" by its own metadata; its M2 input files are marked DIRTY. No claims row cites it. Listed, **not recomputed here** |
-| `M3/model/M3_DiscreteObserver_30Hz.slx` | `f0d3c5c4` | `d9d2e3a` (first) | builder script |
+| `M3/experiments/M3_observer_audit_results.mat`, `M3/reports/m3_audit_results.json` | `39a0cb7b`, `e4dfb2a7` | `18e6c88` 14 Nov (moved), first `cdb6b2e` 10 Nov | `m3_observer_suite.m`, 9 Nov 16:49:25. Marked "PRELIMINARY" by its own metadata; its M2 input files are marked DIRTY. No claims row cites it. Listed, **not recomputed here** |
+| `M3/model/M3_DiscreteObserver_30Hz.slx` | `f0d3c5c4` | `4038576` | builder script |
 | `M3/scripts/build_M3_DiscreteObserver_30Hz.m` | `9a62fad2` | `4038576` 17 Nov | changed after the archive was made; forensic runs D01A/B show the change did not alter results |
 | `M3/scripts/m3_observer_30Hz.m` | `39bed587` | `6f6ed82` 18 Nov | the observer used by IND1, Test1 and MS04-IND1 |
 | `M3/scripts/m3_observer_suite.m` | `d50670fd` | `18e6c88` | |
@@ -105,6 +105,8 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 | M3A-16 | Major | Wrong reference (Test9) | "KF attenuation 96.3 %" divides by the theoretical 166.7 N m. Against Branch A's actual peak it is 92.1 %. The KF tuning is not M3's: with M3's own process noise the peak is 28.1 N m, i.e. 64 % (*diagnostic*). |
 | M3A-17 | Minor | Interpretation (Test9) | Branch A peaks at 54.3 N m even with the correct friction law, from sampling alone. The mismatch part peaks at 77.9 N m. |
 | M3A-18 | Minor | Typed results (Test9) | Five "PASSED" strings, "0.0% (leaks)" and the date are typed text. |
+
+| M3A-19 | Minor | Registry | `registry/ARTEFACTS.csv` gave `d9d2e3a` (16 Nov) as the first commit of 356 files, because it had been generated in a clone whose history was cut there. Regenerated today with the full history. Eight rows of `EXPERIMENTS.csv` (M1-S1, M1-TRIM, MS04P01 to P06) repeat that hash as results commit and need the same correction after agreement. |
 
 ## 5. What may be quoted once Audited
 
