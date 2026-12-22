@@ -153,3 +153,8 @@ the proposed statuses, the corrections of section 6 and the rerun plan. It does 
 | Results commits of M1-S1 and M1-TRIM (M3A-19), now from the full history; "first in git 16 Nov" for M1-S1 was the same error (8 July) | `registry/EXPERIMENTS.csv` |
 | Paper B table | `registry/PAPERS.md` |
 | Not yet done: the paper draft (Phase 4) | |
+
+## 9. Rerun (added 22 December 2026)
+
+The rerun of section 7 was approved by Suhail (typed, 08:42 UTC), run unchanged on MATLAB Online R2026b and compared the same day: **MS03-SUITE and MS03-IND1 are reproduced (136 of 141 and 60 of 60 stored numbers identical to the last bit, the rest within 1.2e-9 N m)**.
+Finding M3A-11 is closed. Details: `reproduction/R0_2026b_M3M4/RESULTS.md`.

@@ -1,0 +1,17 @@
+MS03-SUITE v5/7 v5/7 153 153 same keys True md5 differ True
+   text .M3_DISC.metadata.slx_status | Created "C:\Users\IIT KGP\MATLAB Drive\shovel-dynamics\M3\model\M3_DiscreteObserver_30Hz.slx" with Atomic Subs | Created "/tmp/r0wt_MS03_SUITE_20261222_100000/M3/model/M3_DiscreteObserver_30Hz.slx" with Atomic Subsystem M3_
+    .M3_DISC.cases.M3_DISC_NOISY_RESOLVER.branch_A.bias_q3_Nm 4.547473508864641e-13 1715.6463332454794
+    .M3_DISC.cases.M3_DISC_NOISY_RESOLVER.kf_gmo.rmse_q3_Nm 7.275957614183426e-12 36104.015441645
+    .M3_DISC.cases.M3_DISC_NOISY_RESOLVER.tau_hat_A 1.1641532182693481e-09 1226877.4473389273
+    .M3_DISC.cases.M3_DISC_NOISY_RESOLVER.tau_hat_B 1.1641532182693481e-09 1227217.4473781267
+    .M3_DISC.cases.M3_DISC_NOISY_RESOLVER.tau_hat_KF 8.149072527885437e-10 781617.5840284625
+   numeric 141 identical 136
+MS03-IND1 v7.3 v7.3 65 65 same keys True md5 differ True
+   text .R.data_file | M2\experiments\08_held_out\rev2\MS02P08B_simscape_20261118_130959.mat | M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat
+   text .R.matlab | 25.2.0.3177638 (R2025b) Update 5 | 26.2.0.3468271 (R2026b) Update 2
+   text .R.stamp | 20261118_160926 | 20261222_105058
+   numeric 60 identical 60
+MS04-IND1 v7.3 v7.3 101 101 same keys True md5 differ True
+   text .R.matlab | 25.2.0.3177638 (R2025b) Update 5 | 26.2.0.3468271 (R2026b) Update 2
+   text .R.stamp | 20261118_164446 | 20261222_105239
+   numeric 97 identical 97

@@ -193,3 +193,8 @@ the proposed statuses, the corrections of section 5 and the rerun plan. It does 
 | Results commits of P01 to P06, now from the full history | `registry/EXPERIMENTS.csv` |
 | New experiments named MS04-NOISE (replaces P02, P05, P06) and MS04-EIV (replaces P03) | draft specs written on 22 December 2026 in `M4/experiments/noise_p08b/` and `M4/experiments/eiv_p08b/`; approved by Suhail at 09:28 UTC the same day |
 | Not yet done: the paper draft, M4A-5 (Phase 4) | |
+
+## 9. Rerun (added 22 December 2026)
+
+The rerun of section 7 was approved by Suhail (typed, 08:42 UTC), run unchanged on MATLAB Online R2026b and compared the same day: **MS04-IND1 is reproduced (97 of 97 stored numbers identical to the last bit, the seeded noise included)**.
+Finding M4A-22 is closed. Details: `reproduction/R0_2026b_M3M4/RESULTS.md`.

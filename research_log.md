@@ -3109,6 +3109,23 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - Audit of MS04-EIV in its own pass; MS04-NOISE (impact simulation on MATLAB Online, then the study).
 
+## 2026-12-22 (Phase 2, part 4) — R0-M3M4-26b: the M3 suite, MS03-IND1 and MS04-IND1 reproduce on R2026b
+
+**What was done:**
+- Three scripts of 16 and 18 November run unchanged on MATLAB Online R2026b from the lock commit `eb8019e` (Suhail's typed yes, 08:42 UTC). Outputs `9f870ca`.
+  Records: `reproduction/R0_2026b_M3M4/` (RESULTS.md, RUN_RECORD.md, comparison/), registry, claims notes, audit addenda.
+- One technical stop: the laptop went offline and MATLAB Online could not export the figure of MS03-IND1. The one restart the spec allows was used; nothing was changed.
+
+**Key result:**
+- All five gates pass for all three. 293 of 298 stored numbers are identical to the last bit; the other five, all in the noisy case of the M3 suite, differ by at most 1.2e-9 N m.
+- The seeded noise is the same on Windows R2025b and Linux R2026b, so MS04-IND1 can be repeated exactly.
+- Findings M3A-11 and M4A-22 (never re-run to the end) are closed.
+
+**Limits:** the same code gives the same numbers. This is not a test of the code or a validation on a real shovel.
+
+**Next step:**
+- MS04-NOISE: impact simulation on MATLAB Online, then the noise study.
+
 ---
 ## TEMPLATE — copy for each new session
 
