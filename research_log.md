@@ -3088,7 +3088,7 @@ not deleted, with the supersession recorded in place.
 
 **Next step:**
 - R0-M3M4-26b: approved by Suhail (typed yes, 08:42 UTC) and locked in `eb8019e`; push, smoke and run follow.
-- MS04-NOISE and MS04-EIV: draft specs, scripts and tests added; tried on stand-in data only, not run.
+- MS04-EIV (`8f44175`) and MS04-NOISE (`66cd59e`): approved by Suhail (typed, 09:28 UTC) and locked; until then tried on stand-in data only.
 
 ---
 ## TEMPLATE — copy for each new session

@@ -191,5 +191,5 @@ the proposed statuses, the corrections of section 5 and the rerun plan. It does 
 | Section 5, all lines | `claims.md`, `M4_README.md`, `M3/README.md`, dated 2026-12-22 |
 | "Superseded" banner on the final report: first lines of the .md and .html, new first page of the .pdf; the nine old pages are unchanged | `M4/reports/` |
 | Results commits of P01 to P06, now from the full history | `registry/EXPERIMENTS.csv` |
-| New experiments named MS04-NOISE (replaces P02, P05, P06) and MS04-EIV (replaces P03) | draft specs written on 22 December 2026 in `M4/experiments/noise_p08b/` and `M4/experiments/eiv_p08b/`; not approved, not run |
+| New experiments named MS04-NOISE (replaces P02, P05, P06) and MS04-EIV (replaces P03) | draft specs written on 22 December 2026 in `M4/experiments/noise_p08b/` and `M4/experiments/eiv_p08b/`; approved by Suhail at 09:28 UTC the same day |
 | Not yet done: the paper draft, M4A-5 (Phase 4) | |
