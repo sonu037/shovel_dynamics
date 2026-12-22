@@ -7,7 +7,7 @@ All times are UTC on 22 Dec 2026 (session clock and file system clock agree). IS
 
 ## 1. Before the smoke
 
-- About 09:20: branch pushed from the laptop up to `8cb8267` (approved by Suhail's card answer; see the lock commit and research log).
+- 09:30:21: branch pushed from the laptop up to `8cb8267` (time from the laptop's git reflog; approved by Suhail's card answer at 09:28:47).
 - 09:32:43 to 09:42:29: fresh session. Clone at `e828cd4` (the MS02-HLOAD lock), `git status` empty, `git fetch` of `claude/project-thread-n7ihiq` (tip `8a5c405`).
   The HLOAD outputs had already been moved out of the clone on 21 Dec. Two git-ignored Simulink cache items in `M2/scripts/` were left where they are; the driver
   works in separate worktrees and does not use them.
@@ -67,3 +67,8 @@ byte-identical to the input `M2/model/M2_TorqueDriven.slx` (MD5 `c1319750...`). 
 - The technical stop and the one restart (sections 3 and 4). SPEC section 9 allows it. No file, setting or bound was changed.
 - The partial output of MS03-IND1 was moved by hand, because the driver was stopped inside the script. SPEC section 9 provides for this.
 - **Lesson for later runs:** the laptop must stay awake with the MATLAB window open while a script exports figures, not only at the start.
+
+## 8. Correction to this record
+
+- 22 Dec 2026, before the first push of this file: section 1 gave the time of the branch push as "About 09:20". That was an estimate and it was wrong. The laptop's git reflog gives 09:30:21, after the approval at
+  09:28:47. The other times were not affected; 10:16 in section 3 was checked against the message itself (10:16:03).
