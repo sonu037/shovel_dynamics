@@ -17,8 +17,8 @@ critical finding M1-01, and the reason finding M1-03 still forbids the word "val
 (`M1/audit/M1_findings_status_2026-12-20/STATUS.md`).
 
 **The load point.** Every earlier test puts the load at the bail. A digging force acts at the bucket
-lip, about 2.3 m further along the handle and 1.2 m below the bail (section 6). Horizontal and vertical force are both
-included from the start.
+lip, about 2.3 m further along the handle and 1.2 m below the bail (section 6). Horizontal and vertical
+force are both included from the start.
 
 **Questions**
 
@@ -87,7 +87,8 @@ Design check `design/g1_envelope.py` (statics, Machine A geometry):
 | C, D (new, section 5) | −40° to 0° | 8.5 to 10.0 m | Yes, rope force 333 to 416 kN without load |
 
 The E0 results stay correct as checks of the equations. They should not be described as a motion of a real
-shovel (`MS02P08B_SPEC.md` calls E0 the "digging envelope", which is wrong for this machine). This needs a dated note in the claims table and in both papers, whatever happens to this spec.
+shovel (`MS02P08B_SPEC.md` calls E0 the "digging envelope", which is wrong for this machine). This needs a
+dated note in the claims table and in both papers, whatever happens to this spec.
 
 ## 4. Quantities
 
@@ -202,7 +203,7 @@ sensor noise study can read the difference between motor side and handle side di
 | A0, A1 | clean repository at the lock commit; MD5 of model, scripts and predictions | protocol |
 | G0 | every value of section 6 read back from the model | protocol |
 | G1 | rope: drum travel, corrected for stretch, equals the hand formula within 0.1 mm; the rope force at the bail points along **e** within 0.001° | 0.1 mm is 0.3 % of the predicted stretch under load (33 to 41 mm) |
-| G2 | rack: crowd travel equals d4 − R_p q3 within 0.01 mm | 0.01 mm × the crowd drive has no visible effect on force |
+| G2 | rack: crowd travel equals d4 − R_p q3 within 0.01 mm | 0.01 mm moves the 532 kN weight's lever by 5 N m, below 1 N at the load point |
 | G3 | run Z: the M1 equations (`run_MS02P08B_simscape.m`, `local_model`) give the rope, rack and load forces within 1e-5 of the peak | links this plant to all earlier work |
 | G4 | energy put in = energy stored + lost, within 1e-4 of the swing of stored energy, every run | independent check of the whole plant |
 | G5 | T > 0 and 5.89 ≤ s ≤ 10.79 m at every sample | the Simscape cable would also push, so this must be checked |
@@ -263,6 +264,7 @@ Reading, if the predictions hold:
 - With drive inertia and losses as large as the placeholders, the calibration itself fails. The fitted force
   scales fall to 0.45 and 0.32, and the known load of 82.6 kN is read as about 37 kN (loaded minus empty). Reason: the
   known load is the only non-zero right-hand side, so unexplained signal pulls all fitted values down.
+  Fitting on hoisting samples only does not repair it (scales 0.48 and 0.31).
 - **Doubt, stated in advance:** Rasuli's calibrated standard model read 8,310 to 8,402 kg for 8,420 kg, with a
   scatter of 104 to 1,425 kg (1 to 14 kN, thesis Table 7). That is much better than layer B. So the placeholder drive
   terms are probably too large for Machine A, or his choice of data avoided them. Layer B must not be
