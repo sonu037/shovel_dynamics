@@ -1,0 +1,93 @@
+HLOAD pre-smoke, fresh session 2026-12-21 14:53:59 UTC, MATLAB 26.2.0.3468271 (R2026b) Update 2
+c5475c578a5c2d205c7353e717889922a8fc21ec
+status_done
+
+Elapsed time is 379.600654 seconds.
+tic; [s2,o2]=system('git fetch origin claude/project-thread-azacd6 2>&1 && git checkout --detach e828cd48c7170ceece922886b922f8b039d49ce7 2>&1 && git rev-parse HEAD && git status --porcelain | head -20 && echo status_done && md5sum M2/model/M2_TorqueDriven_Validation.slx M2/model/M2_TorqueDriven_Validation_Fx.slx M2/model/M2_TorqueDriven_Validation_Fx_BUILD.txt M2/scripts/run_MS02P08B_simscape.m M2/scripts/build_M2_TorqueDriven_Validation_Fx.m M2/scripts/run_MS02_HLOAD.m M2/experiments/08_held_out/hload/hload_predict.py'); disp(o2); toc
+remote: Enumerating objects: 48, done.[K
+remote: Counting objects:   2% (1/48)[Kremote: Counting objects:   4% (2/48)[Kremote: Counting objects:   6% (3/48)[Kremote: Counting objects:   8% (4/48)[Kremote: Counting objects:  10% (5/48)[Kremote: Counting objects:  12% (6/48)[Kremote: Counting objects:  14% (7/48)[Kremote: Counting objects:  16% (8/48)[Kremote: Counting objects:  18% (9/48)[Kremote: Counting objects:  20% (10/48)[Kremote: Counting objects:  22% (11/48)[Kremote: Counting objects:  25% (12/48)[Kremote: Counting objects:  27% (13/48)[Kremote: Counting objects:  29% (14/48)[Kremote: Counting objects:  31% (15/48)[Kremote: Counting objects:  33% (16/48)[Kremote: Counting objects:  35% (17/48)[Kremote: Counting objects:  37% (18/48)[Kremote: Counting objects:  39% (19/48)[Kremote: Counting objects:  41% (20/48)[Kremote: Counting objects:  43% (21/48)[Kremote: Counting objects:  45% (22/48)[Kremote: Counting objects:  47% (23/48)[Kremote: Counting objects:  50% (24/48)[Kremote: Counting objects:  52% (25/48)[Kremote: Counting objects:  54% (26/48)[Kremote: Counting objects:  56% (27/48)[Kremote: Counting objects:  58% (28/48)[Kremote: Counting objects:  60% (29/48)[Kremote: Counting objects:  62% (30/48)[Kremote: Counting objects:  64% (31/48)[Kremote: Counting objects:  66% (32/48)[Kremote: Counting objects:  68% (33/48)[Kremote: Counting objects:  70% (34/48)[Kremote: Counting objects:  72% (35/48)[Kremote: Counting objects:  75% (36/48)[Kremote: Counting objects:  77% (37/48)[Kremote: Counting objects:  79% (38/48)[Kremote: Counting objects:  81% (39/48)[Kremote: Counting objects:  83% (40/48)[Kremote: Counting objects:  85% (41/48)[Kremote: Counting objects:  87% (42/48)[Kremote: Counting objects:  89% (43/48)[Kremote: Counting objects:  91% (44/48)[Kremote: Counting objects:  93% (45/48)[Kremote: Counting objects:  95% (46/48)[Kremote: Counting objects:  97% (47/48)[Kremote: Counting objects: 100% (48/48)[Kremote: Counting objects: 100% (48/48), done.[K
+remote: Compressing objects:   3% (1/29)[Kremote: Compressing objects:   6% (2/29)[Kremote: Compressing objects:  10% (3/29)[Kremote: Compressing objects:  13% (4/29)[Kremote: Compressing objects:  17% (5/29)[Kremote: Compressing objects:  20% (6/29)[Kremote: Compressing objects:  24% (7/29)[Kremote: Compressing objects:  27% (8/29)[Kremote: Compressing objects:  31% (9/29)[Kremote: Compressing objects:  34% (10/29)[Kremote: Compressing objects:  37% (11/29)[Kremote: Compressing objects:  41% (12/29)[Kremote: Compressing objects:  44% (13/29)[Kremote: Compressing objects:  48% (14/29)[Kremote: Compressing objects:  51% (15/29)[Kremote: Compressing objects:  55% (16/29)[Kremote: Compressing objects:  58% (17/29)[Kremote: Compressing objects:  62% (18/29)[Kremote: Compressing objects:  65% (19/29)[Kremote: Compressing objects:  68% (20/29)[Kremote: Compressing objects:  72% (21/29)[Kremote: Compressing objects:  75% (22/29)[Kremote: Compressing objects:  79% (23/29)[Kremote: Compressing objects:  82% (24/29)[Kremote: Compressing objects:  86% (25/29)[Kremote: Compressing objects:  89% (26/29)[Kremote: Compressing objects:  93% (27/29)[Kremote: Compressing objects:  96% (28/29)[Kremote: Compressing objects: 100% (29/29)[Kremote: Compressing objects: 100% (29/29), done.[K
+Unpacking objects:   2% (1/39)Unpacking objects:   5% (2/39)Unpacking objects:   7% (3/39)Unpacking objects:  10% (4/39)Unpacking objects:  12% (5/39)Unpacking objects:  15% (6/39)Unpacking objects:  17% (7/39)Unpacking objects:  20% (8/39)Unpacking objects:  23% (9/39)Unpacking objects:  25% (10/39)Unpacking objects:  28% (11/39)Unpacking objects:  30% (12/39)Unpacking objects:  33% (13/39), 738.04 KiB | 1.12 MiB/sUnpacking objects:  35% (14/39), 738.04 KiB | 1.12 MiB/sUnpacking objects:  38% (15/39), 738.04 KiB | 1.12 MiB/sUnpacking objects:  41% (16/39), 1.48 MiB | 1001.00 KiB/sUnpacking objects:  43% (17/39), 1.48 MiB | 1001.00 KiB/sUnpacking objects:  46% (18/39), 2.28 MiB | 598.00 KiB/s Unpacking objects:  48% (19/39), 2.67 MiB | 78.00 KiB/s Unpacking objects:  51% (20/39), 2.67 MiB | 78.00 KiB/sUnpacking objects:  53% (21/39), 2.67 MiB | 78.00 KiB/sUnpacking objects:  56% (22/39), 3.88 MiB | 111.00 KiB/sUnpacking objects:  58% (23/39), 3.88 MiB | 111.00 KiB/sUnpacking objects:  61% (24/39), 4.68 MiB | 131.00 KiB/sUnpacking objects:  64% (25/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  66% (26/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  69% (27/39), 5.07 MiB | 140.00 KiB/sremote: Total 39 (delta 12), reused 36 (delta 9), pack-reused 0 (from 0)[K
+Unpacking objects:  71% (28/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  74% (29/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  76% (30/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  79% (31/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  82% (32/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  84% (33/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  87% (34/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  89% (35/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  92% (36/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  94% (37/39), 5.07 MiB | 140.00 KiB/sUnpacking objects:  97% (38/39), 5.34 MiB | 143.00 KiB/sUnpacking objects: 100% (39/39), 5.34 MiB | 143.00 KiB/sUnpacking objects: 100% (39/39), 5.36 MiB | 141.00 KiB/s, done.
+From https://github.com/sonu037/shovel_dynamics
+ * branch            claude/project-thread-azacd6 -> FETCH_HEAD
+   cd4adae..e828cd4  claude/project-thread-azacd6 -> origin/claude/project-thread-azacd6
+Updating files:  34% (9/26)Updating files:  38% (10/26)Updating files:  42% (11/26)Updating files:  46% (12/26)Updating files:  50% (13/26)Updating files:  53% (14/26)Updating files:  57% (15/26)Updating files:  61% (16/26)Updating files:  65% (17/26)Updating files:  69% (18/26)Updating files:  73% (19/26)Updating files:  76% (20/26)Updating files:  80% (21/26)Updating files:  84% (22/26)Updating files:  88% (23/26)Updating files:  92% (24/26)Updating files:  96% (25/26)Updating files: 100% (26/26)Updating files: 100% (26/26), done.
+Previous HEAD position was c5475c5 lock(p05): MS02P05 rev3 spec locked after Suhail's typed yes
+HEAD is now at e828cd4 lock(hload): MS02-HLOAD spec locked; built model copy and receipt added
+e828cd48c7170ceece922886b922f8b039d49ce7
+status_done
+902455804eb0efb7f6f341e74b52bc7b  M2/model/M2_TorqueDriven_Validation.slx
+914cb8650740ae769e4fadf6e2493b35  M2/model/M2_TorqueDriven_Validation_Fx.slx
+ad5af3d1f5fc5695e117fbceea954aac  M2/model/M2_TorqueDriven_Validation_Fx_BUILD.txt
+5149809b39da9edd274211bb7da5fa44  M2/scripts/run_MS02P08B_simscape.m
+f038da04baf803d166306d88dd7ef350  M2/scripts/build_M2_TorqueDriven_Validation_Fx.m
+63baee14fcbe67ffbd971fed29f49dca  M2/scripts/run_MS02_HLOAD.m
+143e4c2edd74c48489974bd8b2c3713a  M2/experiments/08_held_out/hload/hload_predict.py
+
+Elapsed time is 169.513485 seconds.
+clc; d = tempname; mkdir(d); cd(d); addpath('/MATLAB Drive/shovel_dynamics/M2/scripts'); fprintf('smoke start %s UTC in %s\n', datestr(now,'yyyy-mm-dd HH:MM:SS'), d); Rs = run_MS02_HLOAD('SmokeTest', true); fprintf('smoke end %s UTC\n', datestr(now,'yyyy-mm-dd HH:MM:SS'))
+smoke start 2026-12-21 15:06:01 UTC in /tmp/tp4fd3f35d_f51b_445b_aace_5bd625054538
+MS02-HLOAD  20261221_150601 UTC  commit e828cd48c7170ceece922886b922f8b039d49ce7  clean 1  smoke 1
+MATLAB 26.2.0.3468271 (R2026b) Update 2
+A1 MD5: source 902455804eb0efb7f6f341e74b52bc7b, copy 914cb8650740ae769e4fadf6e2493b35 (receipt 914cb8650740ae769e4fadf6e2493b35), P08B script 5149809b39da9edd274211bb7da5fa44, builder f038da04baf803d166306d88dd7ef350 -> PASS
+G0 plant read-back: Md 54300.0  c -1.3200  Izz 287900.0  fv3 3800.0000  fv4 1473.0  fc3 340.0  fc4 480.0  g 9.80665  -> PASS
+H0 force path: EnableForce on, EnableForceY off, World 1 | Sine Wave Fx F0_x, omega_Fx, phi_Fx 1 | outF <- outF Mux 1 -> PASS
+
+--- Baseline: run_MS02P08B_simscape (unchanged), Save false ---
+MS02P08B  20261221_150619  commit e828cd48c7170ceece922886b922f8b039d49ce7
+   truth constants match shovel_params.m
+G0 plant read-back: Md 54300.0  c -1.3200  Izz 287900.0  fv3 3800.00  fv4 1473.0  fc3 340.0  fc4 480.0  g 9.80665  -> PASS
+
+=== Case E0: q3 = +45 +/- 15 deg, d4 = 8.75 +/- 2 m, omega = 0.314 rad/s ===
+   simulated 2.0 s in 7.7 s wall time
+   G1 force peak      98.5 kN (F0_y 100.0)                       -> FAIL
+   G2 trajectory      q3 mid +50.59 deg, half 3.23; d4 mid 9.495 m, half 0.431 -> FAIL
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4)                        -> PASS
+   G4 identity        max err 2.98e-12 of peak Q3, 1.82e-15 of F0_y        -> PASS
+   control  Fy error  bias -0.0000 kN, rms 0.0000 kN
+   G5 mismatch Fy err bias +22.27 kN (pred +21.9), rms 22.27 kN (pred 21.9) -> PASS
+
+OVERALL: PASS  (smoke test: G1, G2, G5 not evaluated)
+B0 baseline P08B gates (its own OVERALL) -> PASS
+
+=== E0_V: motion E0 (q3 +45 +/- 15 deg, d4 8.75 +/- 2 m, omega 0.314 rad/s); load V (Fy 100 kN, Fx 0 kN at 0.3491 rad/s, phase 0.0000) ===
+   simulated 2.0 s in 4.5 s wall time
+   G1 force log       max|Fx - cmd| 0.00e+00 N, max|Fy - cmd| 0.00e+00 N; peaks 0.0 / 98.5 kN -> PASS
+   G2 trajectory      q3 mid +50.589 deg, half 3.233; d4 mid 9.4945 m, half 0.4311 -> FAIL
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4) -> PASS
+   G4 identity        max err 2.98e-12 of peak Q3, 1.82e-15 of 100 kN (Q4) -> PASS
+   T identity         max|Fy_T - Fy| 1.272e-07 N, max|Fx_T - Fx| 1.380e-07 N
+   S identity         max|e_S + Fx tan q3| 2.769e-07 N
+   errors in kN, bias / RMS / max|e|:
+   none S Fy    -0.0000 /    0.0000 /    0.0000 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    +0.0000 /    0.0000 /    0.0000
+   Md   S Fy   +19.8070 /   19.8070 /   19.8443 | T Fy   +23.6295 /   23.6303 /   23.9204 | T Fx    +3.1268 /    3.1282 /    3.3015
+   Izz  S Fy    -0.0419 /    0.0438 /    0.0650 | T Fy    -0.0164 /    0.0168 /    0.0226 | T Fx    +0.0204 /    0.0213 /    0.0310
+   c    S Fy    +2.3881 /    2.3894 /    2.5251 | T Fy    +0.9494 /    0.9555 /    1.1456 | T Fx    -1.1783 /    1.1797 /    1.2705
+   all  S Fy   +22.2726 /   22.2727 /   22.3354 | T Fy   +24.6100 /   24.6101 /   24.7114 | T Fx    +1.9100 /    1.9102 /    1.9790
+   H1 copy = P08B plant: grid 1, max rel diff q3 0.00e+00 d4 0.00e+00 q3dd 0.00e+00 d4dd 0.00e+00 tau3 0.00e+00 f4 0.00e+00 Fy 0.00e+00, max|Fx| 0 -> PASS
+
+=== E0_XY: motion E0 (q3 +45 +/- 15 deg, d4 8.75 +/- 2 m, omega 0.314 rad/s); load XY (Fy 100 kN, Fx 100 kN at 0.3491 rad/s, phase 1.5708) ===
+   simulated 2.0 s in 1.6 s wall time
+   G1 force log       max|Fx - cmd| 0.00e+00 N, max|Fy - cmd| 0.00e+00 N; peaks 98.5 / 98.5 kN -> PASS
+   G2 trajectory      q3 mid +50.581 deg, half 3.243; d4 mid 9.4951 m, half 0.4302 -> FAIL
+   G3 wiring          0.00e+00 (q3), 0.00e+00 (d4) -> PASS
+   G4 identity        max err 3.90e-12 of peak Q3, 1.75e-15 of 100 kN (Q4) -> PASS
+   T identity         max|Fy_T - Fy| 1.301e-07 N, max|Fx_T - Fx| 1.412e-07 N
+   S identity         max|e_S + Fx tan q3| 2.833e-07 N
+   errors in kN, bias / RMS / max|e|:
+   none S Fy  -109.2184 /  109.2304 /  110.9483 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    +0.0000 /    0.0000 /    0.0000
+   Md   S Fy   -89.4399 /   89.4542 /   91.1125 | T Fy   +23.6313 /   23.6320 /   23.9207 | T Fx    +3.1540 /    3.1568 /    3.4137
+   Izz  S Fy  -109.2652 /  109.2771 /  110.9862 | T Fy    -0.0186 /    0.0188 /    0.0227 | T Fx    +0.0229 /    0.0232 /    0.0310
+   c    S Fy  -106.8375 /  106.8494 /  108.5498 | T Fy    +0.9461 /    0.9517 /    1.1334 | T Fx    -1.1748 /    1.1759 /    1.2578
+   all  S Fy   -86.9868 /   87.0008 /   88.6308 | T Fy   +24.6061 /   24.6062 /   24.7115 | T Fx    +1.9433 /    1.9452 /    2.1301
+
+GATES OVERALL: PASS  (smoke test: G1, G2 and predictions not evaluated)
+smoke end 2026-12-21 15:06:38 UTC
+tic; [s3,o3]=system('cd "/MATLAB Drive/shovel_dynamics" && git rev-parse HEAD && git status --porcelain | head -20 && echo status_done'); disp(o3); toc; fprintf('post-smoke status check %s UTC\n', datestr(now,'yyyy-mm-dd HH:MM:SS'))
+e828cd48c7170ceece922886b922f8b039d49ce7
+status_done
+
+Elapsed time is 0.671499 seconds.
+post-smoke status check 2026-12-21 15:07:44 UTC
+diary off; clc; [~,o4]=system('f="/MATLAB Drive/hload_logs/smoke_console_20261221.txt"; ls -l "$f"; md5sum "$f"; grep -c . "$f"; grep -n -i -- "->\|fail\|error\|warn" "$f" | cut -c1-150'); disp(o4)
