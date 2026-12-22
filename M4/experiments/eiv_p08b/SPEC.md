@@ -1,6 +1,6 @@
 # MS04-EIV: how sensor noise biases the calibration, and how much of it reaches the load estimate
 
-**DRAFT SPECIFICATION** (22 Dec 2026). Nothing has been run. It is locked only after Suhail's typed yes (section 11).
+**LOCKED SPECIFICATION** (22 Dec 2026). Approved by Suhail, 22 Dec 2026, 09:28 UTC (section 11). Nothing had been run when it was locked.
 **Experiment ID:** `MS04-EIV`. **Run kind:** R2 (new). **Evidence class:** VER-IND. **For:** paper B (calibration part of the error budget); may also serve paper A.
 **Replaces:** MS04P03 (not quotable); see `M4/audit/MS04_audit_2026-12-22/AUDIT.md`, findings M4A-4, M4A-12 to M4A-14, and sections 7 and 8.
 **Folder:** `M4/experiments/eiv_p08b/`. Written by Claude (cloud session).
@@ -138,4 +138,6 @@ No level, filter, start value or bound changes after a result is seen.
 
 ## 11. Approval
 
-Pending. Suhail's typed "yes" to this spec covers: the lock commit, the run, the records, and the push of the branch from the laptop.
+Suhail, typed in the project chat on 22 Dec 2026, 09:28:10 UTC: "both". The question before it was "Do you approve MS04-EIV, MS04-NOISE, or both?", with this spec
+attached. It covers the lock commit, the run, the records, and the push of the branch from the laptop. The push waits until he has said whether this work
+may appear in the public repository; the run does not need it.
