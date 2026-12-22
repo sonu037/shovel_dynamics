@@ -54,6 +54,10 @@ M2/experiments/05_configuration_sweep/rev2/MS02P05_map1_20261118_145954.png,MS02
 M2/experiments/05_configuration_sweep/rev2/MS02P05_map2_20261118_145954.png,MS02P05-run1118,png,41384,10f8ff97e1fb209d7149ebeb31c255a1a94a0e4e,d28d698,M2/scripts/run_MS02P05_configuration.m,run-script,,Maps written by the run.
 M2/experiments/05_configuration_sweep/rev2/MS02P05_map3_20261118_145954.png,MS02P05-run1118,png,151449,83e076c93b25a039203b0bca8eff7b9c34bc475e,d28d698,M2/scripts/run_MS02P05_configuration.m,run-script,,Maps written by the run.
 M2/experiments/05_configuration_sweep/rev2/MS02P05_map4_20261118_145954.png,MS02P05-run1118,png,50205,d293af1739beda7bd70181dac6c6c53591725b98,d28d698,M2/scripts/run_MS02P05_configuration.m,run-script,,Maps written by the run.
+M2/experiments/05_configuration_sweep/rev3/MS02P05_map1_20261221_140241.png,MS02P05-rev3,png,63166,f30fcc3d038a5a38ea6cd27ed9214cc7daec7a6c,d522434,,unverified,,
+M2/experiments/05_configuration_sweep/rev3/MS02P05_map2_20261221_140241.png,MS02P05-rev3,png,40398,566f2f9315e71eee1dd6ec67af87e870d5068607,d522434,,unverified,,
+M2/experiments/05_configuration_sweep/rev3/MS02P05_map3_20261221_140241.png,MS02P05-rev3,png,150000,76ab716fd99bbabd0b15aeb02a69dc8cd9e9776c,d522434,,unverified,,
+M2/experiments/05_configuration_sweep/rev3/MS02P05_map4_20261221_140241.png,MS02P05-rev3,png,47743,516df663952693dcb9281b8b13828777034bad39,d522434,,unverified,,
 M2/experiments/06_identifiability/rev2/MS02P06_rev2_F1_angle_vs_Ln.pdf,MS02P06-rev2,pdf,38476,a571b016b1ec9e89a181e9677682cfc12354e491,6eeb535,M2/scripts/plot_MS02P06_rev2.m,from-data,,MS02P06_rev2_figures_log.txt in folder.
 M2/experiments/06_identifiability/rev2/MS02P06_rev2_F1_angle_vs_Ln.png,MS02P06-rev2,png,110428,0bff39bbe021309ce8c5184bb890467acbf42ee5,6eeb535,M2/scripts/plot_MS02P06_rev2.m,from-data,,MS02P06_rev2_figures_log.txt in folder.
 M2/experiments/06_identifiability/rev2/MS02P06_rev2_F2_kappa_vs_Ln.pdf,MS02P06-rev2,pdf,39710,c4bf54a46836f4113282c019b12596001d8989b5,6eeb535,M2/scripts/plot_MS02P06_rev2.m,from-data,,MS02P06_rev2_figures_log.txt in folder.
