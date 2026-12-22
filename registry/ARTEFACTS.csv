@@ -4,7 +4,7 @@ path,area,exp_id,role,bytes,git_blob,mat_format,first_commit,first_date
 FORENSIC_AUDIT_RECEIPT.txt,(root),,audit-record,6461,4cc0c6646d5f68aa188e05c3d9641ad7ddee6c7c,,d9d2e3a,2026-11-16
 LEARNING.md,(root),,document,29956,aaabed7ccead74cf6dbe2a0db1d8932b9f4a643b,,d9d2e3a,2026-11-16
 M1/M1_CLOSURE.md,M1,M1-MODEL,document,4017,f91354f849a915095458b1fe9fd24e61ade18353,,bd29435,2026-12-02
-M1/audit/M1_findings_status_2026-12-20/STATUS.md,M1,,document,12530,58ebf5bd7272762e0e06b646d3d106da859dfb4a,,3fd2067,2026-12-21
+M1/audit/M1_findings_status_2026-12-20/STATUS.md,M1,,document,13742,9179ba1b9c2a9a9637a9737c0d863960545bec04,,3fd2067,2026-12-21
 M1/comms/PI_pack/Figure_Register.xlsx,M1,M1-COMMS,data,5978,802f75fd6bfd5143550d5c5fd1d01ffd360b7d6b,,d9d2e3a,2026-11-16
 M1/comms/PI_pack/Progress_Note.docx,M1,M1-COMMS,document,40844,6bf1bd2075fb29606163c324e5dce96d367e58ca,,d9d2e3a,2026-11-16
 M1/comms/PI_pack/Revision_History.docx,M1,M1-COMMS,document,37124,4e8c9189003cb49a847c3d27d9b162d1654b68e3,,d9d2e3a,2026-11-16
@@ -1272,7 +1272,7 @@ reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P03-rev2/unex
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P04-rev2/MS02P04-rev2_console.txt,reproduction,R0-M1M2-26b,other,1264,3860e038020d0b71b03615c57c11439c4bd59d20,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P04-rev2/unexpected/M2/experiments/04_frequency_sweep/rev2/R0_SMOKE_DUMMY.txt,reproduction,R0-M1M2-26b,other,22,fdacf3e79ec31ff66dfd2dd89fd476267567c37d,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/R0_batch_smoke_log.txt,reproduction,R0-M1M2-26b,log,8154,dab714e3c83063d8fa093ad98c1ad95e66c4febb,,4733979,2026-12-21
-research_log.md,(root),,document,227104,e3b5797465b75ce2be003506e4bb79856b56cf02,,d9d2e3a,2026-11-16
+research_log.md,(root),,document,228105,4e6781baa7c857cfc72f626625edc6ddbe7a808f,,d9d2e3a,2026-11-16
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,d9d2e3a,2026-11-16
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,d9d2e3a,2026-11-16
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,d9d2e3a,2026-11-16
