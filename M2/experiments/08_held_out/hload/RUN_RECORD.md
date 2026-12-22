@@ -126,3 +126,20 @@ the laptop's Chrome. Clone `/MATLAB Drive/shovel_dynamics`. All times UTC.
 | `HLOAD_TRANSFER_MD5.txt` | 279 | (git blob `375578d9`) | `97a02b1` |
 | `../../../model/M2_TorqueDriven_Validation_Fx.slx` | 126,657 | `914cb8650740ae769e4fadf6e2493b35` | `e828cd4` |
 | `../../../model/M2_TorqueDriven_Validation_Fx_BUILD.txt` | 606 | `ad5af3d1f5fc5695e117fbceea954aac` | `e828cd4` |
+
+## 9. Corrections (22 Dec 2026, from the laptop's review of this record before it pushed `2d6bfdb`)
+
+No number of the run or of `RESULTS.md` changes. The text above is left as committed in `9afd9b1`.
+
+1. Section 3: the laptop branch was already at `d522434` (its own commit of the P05 rev3 outputs), so nothing was
+   fast-forwarded before the lock commit.
+2. Section 6, laptop part: two steps were on 21 Dec at about 15:31 UTC, just before the laptop went offline: the
+   first size and MD5 check of the four downloads and the check of ten values against the SPEC prediction table.
+   On 22 Dec at about 05:48 UTC the laptop checked the Downloads MD5s again, copied the files into this folder and
+   checked size and MD5 in place.
+3. Section 6: `HLOAD_TRANSFER_MD5.txt` was written by the laptop on 22 Dec from the four MD5 lines of the transfer
+   console (UTF-8, LF); its blob was checked to be `375578d9` before the commit.
+4. Section 6: the P05 rev3 records push is 05:58:46 UTC in the laptop's git reflog and 05:58:47 UTC in GitHub's
+   activity record (the time given above).
+5. `M2_README.md`: the dated note of 22 Dec said that this run "closes audit finding 12 for P08B". Changed on
+   22 Dec to "addresses": the status of a finding changes only with Suhail's agreement.
