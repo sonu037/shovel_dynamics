@@ -171,9 +171,14 @@ prediction output), so the results can be rescaled when real values arrive.
 **The most useful missing data** are the hoist and crowd motor inertias and gear ratios (nameplates), the
 hoist rope diameter and number of parts, and the sheave and pinion diameters of the field machine.
 
-A lead for the drive inertia: a 1995 McGill thesis on the P&H 2300XPA (H. Wu) gives about 241 kg m² at the
-hoist motor shaft and 26 kg m² at the crowd motor shaft. The scan is poor and the gear ratios cannot be read,
-so the numbers are not used.
+**How uncertain the drive inertia is.** A 1995 McGill thesis on the P&H 2300XPA (H. Wu, section 5.2) gives
+241.34 kg m² and a ratio of 47.86 for the hoist motor, and 26.0 kg m² and 42.15 for the crowd motor. The scan
+is poor. The numbers were read from its text layer, and the thesis's own sums and unit conversions agree with
+them. It gives no drum or pinion radius and does not say how many motors there are. With our radii (0.985 and
+0.340 m) they would mean M_h ≈ 570,000 kg (10 times the placeholder) and M_c ≈ 400,000 kg (1.3 times). Leaving
+these terms out would then cost 73.6 kN RMS in F_y (hoist) and 29.2 kN in F_x (crowd) in run B5. The
+placeholders are kept because one donor machine is easier to defend than a mixture, but layer B sizes
+are uncertain by up to a factor of ten until nameplate data are known.
 
 ## 7. Plant in Simscape Multibody
 
@@ -266,9 +271,10 @@ Reading, if the predictions hold:
   known load is the only non-zero right-hand side, so unexplained signal pulls all fitted values down.
   Fitting on hoisting samples only does not repair it (scales 0.48 and 0.31).
 - **Doubt, stated in advance:** Rasuli's calibrated standard model read 8,310 to 8,402 kg for 8,420 kg, with a
-  scatter of 104 to 1,425 kg (1 to 14 kN, thesis Table 7). That is much better than layer B. So the placeholder drive
-  terms are probably too large for Machine A, or his choice of data avoided them. Layer B must not be
-  used to criticise his method until real drive values are known.
+  scatter of 104 to 1,425 kg (1 to 14 kN, thesis Table 7). That is much better than layer B, which points to
+  small drive terms on Machine A, or to a choice of data that avoided them. The P&H 2300 numbers in section 6
+  point the other way. This is not resolved, so layer B must not be used to criticise his method until real
+  drive values are known.
 
 **P5 (Q3). Calibrated rope-and-rack model:** in layer B it recovers M_d, c, h_M, M_h, M_c, both losses and both
 force scales within 0.5 %, and reads runs 3 to 6 within 0.1 kN RMS. I_zz and the joint friction are reported
