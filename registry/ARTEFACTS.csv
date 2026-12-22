@@ -530,7 +530,7 @@ M4/audit/MS04_audit_2026-12-22/output_M4_IND1.txt,M4,AUD-MS04,log,1766,669439d98
 M4/audit/MS04_audit_2026-12-22/output_M4_P01_P06.txt,M4,AUD-MS04,log,9928,d73e81ad14788a775caa0fb7ddd19f33909159ba,,aaf5eff,2026-12-22
 M4/audit/MS04_audit_2026-12-22/recompute_M4_IND1.py,M4,AUD-MS04,script,3941,c91bb1b48b6df294b17af8164629e32c79458a12,,aaf5eff,2026-12-22
 M4/audit/MS04_audit_2026-12-22/recompute_M4_P01_P06.py,M4,AUD-MS04,script,20903,af7f7dc1799b39054744d7b8749eef40eabb2e4e,,aaf5eff,2026-12-22
-M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md,M4,,audit-record,14940,9af3898ae9409eb1974c6db6a0eb97eafae7a209,,23a3069,2026-12-22
+M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md,M4,,audit-record,15647,38af563640f694768592a7d015dba20749049408,,23a3069,2026-12-22
 M4/audit/MS04_new_experiments_audit_2026-12-22/audit_EIV.py,M4,,script,17900,1d1d68ae1e2485d3c7f77b848cdf82f3e84a8ec0,,23a3069,2026-12-22
 M4/audit/MS04_new_experiments_audit_2026-12-22/audit_NOISE.py,M4,,script,15436,ad49fafb94443dca1675e2322b23dbde67a8905e,,23a3069,2026-12-22
 M4/audit/MS04_new_experiments_audit_2026-12-22/output_EIV.txt,M4,,log,5135,0d05f7265ab211aff62887384965d968154b800f,,23a3069,2026-12-22
@@ -551,7 +551,7 @@ M4/experiments/06_heldout/MS04P06_heldout_results.mat,M4,MS04P06,result-mat,9350
 M4/experiments/06_heldout/MS04P06_output.txt,M4,MS04P06,log,2581,38849fe669182caf5db00c9188c79a8c52ca7885,,cdb6b2e,2026-11-10
 M4/experiments/eiv_p08b/MS04_EIV_figure.pdf,M4,MS04-EIV,figure,36101,d86a72c073669ffc5276096d25f5cfa8a3f682bb,,a54172b,2026-12-22
 M4/experiments/eiv_p08b/MS04_EIV_figure.png,M4,MS04-EIV,figure,231631,80b1c127ef034227815de862bb09213dd0211e4d,,a54172b,2026-12-22
-M4/experiments/eiv_p08b/RESULTS.md,M4,MS04-EIV,results-md,12294,e15609f5320d64e3f6c513dc24c5431c825ee35f,,a54172b,2026-12-22
+M4/experiments/eiv_p08b/RESULTS.md,M4,MS04-EIV,results-md,12334,8e6633eb76e369da99b11dac28f8a860364d3bc1,,a54172b,2026-12-22
 M4/experiments/eiv_p08b/SPEC.md,M4,MS04-EIV,spec,10523,11060e4da089de17738929a3d311c53e80c9c025,,6915ff7,2026-12-22
 M4/experiments/eiv_p08b/check_EIV_tables.py,M4,MS04-EIV,script,6256,c31b164c63d9767496f44e9c04d232fa8fdbf8ce,,a54172b,2026-12-22
 M4/experiments/eiv_p08b/check_EIV_tables_output.txt,M4,MS04-EIV,log,693,7f77e4a8c479012fe1c5c9a610e8ce246530efe4,,a54172b,2026-12-22
