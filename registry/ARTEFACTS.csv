@@ -530,7 +530,7 @@ M4/audit/MS04_audit_2026-12-22/output_M4_IND1.txt,M4,AUD-MS04,log,1766,669439d98
 M4/audit/MS04_audit_2026-12-22/output_M4_P01_P06.txt,M4,AUD-MS04,log,9928,d73e81ad14788a775caa0fb7ddd19f33909159ba,,aaf5eff,2026-12-22
 M4/audit/MS04_audit_2026-12-22/recompute_M4_IND1.py,M4,AUD-MS04,script,3941,c91bb1b48b6df294b17af8164629e32c79458a12,,aaf5eff,2026-12-22
 M4/audit/MS04_audit_2026-12-22/recompute_M4_P01_P06.py,M4,AUD-MS04,script,20903,af7f7dc1799b39054744d7b8749eef40eabb2e4e,,aaf5eff,2026-12-22
-M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md,M4,,audit-record,14493,873286586dd6f56e6f5206f831b03011524f44df,,23a3069,2026-12-22
+M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md,M4,,audit-record,14940,9af3898ae9409eb1974c6db6a0eb97eafae7a209,,23a3069,2026-12-22
 M4/audit/MS04_new_experiments_audit_2026-12-22/audit_EIV.py,M4,,script,17900,1d1d68ae1e2485d3c7f77b848cdf82f3e84a8ec0,,23a3069,2026-12-22
 M4/audit/MS04_new_experiments_audit_2026-12-22/audit_NOISE.py,M4,,script,15436,ad49fafb94443dca1675e2322b23dbde67a8905e,,23a3069,2026-12-22
 M4/audit/MS04_new_experiments_audit_2026-12-22/output_EIV.txt,M4,,log,5135,0d05f7265ab211aff62887384965d968154b800f,,23a3069,2026-12-22
@@ -551,7 +551,7 @@ M4/experiments/06_heldout/MS04P06_heldout_results.mat,M4,MS04P06,result-mat,9350
 M4/experiments/06_heldout/MS04P06_output.txt,M4,MS04P06,log,2581,38849fe669182caf5db00c9188c79a8c52ca7885,,cdb6b2e,2026-11-10
 M4/experiments/eiv_p08b/MS04_EIV_figure.pdf,M4,MS04-EIV,figure,36101,d86a72c073669ffc5276096d25f5cfa8a3f682bb,,a54172b,2026-12-22
 M4/experiments/eiv_p08b/MS04_EIV_figure.png,M4,MS04-EIV,figure,231631,80b1c127ef034227815de862bb09213dd0211e4d,,a54172b,2026-12-22
-M4/experiments/eiv_p08b/RESULTS.md,M4,MS04-EIV,results-md,9514,489c3dafc0f7a615a33eee1f338712fc0d0ebc3f,,a54172b,2026-12-22
+M4/experiments/eiv_p08b/RESULTS.md,M4,MS04-EIV,results-md,12294,e15609f5320d64e3f6c513dc24c5431c825ee35f,,a54172b,2026-12-22
 M4/experiments/eiv_p08b/SPEC.md,M4,MS04-EIV,spec,10523,11060e4da089de17738929a3d311c53e80c9c025,,6915ff7,2026-12-22
 M4/experiments/eiv_p08b/check_EIV_tables.py,M4,MS04-EIV,script,6256,c31b164c63d9767496f44e9c04d232fa8fdbf8ce,,a54172b,2026-12-22
 M4/experiments/eiv_p08b/check_EIV_tables_output.txt,M4,MS04-EIV,log,693,7f77e4a8c479012fe1c5c9a610e8ce246530efe4,,a54172b,2026-12-22
@@ -578,7 +578,7 @@ M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_182422.txt,M4,MS04-IND1,lo
 M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_182450.txt,M4,MS04-IND1,log,2533,1d92a5a14d9052a5e4891c86f356db2ab3affe6f,,30e0688,2026-11-18
 M4/experiments/noise_p08b/MS04_NOISE_figure.pdf,M4,MS04-NOISE,figure,34118,34f53a8e3d0ad777876f207ef27baee8ea3e5589,,0745e11,2026-12-22
 M4/experiments/noise_p08b/MS04_NOISE_figure.png,M4,MS04-NOISE,figure,379063,014af7c4872e4ece177dcfe792e015c1af34d5ae,,0745e11,2026-12-22
-M4/experiments/noise_p08b/RESULTS.md,M4,MS04-NOISE,results-md,9794,d4911f24ade05e00cb5a5249d81fa67446f5f204,,0745e11,2026-12-22
+M4/experiments/noise_p08b/RESULTS.md,M4,MS04-NOISE,results-md,12402,3292ae8b977225aae118c0af206e3df28b33a7f2,,0745e11,2026-12-22
 M4/experiments/noise_p08b/SPEC.md,M4,MS04-NOISE,spec,10882,182e7f1c3200e5a5b6d4627dce5a829a4df39612,,6915ff7,2026-12-22
 M4/experiments/noise_p08b/check_NOISE_tables.py,M4,MS04-NOISE,script,7911,936ae9e509310964100f73b87491fc731ca67a69,,0745e11,2026-12-22
 M4/experiments/noise_p08b/check_NOISE_tables_output.txt,M4,MS04-NOISE,log,1363,63d0e0d95f757217c02945c3ac930b90580be494,,0745e11,2026-12-22
@@ -622,7 +622,7 @@ M4/scripts/run_MS04P05_LeadInvestigation.py,M4,MS04P05,script,12559,fad32265ad68
 M4/scripts/run_MS04P06_HeldOutValidation.m,M4,MS04P06,script,19906,786b0ac4cbdbf977893993cb04d829efd6dbdf8b,,cdb6b2e,2026-11-10
 M4/scripts/run_MS04P06_HeldOutValidation.py,M4,MS04P06,script,13196,49d7f2a96969de8b1346a2fe55f2969efbe87490,,202ce39,2026-11-18
 M4/scripts/run_MS04_IND1_noise_on_P08B.m,M4,MS04-IND1,script,13003,08c105f029de83806ce9f1eb9544dd7c0179f547,,1afd1e3,2026-11-18
-M4_README.md,(root),,document,14465,230a2ce12b182d17502ddb2a251d806ea58f6b5d,,6d3f1e3,2026-11-17
+M4_README.md,(root),,document,14894,ba80ed40a5f9cd8ba94079de408ee49c83ef1255,,6d3f1e3,2026-11-17
 M5/00_design/MS05_SPECIFICATION.md,M5,MS05-SUITE,document,8973,d248f6d93e2076c8401d7654575c67e971de17e7,,d5d4c7a,2026-11-16
 M5/experiments/MS05P01_motor_foc_results.mat,M5,MS05-SUITE,result-mat,1989663,809716eadba1246aa1cbea84b419ba7f65089837,v5/v7,d5d4c7a,2026-11-16
 M5/experiments/MS05P02_drivetrain_results.mat,M5,MS05-SUITE,result-mat,6997,468aaba5bae67584538c4cc4b2141cd3e0f145d8,v5/v7,f5b66d9,2026-11-16
@@ -668,7 +668,7 @@ assets/README.md,assets,,document,540,4fc6c8ff33f59cee9f744127e78dc12174ad0e41,,
 assets/logos/iitkharagpurlogo.png,assets,,other,55112,0aa5e3ddff212ac1b70415f00567b81a8a254078,,fdc6bb6,2026-07-30
 assets/logos/material_dynamics_lab_logo.png,assets,,other,19237,4ee54ee638dd5e0f7bb8d761a194b9802bdc1021,,fdc6bb6,2026-07-30
 audit_verify_readonly.m,(root),,script,23753,3cb11e356f1c7fc468d700ae93a452c9b7f615ca,,b830d54,2026-11-18
-claims.md,(root),,document,111527,3608259248d1e5d44df26bbca8b553f34641b9af,,67680e6,2026-07-08
+claims.md,(root),,document,112355,877f31d81e9a6af7ba93092afc2cd85f739260cf,,67680e6,2026-07-08
 deck/README.md,deck,PAPER1,document,3294,00b35aa9e438668883a6ba0beb24242caee5a623,,9fe1c3b,2026-12-02
 deck/build_deck.py,deck,PAPER1,script,31947,a205493a78e2a81d527d0adffcb0d47eb3399c30,,9fe1c3b,2026-12-02
 deck/figures/equations/M1_0.png,deck,PAPER1,figure,43301,f099d16834f74bd8a476da6bc8245b2c0ac04137,,7ef3f04,2026-12-02
@@ -1367,7 +1367,7 @@ reproduction/R0_2026b_M3M4/out/MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND
 reproduction/R0_2026b_M3M4/out/MS04-IND1/MS04-IND1_console.txt,reproduction,R0-M3M4-26b,other,1068,825e5f12edc4089ba362f34a8a79f7d92ff445ce,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/out/R0_batch_run_log.txt,reproduction,R0-M3M4-26b,log,5436,f81934f65a201a79e6990a9ced078cb2a9f14c93,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,234997,fab729cb9a92c612252b23ba6b76298e5d5f7698,,67680e6,2026-07-08
+research_log.md,(root),,document,236164,dafab1193327640591f6d1da12789c8f40469f93,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14
