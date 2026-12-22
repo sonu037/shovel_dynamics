@@ -1,6 +1,6 @@
 # R0-M3M4-26b: reproduce the M3 suite, MS03-IND1 and MS04-IND1 on MATLAB R2026b
 
-**DRAFT SPECIFICATION** (22 Dec 2026). Nothing has been run. It is locked only after Suhail's typed yes (section 12).
+**LOCKED SPECIFICATION** (22 Dec 2026). Approved by Suhail, 22 Dec 2026, 08:42 UTC (section 12). Nothing had been run when it was locked.
 **Batch ID:** `R0-M3M4-26b`. **Run kind:** R0 (reproduce: nothing changes).
 **Plan:** master plan "Full re-audit and rerun of all milestones", Phase 2; follows the audits
 `M3/audit/MS03_audit_2026-12-22/AUDIT.md` and `M4/audit/MS04_audit_2026-12-22/AUDIT.md` (section 7 of each).
@@ -172,4 +172,8 @@ The lock commit changes only the status line and section 12 of this spec.
 ## 12. Approval
 
 - Draft sent to Suhail: 22 Dec 2026.
-- Approval: (pending). A typed yes covers the lock, the smoke, the run and the records, if the smoke needs no file change.
+- Approval: Suhail, typed in the project chat on 22 Dec 2026, 08:42:33 UTC: "yes ...", in reply to the post that asked "Do you
+  approve it?" about this rerun. It covers sending the branch to the laptop through Google Drive and pushing it, this lock, the smoke, the run and the
+  records, if the smoke needs no file change.
+- The audit statuses mentioned in section 1 as proposed were accepted separately at 08:22 UTC the same day. They do not change this batch.
+- The two new experiments of the plan (MS04-NOISE, MS04-EIV) are not covered by this approval.
