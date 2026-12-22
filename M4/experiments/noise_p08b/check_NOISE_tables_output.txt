@@ -1,0 +1,23 @@
+1. 3240 table values recomputed from 360 x 200 single records
+   samples scored: 1801, after an edge: 360
+2. own observers, 150 other noise records, levels V2, T2, C1, C2, C3, both loads, both parameter sets
+   E0 RAW  noise at C2: own  68.770, saved  68.654 kN
+   E0 B    noise at C2: own  27.272, saved  27.259 kN
+   E0 BW   noise at C2: own  11.654, saved  11.669 kN
+   E0 KE   noise at C2: own  14.303, saved  14.314 kN
+   E0 K3   noise at C2: own   4.321, saved   4.298 kN
+   E1 RAW  noise at C2: own  33.463, saved  33.407 kN
+   E1 B    noise at C2: own  13.310, saved  13.293 kN
+   E1 BW   noise at C2: own   5.818, saved   5.832 kN
+   E1 KE   noise at C2: own   7.148, saved   7.142 kN
+   E1 K3   noise at C2: own   2.932, saved   2.939 kN
+largest differences
+  ok   1. table value against the single records [relative]: 0 (limit 1e-09)
+  ok   2. noise-free bias and rms error [kN]: 3.2e-14 (limit 0.001)
+  ok   2. gain at 1/9 Hz: 1.33e-15 (limit 0.001)
+  ok   2. lag at 1/9 Hz [ms]: 1.22e-12 (limit 0.5)
+  ok   2. median noise_kN, own noise records [relative]: 0.0211 (limit 0.03)
+  ok   2. median total_kN, own noise records [relative]: 0.00789 (limit 0.03)
+  ok   2. median edge_total_kN, own noise records [relative]: 0.0147 (limit 0.03)
+  ok   2. delay of the 50 % crossing [ms]: 0.0986 (limit 0.2)
+  ok   2. overshoot [points]: 0.00187 (limit 0.05)

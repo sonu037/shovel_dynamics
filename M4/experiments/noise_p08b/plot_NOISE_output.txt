@@ -1,0 +1,25 @@
+a  B   first pulse, E0: overshoot   0.0 %, 50 % crossing   36.8 ms late
+a  BW  first pulse, E0: overshoot   4.1 %, 50 % crossing   88.5 ms late
+a  KE  first pulse, E0: overshoot  36.0 %, 50 % crossing   61.9 ms late
+a  K3  first pulse, E0: overshoot  38.7 %, 50 % crossing  155.0 ms late
+b  B      5 rad/s: noise-free error  11.37, noise   7.85 kN
+b  B     10 rad/s: noise-free error   6.19, noise  14.95 kN
+b  B     20 rad/s: noise-free error   3.41, noise  27.23 kN
+b  B     40 rad/s: noise-free error   1.91, noise  44.96 kN
+b  BW     5 rad/s: noise-free error  17.42, noise   2.09 kN
+b  BW    10 rad/s: noise-free error   9.88, noise   4.96 kN
+b  BW    20 rad/s: noise-free error   5.89, noise  11.72 kN
+b  BW    40 rad/s: noise-free error   3.59, noise  26.15 kN
+b  KE     5 rad/s: noise-free error  13.26, noise   2.27 kN
+b  KE    10 rad/s: noise-free error   7.01, noise   5.45 kN
+b  KE    20 rad/s: noise-free error   3.84, noise  14.37 kN
+b  KE    40 rad/s: noise-free error   2.04, noise  37.25 kN
+b  K3  M3 setting: noise-free error   7.77, noise   4.33 kN
+c  C1 B   total error, sine, E0: true parameters   9.41, wrong parameters  23.96 kN
+c  C1 BW  total error, sine, E0: true parameters   5.72, wrong parameters  22.49 kN
+c  C1 KE  total error, sine, E0: true parameters   4.79, wrong parameters  22.47 kN
+c  C1 K3  total error, sine, E0: true parameters   2.70, wrong parameters  21.90 kN
+c  C2 B   total error, sine, E0: true parameters  27.37, wrong parameters  36.37 kN
+c  C2 BW  total error, sine, E0: true parameters  12.40, wrong parameters  25.35 kN
+c  C2 KE  total error, sine, E0: true parameters  14.32, wrong parameters  26.66 kN
+c  C2 K3  total error, sine, E0: true parameters   4.88, wrong parameters  22.30 kN

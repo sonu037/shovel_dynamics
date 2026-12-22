@@ -3126,6 +3126,22 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - MS04-NOISE: impact simulation on MATLAB Online, then the noise study.
 
+## 2026-12-22 (Phase 2, part 5) — MS04-NOISE: filter choice at equal bandwidth, run and recorded
+
+**What was done:**
+- Part 1 on MATLAB Online (11:11 UTC): impact loads on the P08B Simscape plant, all gates pass, data `d1ab829`. Part 2 in the cloud (11:15 UTC) from that commit, outputs `64d96a0`.
+  Records: `M4/experiments/noise_p08b/RESULTS.md`, independent check, figure, registry, claims row.
+
+**Key result:**
+- At equal bandwidth (20 rad/s) a simple low-pass is quieter than the Kalman filter (11.7 against 14.3 kN on E0, level C2). The Kalman filter follows slow loads with 1 ms delay instead of 85 ms, but overshoots impacts by 36 %.
+- Compared at equal error without noise, the order turns round: the Kalman filter is quieter. This was not predicted; a paper must state both comparisons.
+- With wrong parameters every filter is 21 to 24 kN off at the lowest noise level. At the highest level noise dominates.
+
+**Limits:** simulation, assumed noise and pulse sizes, the same rigid-body equations in plant and estimator. All seven predictions hold, but most were nearly known in advance.
+
+**Next step:**
+- Audits of MS04-EIV and MS04-NOISE in their own pass. Phase 2 reruns and new experiments are complete.
+
 ---
 ## TEMPLATE — copy for each new session
 
