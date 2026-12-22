@@ -7,6 +7,9 @@ Outputs committed unchanged in `4174c71`: `results/MS04_EIV.log`, `.json` and `_
 
 All numbers are simulation numbers. The noise levels C1 to C3 and the encoder data are **assumptions without a source from a real machine**.
 
+**Status: Audited, 22 December 2026** (`M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md`, accepted by Suhail, card, 11:36 UTC). Only the statements in section 6 of that report may be quoted.
+Corrections of that audit are marked *[Correction 2026-12-22, M4B-…]* below. No number was changed and nothing was run again. Values marked *diagnostic* were computed in the audit and may not be quoted.
+
 ## 1. Answers
 
 ![MS04-EIV: inertia error and load error of five calibration methods](MS04_EIV_figure.png)
@@ -25,6 +28,9 @@ Calibration from E0 and E1 together, at three noise levels: C1 (speeds 1 mrad/s 
 | IVO, oracle instrument (not possible in the field) | −0.56 (2.64) | −0.38 (7.89) | −0.32 (25.51) |
 
 - With raw speeds the inertia comes out **negative** (error below −100 %), and the scatter of about 10 % is small beside the bias. Repeating the calibration does not reveal the error.
+  *[Correction 2026-12-22, M4B-4: wrong example. With raw speeds the inertia is negative in 100 % of the calibrations, so the error is visible. The hidden case is LSF at C2: −27 % with a scatter of 8 %, never negative.]*
+- *[Added 2026-12-22, M4B-3: these percentages have a small denominator. Izz is only 8.8 % (E0) and 12.8 % (E1) of the inertia the saddle motor feels, J = Izz + Md (d4 + c)². At C2 the error of J is −80 / −117 % for LS and
+  −2.4 / −3.5 % for LSF (diagnostic). A paper must show both.]*
 - Mass and lever arm suffer much less: with LS Md is wrong by −0.48 / −0.61 / −0.77 % and c by +2.69 / +3.23 / +0.37 %; with LSP, IV and IVX both are within 0.03 % on average.
 - The mean is right for LSP, IV and IVX, but **one** calibration still scatters. At C2 only 49 % (LSP, IV) and 41 % (IVX) of the calibrations are within 5 % of the true Izz; at C3 13 to 15 %.
 - **Friction of the saddle (fv3, fc3) cannot be identified by any arm.** The smallest scatter of one calibration is 118 % of the true value (LSP, C1, fc3).
@@ -32,6 +38,9 @@ Calibration from E0 and E1 together, at three noise levels: C1 (speeds 1 mrad/s 
 **Q2. Which method removes the bias without knowing the exact motion?** Two do: an instrument from a simulation (IV, and also IVX with a mass wrong by 20 %, an inertia wrong by 50 % and a
 five times slower controller), and simply differentiating the encoder positions instead of the noisy speeds (LSP). A low-pass filter alone does not (LSF). The bias comes from the noise of the
 speeds, not of the torques: LSF gives −27.55 % with speed noise only (level V2) and −0.59 % with torque noise only (T2).
+*[Correction 2026-12-22, M4B-5: "a low-pass filter alone does not" holds at 1.5 Hz. Its result depends strongly on the cut-off (table below), that of IV and LSP hardly. In the **load**, LSF costs at most 0.10 kN at C1 and
+0.44 kN at C2 (97.5 % of the calibrations), so at these levels it is good enough for the load. M4B-6: LSP is the usual method of robot identification (Janot et al. 2014, abstract read), not a new way.
+M4B-7: the instrument of IV equals the true motion within 0.003 mrad and 0.05 mm, so only IVX shows that a badly known machine is enough.]*
 
 **Q3. How many kN reach the load?** Fy error that the parameter error alone causes on the noise-free P08B motions, rms over t ≥ 5 s, in kN: median of the 1,000 calibrations (value that 97.5 % of them
 stay below).
@@ -85,6 +94,9 @@ A fit to E1 alone judged on E0 (IV, C2) costs 0.18 (0.36) kN; a fit to E0 alone 
 **This is weaker evidence than eight correct predictions sound.** The stand-in has the same equations as the Simscape plant and the noise is added by the script, so the numbers were nearly known (SPEC
 section 6). The predictions check the work; they are not a test of the model class.
 
+*[Added 2026-12-22. M4B-8: the table has 819 medians; P1 leaves out the 21 of V2/LSP, whose scatter is zero because speed noise does not reach LSP. M4B-9: the script fixed the bounds of P3 and P4 before the run:
+V2 below −20 %; C1 / C2 / C3 within −6 to −2, −30 to −24 and −245 to −220 %.]*
+
 ## 4. Independent check
 
 `check_EIV_tables.py` (written after the run; it uses nothing from `eiv_lib.py`), output `check_EIV_tables_output.txt`:
@@ -94,22 +106,28 @@ section 6). The predictions check the work; they are not a test of the model cla
    1.2 standard errors of the locked run.
 
 The check was written by the same author as the study. It does not replace the protocol's audit; the status stays **Recorded** until then.
+*[Update 2026-12-22: audited, see the top of this file. M4B-11: this check takes the plant values and joint equations from `hload_predict.py`, which the study also uses. The audit derived the equations again and
+used its own code; it agrees.]*
 
 ## 5. What paper B may say (SPEC section 7)
 
 - A regression on differentiated noisy speeds gives a wrong inertia with a small scatter; repeatability does not show the bias.
+  *[Correction 2026-12-22, M4B-4: say this for speeds low-passed at 1.5 Hz (C2: −27 ± 8 %). With raw speeds the inertia is negative and the error is visible.]*
 - A simulated instrument removes the bias, also one from a badly known machine. Using the encoder positions does the same. **The instrumental variable is not the only cure**, so it cannot be sold as necessary.
+  *[Correction 2026-12-22, M4B-6 and M4B-16: this is known. Least squares with band-pass filtered positions is the usual method (Janot et al. 2014). Neither this nor the bias is a new result.]*
 - After such a calibration, sensor noise at the assumed levels leaves below 1 kN in the load (IV, LSP; 97.5 % of the calibrations, these motions). The error budget is then set by other errors.
 - Saddle friction values from such a calibration must not be reported as identified.
 
 **Earlier statements.** The MS04P03 numbers (−210 % and −4.7 % for Izz, 100 trials) stay not quotable. The paper 1 draft (`paper1_tmech.tex`, line 217) names the instrumental variable as the way to
-remove the bias; this run shows a second, simpler way (LSP). To be corrected in Phase 4 with the other M4 numbers of that draft.
+remove the bias; this run shows a second, simpler way (LSP). *[M4B-6: LSP is the usual method, not a new one.]* To be corrected in Phase 4 with the other M4 numbers of that draft.
 
 ## 6. Limits
 
 Simulation, Machine A. The model structure is exactly right: no rope, gear or structural flexibility (gap G1). Bail load known during the calibration. White, normal, independent noise; no torque scale
 error, no encoder offset, no clock offset between sensors: errors of that kind do not average out and are not covered. Assumed noise levels and encoder data (LSP depends on the 12-bit motor
 encoders of MS04-IND1). Two slow motions (0.05 and 0.08 Hz), which excite Izz weakly. Only the direct effect of the parameter error on Fy is counted; noise of the load estimate itself is the subject of MS04-NOISE.
+*[Added 2026-12-22, M4B-7: IV and IVX need the recorded reference motion, the control structure and the load. A shovel driven by an operator has no recorded reference. M4B-10: two statements were not tested, that the result
+would not hold for a fast motion, and that repeating the instrument simulation moves IVX towards the oracle.]*
 
 ## 7. Files
 

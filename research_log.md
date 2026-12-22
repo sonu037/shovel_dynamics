@@ -3142,6 +3142,22 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - Audits of MS04-EIV and MS04-NOISE in their own pass. Phase 2 reruns and new experiments are complete.
 
+## 2026-12-22 (Phase 2, part 6) — Audit of MS04-EIV and MS04-NOISE, accepted
+
+**What was done:**
+- Audit with own code (`M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md`): all 268 printed numbers match the archives; a separate Monte Carlo and a calculation without random numbers give the same values. 16 findings, one critical.
+- Accepted by Suhail (card, 11:36 UTC). Both experiments are now Audited, with limits. Wording corrected as dated notes; no number changed, nothing run again.
+
+**Key result:**
+- "Calibration is the largest error" was wrong as worded (M4B-1). The 21 to 24 kN come from an assumed parameter change that nobody corrected. After a calibration less than 1 kN remains, and sensor noise is larger.
+- The speed noise of 1 to 10 mrad/s has no source and decides the result (M4B-2). A 12-bit motor encoder would give 0.078 mrad/s.
+- Neither result is new by itself (M4B-16); both are supporting evidence for paper B.
+
+**Limits:** the same author (Claude) designed, ran and audited both experiments.
+
+**Next step:**
+- Find a source for the speed and torque noise of a shovel drive. Then Phase 3, starting with the rope-driven plant (G1).
+
 ---
 ## TEMPLATE — copy for each new session
 

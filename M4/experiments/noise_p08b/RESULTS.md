@@ -10,6 +10,9 @@ locked `66cd59e`).
 
 All numbers are simulation numbers. The noise levels, the 50 kN pulses and their ramps are **assumptions without a source from a real machine**.
 
+**Status: Audited, 22 December 2026** (`M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md`, accepted by Suhail, card, 11:36 UTC). Only the statements in section 6 of that report may be quoted.
+Corrections of that audit are marked *[Correction 2026-12-22, M4B-…]* below. No number was changed and nothing was run again. Values marked *diagnostic* were computed in the audit and may not be quoted.
+
 ## 1. Answers
 
 ![MS04-NOISE: pulse response, trade-off and total error of four load estimators](MS04_NOISE_figure.png)
@@ -28,6 +31,10 @@ All numbers are simulation numbers. The noise levels, the 50 kN pulses and their
 - **At equal bandwidth the Kalman filter is not the quietest.** The simple low-pass is, in 100 % of the records. The Kalman filter follows a slow load almost without delay, and overshoots a sudden one by a third.
 - The small "lag" of KE holds for the slow sine only. For a sudden pulse its 50 % point comes 62 ms late.
 - The speed sensor dominates: on E0, 3 mrad/s alone (V2) gives 27.15 kN with B, and 30 kN m alone (T2) gives 2.14 kN.
+  *[Correction 2026-12-22, M4B-2: this holds at the assumed speed noise, which has no source. The 12-bit motor encoder assumed in MS04-EIV would give 0.078 mrad/s, 13 to 130 times less than C1 to C3;
+  the torque noise would then be the larger part (diagnostic).]*
+- *[Correction 2026-12-22, M4B-13: "equal bandwidth" means the same −3 dB point (20 rad/s), not the same response. KE amplifies loads near 10 rad/s by up to 1.58 times (diagnostic); B and BW never amplify.
+  "The Kalman filter" is the one tested here: three states, constant slope of the load, fixed gain (M4B-14).]*
 
 **Q2. Does the filter setting matter more than the filter type?** Yes, at these levels. Trade-off on the impact load, level C2, motion E0: error from noise / error without noise, kN rms.
 
@@ -40,6 +47,8 @@ All numbers are simulation numbers. The noise levels, the 50 kN pulses and their
 
 - **An observation that was not predicted, and that limits Q1:** figure panel b. "Same bandwidth" is one way to compare. At the same error **without** noise, the Kalman filter is the quieter one: at the 5.89 kN of BW
   (20 rad/s), interpolation between the KE points gives 7 to 9 kN of noise against 11.72 kN. The same order holds on E1. A paper must state both comparisons.
+  *[Correction 2026-12-22, M4B-12: how much quieter depends on which error is held equal. At C2 it is 7.1 against 11.7 kN (E0) and 3.7 against 5.8 kN (E1) at equal error over the whole record, but only 10.6 against 11.7
+  and 5.4 against 5.8 kN at equal error in the second after an edge (diagnostic). This was seen after the run; a paper needs it as a planned result.]*
 - In total error on this load BW is better than KE at 20 rad/s (13.14 against 14.86 kN) and worse at 10 rad/s (11.06 against 8.89 kN). No best setting was picked; that would need the real noise level and load.
 
 **Q3. What happens after an impact?** Total error in the second after each edge, level C2, true parameters, median, kN rms:
@@ -62,6 +71,10 @@ K3 has the lowest noise of all but loses this advantage after an impact. At the 
 
 At the lowest noise level C1 the wrong parameters set the error of every filter (21.4 to 24.0 kN). At C3 the noise is larger than the calibration error for B, BW and KE on E0. So "calibration dominates" is a statement
 about low sensor noise or a slow filter, not a general one.
+
+*[Correction 2026-12-22, M4B-1 (critical): the wrong set is an **assumed parameter change that nobody corrected**. It is not what a calibration leaves. MS04-EIV gives that: at most 0.09 / 0.26 / 0.89 kN at C1 / C2 / C3
+(method IV, E0, 97.5 % of the calibrations). So an uncorrected change of this size is the largest term at low noise, and after a calibration the sensor noise is larger at every level. "Calibration error" in this question and
+in section 5 must be read as "uncorrected parameter change of the assumed size". Both statements hold inside a simulation whose model structure is exactly right.]*
 
 ## 2. Gates (SPEC section 5)
 
@@ -98,12 +111,15 @@ different solvers (Simscape Multibody and an analytic plant in Python) give the 
 
 The value of λ for KE was taken from the saved result, not derived again; its −3 dB point was tested before the lock (`code_tests/`). The check was written by the same author as the study and does not replace the protocol's
 audit; the status stays **Recorded** until then.
+*[Update 2026-12-22: audited, see the top of this file.]*
 
 ## 5. What paper B may say (SPEC section 7)
 
 - At equal bandwidth a Kalman filter is not quieter than a simple low-pass; its gain is the smaller delay on slow loads, and its price is overshoot after impacts. Add the second comparison (Q2): at equal noise-free error it is quieter.
+  *[Correction 2026-12-22, M4B-12: the second comparison was not planned and its size depends on which error is held equal. It may not be quoted from this run.]*
 - The setting of a Kalman filter is a choice between noise and impact error. A slow filter must not be read as a need for adaptive gating.
 - At low sensor noise the calibration error is the largest term, for every filter.
+  *[Correction 2026-12-22, M4B-1: **wrong as worded, do not use.** Correct: at low sensor noise an uncorrected parameter change of the assumed size is the largest term; after a calibration, sensor noise is.]*
 - It may **not** say that the Kalman filter, or any arm, is "best" or "optimal", nor name a noise level as typical for a shovel.
 
 **Earlier statements.** MS04P02 and MS04P05 stay not quotable and MS04P06 stays withdrawn; this experiment replaces them. The MS04P05 result "the causal Butterworth beats the Kalman filter" came from a Kalman setting that was too slow.
@@ -113,6 +129,7 @@ At equal bandwidth the low-pass is indeed quieter, but slower, and the order of 
 
 Simulation, Machine A. Plant and estimators share the same rigid-body equations; no rope, gear or structural flexibility (gap G1). Vertical force at the bail, not payload; saddle channel only. White, normal, independent noise; ideal
 torque measurement apart from noise; clean positions. The motion controller of P08B is not a real drive, so the torque response to an impact may differ on a machine. Two motions, one pulse size.
+*[Added 2026-12-22, M4B-2: the speed noise has no source and sets the size of the results. M4B-16: the trade-off between noise and delay is known; this run is supporting evidence, not a new result by itself.]*
 
 ## 7. Files
 

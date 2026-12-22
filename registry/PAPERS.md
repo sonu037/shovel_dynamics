@@ -44,10 +44,10 @@ Candidate journals: IEEE Transactions on Industrial Electronics; ISA Transaction
 
 | Claim (short) | Experiments | Status today |
 |---|---|---|
-| On independent Simscape data the observer error is the 50 ms lag (about 2.47 kN rms); a calibration error dominates (+21.8 kN) | MS03-IND1 | Audited 22 Dec; reproduced on R2026b the same day (R0-M3M4-26b) |
-| With a motor-shaft encoder and 1 % torque noise the sensor error is about ten times smaller than the calibration bias (conditions N2, N4, N5 only; not N1 or N3) | MS04-IND1 | Audited 22 Dec; reproduced on R2026b the same day (R0-M3M4-26b) |
-| Noise and filtering effects | MS04-NOISE (new, part of G2; replaces MS04P02, P05, P06) | Recorded 22 Dec (run, gates pass, P1 to P7 hold); not yet audited |
-| How large a load error does a noisy calibration leave, and which method removes the bias | MS04-EIV (new; replaces MS04P03) | Recorded 22 Dec (run, gates pass, P1 to P8 hold); not yet audited |
+| On independent Simscape data the observer error is the 50 ms lag (about 2.47 kN rms); an uncorrected parameter error of the assumed size gives +21.8 kN *[wording corrected 22 Dec 2026, M4B-1; was: a calibration error dominates]* | MS03-IND1 | Audited 22 Dec; reproduced on R2026b the same day (R0-M3M4-26b) |
+| With a motor-shaft encoder and 1 % torque noise the sensor error is about ten times smaller than the error of an uncorrected parameter change of the assumed size *[wording corrected 22 Dec 2026, M4B-1; was: the calibration bias]* (conditions N2, N4, N5 only; not N1 or N3) | MS04-IND1 | Audited 22 Dec; reproduced on R2026b the same day (R0-M3M4-26b) |
+| Noise and filtering effects | MS04-NOISE (new, part of G2; replaces MS04P02, P05, P06) | Audited 22 Dec with limits (assumed speed noise without a source, M4B-2; known trade-off, supporting evidence only, M4B-16) |
+| How large a load error does a noisy calibration leave, and which method removes the bias | MS04-EIV (new; replaces MS04P03) | Audited 22 Dec with limits (exact model, known load; bias and cures known in robotics, supporting evidence only, M4B-16) |
 | Inverter harmonics | MS04P04 | Design note from formulas; not quotable as a result |
 | Observer equations are implemented as derived | MS03-SUITE | Audited 22 Dec, code check only (VER-MM) |
 | Friction-law smoothing mismatch | MS03-TEST9 | Audit done: not quotable; may become one case of MS04-NOISE |
@@ -55,7 +55,9 @@ Candidate journals: IEEE Transactions on Industrial Electronics; ISA Transaction
 | Holds on a rope/rack-driven plant with Monte Carlo intervals | G1, G3 | Planned |
 
 Not for paper B: MS04P01 (superseded by MS04-IND1), MS04P02 and MS04P05 (Kalman filter setting about 30 times too slow), MS04P03 (oracle
-instrument; replaced by MS04-EIV, which may also serve A), MS04P06 (withdrawn), MS03-TEST1 (M7 scope). Status of 22 Dec 2026, after the M3 and M4 audits.
+instrument; replaced by MS04-EIV, which may also serve A), MS04P06 (withdrawn), MS03-TEST1 (M7 scope). Status of 22 Dec 2026, after the M3 and M4 audits and the audit of MS04-EIV and MS04-NOISE.
+
+Open for the error budget (22 Dec 2026, `M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md`): the levels of speed and torque noise need a source (data sheet or field record) before a paper can say which error is largest.
 
 ## Paper C: drive-side model, motor current to rope force (M5)
 

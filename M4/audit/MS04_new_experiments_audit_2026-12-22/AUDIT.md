@@ -1,7 +1,7 @@
 # Audit of MS04-EIV and MS04-NOISE
 
-**DRAFT for Suhail's decision.** 22 December 2026 (master plan Phase 2). Tree audited: `9ef5e08`. Until he decides, both experiments stay **Recorded**
-and no status, claims row, README or RESULTS file is changed. No project experiment was run and nothing was pushed for this audit. Calculations that go beyond a recomputation are marked
+**Accepted by Suhail on 22 December 2026, 11:36 UTC (section 8).** Master plan Phase 2. Tree audited: `9ef5e08`. The draft (`23a3069`) changed no status, claims row, README or RESULTS file; the corrections of section 5
+were made after the decision. No project experiment was run for this audit. Calculations that go beyond a recomputation are marked
 *diagnostic*: they explain a saved number, were not pre-registered, and may not be quoted.
 
 ## Verdict
@@ -104,7 +104,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 ([record](https://hal.archives-ouvertes.fr/hal-00941612)). J. Sun et al., "Proprioceptive Estimation of External Wrenches for Legged Robots Using Enhanced Momentum-Based Kalman Filter", IEEE Trans. Instrumentation and Measurement, 2026
 ([record](https://consensus.app/papers/details/w:f897394c-9138-4647-8aee-c93a86b4865b/)). The full texts must be read before a paper cites them for these points.
 
-## 5. Lines to correct (only after agreement; dated notes, nothing deleted)
+## 5. Lines to correct (applied on 22 December 2026 after the decision, as dated notes; nothing deleted)
 
 | Where | Printed | Should be | Finding |
 |---|---|---|---|
@@ -121,7 +121,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 
 Paper 1 draft, line 217 (instrument as the cure): already listed for Phase 4.
 
-## 6. What may be quoted once Audited
+## 6. What may be quoted
 
 - **MS04-EIV** (simulation, assumed noise, exact model, known load, two slow motions): with speeds low-passed at 1.5 Hz, noise of 3 mrad/s and 3 mm/s biases the inertia Izz by −27 %, with a scatter of 8 % for one
   calibration. With filtered encoder positions, or with an instrument from a simulation of a badly known machine, the mean error stays below 1 %. The parameter error then costs at most 0.5 kN of a 100 kN load in 97.5 % of the calibrations (C2).
@@ -138,4 +138,7 @@ Paper 1 draft, line 217 (instrument as the cure): already listed for Phase 4.
 
 ## 8. Decision
 
-Pending. Proposed: both **Audited** with the limits of section 6, after the corrections of section 5.
+Suhail, decision card, 22 December 2026, 11:36:41 UTC. Question: "Accept the audit of MS04-EIV and MS04-NOISE and mark both Audited?" Chosen: "Accept, with the corrections" ("I correct the wording listed in section 5, mark both
+Audited (quotable with limits), and push it to your public repo from the laptop.").
+
+Applied: the corrections of section 5 in both RESULTS files, `claims.md`, `registry/PAPERS.md` and `M4_README.md`; both experiments **Audited** in `registry/EXPERIMENTS.csv`. No archived output was changed.

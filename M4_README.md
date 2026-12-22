@@ -9,6 +9,9 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17 / 2026-11-18):
 > P02, P05 and P06 ran the Kalman filter with process noise 30 times (in the root) below the M3 and MS04-IND1 setting, so their
 > KF results describe that setting, not the method (M4A-1). Two new experiments will replace them: MS04-NOISE (P02, P05, P06)
 > and MS04-EIV (P03). Wrong statements below are corrected in place and dated.
+>
+> **Update 2026-12-22, second audit (`M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md`, accepted by Suhail).** MS04-NOISE and MS04-EIV have been run and are **Audited, with limits**; only section 6 of that report may be quoted.
+> "Calibration is the largest error" holds only for a parameter change that nobody corrected. After a calibration, sensor noise is larger (simulation, assumed noise levels without a source).
 
 - **Classification:** **Code check (model-matched simulation)** across all 6 protocols. In current test harnesses, measured signals are synthesized from the model's analytical equations under simulated noise, rather than independent Simscape multibody plant runs. Unified simulation validation under model mismatch is planned for Phase 3.
 
