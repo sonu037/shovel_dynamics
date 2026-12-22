@@ -3012,6 +3012,24 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - Phase 1 items done. Phase 2 (M3 and M4 audit) in its own thread, per the master plan.
 ---
+## 2026-12-22 — Correction: M1-11 stays Open (note added)
+
+**What was done:**
+- The review of the decision commit 4a6bf27 (on the laptop, before its push) found that the decision section of
+  `M1/audit/M1_findings_status_2026-12-20/STATUS.md` called M1-11 Closed, while the summary table the user agreed
+  to lists it as Open with the synthesis note to be added. A dated correction is appended to that file; nothing is
+  removed.
+
+**Key result:**
+- M1-11 from 22 Dec: Open (dated note added to the synthesis `.md`; the `.html`, `.pdf` and `.docx` copies still
+  show the old values). Closing it is the user's decision.
+- M1-14 Open was set when the decision was applied (no proposed status); the user may change it.
+- The M1 findings list in the previous entry should read: Open M1-01, M1-06, M1-08, M1-11 (note added), M1-14;
+  Closed M1-05, M1-10, M1-12 (for R2026b); the rest as written.
+
+**Next step:**
+- Phase 1 items done. Phase 2 (M3 and M4 audit) in its own thread, per the master plan.
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

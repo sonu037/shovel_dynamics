@@ -162,3 +162,20 @@ does not change; this file is the dated status record for M1-01 to M1-14 until t
 | M1-12 | Closed for R2026b |
 | M1-13 | Accepted limitation (case A left as a round-off miss) |
 | M1-14 | Open |
+
+## Dated correction, 22 Dec 2026 (same day, after the laptop review of the decision commit 4a6bf27)
+
+Two lines of the decision section above say more than Suhail agreed to. Nothing above is removed; this note
+corrects them.
+
+1. **M1-11 is Open (note added), not Closed.** The summary table that Suhail agreed to lists M1-11 as Open, and
+   proposal item 2 adds the dated note to the synthesis table. The note is now there, but the decision section
+   (item 2 and the table) then called M1-11 Closed, which nobody proposed or agreed. The status of M1-11 from
+   22 Dec 2026 is therefore **Open (dated note added to the synthesis `.md`; the `.html`, `.pdf` and `.docx` copies
+   still show the old values)**. Closing it is Suhail's decision.
+2. **M1-14 Open was set by Claude, not agreed by Suhail.** The summary table lists M1-14 as "New" with no
+   proposed status. "Open" in the decision section is the default for a new finding, set when the decision was
+   applied; Suhail may change it.
+
+The other twelve lines of the decision table (M1-01 to M1-10, M1-12, M1-13) match the agreed summary table, M1-13
+by his card choice. Found by the laptop review of 4a6bf27 before the push of 22 Dec (branch at 9eed58a).
