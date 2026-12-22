@@ -1,0 +1,6 @@
+1. 2529 table values recomputed. Largest difference: 1.3e-03 of the scatter (or of 0.01 %); load error 9.5e-06 kN
+2. Own re-run, 300 records, level C2, E0 and E1 together: mean error in % (sd of one record); in brackets the locked run
+   LS    Md    -0.612 (0.028) [   -0.611 (0.029)]  c     3.220 (0.152) [    3.227 (0.162)]  Izz  -914.746 (9.479) [ -914.359 (9.786)]
+   LSF   Md    -0.003 (0.018) [   -0.003 (0.018)]  c     0.028 (0.115) [    0.038 (0.122)]  Izz   -27.083 (8.275) [  -27.323 (8.360)]
+   IV    Md     0.000 (0.018) [    0.001 (0.018)]  c    -0.007 (0.115) [    0.002 (0.123)]  Izz    -0.365 (7.766) [   -0.380 (7.886)]
+   largest difference of two means: 1.2 standard errors

@@ -3091,6 +3091,25 @@ not deleted, with the supersession recorded in place.
 - MS04-EIV (`8f44175`) and MS04-NOISE (`66cd59e`): approved by Suhail (typed, 09:28 UTC) and locked; until then tried on stand-in data only.
 
 ---
+## 2026-12-22 (Phase 2, part 3) — MS04-EIV: noise bias of the calibration, run and recorded
+
+**What was done:**
+- Locked (`8f44175`) after Suhail's typed approval, run once from the clean commit `f01b7d5` (09:29 UTC, cloud, Python), outputs `4174c71`.
+  Records: `M4/experiments/eiv_p08b/RESULTS.md`, independent check, figure, registry, claims row.
+
+**Key result:**
+- Raw noisy speeds give an inertia that is wrong by −583 to −967 % with a scatter of only 10 %: repeating does not show the error.
+- A low-pass filter alone is not enough (−4 / −27 / −236 % at the three noise levels). Differentiating the encoder positions, or an instrument
+  from a simulation (even of a badly known machine), brings the mean error below 1 %.
+- What then remains in the load is below 1 kN in 97.5 % of the calibrations (positions, P08B instrument), against 21 to 22 kN for the uncalibrated wrong set.
+- Saddle friction cannot be identified by any method tried (scatter above 100 %).
+
+**Limits:** simulation with the exact model structure, assumed noise levels, known load, slow motions. All eight predictions hold, but they were nearly known in advance.
+
+**Next step:**
+- Audit of MS04-EIV in its own pass; MS04-NOISE (impact simulation on MATLAB Online, then the study).
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
