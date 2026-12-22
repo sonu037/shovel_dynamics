@@ -530,6 +530,11 @@ M4/audit/MS04_audit_2026-12-22/output_M4_IND1.txt,M4,AUD-MS04,log,1766,669439d98
 M4/audit/MS04_audit_2026-12-22/output_M4_P01_P06.txt,M4,AUD-MS04,log,9928,d73e81ad14788a775caa0fb7ddd19f33909159ba,,aaf5eff,2026-12-22
 M4/audit/MS04_audit_2026-12-22/recompute_M4_IND1.py,M4,AUD-MS04,script,3941,c91bb1b48b6df294b17af8164629e32c79458a12,,aaf5eff,2026-12-22
 M4/audit/MS04_audit_2026-12-22/recompute_M4_P01_P06.py,M4,AUD-MS04,script,20903,af7f7dc1799b39054744d7b8749eef40eabb2e4e,,aaf5eff,2026-12-22
+M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md,M4,,audit-record,14493,873286586dd6f56e6f5206f831b03011524f44df,,23a3069,2026-12-22
+M4/audit/MS04_new_experiments_audit_2026-12-22/audit_EIV.py,M4,,script,17900,1d1d68ae1e2485d3c7f77b848cdf82f3e84a8ec0,,23a3069,2026-12-22
+M4/audit/MS04_new_experiments_audit_2026-12-22/audit_NOISE.py,M4,,script,15436,ad49fafb94443dca1675e2322b23dbde67a8905e,,23a3069,2026-12-22
+M4/audit/MS04_new_experiments_audit_2026-12-22/output_EIV.txt,M4,,log,5135,0d05f7265ab211aff62887384965d968154b800f,,23a3069,2026-12-22
+M4/audit/MS04_new_experiments_audit_2026-12-22/output_NOISE.txt,M4,,log,4760,69616ac76b451b347c57f5bbe89a0c039ca9fc2f,,23a3069,2026-12-22
 M4/experiments/01_quantization/MS04P01_output.txt,M4,MS04P01,log,3110,57e900e288aebeef891de96d01fd2bebc68b038e,,cdb6b2e,2026-11-10
 M4/experiments/01_quantization/MS04P01_quantization_results.mat,M4,MS04P01,result-mat,8528,18e6262ac71114308f89413afc8f908fbe046f2b,v5/v7,cdb6b2e,2026-11-10
 M4/experiments/02_awgn/MS04P02_awgn_results.mat,M4,MS04P02,result-mat,1321,1ea1fc791d7ab81f8129d4c5017c39bfec246984,v5/v7,cdb6b2e,2026-11-10
