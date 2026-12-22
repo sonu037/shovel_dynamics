@@ -525,7 +525,7 @@ M3/scripts/run_Test9_coulomb_smoothing_mismatch.py,M3,MS03-TEST9,script,9017,7b7
 M4/00_design/M4_LITERATURE_REVIEW_AND_EXPERIMENT_DESIGN.html,M4,M4-DESIGN,document,40081,c8df5b78f8e8a761ca0db0ffd7bd79d387d26c0f,,cdb6b2e,2026-11-10
 M4/00_design/M4_LITERATURE_REVIEW_AND_EXPERIMENT_DESIGN.md,M4,M4-DESIGN,document,27018,242dc8f00ce7d907b7de63de36c85a27542b99d7,,cdb6b2e,2026-11-10
 M4/00_design/M4_LITERATURE_REVIEW_AND_EXPERIMENT_DESIGN.pdf,M4,M4-DESIGN,document,691368,b52aaf5628f906fccdf5349d17b280823d5bb225,,cdb6b2e,2026-11-10
-M4/audit/MS04_audit_2026-12-22/AUDIT.md,M4,AUD-MS04,audit-record,18710,b69464cb336dfdf685d2c7a94d184301c25c7116,,aaf5eff,2026-12-22
+M4/audit/MS04_audit_2026-12-22/AUDIT.md,M4,AUD-MS04,audit-record,18843,724a71d45d50d8bcb406d5d81a8b6a3cb02ab7bc,,aaf5eff,2026-12-22
 M4/audit/MS04_audit_2026-12-22/output_M4_IND1.txt,M4,AUD-MS04,log,1766,669439d988e4e54e7c69de4c010ca7112632be5b,,aaf5eff,2026-12-22
 M4/audit/MS04_audit_2026-12-22/output_M4_P01_P06.txt,M4,AUD-MS04,log,9928,d73e81ad14788a775caa0fb7ddd19f33909159ba,,aaf5eff,2026-12-22
 M4/audit/MS04_audit_2026-12-22/recompute_M4_IND1.py,M4,AUD-MS04,script,3941,c91bb1b48b6df294b17af8164629e32c79458a12,,aaf5eff,2026-12-22
@@ -544,6 +544,13 @@ M4/experiments/05_ablation/MS04P05_lead_investigation_results.mat,M4,MS04P05,res
 M4/experiments/05_ablation/MS04P05_output.txt,M4,MS04P05,log,2161,0e98c0968953945ac5405ef98a2f17ac57087a44,,cdb6b2e,2026-11-10
 M4/experiments/06_heldout/MS04P06_heldout_results.mat,M4,MS04P06,result-mat,93504,d182c8c50e5297ae1c5b213790f5fe6ec3ed78a3,v5/v7,cdb6b2e,2026-11-10
 M4/experiments/06_heldout/MS04P06_output.txt,M4,MS04P06,log,2581,38849fe669182caf5db00c9188c79a8c52ca7885,,cdb6b2e,2026-11-10
+M4/experiments/eiv_p08b/SPEC.md,M4,MS04-EIV,spec,10523,11060e4da089de17738929a3d311c53e80c9c025,,6915ff7,2026-12-22
+M4/experiments/eiv_p08b/code_tests/test_eiv.py,M4,MS04-EIV,script,6315,5ab9dc00d6dd43b660c099a17351a2e1c9a0184e,,6915ff7,2026-12-22
+M4/experiments/eiv_p08b/code_tests/test_eiv_output.txt,M4,MS04-EIV,log,2140,51f428d17decbd67bec5d48e12a4c01fb2751c71,,6915ff7,2026-12-22
+M4/experiments/eiv_p08b/design/MS04_EIV.json,M4,MS04-EIV,data,158678,01dce5169390ac9f4f545a8d6a4d0d3661568d43,,6915ff7,2026-12-22
+M4/experiments/eiv_p08b/design/MS04_EIV.log,M4,MS04-EIV,other,22724,1b142671019812b366ed63ab91eec36f147c5efd,,6915ff7,2026-12-22
+M4/experiments/eiv_p08b/eiv_lib.py,M4,MS04-EIV,script,8201,48ce1f7e2607748d9fc775bd691bf6a0000f4946,,6915ff7,2026-12-22
+M4/experiments/eiv_p08b/run_MS04_EIV.py,M4,MS04-EIV,script,11320,585e9d43a14808ac13b5099355b7f690d1d6aa20,,6915ff7,2026-12-22
 M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.mat,M4,MS04-IND1,result-mat,487230,5331c4ba45eb40701bf96fcc05cfd9289a1a22b7,v7.3-hdf5,2fd00f4,2026-11-18
 M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.png,M4,MS04-IND1,figure,74138,b7e468c6c37d1e4347d18e59caf4e9b3595a85f8,,2fd00f4,2026-11-18
 M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_182422.mat,M4,MS04-IND1,result-mat,487230,2f94039d3eaf62c61612038092b833cf20f52dff,v7.3-hdf5,30e0688,2026-11-18
@@ -554,6 +561,15 @@ M4/experiments/ind1_p08b_noise/MS04_IND1_SPEC.md,M4,MS04-IND1,spec,12579,87693fe
 M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_164446.txt,M4,MS04-IND1,log,2524,c342c3a8a0cb3a1b5eb3de8c0d50ad39652559e0,,2fd00f4,2026-11-18
 M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_182422.txt,M4,MS04-IND1,log,2533,106daba87e23f7650df38467e7ef6446c33306cf,,30e0688,2026-11-18
 M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_182450.txt,M4,MS04-IND1,log,2533,1d92a5a14d9052a5e4891c86f356db2ab3affe6f,,30e0688,2026-11-18
+M4/experiments/noise_p08b/SPEC.md,M4,MS04-NOISE,spec,10882,182e7f1c3200e5a5b6d4627dce5a829a4df39612,,6915ff7,2026-12-22
+M4/experiments/noise_p08b/code_tests/test_noise.py,M4,MS04-NOISE,script,8430,b8b5baf926f13ddef038769d7674be2319e1128e,,6915ff7,2026-12-22
+M4/experiments/noise_p08b/code_tests/test_noise_output.txt,M4,MS04-NOISE,log,2582,07e6ea9e7c3e0739297d33a5cdc92e28d00177cd,,6915ff7,2026-12-22
+M4/experiments/noise_p08b/design/MS04_NOISE.json,M4,MS04-NOISE,data,153335,9ddfed1ecbc839dd4a8667e975c3a7b3425fe63b,,6915ff7,2026-12-22
+M4/experiments/noise_p08b/design/MS04_NOISE.log,M4,MS04-NOISE,other,6939,b5618bccf5603127d7d103a3ffea320f9c08e733,,6915ff7,2026-12-22
+M4/experiments/noise_p08b/noise_lib.py,M4,MS04-NOISE,script,5672,c9ce5ba999b891a4bd638ff2fef20186ebf971f1,,6915ff7,2026-12-22
+M4/experiments/noise_p08b/run_MS04_NOISE.py,M4,MS04-NOISE,script,13899,6aeb43a4869f8939759219f2b1c70651833ee8be,,6915ff7,2026-12-22
+M4/experiments/noise_p08b/run_MS04_NOISE_impact.m,M4,MS04-NOISE,script,13997,99254a51de5f8497281624dc49aabf7dfe37b9d9,,6915ff7,2026-12-22
+M4/experiments/noise_p08b/standin.py,M4,MS04-NOISE,script,1670,739955b4cf888ecfc2eb5b7bdf20e468cfe134f6,,6915ff7,2026-12-22
 M4/reports/M4_FINAL_EXPERIMENTAL_VERIFICATION_REPORT.html,M4,M4-DESIGN,document,40477,2b2eb56b309a59bc6d2481fa17115cb9a34bcadc,,,
 M4/reports/M4_FINAL_EXPERIMENTAL_VERIFICATION_REPORT.md,M4,M4-DESIGN,document,27645,b93844e32364ea948aee0aa4854c931430d3fd68,,,
 M4/reports/M4_FINAL_EXPERIMENTAL_VERIFICATION_REPORT.pdf,M4,M4-DESIGN,document,405654,7c67872c212735d3425ff9e9ad4759e90734a258,,,
@@ -1291,7 +1307,7 @@ reproduction/R0_2026b_M3M4/code_tests/test_driver_octave_output.txt,reproduction
 reproduction/R0_2026b_M3M4/compare_R0_M3M4.py,reproduction,R0-M3M4-26b,script,13016,0ec52b00f9559a5a28bd58c016df5534fc247d9e,,543d9cc,2026-12-22
 reproduction/R0_2026b_M3M4/experiments.json,reproduction,R0-M3M4-26b,data,11899,7f14dbf3ff922458f9dc62f3eae294ad15c618db,,543d9cc,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,231300,2cc527b1273a330e6d9d661e727d3e1c986acd78,,67680e6,2026-07-08
+research_log.md,(root),,document,231356,4d4368b85672356c9440d2f17a0ea19b6a22cdcf,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14
