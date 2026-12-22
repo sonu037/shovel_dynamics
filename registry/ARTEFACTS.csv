@@ -352,7 +352,7 @@ M2/experiments/08_held_out/hload/HLOAD_TRANSFER_MD5.txt,M2,MS02-HLOAD,other,279,
 M2/experiments/08_held_out/hload/MS02_HLOAD_log.txt,M2,MS02-HLOAD,log,11864,c688ca79506b94b7e56ec551c2b74134cb3c1c2e,,97a02b1,2026-12-22
 M2/experiments/08_held_out/hload/MS02_HLOAD_results.mat,M2,MS02-HLOAD,result-mat,11541223,04e2df2a0e8a068709138453bc6ded11fc3a6fa1,v7.3-hdf5,97a02b1,2026-12-22
 M2/experiments/08_held_out/hload/RESULTS.md,M2,MS02-HLOAD,results-md,12536,044cb7a0ef7bf5f92829467a7c38fc7205c5934e,,9afd9b1,2026-12-22
-M2/experiments/08_held_out/hload/RUN_RECORD.md,M2,MS02-HLOAD,document,9701,076e490a4e9c1697c0ebea03b3b6b064ebee470f,,9afd9b1,2026-12-22
+M2/experiments/08_held_out/hload/RUN_RECORD.md,M2,MS02-HLOAD,document,10983,167de46388227e95880dfa77f0f29c509e295d8a,,9afd9b1,2026-12-22
 M2/experiments/08_held_out/hload/SPEC.md,M2,MS02-HLOAD,spec,20112,456ba3f52563a7e5187bd221ecb713d13287caa9,,13a0bdc,2026-12-21
 M2/experiments/08_held_out/hload/check_HLOAD_tables.py,M2,MS02-HLOAD,script,5695,9d00b96446bcfc8e08b1a37a688ed66ff17679b7,,9afd9b1,2026-12-22
 M2/experiments/08_held_out/hload/check_HLOAD_tables_output.txt,M2,MS02-HLOAD,log,7074,77d6d3f45cfc31270bd11e5a375f3b0fd90e34e8,,9afd9b1,2026-12-22
@@ -472,7 +472,7 @@ M2/scripts/run_MS02P08B_simscape.m,M2,MS02P08B-rev2,script,17394,1808bdc0cc37b5b
 M2/scripts/run_MS02_HLOAD.m,M2,MS02-HLOAD,script,25558,c2c379cbc816fcded1f8ad333ef4621dfaa67203,,13a0bdc,2026-12-21
 M2/scripts/run_Test2_simscape_calibration.m,M2,MS02-TEST2,script,19268,b49c6550cce7958ac92b2f9472b31a64ca0be51f,,202ce39,2026-11-18
 M2/scripts/sensitivity_diagnostic.m,M2,MS02P06,script,4969,42524cef73880a4e992602170b9bb62bd1210b11,,d9d2e3a,2026-11-16
-M2_README.md,(root),M2-MODEL,document,19900,c8f7b36816b56aa8b44a2648d74366d61c3dfbf2,,d9d2e3a,2026-11-16
+M2_README.md,(root),M2-MODEL,document,19903,8c3a7ebbc65e705666f7118becd828740b66666e,,d9d2e3a,2026-11-16
 M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat,M3,MS03-SUITE,result-mat,261320,e95d5fc20d2ff183ae46d6fb9b9bcf3ae8416a45,v5/v7,d9d2e3a,2026-11-16
 M3/06_RESULTS_MAT/Test1_payload_log_20261118_220040.txt,M3,MS03-TEST1,log,7312,2692fe503361413af2a03dba8175b0abe5ae2af5,,202ce39,2026-11-18
 M3/06_RESULTS_MAT/Test1_payload_log_20261118_220652.txt,M3,MS03-TEST1,log,7312,493a2fb14815761c7d2319deefc3e0b532829017,,202ce39,2026-11-18
