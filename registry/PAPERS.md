@@ -44,8 +44,8 @@ Candidate journals: IEEE Transactions on Industrial Electronics; ISA Transaction
 
 | Claim (short) | Experiments | Status today |
 |---|---|---|
-| On independent Simscape data the observer error is the 50 ms lag (about 2.47 kN rms); a calibration error dominates (+21.8 kN) | MS03-IND1 | Audited 22 Dec; R0 drafted (R0-M3M4-26b) |
-| With a motor-shaft encoder and 1 % torque noise the sensor error is about ten times smaller than the calibration bias (conditions N2, N4, N5 only; not N1 or N3) | MS04-IND1 | Audited 22 Dec; R0 drafted (R0-M3M4-26b) |
+| On independent Simscape data the observer error is the 50 ms lag (about 2.47 kN rms); a calibration error dominates (+21.8 kN) | MS03-IND1 | Audited 22 Dec; R0 approved and locked (R0-M3M4-26b) |
+| With a motor-shaft encoder and 1 % torque noise the sensor error is about ten times smaller than the calibration bias (conditions N2, N4, N5 only; not N1 or N3) | MS04-IND1 | Audited 22 Dec; R0 approved and locked (R0-M3M4-26b) |
 | Noise and filtering effects | MS04-NOISE (new, part of G2; replaces MS04P02, P05, P06) | Spec being drafted |
 | Inverter harmonics | MS04P04 | Design note from formulas; not quotable as a result |
 | Observer equations are implemented as derived | MS03-SUITE | Audited 22 Dec, code check only (VER-MM) |

@@ -3087,7 +3087,8 @@ not deleted, with the supersession recorded in place.
 - The acceptance covers statuses, corrections and the writing of specs. It approves no run.
 
 **Next step:**
-- Typed yes for R0-M3M4-26b; specs for MS04-NOISE and MS04-EIV.
+- R0-M3M4-26b: approved by Suhail (typed yes, 08:42 UTC) and locked in `eb8019e`; push, smoke and run follow.
+- Specs for MS04-NOISE and MS04-EIV; each is added here once Suhail has approved it.
 
 ---
 ## TEMPLATE — copy for each new session
