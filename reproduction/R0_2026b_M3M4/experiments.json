@@ -1,0 +1,459 @@
+{
+ "_about": "Experiment table of the R0 batch (SPEC.md in this folder). Read by run_R0_M3M4.m and compare_R0_M3M4.py. run_commit: the commit the committed script runs at, unchanged. results_commit: the commit holding the archived outputs. inputs: files the script reads or executes, with their MD5 at run_commit. outputs: name = regular expression of the file the script writes in dir; archive = the archived file it is compared with. clear_first: archived outputs already present at run_commit, deleted from the temporary worktree (never from the clone) before the script runs. quoted: numbers printed in claims.md or in the 22 Dec audits.",
+ "batch": "R0-M3M4-26b",
+ "sparse": [
+  "/M1/scripts/",
+  "/M2/model/",
+  "/M2/experiments/08_held_out/rev2/",
+  "/M3/",
+  "/M4/"
+ ],
+ "experiments": [
+  {
+   "id": "MS03-SUITE",
+   "run_commit": "fc749e207d92d7a2782933ce674b9b9f19ad3273",
+   "results_commit": "fc749e207d92d7a2782933ce674b9b9f19ad3273",
+   "fn": "build_M3_DiscreteObserver_30Hz",
+   "addpath": [
+    "M1/scripts",
+    "M3/scripts"
+   ],
+   "inputs": [
+    {
+     "path": "M1/scripts/shovel_params.m",
+     "md5": "e48808a9caf270f8701eb37236bba4a2"
+    },
+    {
+     "path": "M3/scripts/build_M3_DiscreteObserver_30Hz.m",
+     "md5": "24c9a409cd60beaece6becd2860c4b7d"
+    },
+    {
+     "path": "M2/model/M2_TorqueDriven.slx",
+     "md5": "c13197505c84a6ffd24ae6b269bdc639"
+    }
+   ],
+   "clear_first": [
+    "M3/experiments/M3_discrete_30Hz_verification.mat",
+    "M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat",
+    "M3/model/M3_DiscreteObserver_30Hz.slx"
+   ],
+   "outputs": [
+    {
+     "dir": "M3/experiments",
+     "name": "M3_discrete_30Hz_verification\\.mat",
+     "kind": "mat",
+     "archive": "M3/experiments/M3_discrete_30Hz_verification.mat"
+    },
+    {
+     "dir": "M3/06_RESULTS_MAT",
+     "name": "M3_discrete_30Hz_verification\\.mat",
+     "kind": "copy",
+     "archive": "M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat"
+    },
+    {
+     "dir": "M3/model",
+     "name": "M3_DiscreteObserver_30Hz\\.slx",
+     "kind": "slx",
+     "archive": "M3/model/M3_DiscreteObserver_30Hz.slx"
+    }
+   ],
+   "model": "M2/model/M2_TorqueDriven.slx",
+   "quoted": [
+    {
+     "field": "M3_DISC.cases.M3_DISC_ZERO_LOAD.branch_A.rmse_q3_Nm",
+     "printed": "53.47",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_ZERO_LOAD.branch_B.rmse_q3_Nm",
+     "printed": "300.43",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_ZERO_LOAD.branch_B.rmse_d4_N",
+     "printed": "472.84",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_ZERO_LOAD.kf_gmo.rmse_q3_Nm",
+     "printed": "1.36",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_ZERO_LOAD.kf_gmo.rmse_d4_N",
+     "printed": "0.07",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_SIN_100kN.branch_B.rmse_q3_Nm",
+     "printed": "16662",
+     "half_unit": 0.5
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_SIN_100kN.kf_gmo.rmse_q3_Nm",
+     "printed": "16256",
+     "half_unit": 0.5
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_SIN_100kN.coverage.CovFricPct_q3",
+     "printed": "100.00",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_SIN_100kN.coverage.CovLagPct_q3",
+     "printed": "75.37",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_SIN_100kN.coverage.CovRawPct_q3",
+     "printed": "0.80",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_NOISY_RESOLVER.branch_B.rmse_q3_Nm",
+     "printed": "193153",
+     "half_unit": 0.5
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_NOISY_RESOLVER.kf_gmo.rmse_q3_Nm",
+     "printed": "36104",
+     "half_unit": 0.5
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_NOISY_RESOLVER.coverage.CovCompPct_q3",
+     "printed": "34.22",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_NOISY_RESOLVER.coverage.CovCompPct_d4",
+     "printed": "67.64",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_NOISY_RESOLVER.coverage.CovKFCompPct_q3",
+     "printed": "97.47",
+     "half_unit": 0.005
+    },
+    {
+     "field": "M3_DISC.cases.M3_DISC_NOISY_RESOLVER.coverage.CovKFCompPct_d4",
+     "printed": "98.93",
+     "half_unit": 0.005
+    }
+   ]
+  },
+  {
+   "id": "MS03-IND1",
+   "run_commit": "6f6ed82800218b2aaa16603a57dc3a288582ccde",
+   "results_commit": "0dd6fa94fef1e3881950e9e1e403431b3f378f3a",
+   "fn": "run_MS03_IND1_on_P08B",
+   "addpath": [
+    "M3/scripts"
+   ],
+   "inputs": [
+    {
+     "path": "M1/scripts/shovel_params.m",
+     "md5": "e48808a9caf270f8701eb37236bba4a2"
+    },
+    {
+     "path": "M3/scripts/run_MS03_IND1_on_P08B.m",
+     "md5": "044d890238b577ed830337a22b072b94"
+    },
+    {
+     "path": "M3/scripts/m3_observer_30Hz.m",
+     "md5": "cefd876e902ad6dbd6e3b9fd1b5f762b"
+    },
+    {
+     "path": "M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat",
+     "md5": "5eaa1131f51257e72b24b2596a83598d"
+    },
+    {
+     "path": "M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat",
+     "md5": "8eaded91c91a592ca4219191a2617ac6"
+    }
+   ],
+   "clear_first": [],
+   "outputs": [
+    {
+     "dir": "M3/experiments/ind1_p08b",
+     "name": "MS03_IND1_\\d{8}_\\d{6}\\.mat",
+     "kind": "mat",
+     "archive": "M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat"
+    },
+    {
+     "dir": "M3/experiments/ind1_p08b",
+     "name": "MS03_IND1_\\d{8}_\\d{6}\\.png",
+     "kind": "png",
+     "archive": "M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.png"
+    },
+    {
+     "dir": "M3/experiments/ind1_p08b",
+     "name": "MS03_IND1_log_\\d{8}_\\d{6}\\.txt",
+     "kind": "log",
+     "archive": "M3/experiments/ind1_p08b/MS03_IND1_log_20261118_160926.txt"
+    }
+   ],
+   "model": "",
+   "quoted": [
+    {
+     "field": "R.results.E0.control.B_bias_kN",
+     "printed": "-0.129",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.control.B_bias_kN",
+     "printed": "-0.107",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.control.B_rms_kN",
+     "printed": "2.468",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.control.B_rms_kN",
+     "printed": "2.463",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.control.B_rmsLag_kN",
+     "printed": "0.044",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.control.B_rmsLag_kN",
+     "printed": "0.033",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.mismatch.B_bias_kN",
+     "printed": "21.768",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.mismatch.B_bias_kN",
+     "printed": "21.213",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.mismatch.B_rms_kN",
+     "printed": "21.922",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.mismatch.B_rms_kN",
+     "printed": "21.363",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.control.KF_bias_kN",
+     "printed": "-0.175",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.control.KF_bias_kN",
+     "printed": "-0.077",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.mismatch.KF_bias_kN",
+     "printed": "21.710",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.mismatch.KF_bias_kN",
+     "printed": "21.238",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.mismatch.B_crowd_rms_kN",
+     "printed": "18.65",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E1.mismatch.B_crowd_rms_kN",
+     "printed": "6.33",
+     "half_unit": 0.005
+    }
+   ]
+  },
+  {
+   "id": "MS04-IND1",
+   "run_commit": "1afd1e3ca108661f52c84fb84ef4ff3fec554b6e",
+   "results_commit": "2fd00f4f0cf96ac79656f20e5af6831b9cc8db3d",
+   "fn": "run_MS04_IND1_noise_on_P08B",
+   "addpath": [
+    "M4/scripts"
+   ],
+   "inputs": [
+    {
+     "path": "M1/scripts/shovel_params.m",
+     "md5": "e48808a9caf270f8701eb37236bba4a2"
+    },
+    {
+     "path": "M4/scripts/run_MS04_IND1_noise_on_P08B.m",
+     "md5": "cc5b6037ee794fa444b400788d53f527"
+    },
+    {
+     "path": "M3/scripts/m3_observer_30Hz.m",
+     "md5": "cefd876e902ad6dbd6e3b9fd1b5f762b"
+    },
+    {
+     "path": "M2/experiments/08_held_out/rev2/MS02P08B_simscape_20261118_130959.mat",
+     "md5": "5eaa1131f51257e72b24b2596a83598d"
+    },
+    {
+     "path": "M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat",
+     "md5": "8eaded91c91a592ca4219191a2617ac6"
+    },
+    {
+     "path": "M3/experiments/ind1_p08b/MS03_IND1_20261118_160926.mat",
+     "md5": "3317440c501c5bf8fb2e879e8838956b"
+    }
+   ],
+   "clear_first": [],
+   "outputs": [
+    {
+     "dir": "M4/experiments/ind1_p08b_noise",
+     "name": "MS04_IND1_\\d{8}_\\d{6}\\.mat",
+     "kind": "mat",
+     "archive": "M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.mat"
+    },
+    {
+     "dir": "M4/experiments/ind1_p08b_noise",
+     "name": "MS04_IND1_\\d{8}_\\d{6}\\.png",
+     "kind": "png",
+     "archive": "M4/experiments/ind1_p08b_noise/MS04_IND1_20261118_164446.png"
+    },
+    {
+     "dir": "M4/experiments/ind1_p08b_noise",
+     "name": "MS04_IND1_log_\\d{8}_\\d{6}\\.txt",
+     "kind": "log",
+     "archive": "M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261118_164446.txt"
+    }
+   ],
+   "model": "",
+   "quoted": [
+    {
+     "field": "R.results.E0.N1.B_noise_kN",
+     "printed": "27.53",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E1.N1.B_noise_kN",
+     "printed": "13.35",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E0.N2.B_noise_kN",
+     "printed": "1.947",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.N2.B_noise_kN",
+     "printed": "1.785",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.N3.B_noise_kN",
+     "printed": "196.9",
+     "half_unit": 0.05
+    },
+    {
+     "field": "R.results.E1.N3.B_noise_kN",
+     "printed": "97.5",
+     "half_unit": 0.05
+    },
+    {
+     "field": "R.results.E0.N4.B_noise_kN",
+     "printed": "0.805",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.N4.B_noise_kN",
+     "printed": "0.393",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.N5.B_noise_kN",
+     "printed": "2.070",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.N5.B_noise_kN",
+     "printed": "1.806",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.N1.KF_noise_kN",
+     "printed": "4.08",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E1.N1.KF_noise_kN",
+     "printed": "2.55",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E0.N2.KF_noise_kN",
+     "printed": "1.69",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E1.N2.KF_noise_kN",
+     "printed": "1.65",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E0.N3.KF_noise_kN",
+     "printed": "11.42",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E1.N3.KF_noise_kN",
+     "printed": "7.88",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E0.N4.KF_noise_kN",
+     "printed": "0.073",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E1.N4.KF_noise_kN",
+     "printed": "0.073",
+     "half_unit": 0.0005
+    },
+    {
+     "field": "R.results.E0.N5.KF_noise_kN",
+     "printed": "1.60",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E1.N5.KF_noise_kN",
+     "printed": "1.54",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E0.N5.B_rms_truth_kN",
+     "printed": "3.18",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E1.N5.B_rms_truth_kN",
+     "printed": "3.00",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E0.N5.KF_rms_truth_kN",
+     "printed": "2.65",
+     "half_unit": 0.005
+    },
+    {
+     "field": "R.results.E1.N5.KF_rms_truth_kN",
+     "printed": "2.24",
+     "half_unit": 0.005
+    }
+   ]
+  }
+ ]
+}

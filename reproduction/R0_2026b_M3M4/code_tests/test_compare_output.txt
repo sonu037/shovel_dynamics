@@ -1,0 +1,34 @@
+Allowed differences
+ok   MS03-SUITE no change                                                            fails: none
+ok   MS03-SUITE one torque sample moves by 5e-7 N m                                  fails: none
+ok   MS03-SUITE noisy CovFric moves by one sample                                    fails: none
+ok   MS03-SUITE the same status text with a Linux path                               fails: none
+ok   MS03-IND1  Linux separators in the data path                                    fails: none
+ok   MS03-IND1  G1 difference 1e-13, new stamp and MATLAB version                    fails: none
+Planted errors
+ok   MS03-SUITE one torque sample moves by 2e-6 N m                                  fails: C3
+ok   MS03-SUITE NaN in one estimate                                                  fails: C3
+ok   MS03-SUITE noisy CovFric moves by three samples                                 fails: C3
+ok   MS03-SUITE another coverage moves by one sample                                 fails: C2, C3
+ok   MS03-SUITE KF rmse 1.356 -> 1.366 N m                                           fails: C2, C3
+ok   MS03-SUITE Simulink step skipped (other status text)                            fails: C1
+ok   MS03-SUITE a field is missing                                                   fails: C1
+ok   MS03-SUITE an unknown field appears                                             fails: C1
+ok   MS03-IND1  one sample fewer                                                     fails: C1
+ok   MS03-IND1  another commit                                                       fails: C1
+ok   MS03-IND1  another data file                                                    fails: C1
+ok   MS03-IND1  dirty tree                                                           fails: C3, C4
+ok   MS03-IND1  a prediction refuted                                                 fails: C3, C4
+ok   MS03-IND1  wrong-parameter bias moves by 1 N                                    fails: C2, C3
+ok   MS03-IND1  G1 difference 2e-9 (script limit 1e-9)                               fails: C3
+ok   MS04-IND1  other random numbers in N1 (1 N)                                     fails: C3
+ok   MS04-IND1  G3 difference 2e-6 N (script limit 1e-6)                             fails: C3
+C0: which file is taken as the new one
+ok   complete                                                                        C0 failures: 0
+ok   file older than the run                                                         C0 failures: 3
+ok   copy not verified                                                               C0 failures: 3
+ok   file changed after the copy                                                     C0 failures: 3
+ok   two results files                                                               C0 failures: 1
+ok   nothing written                                                                 C0 failures: 3
+
+ALL TESTS AS EXPECTED

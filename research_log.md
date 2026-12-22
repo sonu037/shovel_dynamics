@@ -3052,6 +3052,25 @@ not deleted, with the supersession recorded in place.
   noise experiment and a new errors-in-variables experiment.
 
 ---
+
+## 2026-12-22 — Phase 2: spec drafted for the unchanged rerun of MS03-SUITE, MS03-IND1, MS04-IND1 (nothing run)
+
+**What was done:**
+- `reproduction/R0_2026b_M3M4/`: draft spec, experiment table, MATLAB driver, comparison script and their tests. The
+  driver was tried in GNU Octave with stub scripts only; no project experiment was run.
+
+**Key result:**
+- Bounds fixed from the audit's own second implementation (largest difference 1.2e-8 N m). One archived number is
+  sensitive to round-off: the noisy-case saddle CovFricPct (60.72 %) has a sample 1e-8 N m from its limit.
+- New minor finding M3A-20: claims row 154 prints 18.66 kN where the archive gives 18.65 (rounded twice).
+
+**Decisions & why:**
+- None. The run waits for the user's typed yes.
+
+**Next step:**
+- Lock commit, smoke, run on MATLAB Online R2026b, comparison.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

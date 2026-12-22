@@ -107,13 +107,14 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 | M3A-18 | Minor | Typed results (Test9) | Five "PASSED" strings, "0.0% (leaks)" and the date are typed text. |
 
 | M3A-19 | Minor | Registry | `registry/ARTEFACTS.csv` gave `d9d2e3a` (16 Nov) as the first commit of 356 files, because it had been generated in a clone whose history was cut there. Regenerated today with the full history. Eight rows of `EXPERIMENTS.csv` (M1-S1, M1-TRIM, MS04P01 to P06) repeat that hash as results commit and need the same correction after agreement. |
+| M3A-20 | Minor | Rounding (MS03-IND1) | Claims row 154 prints the Branch B crowd error with wrong parameters as 18.66 kN (E0). The saved value is 18.6546, so 18.65: the log's 18.655 was rounded a second time. `research_log.md` line 1795 repeats it. Found on 22 Dec while the rerun's comparison script was being tested; added after this report was first sent. |
 
 ## 5. What may be quoted once Audited
 
 - **MS03-SUITE (code check, model-matched):** the 30 Hz first-order-hold observer reproduces a 100 kN, 1/9 Hz load with
   16.66 kN m rms saddle error, which is its 50 ms delay; the KF gives 16.26 kN m (−2.4 %); under 3 mrad/s speed noise the KF gives 36.1
   against 193.2 kN m (−81.3 %), with 97.47 % of KF errors within 2σ, when the filter is told the true noise level.
-- **MS03-IND1 (independently integrated Simscape data, noise-free):** row 154 as it stands. Limits: the plant has the
+- **MS03-IND1 (independently integrated Simscape data, noise-free):** row 154, with 18.66 corrected to 18.65 kN (M3A-20). Limits: the plant has the
   same rigid-body equations; wrong parameters pass straight through (+21.8 / +21.2 kN bias).
 - **Not quotable:** any "composite bound" figure of 97.47 %, "lag eliminated", 86.5 %, Test1 accuracy, Test9 "immunity" or 96.3 %.
 
@@ -128,6 +129,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 | `M3/README.md` 62; claims 112, 149 | ±380 N m; 27,000×; 0.0136 N m | ±340 N m; bounded by construction |
 | `M3/README.md` 64; claims 114 | f_c + 2σ gives 97.47 % | 34.22 % (saddle), 67.64 % (crowd); 97.47 % is KF within 2σ |
 | claims 112 | "native" observer | add "MATLAB code; the .slx block is empty" |
+| claims 154 | crowd rms 18.66 kN (E0) | 18.65 kN |
 | claims 291 | COMPLETE (Frozen), Validated | code check, audited; not validated on independent physics or field data |
 | registry MS03-TEST9 | archive maker unknown | the Python copy |
 | `papers/paper1_identifiability_gmo/` | lines 64, 72, 325, 463, 505 of the draft; README items 4, 5 | fix when paper work starts (Phase 4) |

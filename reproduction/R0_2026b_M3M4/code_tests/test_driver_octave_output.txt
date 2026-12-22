@@ -1,0 +1,249 @@
+##### smoke
+R0-M3M4-26b (smoke)  20261222_073752
+MATLAB 8.4.0 | computer x86_64-pc-linux-gnu | tempdir <tmp>/tmp/ | working folder <tmp>/tmp/oct-m3NRQT
+Clocks: session 22-Dec-2026 07:37:52 | file system 22-Dec-2026 07:37:52 (outputs are dated by the file system, and so is t0)
+smoke: invisible figure exported, 1875 x 1094 px, 840000 bytes, 0.0 s -> PASS
+==== MS03-SUITE  (smoke)  22-Dec-2026 07:37:53
+MS03-SUITE worktree <tmp>/tmp/r0wt_MS03_SUITE_20261222_073752 at run commit d33e4d2e05637b837ab6c2c143c5f3d1c1a7b2e1: clean; 3 archived output(s) deleted from the worktree; none of the outputs present
+MS03-SUITE R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS03-SUITE R0-G1 MD5 ef21f00f98a97d95d740896a08ac4a39 M3/scripts/build_M3_DiscreteObserver_30Hz.m -> PASS
+MS03-SUITE R0-G1 MD5 458d5f1afc81ae7291a7aaad852dc12a M2/model/M2_TorqueDriven.slx -> PASS
+MS03-SUITE smoke: copy, load, add block, save and close of M2/model/M2_TorqueDriven.slx: PASS
+MS03-SUITE smoke: build_M3_DiscreteObserver_30Hz resolves to <tmp>/tmp/r0wt_MS03_SUITE_20261222_073752/M3/scripts/build_M3_DiscreteObserver_30Hz.m -> PASS
+MS03-SUITE smoke: worktree shows 3 change(s), 3 deliberate deletion(s) -> PASS
+MS03-SUITE PASS in 0.1 s; 1 file(s) copied to <tmp>/tmp/R0_M3M4_smoke_20261222_073752/MS03-SUITE; outputs complete and copies verified: PASS
+MS03-SUITE worktree removed
+==== MS03-IND1  (smoke)  22-Dec-2026 07:37:53
+MS03-IND1 worktree <tmp>/tmp/r0wt_MS03_IND1_20261222_073752 at run commit d33e4d2e05637b837ab6c2c143c5f3d1c1a7b2e1: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS03-IND1 R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS03-IND1 R0-G1 MD5 a5e1abb737417f6361d4bc63ca35ddd8 M3/scripts/run_MS03_IND1_on_P08B.m -> PASS
+MS03-IND1 R0-G1 MD5 88ae6ac64dd099e43e111c2c9236c472 M3/scripts/m3_observer_30Hz.m -> PASS
+MS03-IND1 smoke: run_MS03_IND1_on_P08B resolves to <tmp>/tmp/r0wt_MS03_IND1_20261222_073752/M3/scripts/run_MS03_IND1_on_P08B.m -> PASS
+MS03-IND1 smoke: worktree shows 0 change(s), 0 deliberate deletion(s) -> PASS
+MS03-IND1 PASS in 0.1 s; 1 file(s) copied to <tmp>/tmp/R0_M3M4_smoke_20261222_073752/MS03-IND1; outputs complete and copies verified: PASS
+MS03-IND1 worktree removed
+==== MS04-IND1  (smoke)  22-Dec-2026 07:37:53
+MS04-IND1 worktree <tmp>/tmp/r0wt_MS04_IND1_20261222_073752 at run commit d33e4d2e05637b837ab6c2c143c5f3d1c1a7b2e1: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS04-IND1 R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS04-IND1 R0-G1 MD5 5b2036ad1535ff9861504b3112dff673 M4/scripts/run_MS04_IND1_noise_on_P08B.m -> PASS
+MS04-IND1 R0-G1 MD5 88ae6ac64dd099e43e111c2c9236c472 M3/scripts/m3_observer_30Hz.m -> PASS
+MS04-IND1 smoke: run_MS04_IND1_noise_on_P08B resolves to <tmp>/tmp/r0wt_MS04_IND1_20261222_073752/M4/scripts/run_MS04_IND1_noise_on_P08B.m -> PASS
+MS04-IND1 smoke: worktree shows 0 change(s), 0 deliberate deletion(s) -> PASS
+MS04-IND1 PASS in 0.1 s; 1 file(s) copied to <tmp>/tmp/R0_M3M4_smoke_20261222_073752/MS04-IND1; outputs complete and copies verified: PASS
+MS04-IND1 worktree removed
+R0-M3M4-26b (smoke) finished 22-Dec-2026 07:37:54. Overall: PASS. Outputs: <tmp>/tmp/R0_M3M4_smoke_20261222_073752
+--- files under out/ or the smoke folder
+./MANIFEST.csv
+./MS03-IND1/MS03-IND1_console.txt
+./MS03-IND1/unexpected/M3/experiments/ind1_p08b/R0_SMOKE_DUMMY.txt
+./MS03-SUITE/MS03-SUITE_console.txt
+./MS03-SUITE/unexpected/M3/experiments/R0_SMOKE_DUMMY.txt
+./MS04-IND1/MS04-IND1_console.txt
+./MS04-IND1/unexpected/M4/experiments/ind1_p08b_noise/R0_SMOKE_DUMMY.txt
+./R0_batch_smoke_log.txt
+--- MANIFEST.csv
+exp_id,file,kind,written_this_run,bytes,md5_worktree,md5_copy,copy_ok
+MS03-SUITE,M3/experiments/R0_SMOKE_DUMMY.txt,unexpected,1,17,310a430888347f7ecbae16be1a32859a,310a430888347f7ecbae16be1a32859a,1
+MS03-IND1,M3/experiments/ind1_p08b/R0_SMOKE_DUMMY.txt,unexpected,1,16,88b56e7719438d7fcb0b48a04293f4bf,88b56e7719438d7fcb0b48a04293f4bf,1
+MS04-IND1,M4/experiments/ind1_p08b_noise/R0_SMOKE_DUMMY.txt,unexpected,1,16,7e9d38112b98a8983ba4403e17629494,7e9d38112b98a8983ba4403e17629494,1
+--- clone clean apart from out/: 0 change(s); worktrees left: 0
+##### run
+R0-M3M4-26b (run)  20261222_073754
+MATLAB 8.4.0 | computer x86_64-pc-linux-gnu | tempdir <tmp>/tmp/ | working folder <tmp>/tmp/oct-KZF8v8
+Clocks: session 22-Dec-2026 07:37:54 | file system 22-Dec-2026 07:37:54 (outputs are dated by the file system, and so is t0)
+==== MS03-SUITE  (run)  22-Dec-2026 07:37:54
+MS03-SUITE worktree <tmp>/tmp/r0wt_MS03_SUITE_20261222_073754 at run commit 5161e52a9ec60b4af7eae9ed5d3aacac7da263c9: clean; 3 archived output(s) deleted from the worktree; none of the outputs present
+MS03-SUITE R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS03-SUITE R0-G1 MD5 ef21f00f98a97d95d740896a08ac4a39 M3/scripts/build_M3_DiscreteObserver_30Hz.m -> PASS
+MS03-SUITE R0-G1 MD5 458d5f1afc81ae7291a7aaad852dc12a M2/model/M2_TorqueDriven.slx -> PASS
+suite stub
+MS03-SUITE PASS in 0.0 s; 3 file(s) copied to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS03-SUITE; outputs complete and copies verified: PASS
+MS03-SUITE worktree removed
+==== MS03-IND1  (run)  22-Dec-2026 07:37:55
+MS03-IND1 worktree <tmp>/tmp/r0wt_MS03_IND1_20261222_073754 at run commit 5161e52a9ec60b4af7eae9ed5d3aacac7da263c9: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS03-IND1 R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS03-IND1 R0-G1 MD5 a5e1abb737417f6361d4bc63ca35ddd8 M3/scripts/run_MS03_IND1_on_P08B.m -> PASS
+MS03-IND1 R0-G1 MD5 88ae6ac64dd099e43e111c2c9236c472 M3/scripts/m3_observer_30Hz.m -> PASS
+stub inside own log
+MS03-IND1 PASS in 0.1 s; 3 file(s) copied to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS03-IND1; outputs complete and copies verified: PASS
+MS03-IND1 worktree removed
+==== MS04-IND1  (run)  22-Dec-2026 07:37:55
+MS04-IND1 worktree <tmp>/tmp/r0wt_MS04_IND1_20261222_073754 at run commit 5161e52a9ec60b4af7eae9ed5d3aacac7da263c9: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS04-IND1 R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS04-IND1 R0-G1 MD5 5b2036ad1535ff9861504b3112dff673 M4/scripts/run_MS04_IND1_noise_on_P08B.m -> PASS
+MS04-IND1 R0-G1 MD5 88ae6ac64dd099e43e111c2c9236c472 M3/scripts/m3_observer_30Hz.m -> PASS
+stub inside own log
+MS04-IND1 PASS in 0.1 s; 3 file(s) copied to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS04-IND1; outputs complete and copies verified: PASS
+MS04-IND1 worktree removed
+R0-M3M4-26b (run) finished 22-Dec-2026 07:37:56. Overall: PASS. Outputs: <tmp>/repo/reproduction/R0_2026b_M3M4/out
+--- files under out/ or the smoke folder
+./MANIFEST.csv
+./MS03-IND1/M3/experiments/ind1_p08b/MS03_IND1_20261222_073755.mat
+./MS03-IND1/M3/experiments/ind1_p08b/MS03_IND1_20261222_073755.png
+./MS03-IND1/M3/experiments/ind1_p08b/MS03_IND1_log_20261222_073755.txt
+./MS03-IND1/MS03-IND1_console.txt
+./MS03-SUITE/M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat
+./MS03-SUITE/M3/experiments/M3_discrete_30Hz_verification.mat
+./MS03-SUITE/M3/model/M3_DiscreteObserver_30Hz.slx
+./MS03-SUITE/MS03-SUITE_console.txt
+./MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073755.mat
+./MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073755.png
+./MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261222_073755.txt
+./MS04-IND1/MS04-IND1_console.txt
+./R0_batch_run_log.txt
+--- MANIFEST.csv
+exp_id,file,kind,written_this_run,bytes,md5_worktree,md5_copy,copy_ok
+MS03-SUITE,M3/experiments/M3_discrete_30Hz_verification.mat,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-SUITE,M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-SUITE,M3/model/M3_DiscreteObserver_30Hz.slx,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-IND1,M3/experiments/ind1_p08b/MS03_IND1_20261222_073755.mat,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-IND1,M3/experiments/ind1_p08b/MS03_IND1_20261222_073755.png,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-IND1,M3/experiments/ind1_p08b/MS03_IND1_log_20261222_073755.txt,expected,1,20,53c876369b7cdb9dcf067ffd693d8e8e,53c876369b7cdb9dcf067ffd693d8e8e,1
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073755.mat,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073755.png,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261222_073755.txt,expected,1,20,53c876369b7cdb9dcf067ffd693d8e8e,53c876369b7cdb9dcf067ffd693d8e8e,1
+--- clone clean apart from out/: 0 change(s); worktrees left: 0
+##### one input MD5 wrong
+R0-M3M4-26b (run)  20261222_073756
+MATLAB 8.4.0 | computer x86_64-pc-linux-gnu | tempdir <tmp>/tmp/ | working folder <tmp>/tmp/oct-QybcFf
+Clocks: session 22-Dec-2026 07:37:56 | file system 22-Dec-2026 07:37:56 (outputs are dated by the file system, and so is t0)
+==== MS03-SUITE  (run)  22-Dec-2026 07:37:57
+MS03-SUITE worktree <tmp>/tmp/r0wt_MS03_SUITE_20261222_073756 at run commit 7a195873da93aa6fc2afe522b8b3624c8240466a: clean; 3 archived output(s) deleted from the worktree; none of the outputs present
+MS03-SUITE R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> FAIL
+MS03-SUITE R0-G1 MD5 ef21f00f98a97d95d740896a08ac4a39 M3/scripts/build_M3_DiscreteObserver_30Hz.m -> PASS
+MS03-SUITE R0-G1 MD5 458d5f1afc81ae7291a7aaad852dc12a M2/model/M2_TorqueDriven.slx -> PASS
+MS03-SUITE R0-G1 FAIL: an input differs from the archived run; the script is not run.
+MS03-SUITE FAIL in 0.0 s; 3 file(s) copied to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS03-SUITE; outputs complete and copies verified: FAIL
+MS03-SUITE worktree KEPT for inspection: <tmp>/tmp/r0wt_MS03_SUITE_20261222_073756
+MS03-SUITE outputs of the stopped attempt moved to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS03-SUITE_STOPPED_20261222_073756
+==== MS03-IND1  (run)  22-Dec-2026 07:37:57
+MS03-IND1 worktree <tmp>/tmp/r0wt_MS03_IND1_20261222_073756 at run commit 7a195873da93aa6fc2afe522b8b3624c8240466a: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS03-IND1 R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS03-IND1 R0-G1 MD5 a5e1abb737417f6361d4bc63ca35ddd8 M3/scripts/run_MS03_IND1_on_P08B.m -> PASS
+MS03-IND1 R0-G1 MD5 88ae6ac64dd099e43e111c2c9236c472 M3/scripts/m3_observer_30Hz.m -> PASS
+stub inside own log
+MS03-IND1 PASS in 0.1 s; 3 file(s) copied to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS03-IND1; outputs complete and copies verified: PASS
+MS03-IND1 worktree removed
+==== MS04-IND1  (run)  22-Dec-2026 07:37:57
+MS04-IND1 worktree <tmp>/tmp/r0wt_MS04_IND1_20261222_073756 at run commit 7a195873da93aa6fc2afe522b8b3624c8240466a: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS04-IND1 R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS04-IND1 R0-G1 MD5 5b2036ad1535ff9861504b3112dff673 M4/scripts/run_MS04_IND1_noise_on_P08B.m -> PASS
+MS04-IND1 R0-G1 MD5 88ae6ac64dd099e43e111c2c9236c472 M3/scripts/m3_observer_30Hz.m -> PASS
+stub inside own log
+MS04-IND1 PASS in 0.1 s; 3 file(s) copied to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS04-IND1; outputs complete and copies verified: PASS
+MS04-IND1 worktree removed
+R0-M3M4-26b (run) finished 22-Dec-2026 07:37:58. Overall: FAIL. Outputs: <tmp>/repo/reproduction/R0_2026b_M3M4/out
+--- files under out/ or the smoke folder
+./MANIFEST.csv
+./MS03-IND1/M3/experiments/ind1_p08b/MS03_IND1_20261222_073757.mat
+./MS03-IND1/M3/experiments/ind1_p08b/MS03_IND1_20261222_073757.png
+./MS03-IND1/M3/experiments/ind1_p08b/MS03_IND1_log_20261222_073757.txt
+./MS03-IND1/MS03-IND1_console.txt
+./MS03-SUITE_STOPPED_20261222_073756/MS03-SUITE_console.txt
+./MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073758.mat
+./MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073758.png
+./MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261222_073758.txt
+./MS04-IND1/MS04-IND1_console.txt
+./R0_batch_run_log.txt
+--- MANIFEST.csv
+exp_id,file,kind,written_this_run,bytes,md5_worktree,md5_copy,copy_ok
+MS03-SUITE,M3/experiments/M3_discrete_30Hz_verification\.mat,expected_0_found,0,0,missing,,0
+MS03-SUITE,M3/06_RESULTS_MAT/M3_discrete_30Hz_verification\.mat,expected_0_found,0,0,missing,,0
+MS03-SUITE,M3/model/M3_DiscreteObserver_30Hz\.slx,expected_0_found,0,0,missing,,0
+MS03-IND1,M3/experiments/ind1_p08b/MS03_IND1_20261222_073757.mat,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-IND1,M3/experiments/ind1_p08b/MS03_IND1_20261222_073757.png,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-IND1,M3/experiments/ind1_p08b/MS03_IND1_log_20261222_073757.txt,expected,1,20,53c876369b7cdb9dcf067ffd693d8e8e,53c876369b7cdb9dcf067ffd693d8e8e,1
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073758.mat,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073758.png,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261222_073758.txt,expected,1,20,53c876369b7cdb9dcf067ffd693d8e8e,53c876369b7cdb9dcf067ffd693d8e8e,1
+--- clone clean apart from out/: 0 change(s); worktrees left: 1
+##### the MS04 stub stops with an error
+R0-M3M4-26b (run)  20261222_073758
+MATLAB 8.4.0 | computer x86_64-pc-linux-gnu | tempdir <tmp>/tmp/ | working folder <tmp>/tmp/oct-AUVUuu
+Clocks: session 22-Dec-2026 07:37:58 | file system 22-Dec-2026 07:37:58 (outputs are dated by the file system, and so is t0)
+==== MS03-SUITE  (run)  22-Dec-2026 07:37:59
+MS03-SUITE worktree <tmp>/tmp/r0wt_MS03_SUITE_20261222_073758 at run commit ac03d32157757f85656be6f4b6d8332820a8f5a5: clean; 3 archived output(s) deleted from the worktree; none of the outputs present
+MS03-SUITE R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS03-SUITE R0-G1 MD5 ef21f00f98a97d95d740896a08ac4a39 M3/scripts/build_M3_DiscreteObserver_30Hz.m -> PASS
+MS03-SUITE R0-G1 MD5 458d5f1afc81ae7291a7aaad852dc12a M2/model/M2_TorqueDriven.slx -> PASS
+suite stub
+MS03-SUITE PASS in 0.0 s; 3 file(s) copied to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS03-SUITE; outputs complete and copies verified: PASS
+MS03-SUITE worktree removed
+==== MS03-IND1  (run)  22-Dec-2026 07:37:59
+MS03-IND1 worktree <tmp>/tmp/r0wt_MS03_IND1_20261222_073758 at run commit ac03d32157757f85656be6f4b6d8332820a8f5a5: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS03-IND1 R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS03-IND1 R0-G1 MD5 a5e1abb737417f6361d4bc63ca35ddd8 M3/scripts/run_MS03_IND1_on_P08B.m -> PASS
+MS03-IND1 R0-G1 MD5 88ae6ac64dd099e43e111c2c9236c472 M3/scripts/m3_observer_30Hz.m -> PASS
+stub inside own log
+MS03-IND1 PASS in 0.1 s; 3 file(s) copied to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS03-IND1; outputs complete and copies verified: PASS
+MS03-IND1 worktree removed
+==== MS04-IND1  (run)  22-Dec-2026 07:37:59
+MS04-IND1 worktree <tmp>/tmp/r0wt_MS04_IND1_20261222_073758 at run commit ac03d32157757f85656be6f4b6d8332820a8f5a5: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS04-IND1 R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS04-IND1 R0-G1 MD5 33b5476aec8acaef2967e48256a33b85 M4/scripts/run_MS04_IND1_noise_on_P08B.m -> PASS
+MS04-IND1 R0-G1 MD5 88ae6ac64dd099e43e111c2c9236c472 M3/scripts/m3_observer_30Hz.m -> PASS
+MS04-IND1 STOPPED: stub failure
+MS04-IND1 FAIL in 0.3 s; 3 file(s) copied to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS04-IND1; outputs complete and copies verified: FAIL
+MS04-IND1 worktree KEPT for inspection: <tmp>/tmp/r0wt_MS04_IND1_20261222_073758
+MS04-IND1 outputs of the stopped attempt moved to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS04-IND1_STOPPED_20261222_073758
+R0-M3M4-26b (run) finished 22-Dec-2026 07:38:00. Overall: FAIL. Outputs: <tmp>/repo/reproduction/R0_2026b_M3M4/out
+--- files under out/ or the smoke folder
+./MANIFEST.csv
+./MS03-IND1/M3/experiments/ind1_p08b/MS03_IND1_20261222_073759.mat
+./MS03-IND1/M3/experiments/ind1_p08b/MS03_IND1_20261222_073759.png
+./MS03-IND1/M3/experiments/ind1_p08b/MS03_IND1_log_20261222_073759.txt
+./MS03-IND1/MS03-IND1_console.txt
+./MS03-SUITE/M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat
+./MS03-SUITE/M3/experiments/M3_discrete_30Hz_verification.mat
+./MS03-SUITE/M3/model/M3_DiscreteObserver_30Hz.slx
+./MS03-SUITE/MS03-SUITE_console.txt
+./MS04-IND1_STOPPED_20261222_073758/MS04-IND1_console.txt
+./R0_batch_run_log.txt
+--- MANIFEST.csv
+exp_id,file,kind,written_this_run,bytes,md5_worktree,md5_copy,copy_ok
+MS03-SUITE,M3/experiments/M3_discrete_30Hz_verification.mat,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-SUITE,M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-SUITE,M3/model/M3_DiscreteObserver_30Hz.slx,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-IND1,M3/experiments/ind1_p08b/MS03_IND1_20261222_073759.mat,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-IND1,M3/experiments/ind1_p08b/MS03_IND1_20261222_073759.png,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS03-IND1,M3/experiments/ind1_p08b/MS03_IND1_log_20261222_073759.txt,expected,1,20,53c876369b7cdb9dcf067ffd693d8e8e,53c876369b7cdb9dcf067ffd693d8e8e,1
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_\d{8}_\d{6}\.mat,expected_0_found,0,0,missing,,0
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_\d{8}_\d{6}\.png,expected_0_found,0,0,missing,,0
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_log_\d{8}_\d{6}\.txt,expected_0_found,0,0,missing,,0
+--- clone clean apart from out/: 0 change(s); worktrees left: 1
+##### restart at MS04-IND1
+R0-M3M4-26b (run)  20261222_073800
+MATLAB 8.4.0 | computer x86_64-pc-linux-gnu | tempdir <tmp>/tmp/ | working folder <tmp>/tmp/oct-gdHJRX
+Clocks: session 22-Dec-2026 07:38:00 | file system 22-Dec-2026 07:38:00 (outputs are dated by the file system, and so is t0)
+==== MS04-IND1  (run)  22-Dec-2026 07:38:01
+MS04-IND1 worktree <tmp>/tmp/r0wt_MS04_IND1_20261222_073800 at run commit 08b67964416668d49742db8c17646d66f0920546: clean; 0 archived output(s) deleted from the worktree; none of the outputs present
+MS04-IND1 R0-G1 MD5 401b30e3b8b5d629635a5c613cdb7919 M1/scripts/shovel_params.m -> PASS
+MS04-IND1 R0-G1 MD5 5b2036ad1535ff9861504b3112dff673 M4/scripts/run_MS04_IND1_noise_on_P08B.m -> PASS
+MS04-IND1 R0-G1 MD5 88ae6ac64dd099e43e111c2c9236c472 M3/scripts/m3_observer_30Hz.m -> PASS
+stub inside own log
+MS04-IND1 PASS in 0.1 s; 3 file(s) copied to <tmp>/repo/reproduction/R0_2026b_M3M4/out/MS04-IND1; outputs complete and copies verified: PASS
+MS04-IND1 worktree removed
+R0-M3M4-26b (run) finished 22-Dec-2026 07:38:01. Overall: PASS. Outputs: <tmp>/repo/reproduction/R0_2026b_M3M4/out
+--- files under out/ or the smoke folder
+./MANIFEST.csv
+./MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073801.mat
+./MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073801.png
+./MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261222_073801.txt
+./MS04-IND1/MS04-IND1_console.txt
+./R0_batch_run_log.txt
+--- MANIFEST.csv
+exp_id,file,kind,written_this_run,bytes,md5_worktree,md5_copy,copy_ok
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073801.mat,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_20261222_073801.png,expected,1,3,22af645d1859cb5ca6da0c484f1f37ea,22af645d1859cb5ca6da0c484f1f37ea,1
+MS04-IND1,M4/experiments/ind1_p08b_noise/MS04_IND1_log_20261222_073801.txt,expected,1,20,53c876369b7cdb9dcf067ffd693d8e8e,53c876369b7cdb9dcf067ffd693d8e8e,1
+--- clone clean apart from out/: 0 change(s); worktrees left: 0
+##### unknown experiment
+R0-M3M4-26b (run)  20261222_073802
+MATLAB 8.4.0 | computer x86_64-pc-linux-gnu | tempdir <tmp>/tmp/ | working folder <tmp>/tmp/oct-48huyV
+Clocks: session 22-Dec-2026 07:38:02 | file system 22-Dec-2026 07:38:02 (outputs are dated by the file system, and so is t0)
+ERROR R0:startAt Unknown experiment XX.
+--- files under out/ or the smoke folder
+./R0_batch_run_log.txt
+--- MANIFEST.csv
+cat: MANIFEST.csv: No such file or directory
+--- clone clean apart from out/: 0 change(s); worktrees left: 0
