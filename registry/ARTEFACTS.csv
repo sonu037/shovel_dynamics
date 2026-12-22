@@ -1283,7 +1283,7 @@ reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P03-rev2/unex
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P04-rev2/MS02P04-rev2_console.txt,reproduction,R0-M1M2-26b,other,1264,3860e038020d0b71b03615c57c11439c4bd59d20,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/MS02P04-rev2/unexpected/M2/experiments/04_frequency_sweep/rev2/R0_SMOKE_DUMMY.txt,reproduction,R0-M1M2-26b,other,22,fdacf3e79ec31ff66dfd2dd89fd476267567c37d,,4733979,2026-12-21
 reproduction/R0_2026b_M1M2/smoke_logs/R0_smoke_20261221_113219/R0_batch_smoke_log.txt,reproduction,R0-M1M2-26b,log,8154,dab714e3c83063d8fa093ad98c1ad95e66c4febb,,4733979,2026-12-21
-reproduction/R0_2026b_M3M4/SPEC.md,reproduction,R0-M3M4-26b,spec,12650,45cbd17d76ab16cbefc9a518055382a92220013c,,543d9cc,2026-12-22
+reproduction/R0_2026b_M3M4/SPEC.md,reproduction,R0-M3M4-26b,spec,13105,67aa777a9460ca5e980f5804676d56ac1e034c6c,,543d9cc,2026-12-22
 reproduction/R0_2026b_M3M4/code_tests/test_compare.py,reproduction,R0-M3M4-26b,script,5711,f91156f3af8153b0701b7251c8a6a223aaa96c57,,543d9cc,2026-12-22
 reproduction/R0_2026b_M3M4/code_tests/test_compare_output.txt,reproduction,R0-M3M4-26b,log,2914,b8ec9cbd269c9fa4904b6dfbd41fe3644e3ebfd9,,543d9cc,2026-12-22
 reproduction/R0_2026b_M3M4/code_tests/test_driver_octave.sh,reproduction,R0-M3M4-26b,script,5055,73e515b287db88beb26ecbb81d762b14274bcef2,,543d9cc,2026-12-22
@@ -1291,7 +1291,7 @@ reproduction/R0_2026b_M3M4/code_tests/test_driver_octave_output.txt,reproduction
 reproduction/R0_2026b_M3M4/compare_R0_M3M4.py,reproduction,R0-M3M4-26b,script,13016,0ec52b00f9559a5a28bd58c016df5534fc247d9e,,543d9cc,2026-12-22
 reproduction/R0_2026b_M3M4/experiments.json,reproduction,R0-M3M4-26b,data,11899,7f14dbf3ff922458f9dc62f3eae294ad15c618db,,543d9cc,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,231169,14f0c425b97e19787af3f51596a45cdaa1c1ed18,,67680e6,2026-07-08
+research_log.md,(root),,document,231300,2cc527b1273a330e6d9d661e727d3e1c986acd78,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14
