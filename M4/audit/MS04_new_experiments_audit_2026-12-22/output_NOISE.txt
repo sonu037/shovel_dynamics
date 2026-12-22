@@ -1,0 +1,47 @@
+A. Numbers printed in RESULTS.md against the JSON (rounded as printed)
+  144 printed values compared, 0 different
+
+B. Impact data
+  ok   E0: logged load - specified load [N]: 2.84e-09 (limit 0.1)
+  ok   E0: momentum balance of the logged motion away from the edges, rms [kN at the bail]: 0.000958 (limit 0.1)
+       same with the edges: rms 0.237 kN (30 Hz samples cannot follow a 0.05 s ramp exactly)
+  ok   E1: logged load - specified load [N]: 2.84e-09 (limit 0.1)
+  ok   E1: momentum balance of the logged motion away from the edges, rms [kN at the bail]: 0.000958 (limit 0.1)
+       same with the edges: rms 0.233 kN (30 Hz samples cannot follow a 0.05 s ramp exactly)
+
+C. Kalman setting from the rule
+  ok   lambda 1810.190, archive 1810.190, relative difference: 2.43e-13 (limit 1e-06)
+       K3 at mid-stroke: 1.5e6/(D 3e-3) = 152 (E0), 223 (E1) 1/s^3
+       largest amplification of a load, 0.5 to 60 rad/s: KE 1.58 at 10.0 rad/s; low-pass 1.00; momentum observer 1.00
+
+D. Noise-induced error without random numbers (sine load; true and wrong parameters), against the medians of the 200 records
+  ok   E0: noise-free bias of all arms, own code - archive [kN]: 1.07e-14 (limit 1e-06)
+  ok   E1: noise-free bias of all arms, own code - archive [kN]: 7.11e-15 (limit 1e-06)
+  Expected rms [kN] at C2 (archive median)   and the largest relative difference over all nine levels
+  true  E0   RAW 68.60 (68.65) 0.1 %   B 27.19 (27.26) 0.3 %   BW 11.68 (11.67) 0.4 %   KE 14.30 (14.31) 0.1 %   K3 4.31 (4.30) 0.4 %
+  true  E1   RAW 33.40 (33.41) 0.3 %   B 13.29 (13.29) 0.3 %   BW 5.82 (5.83) 0.2 %   KE 7.15 (7.14) 0.2 %   K3 2.94 (2.94) 0.8 %
+  wrong E0   RAW 73.08 (73.14) 0.1 %   B 28.96 (29.04) 0.3 %   BW 12.43 (12.41) 0.4 %   KE 15.20 (15.22) 0.1 %   K3 4.43 (4.41) 0.4 %
+  wrong E1   RAW 35.78 (35.79) 0.3 %   B 14.23 (14.23) 0.3 %   BW 6.21 (6.22) 0.2 %   KE 7.62 (7.61) 0.2 %   K3 3.01 (3.01) 0.8 %
+  ok   largest relative difference between the exact expectation and the archived median, 180 values: 0.00845 (limit 0.03)
+
+E. DIAGNOSTICS, not pre-registered, not quotable
+  E1. Impact load, level C2. The bandwidth of the Kalman filter is moved until its noise-free error equals that of the low-pass
+      E0 low-pass   10 rad/s: noise-free  9.88, noise  4.92 kN | KE at  6.82 rad/s: noise  3.28 | B at  5.86 rad/s: noise  9.09
+      E0 low-pass   20 rad/s: noise-free  5.89, noise 11.68 kN | KE at 12.20 rad/s: noise  7.13 | B at 10.60 rad/s: noise 15.72
+      E0 low-pass   40 rad/s: noise-free  3.59, noise 26.11 kN | KE at 21.62 rad/s: noise 15.96 | B at 18.85 rad/s: noise 25.91
+      E1 low-pass   10 rad/s: noise-free  9.86, noise  2.57 kN | KE at  6.82 rad/s: noise  1.89 | B at  5.85 rad/s: noise  4.50
+      E1 low-pass   20 rad/s: noise-free  5.87, noise  5.82 kN | KE at 12.22 rad/s: noise  3.72 | B at 10.59 rad/s: noise  7.71
+      E1 low-pass   40 rad/s: noise-free  3.58, noise 12.80 kN | KE at 21.67 rad/s: noise  7.97 | B at 18.85 rad/s: noise 12.66
+  E2. Same, but equal error in the second after each edge
+      E0 low-pass 20 rad/s: noise-free edge error 10.19 kN | KE at 16.23 rad/s: noise 10.64 | B at  9.41 rad/s: noise 14.12 (low-pass 11.68)
+      E1 low-pass 20 rad/s: noise-free edge error 10.14 kN | KE at 16.32 rad/s: noise  5.43 | B at  9.40 rad/s: noise  6.93 (low-pass  5.82)
+  E3. Where the load noise comes from if the speed is taken from the 12-bit motor encoder of MS04-IND1 and MS04-EIV instead of a sensor with the assumed noise
+      encoder step at the joint 6.39 urad; speed by backward difference over 1/30 s: error 0.078 mrad/s rms, against 1, 3 and 10 mrad/s in the levels
+      E0  B encoder 0.804, torque noise T2 2.14, assumed speed noise V2 27.15 kN;  BW encoder 0.178, torque noise T2 2.00, assumed speed noise V2 11.49 kN;  KE encoder 0.257, torque noise T2 2.58, assumed speed noise V2 14.07 kN;  K3 encoder 0.048, torque noise T2 1.78, assumed speed noise V2 3.92 kN;
+      E1  B encoder 0.388, torque noise T2 1.74, assumed speed noise V2 13.18 kN;  BW encoder 0.086, torque noise T2 1.62, assumed speed noise V2 5.60 kN;  KE encoder 0.124, torque noise T2 2.08, assumed speed noise V2 6.82 kN;  K3 encoder 0.033, torque noise T2 1.54, assumed speed noise V2 2.51 kN;
+  E4. What a calibration leaves (MS04-EIV, IV, 97.5 % of the calibrations) beside the noise of the estimate (this archive, KE and K3, true parameters), kN, E0 / E1
+      C1: after calibration 0.09 / 0.08; noise KE 4.77 / 2.38, K3 1.43 / 0.98; uncalibrated wrong set 21.9 / 21.3
+      C2: after calibration 0.26 / 0.23; noise KE 14.31 / 7.14, K3 4.30 / 2.94; uncalibrated wrong set 21.9 / 21.3
+      C3: after calibration 0.89 / 0.79; noise KE 47.71 / 23.81, K3 14.33 / 9.80; uncalibrated wrong set 21.9 / 21.3
+
+checks failed: 0
