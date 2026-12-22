@@ -389,6 +389,17 @@ M2/experiments/08_held_out/rev2/Test2_rev2/diagnose_test2_stored_residuals.m,M2,
 M2/experiments/08_held_out/rev2/Test2_rev2/diagnose_test2_stored_residuals_output.txt,M2,MS02-TEST2-rev2,log,1255,968390d2fc35728f3aa6a241fa1429629053d24b,,a90cfc7,2026-12-19
 M2/experiments/08_held_out/rev2/ms02p08b_closedloop_check.py,M2,MS02P08B-rev2,script,3390,05370aa8853ff0b3e0865fba352c14b5ce6ec706,,6d86cc9,2026-11-18
 M2/experiments/08_held_out/rev2/ms02p08b_predict.py,M2,MS02P08B-rev2,script,2113,2edbf4f0a28af95505bbe99763a6da2e37892b04,,6d86cc9,2026-11-18
+M2/experiments/09_rope_rack_plant/design/g1_checks.py,M2,G1,script,10720,c0b8c510ca82c48c8be753be827dbcf27ae6bd11,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/design/g1_checks_output.txt,M2,G1,log,1024,f6a20a8136606829943e8a09277d59b526f0bdb0,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/design/g1_envelope.py,M2,G1,script,3756,456cc8a42f830e48005cdbad54dad1b6a07a4a83,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/design/g1_envelope_output.txt,M2,G1,log,2209,5fc6e97160eb7cc2449d17e2bb92dbe057a3a84a,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/design/g1_fig1_geometry.png,M2,G1,figure,227204,d38335713a25e64f342c0ef464141702f2c90b9a,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/design/g1_fig2_predicted_errors.png,M2,G1,figure,246153,24265d7990beee70636acfdcf3777df3551a967b,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/design/g1_figures.py,M2,G1,script,8030,6c68b89146a06f72cba84bb445adc07a13210903,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/design/g1_model.py,M2,G1,script,12598,67f8eda69e5e91b998f526031a130da1ecdb3319,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/design/g1_predict.py,M2,G1,script,10162,7464ac150670e00ba63b573d2c2fc4c8d0798bb5,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/design/g1_predict_output.txt,M2,G1,log,17009,6d749554665d379a3e83b3c6917533d56f2577a6,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/rev1/SPEC.md,M2,G1,spec,23329,febc3b1e3c329fb6257ab05244ee1a7ee206ffb8,,fd7956f,2026-12-22
 M2/figures/M2_fig1_station_confounding.fig,M2,M2-FIGS-LEGACY,figure,169536,c21d739db96c60a906160d41054a6701a4a120d4,,01c2a44,2026-08-25
 M2/figures/M2_fig1_station_confounding.pdf,M2,M2-FIGS-LEGACY,figure,513947,15e876bb6afb7c1ce7982e485822944058f862f9,,01c2a44,2026-08-25
 M2/figures/M2_fig1_station_confounding.png,M2,M2-FIGS-LEGACY,figure,499886,3ef1011b3518ed6d80852d9af11dcace4aa23b57,,01c2a44,2026-08-25
@@ -1367,7 +1378,7 @@ reproduction/R0_2026b_M3M4/out/MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND
 reproduction/R0_2026b_M3M4/out/MS04-IND1/MS04-IND1_console.txt,reproduction,R0-M3M4-26b,other,1068,825e5f12edc4089ba362f34a8a79f7d92ff445ce,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/out/R0_batch_run_log.txt,reproduction,R0-M3M4-26b,log,5436,f81934f65a201a79e6990a9ced078cb2a9f14c93,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,236164,dafab1193327640591f6d1da12789c8f40469f93,,67680e6,2026-07-08
+research_log.md,(root),,document,237618,aa1c328642f4f91e7c3b81881cad2d5fab6d1526,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14

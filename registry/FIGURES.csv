@@ -68,6 +68,8 @@ M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F2_bias_vs_dc.pdf,MS02P07
 M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F2_bias_vs_dc.png,MS02P07-rev2,png,119557,404b7f902a39aa2b9a6d874b002c97be32bc2199,029e0ff,M2/scripts/plot_MS02P07_rev2.m,from-data,,MS02P07_rev2_figures_log.txt in folder.
 M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F3_error_vs_Ln.pdf,MS02P07-rev2,pdf,28635,a6a8cf4ab4850338c85e0f5342eb90a4a2220167,029e0ff,M2/scripts/plot_MS02P07_rev2.m,from-data,,MS02P07_rev2_figures_log.txt in folder.
 M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F3_error_vs_Ln.png,MS02P07-rev2,png,74153,2f1b2c6dc03c11c38ea84ca9dd374756c5a82872,029e0ff,M2/scripts/plot_MS02P07_rev2.m,from-data,,MS02P07_rev2_figures_log.txt in folder.
+M2/experiments/09_rope_rack_plant/design/g1_fig1_geometry.png,G1,png,227204,d38335713a25e64f342c0ef464141702f2c90b9a,fd7956f,,unverified,,
+M2/experiments/09_rope_rack_plant/design/g1_fig2_predicted_errors.png,G1,png,246153,24265d7990beee70636acfdcf3777df3551a967b,fd7956f,,unverified,,
 M2/figures/M2_fig1_station_confounding.fig,M2-FIGS-LEGACY,fig,169536,c21d739db96c60a906160d41054a6701a4a120d4,01c2a44,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
 M2/figures/M2_fig1_station_confounding.pdf,M2-FIGS-LEGACY,pdf,513947,15e876bb6afb7c1ce7982e485822944058f862f9,01c2a44,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
 M2/figures/M2_fig1_station_confounding.png,M2-FIGS-LEGACY,png,499886,3ef1011b3518ed6d80852d9af11dcace4aa23b57,01c2a44,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
