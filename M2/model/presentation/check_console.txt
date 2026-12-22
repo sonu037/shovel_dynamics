@@ -1,0 +1,22 @@
+   22-Dec-2026 12:20:03
+
+26.2.0.3468271 (R2026b) Update 2
+A copy of the original file "M2_TorqueDriven_Presentation_Fy.slx" has been created because it was last saved in an earlier version of Simulink. To recover the original version, rename the file "M2_TorqueDriven_Presentation_Fy.slx.r2025b" as "M2_TorqueDriven_Presentation_Fy.slx".
+
+You can turn this feature off using the <a href="matlab:Simulink.internal.showprefs">Simulink Settings</a>. Click <a href="matlab:Simulink.internal.setPreferenceFlag('SimulinkShowPersistentBackupNotification', false)">here</a> if you don't want to see this message again.
+Wrote /tmp/pres/M2_TorqueDriven_Presentation_Fy.slx (MD5 8c429e4057ddca1572a9822191b9482d), 63 original blocks copied
+1 settings     63 blocks, 870 parameters               PASS
+2 connections  88 port entries                          PASS
+3 model settings  612 compared                            PASS
+4 simulation E0, 65 s: 15 of 15 signals bit-identical, largest difference 0.00e+00 of peak  PASS
+4 simulation E1, 65 s: 15 of 15 signals bit-identical, largest difference 0.00e+00 of peak  PASS
+OVERALL PASS
+Wrote /tmp/pres/M2_TorqueDriven_Presentation_FxFy.slx (MD5 496af5d4579b2a7b568ed01ac780738c), 67 original blocks copied
+1 settings     67 blocks, 891 parameters               PASS
+2 connections  93 port entries                          PASS
+3 model settings  612 compared                            PASS
+4 simulation E0, 65 s: 15 of 15 signals bit-identical, largest difference 0.00e+00 of peak  PASS
+4 simulation E1, 65 s: 15 of 15 signals bit-identical, largest difference 0.00e+00 of peak  PASS
+OVERALL PASS
+   22-Dec-2026 12:20:37
+
