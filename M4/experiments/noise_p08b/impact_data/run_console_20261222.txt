@@ -1,0 +1,21 @@
+/tmp/tp0f68fa2d_9b34_45a1_9f04_565d144d3e5c
+   22-Dec-2026 11:11:32
+
+MS04-NOISE impact data  20261222_111134 UTC  commit 8a5c4055526d5186b97299859120fb5384184221  clean 1  smoke 0
+MATLAB 26.2.0.3468271 (R2026b) Update 2
+Input MD5s match (model, P08B data)
+G0 plant read-back -> PASS
+I1 load path: Sine Wave2 + Impact pulses -> Sum -> Converter2 and outF -> PASS
+   simulated 65 s in 6.8 s wall time
+E0 pulses off  H1 same as the saved P08B signals: largest relative difference 1.54e-08 (limit 1e-6) -> PASS
+   simulated 65 s in 5.8 s wall time
+E0 pulses on   I2 load 1.46e-11 N (limit 0.1)  G3 wiring 0.00e+00, G4 load identity 1.82e-12 of peak (limit 1e-6) -> PASS
+   simulated 65 s in 5.3 s wall time
+E1 pulses off  H1 same as the saved P08B signals: largest relative difference 2.59e-08 (limit 1e-6) -> PASS
+   simulated 65 s in 5.6 s wall time
+E1 pulses on   I2 load 1.46e-11 N (limit 0.1)  G3 wiring 0.00e+00, G4 load identity 1.59e-12 of peak (limit 1e-6) -> PASS
+Model file unchanged on disk -> PASS
+GATES OVERALL: PASS
+Saved /MATLAB Drive/shovel_dynamics/M4/experiments/noise_p08b/impact_data/MS04_NOISE_impact.mat  (MD5 8e2225628e2eb85c346be8efb186345f)
+   22-Dec-2026 11:12:02
+

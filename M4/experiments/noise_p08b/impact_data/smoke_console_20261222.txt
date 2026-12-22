@@ -1,0 +1,13 @@
+   22-Dec-2026 11:10:19
+
+MS04-NOISE impact data  20261222_111021 UTC  commit 8a5c4055526d5186b97299859120fb5384184221  clean 1  smoke 1
+MATLAB 26.2.0.3468271 (R2026b) Update 2
+Input MD5s match (model, P08B data)
+G0 plant read-back -> PASS
+I1 load path: Sine Wave2 + Impact pulses -> Sum -> Converter2 and outF -> PASS
+   simulated 12 s in 8.9 s wall time
+E0 pulses on   I2 load 1.46e-11 N (limit 0.1)  G3 wiring 0.00e+00, G4 load identity 1.82e-12 of peak (limit 1e-6) -> PASS
+Model file unchanged on disk -> PASS
+GATES OVERALL: PASS
+   22-Dec-2026 11:10:47
+

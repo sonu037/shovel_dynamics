@@ -1,0 +1,20 @@
+   22-Dec-2026 10:59:24
+
+cd('/MATLAB Drive/shovel_dynamics'); movefile('reproduction/R0_2026b_M3M4/out','/MATLAB Drive/r0_m3m4_logs/out_moved_20261222'); [~,o]=system('git rev-parse HEAD; git fetch origin claude/project-thread-n7ihiq 2>&1; git rev-parse FETCH_HEAD; git checkout --detach 8a5c405 2>&1 | tail -3'); disp(o); disp(datetime('now','TimeZone','UTC'))
+eb8019e7ef94536d9851cb4d5e37afdb8c1f32ec
+From https://github.com/sonu037/shovel_dynamics
+ * branch            claude/project-thread-n7ihiq -> FETCH_HEAD
+8a5c4055526d5186b97299859120fb5384184221
+Previous HEAD position was eb8019e lock(R0-M3M4-26b): specification locked after Suhail's typed yes (22 Dec 2026, 08:42 UTC)
+HEAD is now at 8a5c405 registry: ARTEFACTS and FIGURES after the MS04-EIV records
+
+   22-Dec-2026 11:08:41
+
+[~,o]=system('git status --porcelain --untracked-files=all; echo STATUS_DONE; md5sum M4/experiments/noise_p08b/*.m M2/model/M2_TorqueDriven_Validation.slx; ls M4/experiments/noise_p08b'); disp(o); disp(datetime('now','TimeZone','UTC')); diary off
+STATUS_DONE
+9d7a5cc1baef0a86b2536951185c3bac  M4/experiments/noise_p08b/run_MS04_NOISE_impact.m
+902455804eb0efb7f6f341e74b52bc7b  M2/model/M2_TorqueDriven_Validation.slx
+SPEC.md	 code_tests  design  noise_lib.py  run_MS04_NOISE.py  run_MS04_NOISE_impact.m  standin.py
+
+   22-Dec-2026 11:09:44
+
