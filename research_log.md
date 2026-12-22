@@ -3071,6 +3071,25 @@ not deleted, with the supersession recorded in place.
 - Lock commit, smoke, run on MATLAB Online R2026b, comparison.
 
 ---
+## 2026-12-22 — Phase 2: M3 and M4 audits accepted, records corrected (nothing run)
+
+**What was done:**
+- Suhail accepted both audits (card, 08:22 UTC: "Accept statuses and rerun plan"). Applied to the registry, `claims.md`,
+  `M3/README.md`, `M4_README.md` and `registry/PAPERS.md` as dated corrections; old values stay readable in the notes.
+- The M4 final report carries a "superseded" banner (.md, .html, new first page of the .pdf).
+
+**Key result:**
+- Audited: MS03-SUITE (code check), MS03-IND1, MS04-IND1. Superseded: MS04P01. Withdrawn: MS04P06. Not quotable:
+  MS03-TEST1, MS03-TEST9, MS04P02 to P05.
+- Correction to this log: the entry for MS03-IND1 (18 Nov) gives the crowd rms with wrong parameters as 18.66 kN; it is 18.65 (M3A-20).
+
+**Decisions & why:**
+- The acceptance covers statuses, corrections and the writing of specs. It approves no run.
+
+**Next step:**
+- Typed yes for R0-M3M4-26b; specs for MS04-NOISE and MS04-EIV.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

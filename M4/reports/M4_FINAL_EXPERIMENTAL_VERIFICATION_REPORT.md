@@ -1,3 +1,5 @@
+> **SUPERSEDED 22 December 2026.** Do not quote this report. It gives values of 10 and 11 November that differ from the current archives, and it says the suite ran "against physical plant models", while the test data came from the observer's own equations. The Kalman filter results describe a setting about 30 times too slow. See the audit: `M4/audit/MS04_audit_2026-12-22/AUDIT.md` (finding M4A-23). The text below is unchanged.
+
 # MILESTONE 4: SENSOR NOISE, UNCERTAINTY & ERRORS-IN-VARIABLES (EIV)
 ## Comprehensive Research Verification, Experimental Suite Audit & Acceptance Verdict
 **Project:** AI-Enabled Platform for Diagnosis, Prognosis and Health Management of Mining Electrical Systems: Case Study on Dragline / Electric Rope Shovel  

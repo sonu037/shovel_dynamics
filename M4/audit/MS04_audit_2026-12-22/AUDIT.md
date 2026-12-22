@@ -2,8 +2,8 @@
 
 Date: 22 December 2026 (master plan Phase 2). Branch `claude/project-thread-n7ihiq`, tree audited: `7e13549`.
 Method: as in the P05 audit of 20 Dec and the M3 audit of today
-(`M3/audit/MS03_audit_2026-12-22/`, whose `gmo_check.py` is used here). **Draft: no status, `claims.md` row or README is
-changed until Suhail agrees.** No project experiment was run. Calculations that go beyond a recomputation are marked
+(`M3/audit/MS03_audit_2026-12-22/`, whose `gmo_check.py` is used here). **Accepted by Suhail on 22 December 2026, 08:22 UTC; see
+section 8.** (Until then: draft, no status, `claims.md` row or README changed.) No project experiment was run. Calculations that go beyond a recomputation are marked
 *diagnostic*: they explain a saved number, were not pre-registered, and may not be quoted.
 
 ## Verdict
@@ -179,3 +179,17 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 3. **New EIV experiment (replaces P03):** the instrument is built from a simulation with wrong parameters; all seven parameters reported; scatter of a
    single data set reported beside the bias; several noise levels. 4,000 trials took seconds here, so **Param Shakti is not needed**.
 4. **P01, P04, P06:** no run. P04's plan entry (R0) can be dropped for the same reason as P02's.
+
+## 8. Decision (added 22 December 2026)
+
+Suhail chose "Accept statuses and rerun plan" on the decision card (08:22 UTC, for this report and the M3 report together). This accepts
+the proposed statuses, the corrections of section 5 and the rerun plan. It does **not** approve any run: each run waits for a typed yes to its own spec.
+
+| Applied | Where |
+|---|---|
+| MS04-IND1 Audited with limits; P01 Superseded by MS04-IND1; P06 Withdrawn; P02 to P05 stay Recorded, not quotable | `registry/EXPERIMENTS.csv` |
+| Section 5, all lines | `claims.md`, `M4_README.md`, `M3/README.md`, dated 2026-12-22 |
+| "Superseded" banner on the final report: first lines of the .md and .html, new first page of the .pdf; the nine old pages are unchanged | `M4/reports/` |
+| Results commits of P01 to P06, now from the full history | `registry/EXPERIMENTS.csv` |
+| New experiments named MS04-NOISE (replaces P02, P05, P06) and MS04-EIV (replaces P03) | specs to follow |
+| Not yet done: the paper draft, M4A-5 (Phase 4) | |

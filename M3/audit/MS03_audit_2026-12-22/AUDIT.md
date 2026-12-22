@@ -3,7 +3,7 @@
 Date: 22 December 2026 (master plan Phase 2). Branch `claude/project-thread-n7ihiq`, tree audited: `7e13549`.
 Method: as in the P05 audit of 20 Dec. Every file is listed and read; every quoted number is recomputed from the
 saved archives by a second implementation, written from the equations, in this folder; the documents are checked
-line by line against the archives. **Draft: no status, `claims.md` row or README is changed until Suhail agrees.**
+line by line against the archives. **Accepted by Suhail on 22 December 2026, 08:22 UTC; see section 8.** (Until then: draft, no status, `claims.md` row or README changed.)
 No project experiment was run. Calculations that go beyond a recomputation are marked *diagnostic* and may not be quoted.
 
 ## Verdict
@@ -140,3 +140,16 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
   It closes M3A-11. Short spec for a typed yes, with round-off bounds fixed beforehand (lesson of R0-M1M2-26b).
 - **Test1:** no rerun now. Redesign inside M7 with wrong parameters, a sourced payload centre and a spec.
 - **Test9:** no rerun. If paper B needs the friction question, make it one case of the new M4 noise experiment.
+
+## 8. Decision (added 22 December 2026)
+
+Suhail chose "Accept statuses and rerun plan" on the decision card (08:22 UTC, for this report and the M4 report together). This accepts
+the proposed statuses, the corrections of section 6 and the rerun plan. It does **not** approve any run: each run waits for a typed yes to its own spec.
+
+| Applied | Where |
+|---|---|
+| MS03-SUITE and MS03-IND1 are Audited, with the limits of section 5; Test1 and Test9 stay Recorded, not quotable | `registry/EXPERIMENTS.csv` |
+| Section 6, all lines except the paper draft | `claims.md`, `M3/README.md`, dated 2026-12-22 |
+| Results commits of M1-S1 and M1-TRIM (M3A-19), now from the full history; "first in git 16 Nov" for M1-S1 was the same error (8 July) | `registry/EXPERIMENTS.csv` |
+| Paper B table | `registry/PAPERS.md` |
+| Not yet done: the paper draft (Phase 4) | |
