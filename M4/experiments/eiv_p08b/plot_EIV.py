@@ -2,7 +2,7 @@
 
 Left: error of the inertia Izz (mean of 1,000 calibrations, bar = plus/minus the sd of ONE calibration).
 Right: Fy error that the parameter errors alone cause on motion E0 (median, line to the 97.5 % value).
-Usage: python -I plot_EIV.py        writes MS04_EIV_figure.png and .pdf
+Usage: python -I plot_EIV.py        writes MS04_EIV_figure.png and .pdf and prints the plotted values
 """
 import json
 from pathlib import Path
@@ -32,6 +32,7 @@ for j, (lev, name, col) in enumerate(LEVELS):
         f = d["Fy_E0_kN"]
         b.plot([f["median"], f["p975"]], [y, y], color=col, lw=2, solid_capstyle="round", zorder=2)
         b.plot(f["median"], y, "o", ms=6.5, color=col, mec="white", mew=1, zorder=3)
+        print(f"{lev} {arm:4s} Izz mean {m:9.2f} %, sd {s:6.2f} % | load error on E0, median {f['median']:5.2f}, 97.5 % {f['p975']:5.2f} kN")
         if arm in ("LS", "LSF"):
             a.annotate(f"{m:.0f} %".replace("-", "\u2212"), (m + s, y), xytext=(5, 0), textcoords="offset points",
                        va="center", fontsize=7.5, color=INK2)

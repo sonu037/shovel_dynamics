@@ -117,4 +117,4 @@ encoders of MS04-IND1). Two slow motions (0.05 and 0.08 Hz), which excite Izz we
 |---|---|
 | `results/MS04_EIV.log`, `.json`, `_records.npz` | outputs of the locked run, unchanged |
 | `check_EIV_tables.py`, `check_EIV_tables_output.txt` | independent check (section 4) |
-| `plot_EIV.py`, `MS04_EIV_figure.png`, `.pdf` | figure, drawn from the `.json` only |
+| `plot_EIV.py`, `MS04_EIV_figure.png`, `.pdf`, `plot_EIV_output.txt` | figure, drawn from the `.json` only, and the plotted values |

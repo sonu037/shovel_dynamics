@@ -54,6 +54,8 @@ FIG_RULES = [
     ("M3/audit_registers/", "", "unverified", ""),
     ("M4/experiments/ind1_p08b_noise/", "M4/scripts/run_MS04_IND1_noise_on_P08B.m", "run-script",
      "164446 is the official run; 182422 and 182450 are DIRTY reruns kept as a record."),
+    ("M4/experiments/eiv_p08b/", "M4/experiments/eiv_p08b/plot_EIV.py", "from-data",
+     "Drawn from results/MS04_EIV.json only; plotted values in plot_EIV_output.txt."),
     ("M4/00_design/", "", "unverified", "Design document PDF."),
     ("M4/reports/", "", "unverified", "Report PDF."),
     ("M6/reports/figures/", "M6/scripts/generate_paper3_figures.m", "unverified", "M6 is a frozen draft model."),
