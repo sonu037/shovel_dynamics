@@ -2951,6 +2951,41 @@ not deleted, with the supersession recorded in place.
   then the MS02-HLOAD build, lock, smoke and run. The P05 audit's status change still waits for the user's
   agreement.
 ---
+## 2026-12-21/22 — MS02-HLOAD: the P08B plant with a horizontal bail force
+
+**What was done:**
+- After the user's typed yes (21 Dec 13:29 UTC), on MATLAB Online R2026b Update 2: built the plant copy
+  `M2_TorqueDriven_Validation_Fx.slx` from a git worktree of draft `13a0bdc` (all builder checks passed, 14:46 UTC);
+  the laptop committed the copy and receipt as the lock (`e828cd4`). Smoke from the lock (15:06 UTC, PASS, nothing
+  saved, tree clean), then one run in a fresh session (stamp `20261221_151146`, 15:11 to 15:19 UTC). Outputs hashed
+  in a new session, downloaded, checked and pushed by the laptop the next morning (`97a02b1`, 22 Dec 05:49 UTC).
+- 22 Dec, cloud: every error table recomputed in Python from the saved 300 Hz signals (`check_HLOAD_tables.py`,
+  added after the run): equal to the MATLAB tables within 7.3e-14 kN.
+
+**Key result:**
+- GATES OVERALL PASS (A0, A1, G0, H0, B0; G1 to G4 in all six runs; H1: with F_x = 0 the copy gives the P08B
+  plant's signals exactly). P1 to P5 hold.
+- Q1: with true values the saddle-only estimate is wrong by exactly −F_x tan q3 (to 2.8e-07 N); for a 100 kN F_x
+  sine, RMS 85.5 / 76.6 kN in E0 (q3 30° to 60°) and 17.5 kN in E1 (q3 −21° to −3°).
+- Q2: the two-channel estimate recovers F_x and F_y to 2.2e-07 N.
+- Q3: with the wrong values the two-channel errors do not depend on the load (spread 0.00017 kN or less), but they
+  are not smaller: M_d +5 % gives F_y +22.67 / +18.59 kN (saddle-only +19.13 / +18.13) and F_x +3.49 / −1.75 kN;
+  c +0.05 m gives F_y +1.40 / +2.85 and F_x −1.24 / +0.62 kN; I_zz under 0.1 kN (E0 / E1). For paper A: the
+  second channel separates F_x from F_y; mass and COG must be calibrated first.
+
+**Problems:**
+- P3 (tables within ±0.005 kN of the Python prediction) agreed to 5e-07 kN, the rounding of the stored predictions.
+  The added check shows why: on the commanded motion (no closed loop) the two-channel tables change by at most
+  0.00017 kN, so for T the numbers are fixed by the motion and the equations; only the saddle-only numbers under
+  F_x (up to 0.019 kN) depend on the tracking errors. P3 is therefore not an independent test of the model class;
+  stated in RESULTS.md section 4.
+- The laptop was offline overnight and committed the run outputs on `e828cd4` before the P05 rev3 records, so
+  those records were rebased onto `97a02b1` and sent as a small add-on to the Drive bundle; pushed 05:58 UTC.
+
+**Next step:**
+- Commit these records through the laptop. Then the P05 audit and M1 findings statuses, which wait for the user's
+  agreement; then the rest of Phase 1.
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

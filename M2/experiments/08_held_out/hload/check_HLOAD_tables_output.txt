@@ -1,0 +1,53 @@
+E0_V: 18001 samples, t 5.0000 to 65.0000 s
+   none S Fy    -0.0000 /    0.0000 /    0.0000 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    -0.0000 /    0.0000 /    0.0000 | vs MATLAB 7.3e-15 kN, vs prediction 2.0e-10 kN
+   Md   S Fy   +19.1275 /   19.1404 /   19.8480 | T Fy   +22.6678 /   22.7136 /   24.4062 | T Fx    +3.4905 /    3.5324 /    4.2864 | vs MATLAB 1.8e-14 kN, vs prediction 4.4e-07 kN
+   Izz  S Fy    -0.0041 /    0.0781 /    0.1217 | T Fy    +0.0119 /    0.0405 /    0.0783 | T Fx    +0.0018 /    0.0351 /    0.0527 | vs MATLAB 5.2e-16 kN, vs prediction 4.5e-07 kN
+   c    S Fy    +2.6417 /    2.6849 /    3.3347 | T Fy    +1.4001 /    1.5728 /    2.5013 | T Fx    -1.2382 /    1.2587 /    1.4599 | vs MATLAB 7.3e-14 kN, vs prediction 3.0e-07 kN
+   all  S Fy   +21.8971 /   21.8997 /   22.3709 | T Fy   +24.1498 /   24.1587 /   24.8902 | T Fx    +2.1922 /    2.2129 /    2.7251 | vs MATLAB 5.7e-14 kN, vs prediction 4.5e-07 kN
+   P1 check: max |e_S + Fx tan q3| with true values 2.772e-07 N (MATLAB stored 2.772e-07 N)
+E0_XY: 18001 samples, t 5.0000 to 65.0000 s
+   none S Fy   +31.1093 /   85.4950 /  173.2755 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    -0.0000 /    0.0000 /    0.0000 | vs MATLAB 2.1e-14 kN, vs prediction 3.5e-07 kN
+   Md   S Fy   +50.2367 /   94.5517 /  192.7520 | T Fy   +22.6678 /   22.7136 /   24.4066 | T Fx    +3.4904 /    3.5323 /    4.2866 | vs MATLAB 5.7e-14 kN, vs prediction 4.2e-07 kN
+   Izz  S Fy   +31.1052 /   85.4329 /  173.1539 | T Fy    +0.0119 /    0.0405 /    0.0783 | T Fx    +0.0018 /    0.0351 /    0.0527 | vs MATLAB 1.4e-14 kN, vs prediction 4.2e-07 kN
+   c    S Fy   +33.7510 /   86.1260 /  175.2319 | T Fy    +1.4001 /    1.5728 /    2.5012 | T Fx    -1.2382 /    1.2586 /    1.4601 | vs MATLAB 4.3e-14 kN, vs prediction 3.4e-07 kN
+   all  S Fy   +53.0064 /   95.6493 /  194.6845 | T Fy   +24.1498 /   24.1587 /   24.8903 | T Fx    +2.1922 /    2.2129 /    2.7253 | vs MATLAB 5.7e-14 kN, vs prediction 5.0e-07 kN
+   P1 check: max |e_S + Fx tan q3| with true values 2.773e-07 N (MATLAB stored 2.773e-07 N)
+E0_X: 18001 samples, t 5.0000 to 65.0000 s
+   none S Fy   -11.3210 /   76.6042 /  170.5801 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    -0.0000 /    0.0000 /    0.0000 | vs MATLAB 2.8e-14 kN, vs prediction 4.2e-07 kN
+   Md   S Fy    +7.8065 /   75.9900 /  151.1014 | T Fy   +22.6679 /   22.7137 /   24.4053 | T Fx    +3.4903 /    3.5322 /    4.2859 | vs MATLAB 3.2e-14 kN, vs prediction 4.6e-07 kN
+   Izz  S Fy   -11.3251 /   76.6294 /  170.7014 | T Fy    +0.0119 /    0.0405 /    0.0781 | T Fx    +0.0018 /    0.0351 /    0.0527 | vs MATLAB 4.3e-14 kN, vs prediction 3.2e-07 kN
+   c    S Fy    -8.6793 /   76.4108 /  168.6229 | T Fy    +1.4001 /    1.5728 /    2.5006 | T Fx    -1.2382 /    1.2586 /    1.4599 | vs MATLAB 1.1e-14 kN, vs prediction 4.0e-07 kN
+   all  S Fy   +10.5761 /   76.5045 /  149.1677 | T Fy   +24.1499 /   24.1588 /   24.8885 | T Fx    +2.1921 /    2.2128 /    2.7247 | vs MATLAB 2.8e-14 kN, vs prediction 5.0e-07 kN
+   P1 check: max |e_S + Fx tan q3| with true values 2.770e-07 N (MATLAB stored 2.770e-07 N)
+E1_V: 18001 samples, t 5.0000 to 65.0000 s
+   none S Fy    -0.0000 /    0.0000 /    0.0000 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    -0.0000 /    0.0000 /    0.0000 | vs MATLAB 1.2e-16 kN, vs prediction 1.6e-10 kN
+   Md   S Fy   +18.1326 /   18.1332 /   18.3022 | T Fy   +18.5948 /   18.6012 /   19.3106 | T Fx    -1.7476 /    1.8786 /    2.6294 | vs MATLAB 2.8e-14 kN, vs prediction 4.6e-07 kN
+   Izz  S Fy    +0.0074 /    0.0974 /    0.1477 | T Fy    +0.0026 /    0.0909 /    0.1296 | T Fx    +0.0111 /    0.0239 /    0.0495 | vs MATLAB 2.6e-16 kN, vs prediction 4.3e-07 kN
+   c    S Fy    +3.0290 /    3.0341 /    3.2742 | T Fy    +2.8543 /    2.8546 /    2.9038 | T Fx    +0.6193 /    0.7047 /    1.0961 | vs MATLAB 5.3e-15 kN, vs prediction 3.7e-07 kN
+   all  S Fy   +21.3204 /   21.3247 /   21.8877 | T Fy   +21.5944 /   21.6030 /   22.4343 | T Fx    -1.0861 /    1.1336 /    1.4293 | vs MATLAB 3.6e-14 kN, vs prediction 4.7e-07 kN
+   P1 check: max |e_S + Fx tan q3| with true values 2.269e-07 N (MATLAB stored 2.269e-07 N)
+E1_XY: 18001 samples, t 5.0000 to 65.0000 s
+   none S Fy    -2.5158 /   17.5145 /   38.2850 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    -0.0000 /    0.0000 /    0.0000 | vs MATLAB 1.1e-14 kN, vs prediction 4.8e-07 kN
+   Md   S Fy   +15.6168 /   23.3170 /   51.6820 | T Fy   +18.5948 /   18.6011 /   19.3104 | T Fx    -1.7476 /    1.8786 /    2.6298 | vs MATLAB 2.5e-14 kN, vs prediction 3.7e-07 kN
+   Izz  S Fy    -2.5084 /   17.5003 /   38.1384 | T Fy    +0.0026 /    0.0909 /    0.1296 | T Fx    +0.0111 /    0.0239 /    0.0495 | vs MATLAB 7.1e-15 kN, vs prediction 4.9e-07 kN
+   c    S Fy    +0.5132 /   17.3169 /   36.6340 | T Fy    +2.8543 /    2.8546 /    2.9040 | T Fx    +0.6194 /    0.7047 /    1.0963 | vs MATLAB 3.6e-15 kN, vs prediction 4.9e-07 kN
+   all  S Fy   +18.8046 /   25.5385 /   55.2053 | T Fy   +21.5944 /   21.6030 /   22.4344 | T Fx    -1.0861 /    1.1336 /    1.4294 | vs MATLAB 2.5e-14 kN, vs prediction 4.4e-07 kN
+   P1 check: max |e_S + Fx tan q3| with true values 2.270e-07 N (MATLAB stored 2.270e-07 N)
+E1_X: 18001 samples, t 5.0000 to 65.0000 s
+   none S Fy    +1.9975 /   17.5325 /   38.3838 | T Fy    -0.0000 /    0.0000 /    0.0000 | T Fx    -0.0000 /    0.0000 /    0.0000 | vs MATLAB 1.1e-14 kN, vs prediction 3.7e-07 kN
+   Md   S Fy   +20.1302 /   26.6339 /   56.6830 | T Fy   +18.5948 /   18.6012 /   19.3071 | T Fx    -1.7477 /    1.8786 /    2.6276 | vs MATLAB 4.3e-14 kN, vs prediction 3.7e-07 kN
+   Izz  S Fy    +2.0050 /   17.5478 /   38.5309 | T Fy    +0.0027 /    0.0909 /    0.1291 | T Fx    +0.0111 /    0.0239 /    0.0493 | vs MATLAB 3.6e-15 kN, vs prediction 4.8e-07 kN
+   c    S Fy    +5.0265 /   18.1548 /   41.6574 | T Fy    +2.8543 /    2.8546 /    2.9038 | T Fx    +0.6194 /    0.7048 /    1.0955 | vs MATLAB 7.1e-15 kN, vs prediction 3.2e-07 kN
+   all  S Fy   +23.3180 /   29.1458 /   60.2675 | T Fy   +21.5945 /   21.6031 /   22.4307 | T Fx    -1.0862 /    1.1336 /    1.4282 | vs MATLAB 2.1e-14 kN, vs prediction 4.4e-07 kN
+   P1 check: max |e_S + Fx tan q3| with true values 2.264e-07 N (MATLAB stored 2.264e-07 N)
+Tables on the commanded motion minus the run tables (largest |difference| over the five value sets, kN):
+   E0_V: S bias/RMS 0.00012  T Fy 0.00005  T Fx 0.00002
+   E0_XY: S bias/RMS 0.01876  T Fy 0.00004  T Fx 0.00007
+   E0_X: S bias/RMS 0.00336  T Fy 0.00008  T Fx 0.00017
+   E1_V: S bias/RMS 0.00010  T Fy 0.00011  T Fx 0.00007
+   E1_XY: S bias/RMS 0.01076  T Fy 0.00012  T Fx 0.00006
+   E1_X: S bias/RMS 0.00053  T Fy 0.00006  T Fx 0.00001
+P4 check E0: largest spread of T bias/RMS over V, XY, X 0.00017 kN (MATLAB stored 0.00017 kN)
+P4 check E1: largest spread of T bias/RMS over V, XY, X 0.00007 kN (MATLAB stored 0.00007 kN)
+Largest difference from the MATLAB tables: 7.28e-14 kN
+Largest difference from the SPEC predictions (bias and RMS): 4.99e-07 kN (the predictions are stored to 6 decimals, so up to 5e-7 kN is rounding)
