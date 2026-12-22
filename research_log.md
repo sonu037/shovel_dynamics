@@ -3088,7 +3088,7 @@ not deleted, with the supersession recorded in place.
 
 **Next step:**
 - R0-M3M4-26b: approved by Suhail (typed yes, 08:42 UTC) and locked in `eb8019e`; push, smoke and run follow.
-- Specs for MS04-NOISE and MS04-EIV; each is added here once Suhail has approved it.
+- MS04-NOISE and MS04-EIV: draft specs, scripts and tests added; tried on stand-in data only, not run.
 
 ---
 ## TEMPLATE — copy for each new session

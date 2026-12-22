@@ -46,7 +46,8 @@ Candidate journals: IEEE Transactions on Industrial Electronics; ISA Transaction
 |---|---|---|
 | On independent Simscape data the observer error is the 50 ms lag (about 2.47 kN rms); a calibration error dominates (+21.8 kN) | MS03-IND1 | Audited 22 Dec; R0 approved and locked (R0-M3M4-26b) |
 | With a motor-shaft encoder and 1 % torque noise the sensor error is about ten times smaller than the calibration bias (conditions N2, N4, N5 only; not N1 or N3) | MS04-IND1 | Audited 22 Dec; R0 approved and locked (R0-M3M4-26b) |
-| Noise and filtering effects | MS04-NOISE (new, part of G2; replaces MS04P02, P05, P06) | Spec being drafted |
+| Noise and filtering effects | MS04-NOISE (new, part of G2; replaces MS04P02, P05, P06) | Draft spec written; not run |
+| How large a load error does a noisy calibration leave, and which method removes the bias | MS04-EIV (new; replaces MS04P03) | Draft spec written; not run |
 | Inverter harmonics | MS04P04 | Design note from formulas; not quotable as a result |
 | Observer equations are implemented as derived | MS03-SUITE | Audited 22 Dec, code check only (VER-MM) |
 | Friction-law smoothing mismatch | MS03-TEST9 | Audit done: not quotable; may become one case of MS04-NOISE |
@@ -54,7 +55,7 @@ Candidate journals: IEEE Transactions on Industrial Electronics; ISA Transaction
 | Holds on a rope/rack-driven plant with Monte Carlo intervals | G1, G3 | Planned |
 
 Not for paper B: MS04P01 (superseded by MS04-IND1), MS04P02 and MS04P05 (Kalman filter setting about 30 times too slow), MS04P03 (oracle
-instrument; the new experiment MS04-EIV may serve A or B), MS04P06 (withdrawn), MS03-TEST1 (M7 scope). Status of 22 Dec 2026, after the M3 and M4 audits.
+instrument; replaced by MS04-EIV, which may also serve A), MS04P06 (withdrawn), MS03-TEST1 (M7 scope). Status of 22 Dec 2026, after the M3 and M4 audits.
 
 ## Paper C: drive-side model, motor current to rope force (M5)
 
