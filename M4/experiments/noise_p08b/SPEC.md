@@ -1,6 +1,6 @@
 # MS04-NOISE: sensor noise and filter choice for the 30 Hz load observer, on independently integrated data
 
-**DRAFT SPECIFICATION** (22 Dec 2026). Nothing has been run. It is locked only after Suhail's typed yes (section 11).
+**LOCKED SPECIFICATION** (22 Dec 2026). Approved by Suhail, 22 Dec 2026, 09:28 UTC (section 11). Nothing had been run when it was locked.
 **Experiment ID:** `MS04-NOISE`. **Run kind:** R2 (new). **Evidence class:** VER-IND. **For:** paper B; first part of gap G2.
 **Replaces:** MS04P02, MS04P05 (not quotable) and MS04P06 (withdrawn); see `M4/audit/MS04_audit_2026-12-22/AUDIT.md`, sections 7 and 8.
 **Folder:** `M4/experiments/noise_p08b/`. Written by Claude (cloud session).
@@ -146,4 +146,6 @@ allows **one** restart of the same commit. No level, bandwidth, window or bound 
 
 ## 11. Approval
 
-Pending. Suhail's typed "yes" to this spec covers: the lock commit, its push from the laptop, the smoke test, both parts of the run, the transfer and push of the outputs, and the records.
+Suhail, typed in the project chat on 22 Dec 2026, 09:28:10 UTC: "both". The question before it was "Do you approve MS04-EIV, MS04-NOISE, or both?", with this spec
+attached. It covers the lock commit, its push from the laptop, the smoke test, both parts of the run, the transfer and push of the outputs, and the records.
+The push waits until he has said whether this work may appear in the public repository; part 1 waits for the push.
