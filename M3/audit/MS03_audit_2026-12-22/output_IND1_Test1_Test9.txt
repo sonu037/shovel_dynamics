@@ -1,0 +1,27 @@
+=== MS03-IND1 ===  data MD5 5eaa1131f51257e72b24b2596a83598d
+  E0 control    -0.129    2.468    0.044   -0.175    2.287    1.804    0.449   | saved signals differ by at most 3.2e-10 N, scalars 8.9e-16 kN
+  E0 mismatch   21.768   21.922   21.900   21.710   21.855   18.655   18.663   | saved signals differ by at most 3.2e-10 N, scalars 3.6e-15 kN
+  E1 control    -0.107    2.463    0.033   -0.077    1.704    0.799    0.195   | saved signals differ by at most 1.4e-10 N, scalars 8.9e-16 kN
+  E1 mismatch   21.213   21.363   21.324   21.238   21.322    6.326    6.283   | saved signals differ by at most 1.0e-10 N, scalars 1.8e-14 kN
+  largest scalar difference 1.8e-14 kN
+  E0 Branch B  at 1/9 Hz: gain 0.9991, delay   49.9 ms
+  E0 KF-GMO    at 1/9 Hz: gain 1.0304, delay    8.5 ms
+  E1 Branch B  at 1/9 Hz: gain 0.9995, delay   49.9 ms
+  E1 KF-GMO    at 1/9 Hz: gain 1.0237, delay    5.4 ms
+
+=== Test1 payload ===
+  E0: 10 t payload, noise-free, Branch B pitch error [kg]: true values -6.9; Md +5 % 2530; c +0.05 m 347; MS02P08B wrong set 2901
+      same, if the load really acts at another station: d4+0.5: +1711; d4+1.5: +3013; d4+2.0: +3664 kg
+  E1: 10 t payload, noise-free, Branch B pitch error [kg]: true values 16.4; Md +5 % 2526; c +0.05 m 436; MS02P08B wrong set 2968
+      same, if the load really acts at another station: d4+0.5: +2057; d4+1.5: +3603; d4+2.0: +4377 kg
+  N0 and N4 (no random numbers): largest difference from the saved errors 9.1e-12 kg (64 values)
+  N1, N2, N5: 96 of 96 saved errors lie inside the 99 % range of 400 independent noise records; largest error in any record 54.8 kg
+
+=== Test9 ===
+  peak friction difference 166.7239 (saved 166.7239); Branch A peak 78.9063 (saved 78.9063); KF peak 6.2451 (saved 6.2451)
+  payload bias 0.000155 t (saved 0.000155)
+  Branch A with the SAME friction law as the plant still peaks at 54.31 N m (sampling), so the mismatch part is 77.93 N m
+  Branch B: load error with zero load: peak 331.44 N m, rms 296.85 N m (all of the Coulomb friction)
+  KF peak with M3's own process noise: 28.06 N m -> attenuation vs 166.7: 83.2 %; vs Branch A's peak: 64.4 %  (saved run vs Branch A: 92.1 %)
+  KF, matched friction: Test9 tuning 3.62, M3 tuning 2.83 N m
+  samples with |speed| < 1e-3 rad/s inside the window: 12 of 391

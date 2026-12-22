@@ -3029,6 +3029,28 @@ not deleted, with the supersession recorded in place.
 
 **Next step:**
 - Phase 1 items done. Phase 2 (M3 and M4 audit) in its own thread, per the master plan.
+## 2026-12-22 — Phase 2: M3 and M4 audit drafted (no status changed)
+
+**What was done:**
+- Read-only audit of all M3 and M4 experiments, method of the P05 audit. Reports:
+  `M3/audit/MS03_audit_2026-12-22/AUDIT.md`, `M4/audit/MS04_audit_2026-12-22/AUDIT.md`, with the recompute scripts
+  and their printed output. No project experiment was run; calculations beyond a recomputation are marked diagnostic.
+
+**Key result:**
+- Every number in the current archives recomputes with a second implementation. MS03-SUITE, MS03-IND1 and MS04-IND1 are
+  proposed as Audited, with limits.
+- MS04P02, P05 and P06 ran the Kalman filter with process noise 30 times (in the root) below M3's. This explains the
+  R2 of 0.73 at 10 % noise, the 333 ms delay and the apparent gain of adaptive gating (diagnostic: 0.99 with M3's setting).
+- Seven M4 claims rows quote values that are not in the cited archive; README bound figures of M3 (97.47 %, 380 N m)
+  do not match its archive.
+
+**Decisions & why:**
+- None yet. Proposed statuses, line corrections and reruns wait for the user's agreement.
+
+**Next step:**
+- After agreement: registry, claims and README notes; one R0 batch spec (MS03-SUITE, MS03-IND1, MS04-IND1); specs for a new
+  noise experiment and a new errors-in-variables experiment.
+
 ---
 ## TEMPLATE — copy for each new session
 

@@ -1,0 +1,19 @@
+=== MS04-IND1 ===  files MS04_IND1_20261118_164446.mat, MS04_IND1_20261118_182422.mat, MS04_IND1_20261118_182450.mat
+  the three files hold the same estimates: largest difference 0.0 N
+  E0 N0: B    0.000, KF   0.000 kN (saved 0.000, 0.000); signals differ by at most 3.2e-10 N
+  E0 N1: B median  27.089 [95 % 25.888 .. 28.293] saved 27.530; KF median   3.921 [95 % 3.612 .. 4.241] saved 4.083
+  E0 N2: B median   1.914 [95 % 1.814 .. 2.014] saved 1.947; KF median   1.582 [95 % 1.412 .. 1.735] saved 1.692
+  E0 N3: B  196.863, KF  11.417 kN (saved 196.863, 11.417); signals differ by at most 2.3e-10 N
+  E0 N4: B    0.805, KF   0.073 kN (saved 0.805, 0.073); signals differ by at most 1.7e-10 N
+  E0 N5: B median   2.073 [95 % 1.987 .. 2.173] saved 2.070; KF median   1.584 [95 % 1.416 .. 1.744] saved 1.597
+  E1 N0: B    0.000, KF   0.000 kN (saved 0.000, 0.000); signals differ by at most 1.4e-10 N
+  E1 N1: B median  13.192 [95 % 12.746 .. 13.657] saved 13.347; KF median   2.514 [95 % 2.350 .. 2.689] saved 2.551
+  E1 N2: B median   1.826 [95 % 1.738 .. 1.924] saved 1.785; KF median   1.605 [95 % 1.449 .. 1.767] saved 1.654
+  E1 N3: B   97.491, KF   7.877 kN (saved 97.491, 7.877); signals differ by at most 1.0e-10 N
+  E1 N4: B    0.393, KF   0.073 kN (saved 0.393, 0.073); signals differ by at most 8.7e-11 N
+  E1 N5: B median   1.869 [95 % 1.769 .. 1.970] saved 1.806; KF median   1.602 [95 % 1.432 .. 1.763] saved 1.537
+
+=== Diagnostic, not a result: MS04P06 impact load with M3's own process noise and no adaptation ===
+  P06 process noise, fixed   R2 median 0.1756 [0.1440 .. 0.2026], NRMSE 26.22 % (200 records)
+  M3 process noise, fixed    R2 median 0.9595 [0.9471 .. 0.9679], NRMSE 5.82 % (200 records)
+  saved run: adaptive R2 0.7757, NRMSE 13.68 %

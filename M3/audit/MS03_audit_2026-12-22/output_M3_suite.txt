@@ -1,0 +1,23 @@
+file MD5 8eaded91c91a592ca4219191a2617ac6
+case           ch        A rmse      B rmse     KF rmse |  Fric%   Lag%   Raw%  Comp% KFcomp% | A exact-FOH: Fric%
+ZERO_LOAD      q3        53.471     300.431       1.356 | 100.00  75.37  75.37 100.00  100.00 | 100.00   max|A-B| 340.000000, exact 340.000000
+ZERO_LOAD      d4         4.358     472.841       0.070 | 100.00 100.00 100.00 100.00  100.00 | 100.00   max|A-B| 480.000000, exact 480.000000
+CONST_REV      q3        53.471     300.431       1.350 | 100.00  75.37  75.37 100.00  100.00 | 100.00   max|A-B| 340.000000, exact 340.000000
+CONST_REV      d4         4.358     472.841       0.070 | 100.00 100.00 100.00 100.00  100.00 | 100.00   max|A-B| 480.000000, exact 480.000000
+CONST_UNI      q3        51.633     306.355       1.142 | 100.00  68.27  68.27 100.00  100.00 | 100.00   max|A-B| 340.000000, exact 340.000000
+CONST_UNI      d4         4.600     475.691       0.066 | 100.00 100.00 100.00 100.00  100.00 | 100.00   max|A-B| 480.000000, exact 480.000000
+SIN_100kN      q3     16694.230   16662.065   16256.203 | 100.00  75.37   0.80 100.00  100.00 | 100.00   max|A-B| 340.000000, exact 340.000000
+SIN_100kN      d4      1766.463    1728.734     476.620 | 100.00 100.00  12.92 100.00  100.00 | 100.00   max|A-B| 480.000000, exact 480.000000
+NOISY_RESOLVER q3    193154.130  193153.000   36104.015 |  60.72   0.27   0.13  34.22   97.47 | 100.00   max|A-B| 340.000052, exact 340.000000
+NOISY_RESOLVER d4      3278.236    3253.575    1119.923 | 100.00  12.12  13.18  67.64   98.93 | 100.00   max|A-B| 480.000001, exact 480.000000
+
+largest difference from the saved signals (relative to peak): 3.84e-10
+largest difference from the 80 saved scalars:                  6.70e-11
+
+--- statements in the READMEs and claims.md ---
+inertia D11 over the suite's stroke 6.75-10.75 m: 1.889e+06 to 5.117e+06 kg m^2, ratio 2.71 (README: 4.75)
+  ZOH, old sample                                rmse to true load    33690.5 N m, to FOH    26541.6 N m, peak to FOH    51695.3
+  ZOH, new sample                                rmse to true load    24645.3 N m, to FOH    21268.4 N m, peak to FOH    41424.5
+  forward Euler                                  rmse to true load    16339.7 N m, to FOH      560.5 N m, peak to FOH     1088.4
+  FOH gains swapped (code before fc749e2 order)  rmse to true load    18325.5 N m, to FOH     5273.3 N m, peak to FOH    10270.8
+  RK4 (67 sub-steps) minus exact FOH, same input: peak 0.0000 N m

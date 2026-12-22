@@ -1,0 +1,94 @@
+=== MS04P01 quantisation (no random numbers) ===
+  Case1A_JointSide 10 bit       rms_brA=1.51997e+07 rms_brB=2.59859e+06 rms_brC=35969.3 grav_err_rms=4955.46   [largest relative difference 0.0e+00]
+  Case1A_JointSide 12 bit       rms_brA=3.87569e+06 rms_brB=649887 rms_brC=19600.8 grav_err_rms=1238.86   [largest relative difference 0.0e+00]
+      gravity error really simulated (both q3 and d4 stepped): 1392.14 N m rms; actual rms speed error 9.6329 mrad/s vs value given to the filter 13.2847
+      exact signals, no quantisation: Branch B 300.4 N m (its own friction term), KF 1.4 N m; KF with the P02/P05 tuning 6335.0 N m
+  Case1A_JointSide 14 bit       rms_brA=858622 rms_brB=168150 rms_brC=14657.4 grav_err_rms=309.716   [largest relative difference 7.4e-16]
+  Case1A_JointSide 16 bit       rms_brA=253555 rms_brB=41248 rms_brC=7967.82 grav_err_rms=77.429   [largest relative difference 3.8e-15]
+  Case1B_MotorShaft 10 bit      rms_brA=58492 rms_brB=11142.1 rms_brC=4898.14 grav_err_rms=20.6477   [largest relative difference 6.3e-15]
+  Case1B_MotorShaft 12 bit      rms_brA=13966 rms_brB=2510.93 rms_brC=2419.66 grav_err_rms=5.16193   [largest relative difference 6.1e-14]
+      gravity error really simulated (both q3 and d4 stepped): 5.63 N m rms; actual rms speed error 0.0370 mrad/s vs value given to the filter 0.0554
+      exact signals, no quantisation: Branch B 300.4 N m (its own friction term), KF 1.3 N m; KF with the P02/P05 tuning 308.3 N m
+  Case1B_MotorShaft 14 bit      rms_brA=3917.43 rms_brB=740.448 rms_brC=1326.89 grav_err_rms=1.29048   [largest relative difference 2.7e-14]
+  Case1B_MotorShaft 16 bit      rms_brA=996.085 rms_brB=343.494 rms_brC=544.404 grav_err_rms=0.322621   [largest relative difference 9.0e-14]
+
+=== MS04P02 noise sweep: R2 of Fy over 1000 noise records ===
+     0 % Branch A: noise-free R2 1.0000
+     0 % Branch B: noise-free R2 0.9989
+     0 % Branch C: noise-free R2 0.9995
+     1 % Branch A: median   0.9907 [95 %   0.9892 ..   0.9920] saved   0.9908 (rank  58.1 %)
+     1 % Branch B: median   0.9931 [95 %   0.9922 ..   0.9938] saved   0.9929 (rank  39.8 %)
+     1 % Branch C: median   0.9876 [95 %   0.9875 ..   0.9878] saved   0.9876 (rank  61.3 %)
+        diagnostic, KF with M3's process noise: median R2 0.9993, NRMSE 0.96 %; design target (R2 > 0.95 and NRMSE < 2.5 %) met in 100 % of records
+     5 % Branch A: median   0.7652 [95 %   0.7299 ..   0.7971] saved   0.7399 (rank   7.9 %)
+     5 % Branch B: median   0.8524 [95 %   0.8305 ..   0.8697] saved   0.8374 (rank   7.4 %)
+     5 % Branch C: median   0.8925 [95 %   0.8898 ..   0.8951] saved   0.8949 (rank  95.9 %)
+        diagnostic, KF with M3's process noise: median R2 0.9957, NRMSE 2.38 %; design target (R2 > 0.95 and NRMSE < 2.5 %) met in 86 % of records
+    10 % Branch A: median   0.0618 [95 %  -0.0833 ..   0.1982] saved   0.0200 (rank  26.0 %)
+    10 % Branch B: median   0.4147 [95 %   0.3342 ..   0.4905] saved   0.3986 (rank  34.1 %)
+    10 % Branch C: median   0.7277 [95 %   0.7176 ..   0.7371] saved   0.7261 (rank  37.0 %)
+        diagnostic, KF with M3's process noise: median R2 0.9902, NRMSE 3.57 %; design target (R2 > 0.95 and NRMSE < 2.5 %) met in 0 % of records
+        10 % KF: NRMSE median 18.83 %; records with R2 > 0.95 and NRMSE < 2.5 %: 0.0 %
+        Branch B with FOH gains swapped: median R2 0.3256
+        10 % means: speed noise 5.82 mrad/s and 44.5 mm/s, torque noise 39.4 kN m = 1.51 % of the torque rms
+    20 % Branch A: median  -2.7392 [95 %  -3.3201 ..  -2.2668] saved  -3.0456 (rank  13.4 %)
+    20 % Branch B: median  -1.3363 [95 %  -1.6578 ..  -1.0685] saved  -1.4335 (rank  26.1 %)
+    20 % Branch C: median   0.3389 [95 %   0.3094 ..   0.3681] saved   0.3428 (rank  59.6 %)
+        diagnostic, KF with M3's process noise: median R2 0.9781, NRMSE 5.34 %; design target (R2 > 0.95 and NRMSE < 2.5 %) met in 0 % of records
+    25 % Branch A: median  -4.8487 [95 %  -5.7936 ..  -4.0147] saved  -4.7494 (rank  59.3 %)
+    25 % Branch B: median  -2.6563 [95 %  -3.1357 ..  -2.1898] saved  -2.6316 (rank  53.4 %)
+    25 % Branch C: median   0.1422 [95 %   0.0910 ..   0.1874] saved   0.1137 (rank  11.8 %)
+        diagnostic, KF with M3's process noise: median R2 0.9709, NRMSE 6.15 %; design target (R2 > 0.95 and NRMSE < 2.5 %) met in 0 % of records
+
+=== MS04P03 errors in variables (numpy seed 42, same draw order) ===
+  OLS  bias Md -1.2806 +/- 0.0232 %, c +7.0621 +/- 0.1301 %, Izz -210.37 +/- 3.80 % (1 standard error); saved trials differ by at most 9.5e-14 (relative)
+  IV   bias Md -0.0112 +/- 0.0062 %, c +0.0473 +/- 0.0370 %, Izz -4.73 +/- 2.07 % (1 standard error); saved trials differ by at most 8.2e-11 (relative)
+  4000 new trials: OLS Izz bias -208.51 +/- 0.61 %, scatter 38.6 %; IV Izz bias -0.75 +/- 0.33 %, scatter 20.7 %
+  IV gate |Izz bias| <= 5 % passes in 100 % of 40 repeats of the 100-trial experiment; one single trial is within 5 % in 19 %
+  friction, estimated but not reported (mean +/- scatter over 100 trials, true value): OLS -11559 +/- 53249 (3800), 1964 +/- 3052 (340), 1416 +/- 743 (1473), -535 +/- 374 (480); IV 6194 +/- 54901 (3800), 380 +/- 3176 (340), 1402 +/- 729 (1473), 506 +/- 357 (480)
+  IV without any random noise (encoder steps and filter only): Izz bias +0.063 %
+  the instrument Z is built from q3_true ... d4dd_true, the exact motion (script lines 'Z_instrument = build_2dof_Y(q3_true...)'); no 10 % offset is applied anywhere
+
+=== MS04P04 harmonics (formulas only) ===
+  saved arrays: largest difference raw 0.0e+00, filtered 1.8e-12 N m
+  log line 'peak ripple reduced from 89.0 to 89.00 kN m (> 98% reduction)': the peak of both is at f0 = 0 and 0 Hz, reduction 0 %
+    f0 >=  0.5 Hz: worst raw  89.00, worst filtered  56.086 kN m, reduction 37.0 %
+    f0 >=  2.5 Hz: worst raw  89.00, worst filtered   8.278 kN m, reduction 90.7 %
+    f0 >=  5.0 Hz: worst raw  89.00, worst filtered   7.376 kN m, reduction 91.7 %
+    f0 >= 10.0 Hz: worst raw  89.00, worst filtered   1.854 kN m, reduction 97.9 %
+  6 f0 below the 15 Hz Nyquist limit (not aliased at all, filter cannot help) for f0 <= 2.5 Hz; share of f0 > 0 folding below 3.18 Hz: 30.0 %
+  at 11.5 Hz: linear sum of rms 27.39 kN m; correct root-sum-square 21.20 kN m
+  DC folding at 5 Hz (6 f0 = 30 Hz) gives a constant set by the phase:   0 deg ->   -0.0 kN m,  30 deg ->   42.0 kN m,  90 deg ->   83.9 kN m, 180 deg ->    0.0 kN m, 270 deg ->  -83.9 kN m
+  observer gain at the 9 Hz alias: formula used 0.3334, exact discrete Branch B 0.2301
+
+=== MS04P05 filter ablation: 10 % noise, 1000 noise records ===
+  Arm1_Raw_FiniteDiff      R2 median   0.0612 [95 %  -0.0774 ..   0.1943] saved   0.1036 (rank  72.5 %) | noise-free R2 1.0000, delay at the load frequency   -0.0 ms, xcorr delay median     0 ms (saved -delay_ms 0)
+  Arm2_Causal_Butterworth  R2 median   0.8551 [95 %   0.8246 ..   0.8808] saved   0.8619 (rank  67.6 %) | noise-free R2 0.9991, delay at the load frequency   45.3 ms, xcorr delay median     0 ms (saved -delay_ms 0)
+  Arm3_ZeroPhase_Filtfilt  R2 median   0.9224 [95 %   0.9029 ..   0.9379] saved   0.9255 (rank  63.7 %) | noise-free R2 1.0000, delay at the load frequency    0.0 ms, xcorr delay median     0 ms (saved -delay_ms 0)
+  Arm4_ExactFOH_GMO        R2 median   0.4146 [95 %   0.3349 ..   0.4811] saved   0.4360 (rank  72.1 %) | noise-free R2 0.9989, delay at the load frequency   50.2 ms, xcorr delay median     0 ms (saved -delay_ms 0)
+  Arm5_Kalman_KF_GMO       R2 median   0.7276 [95 %   0.7190 ..   0.7368] saved   0.7213 (rank   7.9 %) | noise-free R2 0.7283, delay at the load frequency  389.3 ms, xcorr delay median   333 ms (saved -delay_ms 333)
+  (KF with M3 tuning)      R2 median 0.9904 | noise-free R2 0.9972, delay at the load frequency   16.3 ms, xcorr delay median     0 ms
+  KF arm beats causal Butterworth in 0.0 % of records
+    steady filter, lead report (P05 tuning, 3 mrad/s): speed noise 3.00 mrad/s, wn 1.718 rad/s, damping 0.500, delay at 1/9 Hz 218 ms, gain 1.278
+    steady filter, the run itself (P05 tuning, 10 % noise): speed noise 5.82 mrad/s, wn 1.378 rad/s, damping 0.500, delay at 1/9 Hz 386 ms, gain 1.404
+    steady filter, M3 tuning, 3 mrad/s: speed noise 3.00 mrad/s, wn 5.339 rad/s, damping 0.500, delay at 1/9 Hz 8 ms, gain 1.031
+
+=== MS04P06 two machines (numpy seed 42, same draw order) ===
+  A impact, fixed               r2=0.203289 nrmse=25.7796 rmse=54132.5 mae=44668.4   [largest relative difference 1.6e-15]
+  A impact, adaptive            r2=0.775711 nrmse=13.6782 rmse=28721.8 mae=23721.5   [largest relative difference 0.0e+00]
+      gate (saddle channel) opens on 26.4 % of samples
+  B impact, fixed               r2=0.203168 nrmse=25.7815 rmse=54136.6 mae=44671   [largest relative difference 1.6e-15]
+  B impact, adaptive            r2=0.753425 nrmse=14.3417 rmse=30114.9 mae=24706.2   [largest relative difference 2.9e-16]
+      gate (saddle channel) opens on 27.3 % of samples
+  A sine, adaptive              r2=0.922903 nrmse=10.0204 rmse=20039.4 mae=15387.4   [largest relative difference 1.4e-15]
+      gate (saddle channel) opens on 16.6 % of samples
+  B sine, adaptive              r2=0.921113 nrmse=10.1361 rmse=20270.7 mae=15586.3   [largest relative difference 1.1e-15]
+      gate (saddle channel) opens on 16.0 % of samples
+  A sine, fixed (not reported)   r2=0.7193 nrmse=19.12
+  B sine, fixed (not reported)   r2=0.7194 nrmse=19.12
+  50 other noise records, impact load, A fixed   : R2 median 0.1836, range 0.1467 .. 0.2131
+  50 other noise records, impact load, A adaptive: R2 median 0.7656, range 0.7404 .. 0.7865
+  50 other noise records, impact load, B fixed   : R2 median 0.1835, range 0.1463 .. 0.2129
+  50 other noise records, impact load, B adaptive: R2 median 0.7614, range 0.7226 .. 0.7841
+  same noise record on both machines: |R2(A) - R2(B)| fixed gain at most 7.3e-04
+  without any noise: A fixed R2 0.1871 (the error is mostly filter delay, not noise)
