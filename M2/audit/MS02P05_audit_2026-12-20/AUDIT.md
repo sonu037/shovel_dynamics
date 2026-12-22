@@ -181,3 +181,11 @@ passes its own acceptance ((a) to (d), P1 to P6; "OVERALL acceptance: PASS") and
 file, exactly the two 1−R² metrics of finding P05-10 differ. This answers the reproducibility gap of finding
 P05-6 (P05 now re-run and reproduced, with the rev3 change to (a)). The findings, their wording and section 7's
 status proposal are unchanged and still wait for Suhail's agreement. Details: `rev3/RESULTS.md`.
+
+## Dated note, 22 Dec 2026: agreed
+
+Suhail agreed on 22 Dec 2026 ("yes", 06:30:28 UTC, project chat, in reply to the question whether to mark P05 Audited with its three limits on paper wording and whether he agrees with the proposed M1 finding statuses). The status proposal of section 7 takes effect: `MS02P05-run1118` is **Audited** in the registry, and
+`claims.md` (rows "MS02P05 Part 2" and "MS02P05 Part 1") and `M2_README.md` (the MS02P05 line) carry dated notes
+with the wording of section 6. The rerun item of section 7 is done (MS02P05 rev3, dated note of 21 Dec). The
+optional R2 Simscape check of the mass-error columns near q3 = 0 (P05-3) is not scheduled. The findings and
+sections 1 to 7 are unchanged.

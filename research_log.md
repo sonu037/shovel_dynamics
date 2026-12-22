@@ -2986,6 +2986,32 @@ not deleted, with the supersession recorded in place.
 - Commit these records through the laptop. Then the P05 audit and M1 findings statuses, which wait for the user's
   agreement; then the rest of Phase 1.
 ---
+## 2026-12-22 — P05 audit and M1 finding statuses agreed; case A left as a round-off miss
+
+**What was done:**
+- The user agreed both Phase 1 audit drafts ("yes", 06:30 UTC) and chose to leave M1 closure case A as a
+  round-off miss (decision card, 06:31 UTC). Applied as dated notes, nothing removed:
+  `MS02P05-run1118` → Audited (registry, with the audit as its record); dated notes on the two P05 claims rows and
+  the P05 line of `M2_README.md` with the audit's section 6 wording; the P05 audit and the M1 status file get a
+  dated decision section; `M1_CLOSURE.md` gets the actuation limit (M1-01) and a note on case A (M1-13); the
+  synthesis parameter table gets a note marking the unsourced Machine B M_d and I_zz values as superseded and
+  correcting the label of c (M1-11).
+
+**Key result:**
+- P05 (18 Nov run) is now quotable with three wording limits: separability is analytic, not simulated (P05-3);
+  "zero only on q3 = 0" needs the on-axis geometry (P05-4); the load/mass column angle is at most about 20 deg
+  (P05-5).
+- M1 findings from 22 Dec: Open M1-01, M1-06, M1-08, M1-14; Partly closed M1-04; Closed M1-05, M1-10, M1-11,
+  M1-12 (for R2026b); Accepted limitation M1-02, M1-03, M1-07, M1-09, M1-13.
+- The R0 batch answer stays "Not reproduced" (M1-CLOSE case A only), by decision; no rerun.
+
+**Problems:**
+- None new. The 19 Nov register file lives on branch `audit/m1-m6-register`, which this branch does not change;
+  the status file is the dated record until it is merged.
+
+**Next step:**
+- Phase 1 items done. Phase 2 (M3 and M4 audit) in its own thread, per the master plan.
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

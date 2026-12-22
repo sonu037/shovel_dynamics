@@ -1,4 +1,4 @@
-# M1 findings: status on 20 Dec 2026, updated 21 Dec with the R0 result (draft for Suhail)
+# M1 findings: status on 20 Dec 2026, updated 21 Dec with the R0 result (agreed 22 Dec 2026; decision at the end)
 
 **What this is.** Master plan Phase 1, last step: a status for each finding of the 19 Nov M1 audit, judged
 against what was done since (the M1 closure of 2 Dec and the R0 rerun on MATLAB R2026b: attempt 1 on 20 Dec,
@@ -124,3 +124,41 @@ affected. A future M1 script should compute the MD5 in MATLAB (as the R0 driver 
 4. M1-13: leave case A as it is (the closure stands with this R0 failure on record), or have a short R1 spec
    written that restates the case A criterion with a round-off allowance and reruns the closure once under it.
    Nothing changes until you choose.
+
+## Decision, 22 Dec 2026
+
+Suhail agreed on 22 Dec 2026 ("yes", 06:30:28 UTC, project chat, in reply to the question whether to mark P05 Audited with its three limits on paper wording and whether he agrees with the proposed M1 finding statuses), and chose "Leave it as a round-off miss" for M1-13 on a decision card (06:31:05 UTC). So:
+
+1. The proposed statuses of the summary table take effect as written, dated 22 Dec 2026.
+2. The two document edits are made: a limits line on the actuation in `M1/M1_CLOSURE.md` (M1-01), and a dated
+   note under the parameter table of `study_notebook/PROJECT_MASTER_SYNTHESIS_AND_CURRENT_STATE.md` marking the
+   Machine B values M_d ≈ 78,000 kg and I_zz ≈ 640,000 kg m² as unsourced and superseded and correcting the label
+   of c (M1-11). The `.html`, `.pdf` and `.docx` copies of the synthesis are not regenerated; the `.md` is the
+   source. M1-11 is therefore **Closed** for the rows it names.
+3. M1-12 is Closed for MATLAB R2026b. M1-13 and M1-14 are new lines.
+4. M1-13: **Accepted limitation**, by decision. Closure case A stays as it is; no R1 spec and no rerun. The R0
+   batch result for M1-CLOSE stays "Not reproduced" on record (gate C4, a round-off-sized miss of the ±5e-15 N
+   crowd-RMSE criterion); `M1/M1_CLOSURE.md` gets a dated note saying so. Any later rerun of case A on another
+   platform or release is expected to miss the same criterion for the same reason.
+5. M1-14: **Open** (not proposed above; set here): a future M1 script should compute the model MD5 in MATLAB.
+   It does not affect any result.
+
+The 19 Nov register (`audit/AUDIT_REGISTER_M1_M6.md`) is on branch `audit/m1-m6-register`, which this branch
+does not change; this file is the dated status record for M1-01 to M1-14 until that register is merged.
+
+| ID | Status from 22 Dec 2026 |
+|---|---|
+| M1-01 | Open (limits line added to `M1_CLOSURE.md`; fixed only by Phase 3 G1 and the actuation map) |
+| M1-02 | Accepted limitation |
+| M1-03 | Accepted limitation |
+| M1-04 | Partly closed |
+| M1-05 | Closed (with M1-13) |
+| M1-06 | Open |
+| M1-07 | Accepted limitation |
+| M1-08 | Open |
+| M1-09 | Accepted limitation |
+| M1-10 | Closed |
+| M1-11 | Closed (dated note in the synthesis `.md`) |
+| M1-12 | Closed for R2026b |
+| M1-13 | Accepted limitation (case A left as a round-off miss) |
+| M1-14 | Open |

@@ -133,6 +133,8 @@ A core rule enforced throughout this project is **strict parameter provenance**.
 | $R_p$ | Crowd Pinion Radius | $\mathrm{m}$ | $0.320$ | $0.410$ | **[Source-Supported]** |
 | $G_c$ | Crowd Gear Reduction Ratio | $-$ | $38.2:1$ | $44.8:1$ | **[Source-Supported]** |
 
+*[Note 2026-12-22, M1 finding M1-11, agreed by Suhail: in this table the Machine B values $M_d \approx 78,000$ kg and $I_{zz3} \approx 640,000$ kg m² have no source and are superseded (`M1/scripts/shovel_params_wk20.m` has $M_d$ = 56,500 kg, itself marked as an estimate); do not quote them. The label of $c = -1.32$ m is wrong: it is a construction value ($c = x_{ref} - L_{COG}$ in `shovel_params.m`), not "Blind Identified M1". See `M1/audit/M1_findings_status_2026-12-20/STATUS.md`.]*
+
 ---
 
 # 3. Kinematic & Geometric Architecture of the Front-End Attachment

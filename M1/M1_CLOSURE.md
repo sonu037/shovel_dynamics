@@ -48,6 +48,9 @@ Every number: `claims.md`, section "Our results (Stage 1)".
 - Planar, 2 DOF; boom fixed (Boom Base 135,000 kg / 8 m / 2.5e6 kg m² are
   unsourced placeholders with no effect here — must be sourced before swing).
 - Machine A (Rasuli 2014) parameters, not the WK-20.
+- [2026-12-22, M1 finding M1-01] Actuation: the model drives the saddle with a joint torque; on the
+  shovel the hoist rope and the crowd rack drive the handle, and the field gives motor currents.
+  Removed only by a rope- and rack-driven plant (master plan Phase 3, G1) and the actuation map (M5).
 
 ## Records kept (no-deletion policy)
 - Original Stage-1 record: `experiments/2026-07-07_stage1_final/`
@@ -60,3 +63,9 @@ Every number: `claims.md`, section "Our results (Stage 1)".
 - Cause of the residual spikes near 10 s and 20 s in case B.
 - `verify_m1c_clean.m` line 1 changes directory to the main checkout.
 - M1C friction blocks hold their own constants (checked by gate G2 every run).
+
+## Dated notes
+- [2026-12-22, M1 finding M1-13] Case A's crowd-RMSE check (8.1639e-11 N within ±5e-15 N) is below
+  cross-platform round-off: on MATLAB R2026b it gives 8.2262e-11 N, so the R0 batch
+  (`reproduction/R0_2026b_M1M2/RESULTS.md`) reports M1-CLOSE "Not reproduced". Left as a round-off
+  miss by Suhail's decision (22 Dec); no rerun. Every other check of cases A to D reproduced.
