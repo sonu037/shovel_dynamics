@@ -3158,6 +3158,26 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - Find a source for the speed and torque noise of a shovel drive. Then Phase 3, starting with the rope-driven plant (G1).
 
+## 2026-12-22 (Phase 3, part 1) — Draft spec for the rope- and rack-driven shovel plant (G1)
+
+**What was done:**
+- Spec drafted for approval (`M2/experiments/09_rope_rack_plant/rev1/SPEC.md`). Nothing was built or run in MATLAB.
+- The rope, rack, offset, drive and bucket-lip equations were derived and checked by nine independent routes in Python (`design/g1_checks.py`, all pass).
+- Load cases carry F_x and F_y, at the bail, at the tooth tip and at a moving contact point.
+
+**Key result (design calculations, not experiment results):**
+- The motion E0 (q3 = 45° ± 15°, d4 = 8.75 ± 2 m) cannot be driven by a rope on Machine A: the handle passes the boom-point sheave, and the rope would have to push for 44 % of the cycle. E0 results stay valid as checks of the equations only.
+- The two drives always give the along-handle force and the moment about the saddle. Splitting them into F_x and F_y needs the contact point.
+- The crowd rack also turns the handle (−R_p F_c). This term was missing from our earlier plan.
+
+**Decisions & why:**
+- Two plant layers: geometry only, then drives. The drive inertia and losses have no source, so their effect is kept apart from the geometry.
+
+**Limits:** eight parameter groups come from another machine or are placeholders. The same author wrote the prediction and will write the Simscape model.
+
+**Next step:**
+- Suhail reads the spec. A dated note on E0 is needed in the claims table and both papers.
+
 ---
 ## TEMPLATE — copy for each new session
 
