@@ -38,9 +38,9 @@ Calibration from E0 and E1 together, at three noise levels: C1 (speeds 1 mrad/s 
 **Q2. Which method removes the bias without knowing the exact motion?** Two do: an instrument from a simulation (IV, and also IVX with a mass wrong by 20 %, an inertia wrong by 50 % and a
 five times slower controller), and simply differentiating the encoder positions instead of the noisy speeds (LSP). A low-pass filter alone does not (LSF). The bias comes from the noise of the
 speeds, not of the torques: LSF gives −27.55 % with speed noise only (level V2) and −0.59 % with torque noise only (T2).
-*[Correction 2026-12-22, M4B-5: "a low-pass filter alone does not" holds at 1.5 Hz. Its result depends strongly on the cut-off (table below), that of IV and LSP hardly. In the **load**, LSF costs at most 0.10 kN at C1 and
+*[Correction 2026-12-22, M4B-5: "a low-pass filter alone does not" holds at 1.5, 3 and 6 Hz; the small value at 0.75 Hz is a cancellation (table below). LSF depends strongly on the cut-off, IV and LSP hardly. In the **load**, LSF costs at most 0.10 kN at C1 and
 0.44 kN at C2 (97.5 % of the calibrations), so at these levels it is good enough for the load. M4B-6: LSP is the usual method of robot identification (Janot et al. 2014, abstract read), not a new way.
-M4B-7: the instrument of IV equals the true motion within 0.003 mrad and 0.05 mm, so only IVX shows that a badly known machine is enough.]*
+M4B-7: the instrument of IV equals the true motion within 0.004 mrad and 0.05 mm, so only IVX shows that a badly known machine is enough.]*
 
 **Q3. How many kN reach the load?** Fy error that the parameter error alone causes on the noise-free P08B motions, rms over t ≥ 5 s, in kN: median of the 1,000 calibrations (value that 97.5 % of them
 stay below).

@@ -56,7 +56,7 @@ Suhail at 08:47:53 differ from the locked specs only in the status line and sect
 | B. Impact load as specified | within 3e-9 N |
 | B. Momentum balance of the logged Simscape motion, away from the edges | 0.001 kN rms |
 | C. Kalman setting from the rule, own Riccati iteration | λ = 1810.190, as archived |
-| D. Noise error computed **without random numbers** (exact response of each filter to an error in every single sample), 180 values | archived medians within 0.8 % |
+| D. Noise error computed **without random numbers** (exact response of each filter to an error in every single sample), 180 values | archived medians within 0.9 % (largest 0.845 %) |
 
 The MATLAB script was read, not run. Its output passes check B, and the two pulses-off runs give back the P08B signals (gate H1).
 
@@ -77,9 +77,9 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 |---|---|---|
 | M4B-3 | Major | **"−914 %" is a small denominator.** Izz is only 8.8 % (E0) and 12.8 % (E1) of the inertia the saddle motor feels, J = Izz + Md (d4 + c)². *Diagnostic*, level C2: the error of J is −80 / −117 % for LS and −2.4 / −3.5 % for LSF. A reviewer will ask for this; both should be shown. |
 | M4B-4 | Major | **"Repeating the calibration does not reveal the error" uses the wrong example.** With raw speeds (LS) the inertia is negative in 100 % of the calibrations, so everybody sees the error. The hidden case is LSF at C2: −27 ± 8 %, never negative. |
-| M4B-5 | Major | **"A low-pass filter alone does not" remove the bias holds at 1.5 Hz only.** The archive's own cut-off table gives LSF −0.86 % at 0.75 Hz, while IV has +4.30 % there. What the data show is that LSF depends strongly on the cut-off (−0.9 to −638 %) and IV and LSP hardly. The text also omits that LSF costs at most 0.10 kN in the load at C1 and 0.44 kN at C2: for the **load** the plain filter is good enough at these levels. |
+| M4B-5 | Major | **"A low-pass filter alone does not" remove the bias needs the cut-off beside it.** It holds at 1.5, 3 and 6 Hz (−27, −177 and −638 %, archive's own table). At 0.75 Hz LSF gives −0.86 %, but there two errors of opposite sign cancel, as RESULTS says; IV has +4.30 % there. So LSF depends strongly on the cut-off, IV and LSP hardly. The text also omits that LSF costs at most 0.10 kN in the load at C1 and 0.44 kN at C2: for the **load** the plain filter is good enough at these levels. |
 | M4B-6 | Major | **LSP is not a new way.** The spec calls filtered speeds (LSF) "usual practice", without a source. Janot et al. (2014), whom the spec cites for the instrument, describe the usual method as least squares with band-pass filtered joint **positions**, which is LSP, and offer the instrument because one cannot be sure the filter is well tuned (abstract read, full text not). So the sentence "the instrument is not the only cure" is correct but known. |
-| M4B-7 | Major | **What the instrument needs is missing from the limits.** It needs the recorded reference motion, the control structure and the load. Janot et al. make the same assumption for the first two. A shovel driven by an operator has no recorded reference. Also, the instrument of arm IV equals the true motion within 0.003 mrad and 0.05 mm (the spec says so, RESULTS does not), so **only IVX shows** that a badly known machine is enough. |
+| M4B-7 | Major | **What the instrument needs is missing from the limits.** It needs the recorded reference motion, the control structure and the load. Janot et al. make the same assumption for the first two. A shovel driven by an operator has no recorded reference. Also, the instrument of arm IV equals the true motion within 0.004 mrad and 0.05 mm (the spec says so, RESULTS does not), so **only IVX shows** that a badly known machine is enough. |
 | M4B-8 | Minor | P1 says "all 798 medians". The table has 819; the 21 of V2/LSP are left out because speed noise does not reach LSP and its scatter is zero. Correct, but stated only in a code comment. |
 | M4B-9 | Minor | The bounds of P3 and P4 ("about −27 %", "about −4 / −28 / −234 %") are given as ranges only in the script (−6 to −2, −30 to −24, −245 to −220 %; V2 below −20 %). They were fixed before the run. |
 | M4B-10 | Minor | Two statements were not tested: that the result "would not hold for a fast motion", and that repeating the instrument simulation moves IVX towards the oracle. *Diagnostic* on 20 records: true with the plant's own controller (within 0.05 points), not with the slow one kept (up to 6.8 points). |
@@ -114,7 +114,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 | NOISE RESULTS, Q2 and section 5, 1st point | "at equal noise-free error it is quieter" | add: how much depends on which error is held equal; not a planned result | M4B-12 |
 | NOISE RESULTS, Q1 | equal bandwidth | add the amplification of 1.58 at 10 rad/s, marked as computed in this audit | M4B-13 |
 | EIV RESULTS, Q1 and section 5, 1st point | "repeating the calibration does not reveal the error" (LS) | use LSF at C2; say that LS gives a negative inertia | M4B-4 |
-| EIV RESULTS, Q2; claims row | "a low-pass filter alone does not" | "at 1.5 Hz does not; its result depends strongly on the cut-off"; add the small load error of LSF at C1 and C2 | M4B-5 |
+| EIV RESULTS, Q2; claims row | "a low-pass filter alone does not" | "does not at 1.5, 3 and 6 Hz; the small value at 0.75 Hz is a cancellation"; add the small load error of LSF at C1 and C2 | M4B-5 |
 | EIV RESULTS, Q2 and section 5, 2nd point | "a second, simpler way (LSP)" | the usual method of robot identification (Janot et al. 2014) | M4B-6 |
 | EIV RESULTS, section 6 | limits | add: recorded reference motion and control structure needed; IV is practically the oracle | M4B-7 |
 | EIV RESULTS, sections 1, 3 and 4 | | notes on the total inertia, the 798 medians, the bounds and the shared file | M4B-3, 8, 9, 11 |
@@ -123,10 +123,10 @@ Paper 1 draft, line 217 (instrument as the cure): already listed for Phase 4.
 
 ## 6. What may be quoted
 
-- **MS04-EIV** (simulation, assumed noise, exact model, known load, two slow motions): with speeds low-passed at 1.5 Hz, noise of 3 mrad/s and 3 mm/s biases the inertia Izz by −27 %, with a scatter of 8 % for one
+- **MS04-EIV** (simulation, assumed noise, exact model, known load, two slow motions): at noise level C2 (speeds 3 mrad/s and 3 mm/s, saddle torque 30 kN m, crowd force 3 kN) and with speeds low-passed at 1.5 Hz, the inertia Izz is biased by −27 %, with a scatter of 8 % for one
   calibration. With filtered encoder positions, or with an instrument from a simulation of a badly known machine, the mean error stays below 1 %. The parameter error then costs at most 0.5 kN of a 100 kN load in 97.5 % of the calibrations (C2).
   Saddle friction cannot be identified.
-- **MS04-NOISE** (simulation, assumed noise and pulses, same rigid-body equations in plant and estimator): with all filters at a −3 dB point of 20 rad/s and speed noise of 3 mrad/s, the load noise is 27.3, 14.3 and 11.7 kN rms on motion E0 for
+- **MS04-NOISE** (simulation, assumed noise and pulses, same rigid-body equations in plant and estimator): at noise level C2 (speed 3 mrad/s and saddle torque 30 kN m) and with all filters at a −3 dB point of 20 rad/s, the load noise is 27.3, 14.3 and 11.7 kN rms on motion E0 for
   the momentum observer, the Kalman filter and the low-pass; the lag at 1/9 Hz is 50, 0.7 and 85 ms; the Kalman filter overshoots a 50 kN pulse by 36 %.
 - **Not quotable:** any filter as best; any noise level as typical for a shovel; every *diagnostic* of this report.
 
@@ -142,3 +142,7 @@ Suhail, decision card, 22 December 2026, 11:36:41 UTC. Question: "Accept the aud
 Audited (quotable with limits), and push it to your public repo from the laptop.").
 
 Applied: the corrections of section 5 in both RESULTS files, `claims.md`, `registry/PAPERS.md` and `M4_README.md`; both experiments **Audited** in `registry/EXPERIMENTS.csv`. No archived output was changed.
+
+**Second reading before the push** (11:50 UTC). It compared this report with the run logs and found four slips, corrected above in this commit; the version Suhail accepted is `23a3069`. Section 6 named only the speed noise,
+although its numbers are those of level C2, which also has torque and force noise. M4B-5 said "at 1.5 Hz only", although the low-pass fails more at 3 and 6 Hz. Two rounded values were too small (0.8 % and 0.003 mrad).
+No number to be quoted, no finding's severity and no status changed.
