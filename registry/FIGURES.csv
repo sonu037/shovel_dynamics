@@ -70,6 +70,8 @@ M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F3_error_vs_Ln.pdf,MS02P0
 M2/experiments/07_model_perturbation/rev2/MS02P07_rev2_F3_error_vs_Ln.png,MS02P07-rev2,png,74153,2f1b2c6dc03c11c38ea84ca9dd374756c5a82872,029e0ff,M2/scripts/plot_MS02P07_rev2.m,from-data,,MS02P07_rev2_figures_log.txt in folder.
 M2/experiments/09_rope_rack_plant/design/figure1_machine_geometry.png,G1,png,227204,d38335713a25e64f342c0ef464141702f2c90b9a,,,unverified,,
 M2/experiments/09_rope_rack_plant/design/figure2_predicted_load_errors.png,G1,png,246153,24265d7990beee70636acfdcf3777df3551a967b,,,unverified,,
+M2/experiments/09_rope_rack_plant/rev1/results/figure1_load_errors.png,G1,png,242043,be055a4ca4d2b6fd18c3d86dcba0a43ff5199833,d3708c0,,unverified,,
+M2/experiments/09_rope_rack_plant/rev1/results/figure2_load_over_time.png,G1,png,342015,ca9e3417f3f60233402206262eb98c10b66525cc,d3708c0,,unverified,,
 M2/figures/M2_fig1_station_confounding.fig,M2-FIGS-LEGACY,fig,169536,c21d739db96c60a906160d41054a6701a4a120d4,01c2a44,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
 M2/figures/M2_fig1_station_confounding.pdf,M2-FIGS-LEGACY,pdf,513947,15e876bb6afb7c1ce7982e485822944058f862f9,01c2a44,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
 M2/figures/M2_fig1_station_confounding.png,M2-FIGS-LEGACY,png,499886,3ef1011b3518ed6d80852d9af11dcace4aa23b57,01c2a44,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
