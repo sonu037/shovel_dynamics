@@ -118,6 +118,13 @@ M2/audit/MS02P05_audit_2026-12-20/compare_readback.py,M2,,script,881,2f418860d90
 M2/audit/MS02P05_audit_2026-12-20/recompute_part1.py,M2,,script,2818,4ae35792b21f5b406d88abefd66ecc83b11fea89,,3fd2067,2026-12-21
 M2/audit/MS02P05_audit_2026-12-20/recompute_spots.py,M2,,script,1545,796e709471f967bc0d50fcf35fab2f8021d99f63,,3fd2067,2026-12-21
 M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md,M2,AUD-MS02P06P08,audit-record,22122,080e05cbdbab85b22a252df7a3a9d497c20b07c5,,3079903,2026-12-03
+M2/audit/rope_rack_shovel_audit_2026-12-23/AUDIT.md,M2,,audit-record,14260,0df7ce307700d54a82cbe74fb656b824bcd315f6,,b64ff4b,2026-12-23
+M2/audit/rope_rack_shovel_audit_2026-12-23/confirm_with_project_code.py,M2,,script,1363,d0b9e40b385673c325c1b30c5bdcf0a46db685f2,,b64ff4b,2026-12-23
+M2/audit/rope_rack_shovel_audit_2026-12-23/confirm_with_project_code_output.txt,M2,,log,421,1b69816fd92f69a75a6b82bf776f842e0cc04827,,b64ff4b,2026-12-23
+M2/audit/rope_rack_shovel_audit_2026-12-23/diagnostics.py,M2,,script,7501,9ae2028efe346d869de9ed1754ec4f40bebe7f18,,b64ff4b,2026-12-23
+M2/audit/rope_rack_shovel_audit_2026-12-23/diagnostics_output.txt,M2,,log,10648,5fb53cd9e99e8463bbc5b8f731d89b9f07641670,,b64ff4b,2026-12-23
+M2/audit/rope_rack_shovel_audit_2026-12-23/recompute_from_signals.py,M2,,script,13357,c221cd9798a51dff7e9bd0f9a62f86c0bc895365,,b64ff4b,2026-12-23
+M2/audit/rope_rack_shovel_audit_2026-12-23/recompute_from_signals_output.txt,M2,,log,4075,4500c3b40d53cd580e84fe36b4be032cb335abfd,,b64ff4b,2026-12-23
 M2/experiments/00_archive/M2_case01_100kN_SUPERSEDED.mat,M2,M2-DESIGN,result-mat,390,c06fe552fc090e1a152d0b6ab50a891b42b0216f,v5/v7,,
 M2/experiments/00_archive/README.md,M2,M2-DESIGN,document,253,9dc712edd8b9ae435ba4f29508f4f39b66841dd1,,4fe0621,2026-08-28
 M2/experiments/00_design/M2_Experiment_Design_Specification.md,M2,M2-DESIGN,document,31710,3370a174e816a21716d6ab28ae40b7e874e38497,,267acb2,2026-08-21
