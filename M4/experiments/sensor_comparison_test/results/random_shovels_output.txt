@@ -1,0 +1,7 @@
+seed 202612231010: 400 shovels, not usable 0
+  geometry only, window: motors better in 200 of 200 (98 to 100 %), handle/motors 1.52 (middle), 1.05 (smallest), errors 11.9 and 7.7 kN
+  geometry only, after_change: motors better in 200 of 200 (98 to 100 %), handle/motors 1.47 (middle), 1.08 (smallest), errors 19.3 and 13.2 kN
+  geometry only: each sensor better with its own filter in 200 of 200 (98 to 100 %)
+  with drives, window: motors better in 200 of 200 (98 to 100 %), handle/motors 2.23 (middle), 1.42 (smallest), errors 23.4 and 10.7 kN
+  with drives, after_change: motors better in 200 of 200 (98 to 100 %), handle/motors 2.04 (middle), 1.27 (smallest), errors 35.2 and 17.7 kN
+  with drives: each sensor better with its own filter in 191 of 200 (92 to 98 %)

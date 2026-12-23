@@ -1,0 +1,33 @@
+geometry only, slow load: run_A5_load_in_x_and_y_at_the_tooth_tip.mat
+  own rope geometry against the logged pull along the handle: 3.0e-03 N
+  agrees  handle, perfect sensors                                    separate code    1.27, results    1.27
+  agrees  motors, perfect sensors                                    separate code    3.76, results    3.76
+  agrees  motors, rope stretch only, zero on a slack rope            separate code    3.98, results    3.98
+  agrees  handle, whole window                                       separate code    7.95, results    7.93
+  agrees  motors, whole window                                       separate code    3.99, results    3.99
+  agrees  share of records with the motors better [%], whole window  separate code  100.00, results  100.00
+  agrees  handle, first second after a change                        separate code    8.00, results    7.91
+  agrees  motors, first second after a change                        separate code    3.99, results    3.99
+  agrees  share of records with the motors better [%], first second after a change separate code  100.00, results  100.00
+  agrees  handle, filters exchanged                                  separate code   25.06, results   25.06
+  agrees  motors, filters exchanged                                  separate code    1.93, results    1.93
+  agrees  motors, main case with 1024 steps                          separate code    4.19, results    4.19
+  agrees  motors, main case, zero 100 mm further off                 separate code    6.29, results    6.29
+  agrees  motors, main case, zero 300 mm further off                 separate code   13.05, results   13.05
+with drives, slow load: run_B5_load_in_x_and_y_at_the_tooth_tip.mat
+  own rope geometry against the logged pull along the handle: 3.1e-03 N
+  agrees  handle, perfect sensors                                    separate code    5.64, results    5.64
+  agrees  motors, perfect sensors                                    separate code    3.76, results    3.76
+  agrees  motors, rope stretch only, zero on a slack rope            separate code    4.08, results    4.08
+  agrees  handle, whole window                                       separate code   11.35, results   11.46
+  agrees  motors, whole window                                       separate code    4.26, results    4.26
+  agrees  share of records with the motors better [%], whole window  separate code  100.00, results  100.00
+  agrees  handle, first second after a change                        separate code   11.33, results   11.39
+  agrees  motors, first second after a change                        separate code    4.41, results    4.41
+  agrees  share of records with the motors better [%], first second after a change separate code  100.00, results  100.00
+  agrees  handle, filters exchanged                                  separate code  107.08, results  107.05
+  agrees  motors, filters exchanged                                  separate code    5.92, results    5.92
+  agrees  motors, main case with 1024 steps                          separate code    6.35, results    6.34
+  agrees  motors, main case, zero 100 mm further off                 separate code    6.47, results    6.47
+  agrees  motors, main case, zero 300 mm further off                 separate code   13.16, results   13.16
+28 of 28 numbers agree

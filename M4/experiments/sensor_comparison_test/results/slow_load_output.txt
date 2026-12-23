@@ -1,0 +1,67 @@
+Shovel: simscape. Force error = RMS length of (estimated - true force) in kN. Median (central 95 %) of 200 noise records, seed 202612231010.
+
+=== Shovel geometry only, slow load ===   rope force 379 kN on average, 603 kN at most
+  own filter: handle sensors Kalman at 15 rad/s, motor encoders observer at 20 rad/s
+  whole window                 handle    7.93 (7.37 to 9.86) | motors    3.99 (3.99 to 3.99) | handle/motors    1.99 (1.85 to 2.47) | motors better in 100 % | filter alone 1.27 and 3.76
+  first second after a change  handle    7.91 (6.96 to 9.98) | motors    3.99 (3.99 to 3.99) | handle/motors    1.98 (1.74 to 2.50) | motors better in 100 % | filter alone 1.27 and 3.77
+  filters swapped              handle   25.06 (24.39 to 25.77) | motors    1.93 (1.93 to 1.93)
+  both observer  at 20 rad/s   handle   25.06 (24.39 to 25.77) | motors    3.99 (3.99 to 3.99) | filter alone 3.76
+  both low-pass  at 20 rad/s   handle   11.55 (11.03 to 12.88) | motors    6.50 (6.50 to 6.50) | filter alone 6.38
+  both Kalman    at 20 rad/s   handle   11.88 (11.25 to 13.21) | motors    1.57 (1.57 to 1.57) | filter alone 0.67
+  handle parts
+     perfect sensors                                        1.27 (1.27 to 1.27)
+     speed noise 5.5 mrad/s only                            7.30 (6.87 to 7.71)
+     laser steps of 1 mm only                               2.69 (2.65 to 2.74)
+     angle error 0.5 deg only                               2.10 (1.28 to 5.34)
+     all three (main case)                                  7.93 (7.37 to 9.86)
+     all, speed noise 3.4 mrad/s                            5.49 (5.06 to 7.32)
+     all, speed noise 6.9 mrad/s                            9.60 (8.94 to 11.18)
+     all, but no speed noise                                3.15 (2.67 to 6.41)
+     all, angle error 2 deg                                10.20 (7.51 to 23.65)
+     speed from the angle, 0.05 deg noise                  29.67 (28.64 to 30.81)
+  motor parts
+     perfect sensors                                        3.76 (3.76 to 3.76)
+     rope stretch only, zero set with the empty dipper      3.76 (3.76 to 3.76)
+     rope stretch only, zero set on a slack rope            3.98 (3.98 to 3.98)
+     the same with 4096 steps (main case)                   3.99 (3.99 to 3.99)
+     main case with 1024 steps                              4.19 (4.17 to 4.20)
+     main case with 256 steps                               6.59 (6.51 to 6.66)
+     main case, zero 100 mm further off                     6.29 (6.29 to 6.29)
+     main case, zero 300 mm further off                    13.05 (13.05 to 13.06)
+     main case, stretch corrected                           3.75 (3.75 to 3.75)
+     corrected, stiffness 30 % too low                      3.80 (3.80 to 3.80)
+     corrected, stiffness 30 % too high                     3.76 (3.76 to 3.76)
+  1 kN rms noise in both drive forces: handle 0.704 kN, motors 0.664 kN
+
+=== Shovel with drives, slow load ===   rope force 378 kN on average, 602 kN at most
+  own filter: handle sensors Kalman at 7.5 rad/s, motor encoders observer at 20 rad/s
+  whole window                 handle   11.46 (10.67 to 12.66) | motors    4.26 (4.24 to 4.31) | handle/motors    2.69 (2.51 to 2.98) | motors better in 100 % | filter alone 5.64 and 3.76
+  first second after a change  handle   11.39 (10.16 to 13.21) | motors    4.41 (4.37 to 4.56) | handle/motors    2.57 (2.29 to 2.99) | motors better in 100 % | filter alone 5.64 and 3.77
+  filters swapped              handle  107.05 (104.31 to 109.68) | motors    5.92 (5.91 to 5.95)
+  both observer  at 20 rad/s   handle  107.05 (104.31 to 109.68) | motors    4.26 (4.24 to 4.31) | filter alone 3.76
+  both low-pass  at 20 rad/s   handle   33.78 (32.31 to 35.26) | motors    6.58 (6.56 to 6.61) | filter alone 6.38
+  both Kalman    at 20 rad/s   handle   43.28 (41.51 to 44.75) | motors    1.90 (1.87 to 2.00) | filter alone 0.67
+  handle parts
+     perfect sensors                                        5.64 (5.64 to 5.64)
+     speed noise 5.5 mrad/s only                           10.33 (9.59 to 11.38)
+     laser steps of 1 mm only                               7.26 (7.15 to 7.52)
+     angle error 0.5 deg only                               6.23 (5.99 to 8.31)
+     all three (main case)                                 11.46 (10.67 to 12.66)
+     all, speed noise 3.4 mrad/s                            9.28 (8.66 to 10.99)
+     all, speed noise 6.9 mrad/s                           13.08 (11.99 to 14.55)
+     all, but no speed noise                                7.55 (7.17 to 9.32)
+     all, angle error 2 deg                                13.21 (10.92 to 24.15)
+     speed from the angle, 0.05 deg noise                  26.12 (25.01 to 27.11)
+  motor parts
+     perfect sensors                                        3.76 (3.76 to 3.76)
+     rope stretch only, zero set with the empty dipper      3.87 (3.87 to 3.87)
+     rope stretch only, zero set on a slack rope            4.08 (4.08 to 4.08)
+     the same with 4096 steps (main case)                   4.26 (4.24 to 4.31)
+     main case with 1024 steps                              6.34 (6.24 to 6.42)
+     main case with 256 steps                              19.39 (18.91 to 19.87)
+     main case, zero 100 mm further off                     6.47 (6.46 to 6.51)
+     main case, zero 300 mm further off                    13.16 (13.15 to 13.18)
+     main case, stretch corrected                           4.67 (4.45 to 5.16)
+     corrected, stiffness 30 % too low                      5.30 (4.92 to 6.14)
+     corrected, stiffness 30 % too high                     4.43 (4.28 to 4.75)
+  1 kN rms noise in both drive forces: handle 0.508 kN, motors 0.666 kN; both cases equal at 25 kN rms noise
