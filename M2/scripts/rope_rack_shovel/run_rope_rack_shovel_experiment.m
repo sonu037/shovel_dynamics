@@ -217,34 +217,34 @@ function ok = check_values_in_model(mdl, name, here, print)
     Mh = 1000; Mc = 1000; lh = 0; lc = 0; hb = 0.639; hM = 0.304;
     if B, Mh = 57345; Mc = 302396; lh = 0.07; lc = 0.08; end
     if Z, hb = 0; hM = 0; end
-    m = [mdl '/Shovel mechanics/'];
+    m = [mdl '/Shovel mechanics/']; body = [m 'Handle and dipper/']; rope = [m 'Hoist rope/']; rack = [m 'Crowd rack/'];
     T = {'gravity [m/s^2]',              [m 'Gravity'], 'GravityVector', [0 -9.80665 0], 1e-9, 'GravityVectorUnits','m/s^2'
-         'handle and dipper mass [kg]',  [m 'Handle and dipper'], 'Mass', 54300, 1e-9, 'MassUnits','kg'
-         'centre of mass [m]',           [m 'Handle and dipper'], 'CenterOfMass', [0 hM -1.32], 1e-9, 'CenterOfMassUnits','m'
-         'inertia [kg m^2]',             [m 'Handle and dipper'], 'MomentsOfInertia', 287900*[1 1 1], 1e-9, 'MomentsOfInertiaUnits','kg*m^2'
-         'saddle damping [N m s/rad]',   [m 'Saddle'], 'DampingCoefficient', 3800, 1e-9, 'DampingCoefficientUnits','N*m/(rad/s)'
-         'crowd damping [N s/m]',        [m 'Crowd slide'], 'DampingCoefficient', 1473, 1e-9, 'DampingCoefficientUnits','N/(m/s)'
-         'saddle friction [N m]',        [m 'Saddle friction'], 'Gain', -340, 1e-9, '',''
-         'crowd friction [N]',           [m 'Crowd friction'], 'Gain', -480, 1e-9, '',''
-         'saddle friction speed scale',  [m 'Saddle friction speed scale'], 'Gain', 1000, 1e-9, '',''
-         'crowd friction speed scale',   [m 'Crowd friction speed scale'], 'Gain', 1000, 1e-9, '',''
-         'sheave centre [m]',            [m 'Boom point'], 'TranslationCartesianOffset', 9.21*[1 1 0]/sqrt(2), 1e-9, 'TranslationCartesianOffsetUnits','m'
-         'sheave radius [m]',            [m 'Rope on the sheave'], 'PitchRadius', 1.085, 1e-9, 'PitchRadiusUnits','m'
-         'pinion radius [m]',            [m 'Rack and pinion'], 'PinionRadius', 0.340, 1e-9, 'PinionRadiusUnits','m'
-         'rack line above the shaft [m]',[m 'Rack line'], 'TranslationCartesianOffset', [0 0.340 0], 1e-9, 'TranslationCartesianOffsetUnits','m'
-         'bail [m]',                     [m 'Bail'], 'TranslationCartesianOffset', [0 hb 1.5], 1e-9, 'TranslationCartesianOffsetUnits','m'
-         'hoist drive inertia [kg m^2]', [m 'Hoist drive inertia'], 'MomentsOfInertia', Mh*0.985^2*[1 1 1], 1e-5, 'MomentsOfInertiaUnits','kg*m^2'
-         'crowd drive inertia [kg m^2]', [m 'Pinion and crowd drive inertia'], 'MomentsOfInertia', Mc*0.340^2*[1 1 1], 1e-5, 'MomentsOfInertiaUnits','kg*m^2'
+         'handle and dipper mass [kg]',  [body 'Rigid body'], 'Mass', 54300, 1e-9, 'MassUnits','kg'
+         'centre of mass [m]',           [body 'Rigid body'], 'CenterOfMass', [0 hM -1.32], 1e-9, 'CenterOfMassUnits','m'
+         'inertia [kg m^2]',             [body 'Rigid body'], 'MomentsOfInertia', 287900*[1 1 1], 1e-9, 'MomentsOfInertiaUnits','kg*m^2'
+         'saddle damping [N m s/rad]',   [body 'Saddle'], 'DampingCoefficient', 3800, 1e-9, 'DampingCoefficientUnits','N*m/(rad/s)'
+         'crowd damping [N s/m]',        [body 'Crowd slide'], 'DampingCoefficient', 1473, 1e-9, 'DampingCoefficientUnits','N/(m/s)'
+         'saddle friction [N m]',        [body 'Saddle friction/Size'], 'Gain', -340, 1e-9, '',''
+         'crowd friction [N]',           [body 'Crowd friction/Size'], 'Gain', -480, 1e-9, '',''
+         'saddle friction speed scale',  [body 'Saddle friction/Speed scale'], 'Gain', 1000, 1e-9, '',''
+         'crowd friction speed scale',   [body 'Crowd friction/Speed scale'], 'Gain', 1000, 1e-9, '',''
+         'sheave centre [m]',            [rope 'Boom point'], 'TranslationCartesianOffset', 9.21*[1 1 0]/sqrt(2), 1e-9, 'TranslationCartesianOffsetUnits','m'
+         'sheave radius [m]',            [rope 'Rope on the sheave'], 'PitchRadius', 1.085, 1e-9, 'PitchRadiusUnits','m'
+         'pinion radius [m]',            [rack 'Rack and pinion'], 'PinionRadius', 0.340, 1e-9, 'PinionRadiusUnits','m'
+         'rack line above the shaft [m]',[rack 'Rack line'], 'TranslationCartesianOffset', [0 0.340 0.340*160*pi/180-7.75], 1e-9, 'TranslationCartesianOffsetUnits','m'
+         'bail [m]',                     [body 'Bail position'], 'TranslationCartesianOffset', [0 hb 1.5], 1e-9, 'TranslationCartesianOffsetUnits','m'
+         'hoist drive inertia [kg m^2]', [rope 'Hoist drive inertia'], 'MomentsOfInertia', Mh*0.985^2*[1 1 1], 1e-5, 'MomentsOfInertiaUnits','kg*m^2'
+         'crowd drive inertia [kg m^2]', [rack 'Pinion and crowd drive inertia'], 'MomentsOfInertia', Mc*0.340^2*[1 1 1], 1e-5, 'MomentsOfInertiaUnits','kg*m^2'
          'hoist losses',                 [mdl '/Hoist drive/Loss share'], 'Gain', lh, 1e-9, '',''
          'crowd losses',                 [mdl '/Crowd drive/Loss share'], 'Gain', lc, 1e-9, '',''
-         'drum radius on the cable [m]', [m 'Rope on the drum'], 'PitchRadius', 0.985, 1e-9, 'PitchRadiusUnits','m'
-         'force to drum torque [m]',     [m 'Drum radius'], 'Gain', 0.985, 1e-9, '',''
-         'force to pinion torque [m]',   [m 'Minus pinion radius'], 'Gain', -0.340, 1e-9, '',''
-         'start angle [rad]',            [m 'Saddle'], 'PositionTargetValue', -20*pi/180, 1e-9, 'PositionTargetValueUnits','rad'
-         'start crowd position [m]',     [m 'Crowd slide'], 'PositionTargetValue', 7.75, 1e-9, 'PositionTargetValueUnits','m'};
+         'drum radius on the cable [m]', [rope 'Rope on the drum'], 'PitchRadius', 0.985, 1e-9, 'PitchRadiusUnits','m'
+         'force to drum torque [m]',     [rope 'Drum radius'], 'Gain', 0.985, 1e-9, '',''
+         'force to pinion torque [m]',   [rack 'Minus pinion radius'], 'Gain', -0.340, 1e-9, '',''
+         'start angle [rad]',            [body 'Saddle'], 'PositionTargetValue', -20*pi/180, 1e-9, 'PositionTargetValueUnits','rad'
+         'start crowd position [m]',     [body 'Crowd slide'], 'PositionTargetValue', 7.75, 1e-9, 'PositionTargetValueUnits','m'};
     % rope stiffness: EA over the free rope at the start plus the rope along the boom
     lt = rope_geometry(-20*pi/180, 7.75, settings);
-    T(end+1,:) = {'rope stiffness on the drum [N m/rad]', [m 'Rope stretch'], 'SpringStiffness', 2.710e8/(lt + 14.5)*0.985^2, 1e-9, 'SpringStiffnessUnits','N*m/rad'};
+    T(end+1,:) = {'rope stiffness on the drum [N m/rad]', [rope 'Rope stretch'], 'SpringStiffness', 2.710e8/(lt + 14.5)*0.985^2, 1e-9, 'SpringStiffnessUnits','N*m/rad'};
     ok = true;
     for k = 1:size(T,1)
         v = eval(get_param(T{k,2}, T{k,3}));
