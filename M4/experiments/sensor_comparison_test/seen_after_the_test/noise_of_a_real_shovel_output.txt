@@ -1,0 +1,37 @@
+Seen after the test, not part of it. Force error in kN, middle of 200 records.
+
+geometry only, slow load                                        handle  motors
+  main case of the test                                            7.9     4.0
+  handle speed noise 2.2 instead of 5.5 mrad/s                     4.3     4.0
+  2.2 mrad/s also in the motor speeds                              4.3     9.3
+  the same, both with the slow Kalman filter                       4.3     3.5
+  main case with 20 kN noise in both drive forces                 16.2    13.8
+  all three: 2.2 mrad/s on both, 20 kN, slow Kalman filter        14.7    14.4
+  The encoders lose with their own filter when the motor speeds carry more than 1.8 mrad/s of noise (as handle speed).
+
+geometry only, sudden changes                                   handle  motors
+  main case of the test                                           11.7     7.2
+  handle speed noise 2.2 instead of 5.5 mrad/s                     9.5     7.2
+  2.2 mrad/s also in the motor speeds                              9.5    11.1
+  the same, both with the slow Kalman filter                       9.5    11.1
+  main case with 20 kN noise in both drive forces                 18.3    15.1
+  all three: 2.2 mrad/s on both, 20 kN, slow Kalman filter        17.0    17.9
+  The encoders lose with their own filter when the motor speeds carry more than 2.4 mrad/s of noise (as handle speed).
+
+with drives, slow load                                          handle  motors
+  main case of the test                                           11.3     4.3
+  handle speed noise 2.2 instead of 5.5 mrad/s                     8.3     4.3
+  2.2 mrad/s also in the motor speeds                              8.3    25.7
+  the same, both with the slow Kalman filter                       8.3     7.0
+  main case with 20 kN noise in both drive forces                 15.2    14.0
+  all three: 2.2 mrad/s on both, 20 kN, slow Kalman filter        13.2    12.4
+  The encoders lose with their own filter when the motor speeds carry more than 0.9 mrad/s of noise (as handle speed).
+
+with drives, sudden changes                                     handle  motors
+  main case of the test                                           17.6     8.7
+  handle speed noise 2.2 instead of 5.5 mrad/s                    15.7     8.7
+  2.2 mrad/s also in the motor speeds                             15.7    26.8
+  the same, both with the slow Kalman filter                      15.7    17.1
+  main case with 20 kN noise in both drive forces                 20.4    16.0
+  all three: 2.2 mrad/s on both, 20 kN, slow Kalman filter        18.8    20.0
+  The encoders lose with their own filter when the motor speeds carry more than 1.3 mrad/s of noise (as handle speed).

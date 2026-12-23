@@ -1,0 +1,33 @@
+geometry only, slow load and sudden changes: run_geometry_only_sudden_changes.mat
+  own rope geometry against the logged pull along the handle: 3.5e-03 N
+  agrees  handle, perfect sensors                                    separate code    8.31, results    8.31
+  agrees  motors, perfect sensors                                    separate code    5.51, results    5.51
+  agrees  motors, rope stretch only, zero on a slack rope            separate code    7.18, results    7.18
+  agrees  handle, whole window                                       separate code   11.67, results   11.66
+  agrees  motors, whole window                                       separate code    7.19, results    7.19
+  agrees  share of records with the motors better [%], whole window  separate code  100.00, results  100.00
+  agrees  handle, first second after a change                        separate code   18.75, results   18.75
+  agrees  motors, first second after a change                        separate code   12.57, results   12.57
+  agrees  share of records with the motors better [%], first second after a change separate code  100.00, results  100.00
+  agrees  handle, filters exchanged                                  separate code   25.43, results   25.52
+  agrees  motors, filters exchanged                                  separate code   10.75, results   10.75
+  agrees  motors, main case with 1024 steps                          separate code    7.30, results    7.30
+  agrees  motors, main case, zero 100 mm further off                 separate code    8.80, results    8.80
+  agrees  motors, main case, zero 300 mm further off                 separate code   14.69, results   14.69
+with drives, slow load and sudden changes: run_with_drives_sudden_changes.mat
+  own rope geometry against the logged pull along the handle: 3.2e-03 N
+  agrees  handle, perfect sensors                                    separate code   15.18, results   15.18
+  agrees  motors, perfect sensors                                    separate code    5.51, results    5.51
+  agrees  motors, rope stretch only, zero on a slack rope            separate code    8.64, results    8.64
+  agrees  handle, whole window                                       separate code   17.61, results   17.61
+  agrees  motors, whole window                                       separate code    8.73, results    8.73
+  agrees  share of records with the motors better [%], whole window  separate code  100.00, results  100.00
+  agrees  handle, first second after a change                        separate code   27.94, results   27.92
+  agrees  motors, first second after a change                        separate code   15.77, results   15.77
+  agrees  share of records with the motors better [%], first second after a change separate code  100.00, results  100.00
+  agrees  handle, filters exchanged                                  separate code  107.38, results  107.87
+  agrees  motors, filters exchanged                                  separate code   16.61, results   16.61
+  agrees  motors, main case with 1024 steps                          separate code    9.96, results    9.96
+  agrees  motors, main case, zero 100 mm further off                 separate code   10.10, results   10.10
+  agrees  motors, main case, zero 300 mm further off                 separate code   15.51, results   15.51
+28 of 28 numbers agree
