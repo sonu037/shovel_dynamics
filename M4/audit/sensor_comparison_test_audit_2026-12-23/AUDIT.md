@@ -1,6 +1,7 @@
 # Audit of the sensor comparison test
 
-**DRAFT. Waits for Suhail (section 6).** Tree audited: `48d8a7c`. This draft changes nothing outside this folder. No MATLAB run was made for it.
+**Accepted by Suhail on 23 December 2026, 18:57 UTC (section 6).** Tree audited: `48d8a7c`. The draft (`0eea809`) changed nothing outside this folder;
+the corrections of section 4 were made after the decision. No MATLAB run was made for this audit.
 
 Experiment: `M4/experiments/sensor_comparison_test/` (registry id SENSOR-COMPARISON). Calculations that go beyond a recomputation are marked *diagnostic*.
 They were made after the run and were not planned. They show how far a saved number can be trusted, and may not be quoted.
@@ -13,7 +14,7 @@ They were made after the run and were not planned. They show how far a saved num
 4. **The point of the rope wheel matters in one way.** Where the wheel really sits changes nothing. But if the force calculation has it in the wrong place, the model error can cover the difference between the sensors (*diagnostic*, finding 2).
 5. **What stands:** the speed noise decides which filter and which sensors are best, and rope stretch costs less than the noise of the tested gyro and laser.
 
-| Part of the experiment | Numbers reproduced? | Proposed status |
+| Part of the experiment | Numbers reproduced? | Status |
 |---|---|---|
 | Question 1, which sensors read the force better | Yes | **Audited with limits**, for the two named sensor sets, with the wording and limits of section 5 |
 | Question 2, the best filter depends on the sensor | Yes | **Audited with limits**, worded as "depends on the speed noise of the sensor" |
@@ -93,7 +94,7 @@ Errors are RMS force errors in kN with sudden load changes, sensors on the handl
 |---|---|---|
 | 11 | Major | **The basic comparison is not new.** Rasuli's thesis (section 3.2, p. 33) already names both weak points of sensors on the motors: the rope length changes with its tension, and the zero is lost when the power fails. Two literature searches are not enough for a claim. What could be new after a new test: a rule that says from the speed noise, the rope stiffness and the load which sensors to use, and that a gyro on the handle with encoders on the motors beats either set alone. This is a lead, not a novelty claim. |
 
-## 4. Lines to correct after the decision (dated notes, nothing deleted; locked files are not edited)
+## 4. Lines to correct (applied on 23 December 2026 after the decision, as dated notes; nothing deleted, locked files not edited)
 
 | Where | Printed | Note | Finding |
 |---|---|---|---|
@@ -107,7 +108,7 @@ Errors are RMS force errors in kN with sudden load changes, sensors on the handl
 | `results.md` section 8 | "No comparison ... was found" | add the passage of the thesis | 11 |
 | `test_plan.md` sections 2 and 4 (locked) | "gyro of the same sensor ... yes"; "each with its own sizes" | the notes stand in `results.md` | 7, 9 |
 
-## 5. What may be quoted (after acceptance)
+## 5. What may be quoted
 
 All in simulation, for a force calculation with the exact shovel model, sine loads of 100 kN with sudden changes of 50 kN, 30 readings per second, a WK-20 rope wheel, assumed rope stiffness and encoder data, no vibration.
 
@@ -121,7 +122,11 @@ Not quotable: every *diagnostic*, every number with drives (placeholder sizes, a
 
 ## 6. Decision
 
-Open. Waits for Suhail.
+Suhail chose "Accept the audit" on the decision card in the project thread, 23 December 2026, 18:57 UTC. Question: "Accept the audit of the sensor comparison test with its
+corrections?" What the option said: "I add the corrections as dated notes and mark the test as audited with limits. Nothing goes on GitHub yet."
+
+Applied: the notes in `results.md` and `claims.md`; status **Audited** in `registry/EXPERIMENTS.csv`; the note on the random shovels in `registry/RUNS.csv`; one row in
+`registry/PAPERS.md`; an entry in `research_log.md`.
 
 ## 7. Follow-up (nothing starts without a plan approved by Suhail)
 

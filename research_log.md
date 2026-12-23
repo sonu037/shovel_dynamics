@@ -3226,6 +3226,23 @@ not deleted, with the supersession recorded in place.
 **Next step:** a plan for the calibration question, with new runs, for Suhail to approve. A lead to test: a calibrated model may read a known weight correctly while its forces are wrong.
 
 ---
+## 2026-12-23 (sensor comparison test) — Sensors on the handle or encoders on the motors: test and audit
+
+**What was done:**
+- Test after the plan approved by Suhail (card, 10:10 UTC): two shovels in Simscape, slow load and sudden changes, 200 random shovels computed without and with drives. Run once. Results in `M4/experiments/sensor_comparison_test/results.md`.
+- Audit in `M4/audit/sensor_comparison_test_audit_2026-12-23/AUDIT.md`. New code gives all numbers again. Suhail accepted it (card, 18:57 UTC). Corrections added as dated notes, nothing deleted, no MATLAB run for the audit.
+
+**Key result:** (simulation)
+- Encoders on the motors read the force better than the old gyro and the laser on the handle: 7.2 instead of 11.7 kN with sudden load changes, geometry only, and on 200 of 200 random shovels.
+- The test compares two sensor sets, not two places. The speed noise decides, and the estimator needs the right rope geometry.
+
+**Decisions & why:** the test is Audited with limits (section 5 of the audit). Numbers with drives may not be quoted, because the drive sizes are placeholders and the handle case was treated too strictly.
+
+**Limits:** the same author (Claude) designed, ran and audited the test. Rasuli's thesis already names the weak points of sensors on the motors, so the basic comparison is not new.
+
+**Next step:** a plan for Suhail to approve: which mix of sensors reads the digging force best, and from which speed noise on. Lead from the audit, not quotable: a gyro of today on the handle together with encoders on the motors.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

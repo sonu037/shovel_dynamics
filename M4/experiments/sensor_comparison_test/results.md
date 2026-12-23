@@ -6,10 +6,18 @@ crowd motors?
 **Answer by the rules fixed before the test: the encoders on the motors.** They have the lower error in all 200 records of both
 Simscape shovels and on all 400 random shovels.
 
+> *Audit note, 23 Dec 2026 (findings 1, 2 and 7).* This holds for the two sensor sets of the plan and for a force calculation with the right rope
+> geometry. It does not say that the motor is the better place for a sensor. "400 random shovels" are 200 different shovels, each computed
+> without and with drives. The same holds for sections 1, 2 and 4 and for figure 3.
+
 **The answer needs clean motor speeds.** It holds for the sensor errors of the plan. If the motor speeds were as noisy as the
 handle speed in the only published field record we have, the encoders would lose (section 5, seen after the test).
 
-**Status: Recorded. Not audited yet, so no number here may be quoted in a paper.** Plan: `test_plan.md`, approved on 23 Dec 2026,
+**Status: Audited on 23 Dec 2026, with limits.** The audit is `M4/audit/sensor_comparison_test_audit_2026-12-23/AUDIT.md`. Only its section 5
+may be quoted. Its corrections are the notes marked *Audit note* below. Nothing was deleted. (Before the audit this line read: "Recorded.
+Not audited yet, so no number here may be quoted in a paper.")
+
+Plan: `test_plan.md`, approved on 23 Dec 2026,
 locked in commits `15be66b` (plan and Python) and `596ecdb` (MATLAB script). Run once, no restart (`run_record.md`). Judged by the
 locked script `judge_answers.py`; its full output is `results/answers_output.txt`.
 
@@ -27,6 +35,11 @@ This is a simulation. The estimator knows the shovel exactly, so all errors come
 | 3. Is it worth correcting the rope stretch with the measured hoist force? | **No** | with geometry only the error falls by 12 to 18 %, but with drives by only 1 to 6 % (limit 10 % on both) |
 
 All three answers are the ones predicted in the plan, and all 108 numbers lie inside the allowed difference to the predictions.
+
+> *Audit note, 23 Dec 2026 (findings 1, 5 and 10).*
+> - Question 2: the best filter depends on the speed noise of the sensor, not on the place where the sensor sits.
+> - Question 3: the "no" holds for the simple correction and loads of 100 kN. It may be a "yes" at larger digging loads.
+> - The 108 numbers are not independent confirmations, because the predictions share the same choice of physics. They show that the code is right.
 
 ## 2. Did the machine and the code work?
 
@@ -57,6 +70,8 @@ The force error is the RMS length of the error vector over 48 s, in kN. Each num
 
 **The filter costs more than the noise.** With perfect sensors the handle case would still have 8.3 of its 11.7 kN (with drives 15.2 of
 17.6 kN), because the speed noise of the gyro forces a slow filter.
+
+> *Audit note, 23 Dec 2026 (finding 1).* Not only the gyro: the 1 mm steps of the laser make the crowd speed noisy as well.
 
 **Each sensor needs its own filter.**
 
@@ -108,13 +123,16 @@ printed figure.
 | 2.2 mrad/s also in the motor speeds | **9.5** / 11.1 | **15.7** / 26.8 |
 | Main case with 20 kN noise in both drive forces | 18.3 / **15.1** | 20.4 / **16.0** |
 
-- **A quieter sensor on the handle does not change the winner.**
+- **A quieter sensor on the handle does not change the winner.** *(Audit note, 23 Dec 2026, finding 1: do not use this sentence. It holds only
+  while the crowd speed comes from the laser. With a gyro of today, the crowd motor encoder and the motor speeds for the drive inertia, the
+  handle beats the encoder case of the plan. Seen after the test, not quotable.)*
 - **Noisy motor speeds do.** With their fast filter the encoders lose once the motor speeds carry more than 2.4 mrad/s of
   noise (geometry only) or 1.3 mrad/s (with drives), given as handle speed. For the slow load it is 1.8 and 0.9 mrad/s. The step size of a 4096-step
   encoder alone gives 0.07 mrad/s.
 - **Noise in the drive forces shrinks the gap.** With the encoders, 20 kN of it costs more than all their other errors together.
 
-So the next thing to measure on a real shovel is the noise of the motor speed and of the drive force, not of a gyro.
+So the next thing to measure on a real shovel is the noise of the motor speed and of the drive force, not of a gyro. *(Audit note, 23 Dec 2026, finding 1: "not of a gyro" does not hold. The noise of a
+gyro of today on the handle of a working shovel matters too.)*
 
 ## 6. Check with separate code
 
@@ -123,6 +141,9 @@ balances, sensors and filters again and starts from the saved signals. It has it
 
 - Slow load: 28 of 28 numbers agree. Sudden changes: 28 of 28 agree.
 - Random shovels: 40 of 40 numbers agree for the first ten shovels of each type. Only the simulated signals are shared there.
+
+> *Audit note, 23 Dec 2026 (finding 10).* This code has the same author and the same choice of physics, so it is a check of the code. The audit repeated all
+> numbers with new code that simulates every random shovel again. All agree.
 
 ## 7. Limits
 
@@ -137,14 +158,30 @@ balances, sensors and filters again and starts from the saved signals. It has it
 - **The point where the force acts is taken as known**, and the drive inertia and losses are placeholders.
 - **The shares belong to the ranges in the plan**, not to the shovels that work in mines.
 
+> *Audit note, 23 Dec 2026 (findings 2, 3, 4, 7, 8 and 9).* Further limits:
+> - **Rope wheel.** The estimator must have the rope wheel in the right place and with its radius. If it treats the wheel as a point, the model
+>   error can hide the difference between the sensors.
+> - **With drives the handle case was treated too strictly.** Its motor speeds were worked out from the noisy gyro and laser, although a real drive
+>   knows its own speed. More than half of the lead with drives comes from this choice.
+> - **Loads.** 100 kN is small for digging. At larger loads the encoders keep a smaller lead.
+> - **Random shovels.** The plan says "each with its own sizes". In fact the shovel with drives has the sizes, motion, load and sensors of the shovel
+>   of the same number without drives.
+> - **Order.** The lock of Parts A and C was committed before they ran, but it reached GitHub only afterwards.
+> - **Gyro.** The plan says that this case was used in the field. Rasuli used the angle of that sensor and worked the speed out from it. Reading the
+>   gyro directly is our choice.
+
 ## 8. What is known already
 
 From two searches, abstracts only. That sensing at the motor is fine but blind to stretch is known from robots with elastic joints
 and is not new. No comparison of handle sensors and motor encoders for the digging force of a rope shovel was found. A full search is
 needed before a paper says more.
 
+> *Audit note, 23 Dec 2026 (finding 11).* Rasuli's thesis (section 3.2, p. 33) already names both weak points of sensors on the motors of a rope shovel: the rope
+> length changes with its tension, and the zero is lost when the power fails. The basic comparison is therefore not new.
+
 ## 9. What would make this stronger
 
-1. An audit of this experiment, before any number is quoted.
+1. An audit of this experiment, before any number is quoted. *(Done on 23 Dec 2026.)*
 2. The noise of the motor speed and the drive force on a real shovel. The authors of the WK-35 paper offer their data on request.
-3. A follow-up test with that noise in both sensor cases and the filters chosen for it.
+3. A follow-up test with that noise in both sensor cases and the filters chosen for it. *(Audit note, 23 Dec 2026: with a third case, a gyro of today on the
+   handle and encoders on both motors, and with real digging loads. It needs a new approved plan.)*
