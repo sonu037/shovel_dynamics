@@ -1,5 +1,5 @@
 # G1 design: which handle motions can a rope actually drive? (22 Dec 2026)
-# Usage, from the repository root: python -I M2/experiments/09_rope_rack_plant/design/g1_envelope.py
+# Usage, from the repository root: python -I M2/experiments/09_rope_rack_plant/design/check_rope_can_drive_motion.py
 # Static check of the earlier motions E0, E1 (run_MS02P08B_simscape.m) and of the G1 motions C and D.
 # Writes nothing. A pose is drivable when (a) the bail station s is inside the handle's travel
 # (Rasuli thesis p. 70: s = laser + 5.89 m, laser 0 to 4.91 m, so 5.89 to 10.79 m), (b) the rope pulls
@@ -9,7 +9,7 @@ import os
 import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import g1_model as g   # noqa: E402
+import rope_rack_shovel_model as g   # noqa: E402
 
 SMIN, SMAX = 5.89, 10.79
 P = g.P0

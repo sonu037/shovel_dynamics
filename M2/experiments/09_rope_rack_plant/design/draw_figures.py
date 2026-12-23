@@ -1,6 +1,6 @@
 # G1 design figures (22 Dec 2026): (1) the geometry to scale, (2) predicted errors. DESIGN CALCULATION.
-# Usage, from the repository root: python -I M2/experiments/09_rope_rack_plant/design/g1_figures.py
-# Writes g1_fig1_geometry.png and g1_fig2_predicted_errors.png beside this file.
+# Usage, from the repository root: python -I M2/experiments/09_rope_rack_plant/design/draw_figures.py
+# Writes figure1_machine_geometry.png and figure2_predicted_load_errors.png beside this file.
 import math
 import os
 import sys
@@ -10,7 +10,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt   # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import g1_model as g   # noqa: E402
+import rope_rack_shovel_model as g   # noqa: E402
 
 BLUE, ORANGE, AQUA, INK, MUTE, GRID = '#257de0', '#f47230', '#00b894', '#191919', '#666666', '#dddddd'
 plt.rcParams.update({'font.size': 10, 'text.color': INK, 'axes.edgecolor': MUTE, 'axes.labelcolor': INK,
@@ -63,7 +63,7 @@ def geometry():
     ax.set_xlim(-5.2, 14.6); ax.set_ylim(-7.0, 9.2)
     ax.set_title('Rope- and rack-driven front end, drawn to scale in the middle of the test motion', loc='left', fontsize=12, color=INK)
     ax.text(-5.2, -6.9, 'Outline of handle and dipper is schematic. Sheave, pinion, bail, centre of mass and tip positions are the values of SPEC.md section 6.', color=MUTE, fontsize=8.5)
-    fig.savefig(os.path.join(HERE, 'g1_fig1_geometry.png'), bbox_inches='tight', facecolor='white'); plt.close(fig)
+    fig.savefig(os.path.join(HERE, 'figure1_machine_geometry.png'), bbox_inches='tight', facecolor='white'); plt.close(fig)
 
 
 def errors():
@@ -99,7 +99,7 @@ def errors():
     ax.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in (BLUE, ORANGE)], ['horizontal force F$_x$', 'vertical force F$_y$'],
               loc='lower right', frameon=False)
     ax.set_title('What each missing piece would cost: predictions before the experiment', loc='left', fontsize=12, x=-0.62, pad=12)
-    fig.savefig(os.path.join(HERE, 'g1_fig2_predicted_errors.png'), bbox_inches='tight', facecolor='white'); plt.close(fig)
+    fig.savefig(os.path.join(HERE, 'figure2_predicted_load_errors.png'), bbox_inches='tight', facecolor='white'); plt.close(fig)
 
 
 if __name__ == '__main__':

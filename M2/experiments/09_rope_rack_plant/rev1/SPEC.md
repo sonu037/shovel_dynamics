@@ -1,12 +1,30 @@
 # G1: a rope- and rack-driven shovel model, with the load at the bail and at the bucket lip
 
-**DRAFT FOR APPROVAL** (22 Dec 2026). Nothing has been built or run in MATLAB. The numbers below are
-design calculations and predictions. They are not results and must not be quoted as results.
+**APPROVED** by Suhail, 23 Dec 2026 05:38 UTC (typed "yes" in the project chat), in the version of commit
+73e65a1 (SHA-256 `789db0ffdb1f0a2dd26fe1e67ebc0af22a6a45c0eff859eb32770581d8cdc1e6`). Not locked yet. The
+numbers below are design calculations and predictions. They are not results and must not be quoted as results.
+
+> **Note of 23 Dec 2026, file names only.** After the approval Suhail asked for plain file names instead of
+> codes (05:42 UTC). The files were renamed and the references in this text updated. No value, run, gate,
+> prediction or step changed; the renamed design scripts print the same output as before,
+> byte for byte. "G1" stays as the experiment's number in the master plan and the registry.
+>
+> | Name in the approved version | Name now |
+> |---|---|
+> | `design/g1_model.py` | `design/rope_rack_shovel_model.py` |
+> | `design/g1_checks.py`, `_output.txt` | `design/check_model_equations.py`, `_output.txt` |
+> | `design/g1_envelope.py`, `_output.txt` | `design/check_rope_can_drive_motion.py`, `_output.txt` |
+> | `design/g1_predict.py`, `_output.txt` | `design/predict_load_errors.py`, `_output.txt` |
+> | `design/g1_figures.py` | `design/draw_figures.py` |
+> | `design/g1_fig1_geometry.png` | `design/figure1_machine_geometry.png` |
+> | `design/g1_fig2_predicted_errors.png` | `design/figure2_predicted_load_errors.png` |
+> | `M2/model/G1_RopeRack_Plant.slx` (planned) | `M2/model/rope_rack_shovel.slx` |
+> | `M2/scripts/build_G1_RopeRack_Plant.m` (planned) | `M2/scripts/rope_rack_shovel/build_rope_rack_shovel_model.m` |
 
 **Plan:** master plan of 19 Dec 2026, Phase 3, item G1, run kind R2 (new experiment), MATLAB Online,
 papers A and B. **Protocol:** `RESEARCH_PROTOCOL/`. **Format:** as `08_held_out/hload/SPEC.md`.
 
-![Geometry](../design/g1_fig1_geometry.png)
+![Geometry](../design/figure1_machine_geometry.png)
 
 ## 1. Why
 
@@ -78,7 +96,7 @@ both force components and for the load at the lip. A novelty search is needed be
 
 ## 3. An earlier motion that a rope cannot drive
 
-Design check `design/g1_envelope.py` (statics, Machine A geometry):
+Design check `design/check_rope_can_drive_motion.py` (statics, Machine A geometry):
 
 | Motion | q3 | s (bail) | Can the rope drive it? |
 |---|---|---|---|
@@ -182,7 +200,8 @@ are uncertain by up to a factor of ten until nameplate data are known.
 
 ## 7. Plant in Simscape Multibody
 
-New model `M2/model/G1_RopeRack_Plant.slx`, built by a committed script `M2/scripts/build_G1_RopeRack_Plant.m`.
+New model `M2/model/rope_rack_shovel.slx`, built by a committed script
+`M2/scripts/rope_rack_shovel/build_rope_rack_shovel_model.m`.
 Existing models are not changed.
 
 | Part | How it is built | Hand formula it replaces |
@@ -217,7 +236,7 @@ sensor noise study can read the difference between motor side and handle side di
 
 ## 9. Predictions (fixed before execution)
 
-All numbers are printed by `design/g1_predict.py` and stored in `design/g1_predict_output.txt`. Values are
+All numbers are printed by `design/predict_load_errors.py` and stored in `design/predict_load_errors_output.txt`. Values are
 RMS over the window in kN unless stated. The Simscape value must equal the prediction within **± 0.05 kN**
 (bias and RMS), and within ± 0.2 kN for calibrated models, where the fit magnifies small differences.
 
@@ -251,7 +270,7 @@ F_along within 10 N and M_O within 100 N m at every sample, without being told w
 For comparison, the parameter errors used in P08B (M_d +5 %, I_zz +10 %, c +0.05 m) give 2.743 in F_x and
 19.408 in F_y on the same run.
 
-![Predicted errors](../design/g1_fig2_predicted_errors.png)
+![Predicted errors](../design/figure2_predicted_load_errors.png)
 
 **P4 (Q3). Calibrated standard model** (RMS, F_x / F_y):
 
@@ -336,7 +355,7 @@ If Simscape cannot do something as described in section 7, the build stops and t
 
 ## 13. Checks done before this draft (22 Dec 2026, Python, no MATLAB)
 
-`design/g1_checks.py`, all pass (`g1_checks_output.txt`):
+`design/check_model_equations.py`, all pass (`check_model_equations_output.txt`):
 
 | Check | Result | Bound |
 |---|---|---|

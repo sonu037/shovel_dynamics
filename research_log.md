@@ -3178,6 +3178,18 @@ not deleted, with the supersession recorded in place.
 **Next step:**
 - Suhail reads the spec. A dated note on E0 is needed in the claims table and both papers.
 
+## 2026-12-23 (Phase 3, part 2) — Rope- and rack-driven shovel: approval, plain file names, scripts
+
+**What was done:**
+- Suhail approved the spec (typed "yes", 05:38 UTC) and asked for plain file names instead of codes (05:42 UTC). All files of this experiment were renamed; the old and new names are listed at the top of `M2/experiments/09_rope_rack_plant/rev1/SPEC.md`. The entry above uses the old names.
+- MATLAB scripts written in `M2/scripts/rope_rack_shovel/`: settings of the 13 runs, drive references, rope geometry, load at the contact point, model builder, run script.
+- Comparison script `rev1/compare_simscape_with_python.py` with all gates and predictions of the spec, typed before any run.
+- Code tests (`rev1/code_tests/`, Octave against Python): settings, references and load agree within 2.2e-15; the plant checks pass on correct signals and catch every planted mistake. Self-test of the comparison script: 131 checks pass on the Python signals, 17 planted mistakes caught.
+
+**Key result:** none yet. The Simscape model is not built.
+
+**Next step:** build on MATLAB Online, check on short runs, lock, smoke check, one run of the 13 cases.
+
 ---
 ## TEMPLATE — copy for each new session
 

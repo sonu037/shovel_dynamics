@@ -1,6 +1,6 @@
 # G1 design: predicted numbers for the runs of ../rev1/SPEC.md (22 Dec 2026)
 # Usage, from the repository root:
-#   python -I M2/experiments/09_rope_rack_plant/design/g1_predict.py > .../design/g1_predict_output.txt
+#   python -I M2/experiments/09_rope_rack_plant/design/predict_load_errors.py > .../design/predict_load_errors_output.txt
 # Writes nothing. DESIGN CALCULATION: the same physics as the planned Simscape plant, written by hand and
 # integrated in Python. The Simscape run (own geometry engine: belt-cable, rack and pinion) is the experiment.
 import os
@@ -8,7 +8,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import g1_model as g   # noqa: E402
+import rope_rack_shovel_model as g   # noqa: E402
 
 CASES = {'1': ('C', 'none', 'bail'), '2': ('C', 'known', 'bail'), '3': ('D', 'none', 'bail'),
          '4': ('D', 'XY', 'bail'), '5': ('D', 'XY', 'tip'), '6': ('D', 'XY', 'moving')}

@@ -1,5 +1,5 @@
 # G1 design model: rope- and rack-driven shovel front (plant) and load estimators (Python 3, numpy, scipy).
-# Read-only; imported by g1_checks.py, g1_envelope.py and g1_predict.py in this folder.
+# Read-only; imported by check_model_equations.py, check_rope_can_drive_motion.py and predict_load_errors.py in this folder.
 # Written 22 Dec 2026 for ../rev1/SPEC.md. DESIGN CALCULATION, not an experiment and not a result.
 #
 # Frame: origin at the saddle pivot = shipper-shaft centre O3, x outward, y up.

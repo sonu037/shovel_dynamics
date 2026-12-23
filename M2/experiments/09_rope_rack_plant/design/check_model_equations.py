@@ -1,5 +1,5 @@
-# G1 design checks: is the rope/rack model in g1_model.py derived correctly? (22 Dec 2026)
-# Usage, from the repository root: python -I M2/experiments/09_rope_rack_plant/design/g1_checks.py
+# G1 design checks: is the rope/rack model in rope_rack_shovel_model.py derived correctly? (22 Dec 2026)
+# Usage, from the repository root: python -I M2/experiments/09_rope_rack_plant/design/check_model_equations.py
 # Writes nothing. Each check uses a route that does not share the code it checks.
 import math
 import os
@@ -7,7 +7,7 @@ import sys
 import numpy as np
 import sympy as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import g1_model as g   # noqa: E402
+import rope_rack_shovel_model as g   # noqa: E402
 
 P = g.P0
 rng = np.random.default_rng(20261222)
@@ -27,7 +27,7 @@ def rope_length_brute(q, d):
     S = np.array(g.sheave(P)); R = P['Rs']
     th_in = math.radians(135.0)            # fixed lead-in point on the drum side of the sheave
     # Length = arc on the sheave + straight part, with the straight part perpendicular to the radius
-    # where the rope leaves the sheave. That point is found by bisection, not by the formula of g1_model.
+    # where the rope leaves the sheave. That point is found by bisection, not by the formula of rope_rack_shovel_model.
     f = lambda th: R*(th_in - th) + np.hypot(*(B - S - R*np.array([math.cos(th), math.sin(th)])))
     c = B - S; a0 = math.atan2(c[1], c[0])
     lo, hi = a0 + 0.02, a0 + math.pi/2 + 0.6
