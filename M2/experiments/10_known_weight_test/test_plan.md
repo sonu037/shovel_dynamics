@@ -1,4 +1,8 @@
-> **DRAFT, waiting for approval.** Copy of the shared document of 23 Dec 2026. Nothing has been run in MATLAB. All numbers are design calculations.
+> **LOCKED on 23 Dec 2026, before the short trial and the run.** Approved by Suhail on 23 Dec 2026 at 08:50:20 UTC
+> (decision card, "Approve the plan as written"). The text below is version 11 of the shared document, which had not
+> changed when the card was answered; only the line under the title is shortened to the first name. The random shovels
+> therefore start from 202612230850. `locked_files_md5.txt` lists every file the test depends on. This file is not
+> edited after the lock; results go in `results.md`. All numbers below are design calculations or predictions.
 
 # Test plan: can a right weight hide wrong digging forces?
 
