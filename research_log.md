@@ -3226,6 +3226,23 @@ not deleted, with the supersession recorded in place.
 **Next step:** a plan for the calibration question, with new runs, for Suhail to approve. A lead to test: a calibrated model may read a known weight correctly while its forces are wrong.
 
 ---
+## 2026-12-23 (Phase 3, part 5) — Known-weight test: a right weight can hide wrong digging forces
+
+**What was done:**
+- Plan with fixed limits written, approved by Suhail (08:50 UTC) and locked in `c041d3a`. The audited rope and rack shovel model was used unchanged.
+- One run of 16 cases in Simscape (09:07 to 10:22 UTC, no restart) and 400 random shovels in Python. Signals `fe5d2ad`, table `bb4dd3a`.
+- Judged by the locked script: 132 checks, 0 failed, all predictions hold. Separate code gives the same numbers.
+
+**Key result:** (simulation, `M2/experiments/10_known_weight_test/results.md`)
+- The calibrated simple model reads the known weight 1.9 % low and the digging force wrong by 38.3 kN, 46 % of that weight.
+- Of 400 random shovels, 168 read the weight right. All 168 read the force wrong.
+- The force left over with the empty dipper shows the mistake (rank correlation 0.76, 98 % of the wrong forces found). The weight error does not (0.06).
+
+**Decisions & why:** status Recorded, not Audited. The answer holds for geometry errors only: with placeholder drives the weight check does notice. The empty-dipper check is weak near the limit (99 of 240 for the better sheave point). The novelty check says partly known, so no claim of a new finding without its limits.
+
+**Next step:** audit of this experiment; then a second type of machine and data with a measured force.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

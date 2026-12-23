@@ -1,0 +1,51 @@
+M2/experiments/10_known_weight_test/results/random_shovels.csv: 800 rows, not usable 0
+
+geometry only, Rasuli's own form
+  weight right: 168 of 400 = 42 % (95 % interval 37 to 47 %);  known weight read, off by [kg], 5/50/95 %: -493.8 / -20.6 / 419.1; empty: -360.2 / 27.0 / 446.5
+  of these, force wrong: 168 of 168 = 100 % (95 % interval 98 to 100 %); more than 20 %: 157 of 168 = 93 % (95 % interval 89 to 97 %)
+  of these, force error [kN]: 15.8 / 30.2 / 59.6; in % of the known weight: 19.1 / 36.6 / 72.1
+  all: force error [kN] 15.9 / 30.8 / 59.2. Does the check rank the shovels by their force error? rank correlation
+       weight error, loaded +0.06, empty +0.02; force left over with the empty dipper +0.76
+       force left over, work motion / check motion, both empty: 0.7 / 1.0 / 1.5; within a factor of 2: 97 %
+       exact rule on the calibration data, largest miss: 1.5e-14
+
+geometry only, better sheave point
+  weight right: 329 of 400 = 82 % (95 % interval 78 to 86 %);  known weight read, off by [kg], 5/50/95 %: -213.9 / -1.7 / 218.3; empty: -195.0 / 5.8 / 199.3
+  of these, force wrong: 190 of 329 = 58 % (95 % interval 52 to 63 %); more than 20 %: 14 of 329 = 4 % (95 % interval 2 to 7 %)
+  of these, force error [kN]: 4.6 / 8.9 / 16.2; in % of the known weight: 5.6 / 10.8 / 19.7
+  all: force error [kN] 4.8 / 9.2 / 17.3. Does the check rank the shovels by their force error? rank correlation
+       weight error, loaded +0.14, empty +0.14; force left over with the empty dipper +0.67
+       force left over, work motion / check motion, both empty: 0.6 / 1.0 / 1.6; within a factor of 2: 94 %
+       exact rule on the calibration data, largest miss: 1.1e-14
+
+geometry only, balanced equations
+  weight right: 23 of 400 = 6 % (95 % interval 4 to 9 %);  known weight read, off by [kg], 5/50/95 %: -951.2 / -277.8 / 315.8; empty: -391.6 / 148.5 / 672.2
+  of these, force wrong: 23 of 23 = 100 % (95 % interval 85 to 100 %); more than 20 %: 14 of 23 = 61 % (95 % interval 39 to 80 %)
+  of these, force error [kN]: 13.2 / 17.0 / 28.1; in % of the known weight: 16.0 / 20.6 / 34.0
+  all: force error [kN] 14.3 / 22.8 / 35.8. Does the check rank the shovels by their force error? rank correlation
+       weight error, loaded +0.30, empty +0.18; force left over with the empty dipper +0.53
+       force left over, work motion / check motion, both empty: 0.5 / 1.0 / 2.0; within a factor of 2: 90 %
+
+with drives, Rasuli's own form
+  weight right: 15 of 400 = 4 % (95 % interval 2 to 6 %);  known weight read, off by [kg], 5/50/95 %: -1506.9 / -362.5 / 387.8; empty: -328.8 / 400.2 / 1507.3
+  of these, force wrong: 15 of 15 = 100 % (95 % interval 78 to 100 %); more than 20 %: 15 of 15 = 100 % (95 % interval 78 to 100 %)
+  of these, force error [kN]: 19.9 / 36.0 / 58.8; in % of the known weight: 24.2 / 43.6 / 71.2
+  all: force error [kN] 25.5 / 46.3 / 99.6. Does the check rank the shovels by their force error? rank correlation
+       weight error, loaded +0.15, empty +0.23; force left over with the empty dipper +0.53
+       force left over, work motion / check motion, both empty: 0.4 / 1.0 / 2.1; within a factor of 2: 86 %
+       exact rule on the calibration data, largest miss: 1.3e-14
+
+with drives, better sheave point
+  weight right: 21 of 400 = 5 % (95 % interval 3 to 8 %);  known weight read, off by [kg], 5/50/95 %: -1504.9 / -376.3 / 237.0; empty: -143.3 / 363.0 / 1418.9
+  of these, force wrong: 21 of 21 = 100 % (95 % interval 84 to 100 %); more than 20 %: 20 of 21 = 95 % (95 % interval 76 to 100 %)
+  of these, force error [kN]: 17.4 / 25.8 / 75.5; in % of the known weight: 21.1 / 31.2 / 91.4
+  all: force error [kN] 21.4 / 43.1 / 107.0. Does the check rank the shovels by their force error? rank correlation
+       weight error, loaded +0.30, empty +0.40; force left over with the empty dipper +0.58
+       force left over, work motion / check motion, both empty: 0.4 / 1.0 / 2.3; within a factor of 2: 83 %
+       exact rule on the calibration data, largest miss: 1.4e-14
+
+with drives, balanced equations
+  weight right: 0 of 400 = 0 % (95 % interval 0 to 1 %);  known weight read, off by [kg], 5/50/95 %: -2921.5 / -1498.0 / -332.8; empty: 161.6 / 1499.7 / 3029.5
+  all: force error [kN] 26.3 / 49.5 / 89.9. Does the check rank the shovels by their force error? rank correlation
+       weight error, loaded +0.58, empty +0.66; force left over with the empty dipper +0.43
+       force left over, work motion / check motion, both empty: 0.5 / 1.0 / 2.1; within a factor of 2: 87 %

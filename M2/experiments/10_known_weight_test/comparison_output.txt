@@ -1,0 +1,178 @@
+A. Machine checks and agreement with Python (section 7, points 2 and 3)
+  PASS  geometry_only_1 grid 21601 samples at 300 Hz
+  PASS  geometry_only_1 G1 drum travel 1.4e-10 mm, rope direction 4.0e-07 deg
+  PASS  geometry_only_1 G2 crowd travel 4.4e-12 mm (speed 5.2e-16 m/s)
+  PASS  geometry_only_1 G4 energy balance 1.6e-07 of the swing of stored energy
+  PASS  geometry_only_1 G5 smallest rope force 348.3 kN, bail station 8.4951 to 10.0038 m
+  PASS  geometry_only_1 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  geometry_only_1 G7 against Python: q3 5.7e-07 deg, d4 3.3e-06 mm, rope force 0.02 N
+  PASS  geometry_only_2 grid 21601 samples at 300 Hz
+  PASS  geometry_only_2 G1 drum travel 1.4e-10 mm, rope direction 3.3e-07 deg
+  PASS  geometry_only_2 G2 crowd travel 4.4e-12 mm (speed 5.2e-16 m/s)
+  PASS  geometry_only_2 G4 energy balance 1.3e-07 of the swing of stored energy
+  PASS  geometry_only_2 G5 smallest rope force 431.0 kN, bail station 8.4954 to 10.0034 m
+  PASS  geometry_only_2 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  geometry_only_2 G7 against Python: q3 4.8e-07 deg, d4 6.5e-06 mm, rope force 0.01 N
+  PASS  geometry_only_3 grid 21601 samples at 300 Hz
+  PASS  geometry_only_3 G1 drum travel 1.4e-10 mm, rope direction 4.7e-07 deg
+  PASS  geometry_only_3 G2 crowd travel 5.3e-12 mm (speed 3.3e-16 m/s)
+  PASS  geometry_only_3 G4 energy balance 4.8e-07 of the swing of stored energy
+  PASS  geometry_only_3 G5 smallest rope force 356.5 kN, bail station 8.6864 to 10.0078 m
+  PASS  geometry_only_3 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  geometry_only_3 G7 against Python: q3 2.0e-06 deg, d4 1.8e-05 mm, rope force 0.02 N
+  PASS  geometry_only_4 grid 21601 samples at 300 Hz
+  PASS  geometry_only_4 G1 drum travel 1.5e-10 mm, rope direction 3.8e-07 deg
+  PASS  geometry_only_4 G2 crowd travel 5.3e-12 mm (speed 3.7e-16 m/s)
+  PASS  geometry_only_4 G4 energy balance 3.9e-07 of the swing of stored energy
+  PASS  geometry_only_4 G5 smallest rope force 437.6 kN, bail station 8.6874 to 10.0074 m
+  PASS  geometry_only_4 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  geometry_only_4 G7 against Python: q3 1.6e-06 deg, d4 1.1e-05 mm, rope force 0.02 N
+  PASS  geometry_only_5 grid 21601 samples at 300 Hz
+  PASS  geometry_only_5 G1 drum travel 1.4e-10 mm, rope direction 2.5e-07 deg
+  PASS  geometry_only_5 G2 crowd travel 4.4e-12 mm (speed 3.3e-16 m/s)
+  PASS  geometry_only_5 G4 energy balance 2.5e-07 of the swing of stored energy
+  PASS  geometry_only_5 G5 smallest rope force 693.4 kN, bail station 8.6894 to 10.0066 m
+  PASS  geometry_only_5 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  geometry_only_5 G7 against Python: q3 1.1e-06 deg, d4 6.8e-06 mm, rope force 0.02 N
+  PASS  geometry_only_6 grid 21601 samples at 300 Hz
+  PASS  geometry_only_6 G1 drum travel 1.4e-10 mm, rope direction 3.8e-07 deg
+  PASS  geometry_only_6 G2 crowd travel 4.4e-12 mm (speed 6.6e-16 m/s)
+  PASS  geometry_only_6 G4 energy balance 3.4e-07 of the swing of stored energy
+  PASS  geometry_only_6 G5 smallest rope force 341.0 kN, bail station 8.5411 to 9.7602 m
+  PASS  geometry_only_6 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  geometry_only_6 G7 against Python: q3 2.2e-06 deg, d4 4.0e-05 mm, rope force 0.02 N
+  PASS  geometry_only_7 grid 21601 samples at 300 Hz
+  PASS  geometry_only_7 G1 drum travel 1.4e-10 mm, rope direction 5.0e-07 deg
+  PASS  geometry_only_7 G2 crowd travel 4.4e-12 mm (speed 6.5e-16 m/s)
+  PASS  geometry_only_7 G4 energy balance 3.6e-07 of the swing of stored energy
+  PASS  geometry_only_7 G5 smallest rope force 208.4 kN, bail station 8.5017 to 9.8215 m
+  PASS  geometry_only_7 G6 load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  geometry_only_7 G7 against Python: q3 2.3e-06 deg, d4 4.5e-05 mm, rope force 0.02 N
+  PASS  geometry_only_8 grid 21601 samples at 300 Hz
+  PASS  geometry_only_8 G1 drum travel 1.4e-10 mm, rope direction 5.2e-07 deg
+  PASS  geometry_only_8 G2 crowd travel 4.4e-12 mm (speed 6.9e-16 m/s)
+  PASS  geometry_only_8 G4 energy balance 3.7e-07 of the swing of stored energy
+  PASS  geometry_only_8 G5 smallest rope force 163.6 kN, bail station 8.4890 to 9.8341 m
+  PASS  geometry_only_8 G6 load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  geometry_only_8 G7 against Python: q3 2.4e-06 deg, d4 3.8e-05 mm, rope force 0.02 N
+  PASS  with_drives_1 grid 21601 samples at 300 Hz
+  PASS  with_drives_1 G1 drum travel 1.4e-10 mm, rope direction 4.0e-07 deg
+  PASS  with_drives_1 G2 crowd travel 4.4e-12 mm (speed 4.8e-16 m/s)
+  PASS  with_drives_1 G4 energy balance 1.6e-07 of the swing of stored energy
+  PASS  with_drives_1 G5 smallest rope force 348.3 kN, bail station 8.4989 to 10.0010 m
+  PASS  with_drives_1 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  with_drives_1 G7 against Python: q3 8.5e-07 deg, d4 6.7e-06 mm, rope force 0.34 N
+  PASS  with_drives_2 grid 21601 samples at 300 Hz
+  PASS  with_drives_2 G1 drum travel 1.4e-10 mm, rope direction 3.3e-07 deg
+  PASS  with_drives_2 G2 crowd travel 4.4e-12 mm (speed 4.9e-16 m/s)
+  PASS  with_drives_2 G4 energy balance 1.3e-07 of the swing of stored energy
+  PASS  with_drives_2 G5 smallest rope force 431.1 kN, bail station 8.4988 to 10.0010 m
+  PASS  with_drives_2 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  with_drives_2 G7 against Python: q3 8.8e-07 deg, d4 8.4e-06 mm, rope force 0.37 N
+  PASS  with_drives_3 grid 21601 samples at 300 Hz
+  PASS  with_drives_3 G1 drum travel 1.4e-10 mm, rope direction 4.7e-07 deg
+  PASS  with_drives_3 G2 crowd travel 4.4e-12 mm (speed 3.3e-16 m/s)
+  PASS  with_drives_3 G4 energy balance 4.8e-07 of the swing of stored energy
+  PASS  with_drives_3 G5 smallest rope force 349.1 kN, bail station 8.6981 to 10.0013 m
+  PASS  with_drives_3 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  with_drives_3 G7 against Python: q3 1.3e-06 deg, d4 1.5e-05 mm, rope force 1.03 N
+  PASS  with_drives_4 grid 21601 samples at 300 Hz
+  PASS  with_drives_4 G1 drum travel 1.4e-10 mm, rope direction 3.9e-07 deg
+  PASS  with_drives_4 G2 crowd travel 4.4e-12 mm (speed 2.9e-16 m/s)
+  PASS  with_drives_4 G4 energy balance 3.9e-07 of the swing of stored energy
+  PASS  with_drives_4 G5 smallest rope force 427.4 kN, bail station 8.6981 to 10.0014 m
+  PASS  with_drives_4 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  with_drives_4 G7 against Python: q3 1.4e-06 deg, d4 1.5e-05 mm, rope force 1.03 N
+  PASS  with_drives_5 grid 21601 samples at 300 Hz
+  PASS  with_drives_5 G1 drum travel 1.4e-10 mm, rope direction 2.5e-07 deg
+  PASS  with_drives_5 G2 crowd travel 5.3e-12 mm (speed 3.1e-16 m/s)
+  PASS  with_drives_5 G4 energy balance 2.3e-07 of the swing of stored energy
+  PASS  with_drives_5 G5 smallest rope force 674.4 kN, bail station 8.6979 to 10.0016 m
+  PASS  with_drives_5 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  with_drives_5 G7 against Python: q3 1.4e-06 deg, d4 1.4e-05 mm, rope force 1.02 N
+  PASS  with_drives_6 grid 21601 samples at 300 Hz
+  PASS  with_drives_6 G1 drum travel 1.4e-10 mm, rope direction 3.8e-07 deg
+  PASS  with_drives_6 G2 crowd travel 4.4e-12 mm (speed 6.4e-16 m/s)
+  PASS  with_drives_6 G4 energy balance 3.4e-07 of the swing of stored energy
+  PASS  with_drives_6 G5 smallest rope force 340.5 kN, bail station 8.5463 to 9.7535 m
+  PASS  with_drives_6 G6 load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  with_drives_6 G7 against Python: q3 1.6e-06 deg, d4 2.9e-05 mm, rope force 0.78 N
+  PASS  with_drives_7 grid 21601 samples at 300 Hz
+  PASS  with_drives_7 G1 drum travel 1.4e-10 mm, rope direction 5.0e-07 deg
+  PASS  with_drives_7 G2 crowd travel 4.4e-12 mm (speed 7.0e-16 m/s)
+  PASS  with_drives_7 G4 energy balance 3.4e-07 of the swing of stored energy
+  PASS  with_drives_7 G5 smallest rope force 207.1 kN, bail station 8.5389 to 9.7636 m
+  PASS  with_drives_7 G6 load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  with_drives_7 G7 against Python: q3 1.4e-06 deg, d4 2.4e-05 mm, rope force 0.62 N
+  PASS  with_drives_8 grid 21601 samples at 300 Hz
+  PASS  with_drives_8 G1 drum travel 1.4e-10 mm, rope direction 5.2e-07 deg
+  PASS  with_drives_8 G2 crowd travel 4.4e-12 mm (speed 7.3e-16 m/s)
+  PASS  with_drives_8 G4 energy balance 3.4e-07 of the swing of stored energy
+  PASS  with_drives_8 G5 smallest rope force 162.0 kN, bail station 8.5367 to 9.7658 m
+  PASS  with_drives_8 G6 load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  with_drives_8 G7 against Python: q3 1.3e-06 deg, d4 3.0e-05 mm, rope force 0.62 N
+B. Payload and fit code (section 7, points 4 and 5)
+  PASS  geometry_only_1 truth a model that knows every true value is wrong by 0.0001 kN (0.05)
+  PASS  geometry_only_2 truth a model that knows every true value is wrong by 0.0001 kN (0.05)
+  PASS  geometry_only_3 truth a model that knows every true value is wrong by 0.0005 kN (0.05)
+  PASS  geometry_only_4 truth a model that knows every true value is wrong by 0.0005 kN (0.05)
+  PASS  geometry_only_5 truth a model that knows every true value is wrong by 0.0005 kN (0.05)
+  PASS  geometry_only_6 truth a model that knows every true value is wrong by 0.0003 kN (0.05)
+  PASS  geometry_only_7 truth a model that knows every true value is wrong by 0.0003 kN (0.05)
+  PASS  geometry_only_8 truth a model that knows every true value is wrong by 0.0003 kN (0.05)
+  PASS  with_drives_1 truth a model that knows every true value is wrong by 0.0001 kN (0.05)
+  PASS  with_drives_2 truth a model that knows every true value is wrong by 0.0001 kN (0.05)
+  PASS  with_drives_3 truth a model that knows every true value is wrong by 0.0005 kN (0.05)
+  PASS  with_drives_4 truth a model that knows every true value is wrong by 0.0005 kN (0.05)
+  PASS  with_drives_5 truth a model that knows every true value is wrong by 0.0005 kN (0.05)
+  PASS  with_drives_6 truth a model that knows every true value is wrong by 0.0003 kN (0.05)
+  PASS  with_drives_7 truth a model that knows every true value is wrong by 0.0003 kN (0.05)
+  PASS  with_drives_8 truth a model that knows every true value is wrong by 0.0003 kN (0.05)
+  PASS  geometry_only rule exact rule, Rasuli's own form: largest miss 3.8e-11 kg (1)
+  PASS  geometry_only rule exact rule, better sheave point: largest miss 6.6e-12 kg (1)
+  PASS  with_drives rule exact rule, Rasuli's own form: largest miss 1.6e-11 kg (1)
+  PASS  with_drives rule exact rule, better sheave point: largest miss 8.6e-12 kg (1)
+  -> 132 checks, failed: []
+C. Predictions of section 6, value (prediction)
+  PASS  geometry_only own Rasuli's own form
+        weight, runs 3, 4, 5: 11.8 (12), 8264.2 (8264), 34315.1 (34315) kg;  mean vertical force instead: 931, 9367, 35999
+        force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 35.29 (35.29), 38.28 (38.28), 43.88 (43.88), 38.33 (38.33) kN;  run 7 = 46.4 % of the known weight
+  PASS  geometry_only edge better sheave point
+        weight, runs 3, 4, 5: 15.0 (15), 8414.8 (8415), 34930.8 (34931) kg;  mean vertical force instead: -210, 8122, 34423
+        force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 7.56 (7.56), 8.20 (8.20), 19.26 (19.26), 8.37 (8.37) kN;  run 7 = 9.9 % of the known weight
+  PASS  geometry_only balanced balanced equations
+        weight, runs 3, 4, 5: 349.3 (349), 7522.9 (7523), 30168.3 (30168) kg;  mean vertical force instead: 311, 7574, 30500
+        force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 12.26 (12.26), 21.86 (21.86), 25.96 (25.96), 23.27 (23.27) kN;  run 7 = 26.5 % of the known weight
+  PASS  with_drives own Rasuli's own form
+        weight, runs 3, 4, 5: 26.7 (27), 8012.8 (8013), 33230.1 (33230) kg;  mean vertical force instead: 855, 8999, 34716
+        force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 72.78 (72.78), 72.90 (72.90), 74.26 (74.26), 73.79 (73.79) kN;  run 7 = 88.3 % of the known weight
+  PASS  with_drives edge better sheave point
+        weight, runs 3, 4, 5: 64.0 (64), 8119.2 (8119), 33554.4 (33554) kg;  mean vertical force instead: -250, 7724, 32903
+        force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 60.89 (60.89), 65.75 (65.75), 66.66 (66.66), 66.63 (66.63) kN;  run 7 = 79.6 % of the known weight
+  PASS  with_drives balanced balanced equations
+        weight, runs 3, 4, 5: 1466.4 (1466), 6481.1 (6481), 22316.3 (22316) kg;  mean vertical force instead: 1531, 6604, 22620
+        force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 50.31 (50.31), 68.34 (68.34), 65.81 (65.81), 70.52 (70.52) kN;  run 7 = 82.8 % of the known weight
+  -> 6 rows, missed: []
+D. Simscape by the rule of section 5
+  known weight read 8264.2 kg (-1.85 %), empty 11.8 kg: weight RIGHT (limit 168.4 kg)
+  force error 38.28 kN = 46.4 % of the known weight: force WRONG (limit 8.26 kN)
+E. Random shovels, seed 202612230850
+  800 rows, not usable 0: none
+  geometry only, Rasuli's own form: weight right in 168 of 400 (37 to 47 %); of these the force is wrong in 168 = 100.0 % (97.8 to 100.0 %), above 20 % in 157; middle force error 30.2 kN = 37 %
+      caught of 400 wrong forces: force check 392, weight check 232;  false alarms of 0 right forces: force check 0, weight check 0
+      rank correlation with the force error, force left over with the empty dipper: +0.76 (+0.71 to +0.81)
+      force check: finds 98.0 % of the wrong forces -> USEFUL by the rule of the plan
+      rank correlation with the force error, weight error with the known weight: +0.06 (-0.04 to +0.16)
+      rank correlation with the force error, weight error with the empty dipper: +0.02 (-0.08 to +0.12)
+  geometry only, better sheave point: weight right in 329 of 400 (78 to 86 %); of these the force is wrong in 190 = 57.8 % (52.2 to 63.1 %), above 20 % in 14; middle force error 8.9 kN = 11 %
+      caught of 240 wrong forces: force check 99, weight check 50;  false alarms of 160 right forces: force check 13, weight check 21
+  geometry only, balanced equations: weight right in 23 of 400 (4 to 9 %); of these the force is wrong in 23 = 100.0 % (85.2 to 100.0 %), above 20 % in 14; middle force error 17.0 kN = 21 %
+      caught of 400 wrong forces: force check 282, weight check 377;  false alarms of 0 right forces: force check 0, weight check 0
+  with drives, Rasuli's own form: weight right in 15 of 400 (2 to 6 %); of these the force is wrong in 15 = 100.0 % (78.2 to 100.0 %), above 20 % in 15; middle force error 36.0 kN = 44 %
+      caught of 400 wrong forces: force check 400, weight check 385;  false alarms of 0 right forces: force check 0, weight check 0
+  with drives, better sheave point: weight right in 21 of 400 (3 to 8 %); of these the force is wrong in 21 = 100.0 % (83.9 to 100.0 %), above 20 % in 20; middle force error 25.8 kN = 31 %
+      caught of 400 wrong forces: force check 400, weight check 379;  false alarms of 0 right forces: force check 0, weight check 0
+  with drives, balanced equations: weight right in 0 of 400 (0 to 1 %); of these the force is wrong in 0
+      caught of 400 wrong forces: force check 400, weight check 400;  false alarms of 0 right forces: force check 0, weight check 0
+
+Can a right weight hide wrong digging forces?  ANSWER BY THE RULE: YES

@@ -1,0 +1,55 @@
+PART 1. Simscape runs in results
+  geometry_only 1: a model that knows every true value is wrong by 0.0001 kN
+  geometry_only 2: a model that knows every true value is wrong by 0.0001 kN
+  geometry_only 3: a model that knows every true value is wrong by 0.0005 kN
+  geometry_only 4: a model that knows every true value is wrong by 0.0005 kN
+  geometry_only 5: a model that knows every true value is wrong by 0.0005 kN
+  geometry_only 6: a model that knows every true value is wrong by 0.0003 kN
+  geometry_only 7: a model that knows every true value is wrong by 0.0003 kN
+  geometry_only 8: a model that knows every true value is wrong by 0.0003 kN
+  geometry_only, Rasuli's own form
+     weight, runs 3, 4, 5: 11.8, 8264.2, 34315.1 kg;  force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 35.29, 38.28, 43.88, 38.33 kN
+     force left over with the empty dipper, run 3: 36.97 kN;  exact rule: known weight low by 75.950 kg in run 2, rule says 75.950 kg
+  geometry_only, better sheave point
+     weight, runs 3, 4, 5: 15.0, 8414.8, 34930.8 kg;  force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 7.56, 8.20, 19.26, 8.37 kN
+     force left over with the empty dipper, run 3: 7.79 kN;  exact rule: known weight low by 4.247 kg in run 2, rule says 4.247 kg
+  geometry_only, balanced equations
+     weight, runs 3, 4, 5: 349.3, 7522.9, 30168.3 kg;  force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 12.26, 21.86, 25.96, 23.27 kN
+     force left over with the empty dipper, run 3: 19.34 kN
+  with_drives 1: a model that knows every true value is wrong by 0.0001 kN
+  with_drives 2: a model that knows every true value is wrong by 0.0001 kN
+  with_drives 3: a model that knows every true value is wrong by 0.0005 kN
+  with_drives 4: a model that knows every true value is wrong by 0.0005 kN
+  with_drives 5: a model that knows every true value is wrong by 0.0005 kN
+  with_drives 6: a model that knows every true value is wrong by 0.0003 kN
+  with_drives 7: a model that knows every true value is wrong by 0.0003 kN
+  with_drives 8: a model that knows every true value is wrong by 0.0003 kN
+  with_drives, Rasuli's own form
+     weight, runs 3, 4, 5: 26.7, 8012.8, 33230.1 kg;  force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 72.78, 72.90, 74.26, 73.79 kN
+     force left over with the empty dipper, run 3: 34.53 kN;  exact rule: known weight low by 207.222 kg in run 2, rule says 207.222 kg
+  with_drives, better sheave point
+     weight, runs 3, 4, 5: 64.0, 8119.2, 33554.4 kg;  force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 60.89, 65.75, 66.66, 66.63 kN
+     force left over with the empty dipper, run 3: 25.03 kN;  exact rule: known weight low by 174.543 kg in run 2, rule says 174.543 kg
+  with_drives, balanced equations
+     weight, runs 3, 4, 5: 1466.4, 6481.1, 22316.3 kg;  force error, run 6, run 7, run 8 told the bail, run 8 told the tip: 50.31, 68.34, 65.81, 70.52 kN
+     force left over with the empty dipper, run 3: 22.44 kN
+PART 2. Random shovels in random_shovels.csv: simulated, and worked out backwards with separate code
+  geometry only, Rasuli's own form: difference, middle and largest: weight 0.78 and 44.61 kg, force 0.183 and 8.505 kN
+     simulated              weight right 168 of 400, of these force wrong 168 (97.8 to 100.0 %), middle force error 30.2 kN;  rank correlation: weight +0.06, empty-dipper force +0.76;  force check finds 392 of 400
+     worked out backwards   weight right 168 of 400, of these force wrong 168 (97.8 to 100.0 %), middle force error 30.1 kN;  rank correlation: weight +0.06, empty-dipper force +0.76;  force check finds 392 of 400
+  geometry only, better sheave point: difference, middle and largest: weight 0.26 and 9.03 kg, force 0.064 and 4.815 kN
+     simulated              weight right 329 of 400, of these force wrong 190 (52.2 to 63.1 %), middle force error 8.9 kN;  rank correlation: weight +0.14, empty-dipper force +0.67;  force check finds 99 of 240
+     worked out backwards   weight right 328 of 400, of these force wrong 183 (50.2 to 61.2 %), middle force error 8.7 kN;  rank correlation: weight +0.12, empty-dipper force +0.66;  force check finds 96 of 230
+  geometry only, balanced equations: difference, middle and largest: weight 1.26 and 68.02 kg, force 0.146 and 8.862 kN
+     simulated              weight right 23 of 400, of these force wrong 23 (85.2 to 100.0 %), middle force error 17.0 kN;  rank correlation: weight +0.30, empty-dipper force +0.53;  force check finds 282 of 400
+     worked out backwards   weight right 21 of 400, of these force wrong 21 (83.9 to 100.0 %), middle force error 17.2 kN;  rank correlation: weight +0.32, empty-dipper force +0.53;  force check finds 275 of 400
+  with drives, Rasuli's own form: difference, middle and largest: weight 34.01 and 463.20 kg, force 0.764 and 25.655 kN
+     simulated              weight right 15 of 400, of these force wrong 15 (78.2 to 100.0 %), middle force error 36.0 kN;  rank correlation: weight +0.15, empty-dipper force +0.53;  force check finds 400 of 400
+     worked out backwards   weight right 21 of 400, of these force wrong 21 (83.9 to 100.0 %), middle force error 43.4 kN;  rank correlation: weight +0.14, empty-dipper force +0.53;  force check finds 400 of 400
+  with drives, better sheave point: difference, middle and largest: weight 39.55 and 452.49 kg, force 0.817 and 37.867 kN
+     simulated              weight right 21 of 400, of these force wrong 21 (83.9 to 100.0 %), middle force error 25.8 kN;  rank correlation: weight +0.30, empty-dipper force +0.58;  force check finds 400 of 400
+     worked out backwards   weight right 30 of 400, of these force wrong 30 (88.4 to 100.0 %), middle force error 27.2 kN;  rank correlation: weight +0.30, empty-dipper force +0.57;  force check finds 400 of 400
+  with drives, balanced equations: difference, middle and largest: weight 19.76 and 187.66 kg, force 0.373 and 22.029 kN
+     simulated              weight right 0 of 400, of these force wrong 0 (0.0 to 100.0 %), middle force error nan kN;  rank correlation: weight +0.58, empty-dipper force +0.43;  force check finds 400 of 400
+     worked out backwards   weight right 0 of 400, of these force wrong 0 (0.0 to 100.0 %), middle force error nan kN;  rank correlation: weight +0.57, empty-dipper force +0.42;  force check finds 400 of 400
+PART 3. 40 shovels, same signals, separate calibration and force code: largest difference 2.0e-07 kg and 9.1e-09 kN
