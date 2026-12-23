@@ -399,9 +399,11 @@ M2/experiments/09_rope_rack_plant/design/figure2_predicted_load_errors.png,M2,G1
 M2/experiments/09_rope_rack_plant/design/predict_load_errors.py,M2,G1,script,10194,ed97079697647a51f23bd1b2efda59b7eccde63d,,,
 M2/experiments/09_rope_rack_plant/design/predict_load_errors_output.txt,M2,G1,log,17009,6d749554665d379a3e83b3c6917533d56f2577a6,,,
 M2/experiments/09_rope_rack_plant/design/rope_rack_shovel_model.py,M2,G1,script,12635,50a0a73fa3a781e8f92c877b91ae6196177e7711,,,
-M2/experiments/09_rope_rack_plant/rev1/SPEC.md,M2,G1,spec,25527,72b9fdf8ae1759e8fd0c8e280c2248b58d10174a,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/rev1/SPEC.md,M2,G1,spec,27143,cc1ac00acb6adf7cf41086260a34d6d303784f38,,fd7956f,2026-12-22
+M2/experiments/09_rope_rack_plant/rev1/build_check_console.txt,M2,G1,other,4314,d212b47d63a6a406e9906827472ec366a969eca7,,ba9da27,2026-12-23
 M2/experiments/09_rope_rack_plant/rev1/code_tests/test_matlab_functions.py,M2,G1,script,6260,455255f11ebd2d2bc49b5667fe1157df1bf8b5f1,,b99b06a,2026-12-23
 M2/experiments/09_rope_rack_plant/rev1/compare_simscape_with_python.py,M2,G1,script,16926,126011472f23d5eb5806e09e58e54c1bf62321b6,,b99b06a,2026-12-23
+M2/experiments/09_rope_rack_plant/rev1/locked_files_md5.txt,M2,G1,other,1880,8748752601f400703a2b8de263933b4df25da504,,ba9da27,2026-12-23
 M2/figures/M2_fig1_station_confounding.fig,M2,M2-FIGS-LEGACY,figure,169536,c21d739db96c60a906160d41054a6701a4a120d4,,01c2a44,2026-08-25
 M2/figures/M2_fig1_station_confounding.pdf,M2,M2-FIGS-LEGACY,figure,513947,15e876bb6afb7c1ce7982e485822944058f862f9,,01c2a44,2026-08-25
 M2/figures/M2_fig1_station_confounding.png,M2,M2-FIGS-LEGACY,figure,499886,3ef1011b3518ed6d80852d9af11dcace4aa23b57,,01c2a44,2026-08-25
@@ -456,6 +458,8 @@ M2/model/M2_TorqueDriven_Validation.slx,M2,M2-MODEL,model,188742,a4d829754a35f92
 M2/model/M2_TorqueDriven_Validation_BUILD.txt,M2,M2-MODEL,other,616,3a42a9f0c9d00235434239df29e6ddcae01b0046,,83f29c2,2026-11-18
 M2/model/M2_TorqueDriven_Validation_Fx.slx,M2,M2-MODEL,model,126657,6098f5202f6dda2a46dfea57f960a60c5aeccc32,,e828cd4,2026-12-21
 M2/model/M2_TorqueDriven_Validation_Fx_BUILD.txt,M2,M2-MODEL,other,606,2ae469f919c9b15d7c20089aa0d78513168546b8,,e828cd4,2026-12-21
+M2/model/rope_rack_shovel.slx,M2,M2-MODEL,model,274714,3da391e709a5e3dbc3161fb5985030ce855239b0,,ba9da27,2026-12-23
+M2/model/rope_rack_shovel_build_receipt.txt,M2,M2-MODEL,other,627,437f049c6ba41b36394033d517e0ad9034b1009d,,ba9da27,2026-12-23
 M2/scripts/build_M2_LoadInjection_ExactDamping.m,M2,M2-MODEL,script,4674,43f4cff1e436d7697c513d2abf4b97af12dfbd04,,523a944,2026-12-02
 M2/scripts/build_M2_LoadInjection_FxInd.m,M2,M2-MODEL,script,5422,ce7593d4699c1c99ae87654e926a9d769272cd08,,389d1f0,2026-12-03
 M2/scripts/build_M2_LoadInjection_Fxy.m,M2,M2-MODEL,script,7849,fbfc1eff3f4bfe006174e14e140535019c09f827,,f3353b4,2026-12-02
@@ -469,12 +473,12 @@ M2/scripts/plot_MS02P06_rev2.m,M2,MS02P06-rev2,script,4474,7170f27ed35ce7816a4e0
 M2/scripts/plot_MS02P07_rev2.m,M2,MS02P07-rev2,script,6404,297c48d57ce05826f75db863048c0680b03a8433,,029e0ff,2026-12-18
 M2/scripts/plot_m2.m,M2,M2-FIGS-LEGACY,script,13518,8805bb82dd5292c595337518035db63adf732506,,01c2a44,2026-08-25
 M2/scripts/recover_load.m,M2,M2-MODEL,script,22794,4109bcc768d5f57e5cc0189e05ee3ca3f6956448,,ac4f460,2026-08-25
-M2/scripts/rope_rack_shovel/build_rope_rack_shovel_model.m,M2,,script,29416,041573925465f9c904b3b2ace8b6af8e7e88a07c,,b99b06a,2026-12-23
+M2/scripts/rope_rack_shovel/build_rope_rack_shovel_model.m,M2,,script,40048,88c90d0390c6795a83c8125ef61988b9887b4b79,,b99b06a,2026-12-23
 M2/scripts/rope_rack_shovel/drive_references.m,M2,,script,1503,76ff593ad1575ca825cfb2472ae604eaaca13d29,,b99b06a,2026-12-23
 M2/scripts/rope_rack_shovel/load_at_contact_point.m,M2,,script,1414,5706cee1063b0aa22d692c35f398b5ad450d912c,,b99b06a,2026-12-23
 M2/scripts/rope_rack_shovel/rope_geometry.m,M2,,script,1382,f7fba5e7d9e8f3882ef6eed4c4cb13245839685c,,b99b06a,2026-12-23
 M2/scripts/rope_rack_shovel/rope_rack_case_settings.m,M2,,script,5749,9846bdca2f65f6b37b1fba7f52cd42bd4dc15521,,b99b06a,2026-12-23
-M2/scripts/rope_rack_shovel/run_rope_rack_shovel_experiment.m,M2,,script,18665,047804d1199bad2cb022c2486d4e03719f9fd9dd,,b99b06a,2026-12-23
+M2/scripts/rope_rack_shovel/run_rope_rack_shovel_experiment.m,M2,,script,18834,8919eaea871caf3308282a07b2d82b0d831eaa0f,,b99b06a,2026-12-23
 M2/scripts/run_MS02P01_rev2.m,M2,MS02P01-rev2,script,5507,c0ac0ae759b98818250f4099cc8086e0d5cff87f,,523a944,2026-12-02
 M2/scripts/run_MS02P02_rev2.m,M2,MS02P02-rev2,script,5378,a90130dda33c19b849bbf6800d0b76410eb82b08,,f3353b4,2026-12-02
 M2/scripts/run_MS02P02_rev3.m,M2,MS02P02-rev3,script,11465,11e77694cf76f12455ad01aaf076f9b0f2a0ba53,,7c99be7,2026-12-03
