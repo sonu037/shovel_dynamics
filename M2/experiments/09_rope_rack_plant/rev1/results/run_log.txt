@@ -1,0 +1,183 @@
+Rope- and rack-driven shovel. 2026-12-23 06:51:22 UTC, MATLAB 26.2.0.3468271 (R2026b) Update 2
+Commit ba9da27de91e7afca3d92f4fef752b95bd114fdc, clean 1, build check 0, smoke test 0
+A1 a8a64a1785f41e540876b11751f17302  M2/model/rope_rack_shovel.slx  PASS
+A1 6f904545bc6d71e031ff0169ebb321d2  M2/model/rope_rack_shovel_build_receipt.txt  PASS
+A1 e76116b2f05aed05ba45d29b3a75017d  M2/scripts/rope_rack_shovel/build_rope_rack_shovel_model.m  PASS
+A1 b34e26460e0f4ac303c62288ccbaabcc  M2/scripts/rope_rack_shovel/drive_references.m  PASS
+A1 b10a16e4b5a7d9a68ad57815bf7008f6  M2/scripts/rope_rack_shovel/load_at_contact_point.m  PASS
+A1 0aba2e10b668cb2e9add5e2284bdcf0f  M2/scripts/rope_rack_shovel/rope_geometry.m  PASS
+A1 f15c1fdf13b070f2f9f294bba031b12d  M2/scripts/rope_rack_shovel/rope_rack_case_settings.m  PASS
+A1 e68c2f758060bfaf4f14d696f3a60f2b  M2/scripts/rope_rack_shovel/run_rope_rack_shovel_experiment.m  PASS
+A1 c9630052a8627402845c415333cd42d9  M2/experiments/09_rope_rack_plant/rev1/SPEC.md  PASS
+A1 509d66d3f8ee114c9348f117c46c04eb  M2/experiments/09_rope_rack_plant/rev1/compare_simscape_with_python.py  PASS
+A1 9041834c8a9bae496bbf107eae005513  M2/experiments/09_rope_rack_plant/rev1/code_tests/test_matlab_functions.py  PASS
+A1 124257c65f4ec560fffb1dfb17837903  M2/experiments/09_rope_rack_plant/rev1/build_check_console.txt  PASS
+A1 ef991ab86c04747439d5b5a936ea8f73  M2/experiments/09_rope_rack_plant/design/check_model_equations.py  PASS
+A1 b4076c3d4d31fbdb8473e0dbb3a0cd64  M2/experiments/09_rope_rack_plant/design/check_rope_can_drive_motion.py  PASS
+A1 0bf621e0a3aeb6df55f94479d70b23e6  M2/experiments/09_rope_rack_plant/design/draw_figures.py  PASS
+A1 1dc1c2e7f2b22b1ec84f704450e33c44  M2/experiments/09_rope_rack_plant/design/predict_load_errors.py  PASS
+A1 99d1e26e466b91a11457136472646038  M2/experiments/09_rope_rack_plant/design/rope_rack_shovel_model.py  PASS
+A1 76ff52fcf91ddc561d31ce8c0922e94e  M2/experiments/09_rope_rack_plant/design/check_model_equations_output.txt  PASS
+A1 08ebdbec15f33f0b527717b5c6adf8b7  M2/experiments/09_rope_rack_plant/design/check_rope_can_drive_motion_output.txt  PASS
+A1 76f65aae529f6bfb62dbb8aec1f8a0d9  M2/experiments/09_rope_rack_plant/design/predict_load_errors_output.txt  PASS
+A1 locked files: 20 listed -> PASS
+   G0 A1 gravity [m/s^2]                        [0 -9.80665 0]                   -> PASS
+   G0 A1 handle and dipper mass [kg]            54300                            -> PASS
+   G0 A1 centre of mass [m]                     [0 0.304 -1.32]                  -> PASS
+   G0 A1 inertia [kg m^2]                       [287900 287900 287900]           -> PASS
+   G0 A1 saddle damping [N m s/rad]             3800                             -> PASS
+   G0 A1 crowd damping [N s/m]                  1473                             -> PASS
+   G0 A1 saddle friction [N m]                  -340                             -> PASS
+   G0 A1 crowd friction [N]                     -480                             -> PASS
+   G0 A1 saddle friction speed scale            1000                             -> PASS
+   G0 A1 crowd friction speed scale             1000                             -> PASS
+   G0 A1 sheave centre [m]                      [6.5124535 6.5124535 0]          -> PASS
+   G0 A1 sheave radius [m]                      1.085                            -> PASS
+   G0 A1 pinion radius [m]                      0.34                             -> PASS
+   G0 A1 rack line above the shaft [m]          [0 0.34 -6.8005409]              -> PASS
+   G0 A1 bail [m]                               [0 0.639 1.5]                    -> PASS
+   G0 A1 hoist drive inertia [kg m^2]           [970.225 970.225 970.225]        -> PASS
+   G0 A1 crowd drive inertia [kg m^2]           [115.6 115.6 115.6]              -> PASS
+   G0 A1 hoist losses                           0                                -> PASS
+   G0 A1 crowd losses                           0                                -> PASS
+   G0 A1 drum radius on the cable [m]           0.985                            -> PASS
+   G0 A1 force to drum torque [m]               0.985                            -> PASS
+   G0 A1 force to pinion torque [m]             -0.34                            -> PASS
+   G0 A1 start angle [rad]                      -0.34906585                      -> PASS
+   G0 A1 start crowd position [m]               7.75                             -> PASS
+   G0 A1 rope stiffness on the drum [N m/rad]   11036259                         -> PASS
+   G0 A1 tooth tip, function text, solver, empty model workspace -> PASS
+G0 values in the model equal the specification, 13 runs -> PASS
+
+=== Run A1: geometry only; calibration motion; no load ===
+   simulated 72 s in 301 s
+   G1 rope    drum travel error 1.43e-13 m, pull direction error 4.64e-07 deg -> PASS
+   G2 rack    crowd travel error 4.22e-15 m -> PASS
+   G4 energy  largest error 1.95e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 334.5 to 415.3 kN, bail station 8.4955 to 10.0051 m -> PASS
+   G6 load    force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_A1_no_load.mat
+
+=== Run A2: geometry only; calibration motion; known weight at the bail ===
+   simulated 72 s in 252 s
+   G1 rope    drum travel error 1.44e-13 m, pull direction error 3.81e-07 deg -> PASS
+   G2 rack    crowd travel error 4.50e-15 m -> PASS
+   G4 energy  largest error 1.95e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 387.1 to 505.9 kN, bail station 8.4951 to 10.0050 m -> PASS
+   G6 load    force error 2.91e-11 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_A2_known_weight_at_the_bail.mat
+
+=== Run A3: geometry only; held-out motion; no load ===
+   simulated 72 s in 281 s
+   G1 rope    drum travel error 1.40e-13 m, pull direction error 4.77e-07 deg -> PASS
+   G2 rack    crowd travel error 4.33e-15 m -> PASS
+   G4 energy  largest error 3.42e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 339.7 to 415.9 kN, bail station 8.4936 to 10.0140 m -> PASS
+   G6 load    force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_A3_no_load.mat
+
+=== Run A4: geometry only; held-out motion; load in x and y at the bail ===
+   simulated 72 s in 257 s
+   G1 rope    drum travel error 1.44e-13 m, pull direction error 5.34e-07 deg -> PASS
+   G2 rack    crowd travel error 4.61e-15 m -> PASS
+   G4 energy  largest error 3.38e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 185.1 to 556.5 kN, bail station 8.4336 to 10.0660 m -> PASS
+   G6 load    force error 5.39e-10 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_A4_load_in_x_and_y_at_the_bail.mat
+
+=== Run A5: geometry only; held-out motion; load in x and y at the tooth tip ===
+   simulated 72 s in 277 s
+   G1 rope    drum travel error 1.40e-13 m, pull direction error 5.42e-07 deg -> PASS
+   G2 rack    crowd travel error 4.22e-15 m -> PASS
+   G4 energy  largest error 3.44e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 138.5 to 602.9 kN, bail station 8.4183 to 10.0811 m -> PASS
+   G6 load    force error 5.39e-10 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_A5_load_in_x_and_y_at_the_tooth_tip.mat
+
+=== Run A6: geometry only; held-out motion; load in x and y, contact point sliding ===
+   simulated 72 s in 255 s
+   G1 rope    drum travel error 1.43e-13 m, pull direction error 5.33e-07 deg -> PASS
+   G2 rack    crowd travel error 4.33e-15 m -> PASS
+   G4 energy  largest error 3.47e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 156.6 to 584.5 kN, bail station 8.4236 to 10.0759 m -> PASS
+   G6 load    force error 5.39e-10 N, contact point error 3.55e-15 m, moment error 4.66e-10 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_A6_load_in_x_and_y_contact_point_sliding.mat
+
+=== Run B1: with drive inertia and losses (placeholders); calibration motion; no load ===
+   simulated 72 s in 258 s
+   G1 rope    drum travel error 1.42e-13 m, pull direction error 4.66e-07 deg -> PASS
+   G2 rack    crowd travel error 4.83e-15 m -> PASS
+   G4 energy  largest error 1.88e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 333.9 to 415.7 kN, bail station 8.4980 to 10.0018 m -> PASS
+   G6 load    force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_B1_no_load.mat
+
+=== Run B2: with drive inertia and losses (placeholders); calibration motion; known weight at the bail ===
+   simulated 72 s in 265 s
+   G1 rope    drum travel error 1.40e-13 m, pull direction error 3.84e-07 deg -> PASS
+   G2 rack    crowd travel error 4.22e-15 m -> PASS
+   G4 energy  largest error 1.86e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 387.1 to 506.4 kN, bail station 8.4977 to 10.0015 m -> PASS
+   G6 load    force error 2.91e-11 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_B2_known_weight_at_the_bail.mat
+
+=== Run B3: with drive inertia and losses (placeholders); held-out motion; no load ===
+   simulated 72 s in 250 s
+   G1 rope    drum travel error 1.38e-13 m, pull direction error 4.77e-07 deg -> PASS
+   G2 rack    crowd travel error 4.22e-15 m -> PASS
+   G4 energy  largest error 3.36e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 338.9 to 415.3 kN, bail station 8.4988 to 10.0027 m -> PASS
+   G6 load    force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_B3_no_load.mat
+
+=== Run B4: with drive inertia and losses (placeholders); held-out motion; load in x and y at the bail ===
+   simulated 72 s in 248 s
+   G1 rope    drum travel error 1.39e-13 m, pull direction error 5.39e-07 deg -> PASS
+   G2 rack    crowd travel error 4.61e-15 m -> PASS
+   G4 energy  largest error 3.30e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 179.5 to 555.7 kN, bail station 8.4866 to 10.0119 m -> PASS
+   G6 load    force error 5.39e-10 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_B4_load_in_x_and_y_at_the_bail.mat
+
+=== Run B5: with drive inertia and losses (placeholders); held-out motion; load in x and y at the tooth tip ===
+   simulated 72 s in 244 s
+   G1 rope    drum travel error 1.43e-13 m, pull direction error 5.48e-07 deg -> PASS
+   G2 rack    crowd travel error 4.44e-15 m -> PASS
+   G4 energy  largest error 3.37e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 136.2 to 601.6 kN, bail station 8.4836 to 10.0147 m -> PASS
+   G6 load    force error 5.39e-10 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_B5_load_in_x_and_y_at_the_tooth_tip.mat
+
+=== Run B6: with drive inertia and losses (placeholders); held-out motion; load in x and y, contact point sliding ===
+   simulated 72 s in 247 s
+   G1 rope    drum travel error 1.42e-13 m, pull direction error 5.40e-07 deg -> PASS
+   G2 rack    crowd travel error 4.22e-15 m -> PASS
+   G4 energy  largest error 3.37e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 154.2 to 583.7 kN, bail station 8.4846 to 10.0138 m -> PASS
+   G6 load    force error 5.39e-10 N, contact point error 3.55e-15 m, moment error 4.66e-10 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_B6_load_in_x_and_y_contact_point_sliding.mat
+
+=== Run Z: bridge to the M1 equations; held-out motion; load in x and y at the bail ===
+   simulated 72 s in 261 s
+   G1 rope    drum travel error 1.40e-13 m, pull direction error 4.65e-07 deg -> PASS
+   G2 rack    crowd travel error 4.00e-15 m -> PASS
+   G3 bridge  M1 equations: 2.77e-09 of the peak saddle torque, 8.11e-09 of the peak crowd force -> PASS
+   G4 energy  largest error 3.32e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 174.8 to 559.3 kN, bail station 8.4330 to 10.0665 m -> PASS
+   G6 load    force error 5.39e-10 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/09_rope_rack_plant/rev1/results/run_Z_load_in_x_and_y_at_the_bail.mat
+
+PLANT GATES: PASS
+44e4616bc956d7778cba6e4ec736a61a  run_A1_no_load.mat
+93681025b6af782814152ce24e411f7d  run_A2_known_weight_at_the_bail.mat
+e7f5361cdf2d36aca91cdbfa3b4774e1  run_A3_no_load.mat
+ad19bb648803f241a71228e717d6365f  run_A4_load_in_x_and_y_at_the_bail.mat
+468443e9176db0f4a7951c954c195e12  run_A5_load_in_x_and_y_at_the_tooth_tip.mat
+8140ca583771e71c5848e772923a906b  run_A6_load_in_x_and_y_contact_point_sliding.mat
+0480bab7be4f28be02596dfe20a93f91  run_B1_no_load.mat
+6deafd9dec80fba777df35974592bab6  run_B2_known_weight_at_the_bail.mat
+9c16725ca83df0a549b5b8cff8578ba9  run_B3_no_load.mat
+09f87e5b702e34d699feb5e275753d1d  run_B4_load_in_x_and_y_at_the_bail.mat
+f6ed2cd38d909798b94d6defc907a7bf  run_B5_load_in_x_and_y_at_the_tooth_tip.mat
+d864c11fd22192c8a62fc2bac7ac8586  run_B6_load_in_x_and_y_contact_point_sliding.mat
+502214a1814a0846f977ae14c067f367  run_Z_load_in_x_and_y_at_the_bail.mat

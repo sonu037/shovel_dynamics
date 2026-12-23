@@ -1,0 +1,68 @@
+Rope- and rack-driven shovel. 2026-12-23 06:50:11 UTC, MATLAB 26.2.0.3468271 (R2026b) Update 2
+Commit ba9da27de91e7afca3d92f4fef752b95bd114fdc, clean 1, build check 0, smoke test 1
+A1 a8a64a1785f41e540876b11751f17302  M2/model/rope_rack_shovel.slx  PASS
+A1 6f904545bc6d71e031ff0169ebb321d2  M2/model/rope_rack_shovel_build_receipt.txt  PASS
+A1 e76116b2f05aed05ba45d29b3a75017d  M2/scripts/rope_rack_shovel/build_rope_rack_shovel_model.m  PASS
+A1 b34e26460e0f4ac303c62288ccbaabcc  M2/scripts/rope_rack_shovel/drive_references.m  PASS
+A1 b10a16e4b5a7d9a68ad57815bf7008f6  M2/scripts/rope_rack_shovel/load_at_contact_point.m  PASS
+A1 0aba2e10b668cb2e9add5e2284bdcf0f  M2/scripts/rope_rack_shovel/rope_geometry.m  PASS
+A1 f15c1fdf13b070f2f9f294bba031b12d  M2/scripts/rope_rack_shovel/rope_rack_case_settings.m  PASS
+A1 e68c2f758060bfaf4f14d696f3a60f2b  M2/scripts/rope_rack_shovel/run_rope_rack_shovel_experiment.m  PASS
+A1 c9630052a8627402845c415333cd42d9  M2/experiments/09_rope_rack_plant/rev1/SPEC.md  PASS
+A1 509d66d3f8ee114c9348f117c46c04eb  M2/experiments/09_rope_rack_plant/rev1/compare_simscape_with_python.py  PASS
+A1 9041834c8a9bae496bbf107eae005513  M2/experiments/09_rope_rack_plant/rev1/code_tests/test_matlab_functions.py  PASS
+A1 124257c65f4ec560fffb1dfb17837903  M2/experiments/09_rope_rack_plant/rev1/build_check_console.txt  PASS
+A1 ef991ab86c04747439d5b5a936ea8f73  M2/experiments/09_rope_rack_plant/design/check_model_equations.py  PASS
+A1 b4076c3d4d31fbdb8473e0dbb3a0cd64  M2/experiments/09_rope_rack_plant/design/check_rope_can_drive_motion.py  PASS
+A1 0bf621e0a3aeb6df55f94479d70b23e6  M2/experiments/09_rope_rack_plant/design/draw_figures.py  PASS
+A1 1dc1c2e7f2b22b1ec84f704450e33c44  M2/experiments/09_rope_rack_plant/design/predict_load_errors.py  PASS
+A1 99d1e26e466b91a11457136472646038  M2/experiments/09_rope_rack_plant/design/rope_rack_shovel_model.py  PASS
+A1 76ff52fcf91ddc561d31ce8c0922e94e  M2/experiments/09_rope_rack_plant/design/check_model_equations_output.txt  PASS
+A1 08ebdbec15f33f0b527717b5c6adf8b7  M2/experiments/09_rope_rack_plant/design/check_rope_can_drive_motion_output.txt  PASS
+A1 76f65aae529f6bfb62dbb8aec1f8a0d9  M2/experiments/09_rope_rack_plant/design/predict_load_errors_output.txt  PASS
+A1 locked files: 20 listed -> PASS
+   G0 A5 gravity [m/s^2]                        [0 -9.80665 0]                   -> PASS
+   G0 A5 handle and dipper mass [kg]            54300                            -> PASS
+   G0 A5 centre of mass [m]                     [0 0.304 -1.32]                  -> PASS
+   G0 A5 inertia [kg m^2]                       [287900 287900 287900]           -> PASS
+   G0 A5 saddle damping [N m s/rad]             3800                             -> PASS
+   G0 A5 crowd damping [N s/m]                  1473                             -> PASS
+   G0 A5 saddle friction [N m]                  -340                             -> PASS
+   G0 A5 crowd friction [N]                     -480                             -> PASS
+   G0 A5 saddle friction speed scale            1000                             -> PASS
+   G0 A5 crowd friction speed scale             1000                             -> PASS
+   G0 A5 sheave centre [m]                      [6.5124535 6.5124535 0]          -> PASS
+   G0 A5 sheave radius [m]                      1.085                            -> PASS
+   G0 A5 pinion radius [m]                      0.34                             -> PASS
+   G0 A5 rack line above the shaft [m]          [0 0.34 -6.8005409]              -> PASS
+   G0 A5 bail [m]                               [0 0.639 1.5]                    -> PASS
+   G0 A5 hoist drive inertia [kg m^2]           [970.225 970.225 970.225]        -> PASS
+   G0 A5 crowd drive inertia [kg m^2]           [115.6 115.6 115.6]              -> PASS
+   G0 A5 hoist losses                           0                                -> PASS
+   G0 A5 crowd losses                           0                                -> PASS
+   G0 A5 drum radius on the cable [m]           0.985                            -> PASS
+   G0 A5 force to drum torque [m]               0.985                            -> PASS
+   G0 A5 force to pinion torque [m]             -0.34                            -> PASS
+   G0 A5 start angle [rad]                      -0.34906585                      -> PASS
+   G0 A5 start crowd position [m]               7.75                             -> PASS
+   G0 A5 rope stiffness on the drum [N m/rad]   11036259                         -> PASS
+   G0 A5 tooth tip, function text, solver, empty model workspace -> PASS
+G0 values in the model equal the specification, 2 runs -> PASS
+
+=== Run A5: geometry only; held-out motion; load in x and y at the tooth tip ===
+   simulated 2 s in 14 s
+   G1 rope    drum travel error 1.35e-13 m, pull direction error 2.33e-07 deg -> PASS
+   G2 rack    crowd travel error 3.18e-15 m -> PASS
+   G4 energy  largest error 2.73e-06 of the swing of stored energy -> PASS
+   G5 range   rope force 387.1 to 389.3 kN, bail station 9.2500 to 9.2772 m -> PASS
+   G6 load    force error 1.59e-12 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+
+=== Run B5: with drive inertia and losses (placeholders); held-out motion; load in x and y at the tooth tip ===
+   simulated 2 s in 9 s
+   G1 rope    drum travel error 1.37e-13 m, pull direction error 2.34e-07 deg -> PASS
+   G2 rack    crowd travel error 2.71e-15 m -> PASS
+   G4 energy  largest error 3.18e-06 of the swing of stored energy -> PASS
+   G5 range   rope force 387.0 to 391.3 kN, bail station 9.2500 to 9.2788 m -> PASS
+   G6 load    force error 1.59e-12 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+
+PLANT GATES: PASS  (short run: energy printed only, nothing saved)
