@@ -1,0 +1,88 @@
+Known-weight test. 2026-12-23 09:03:44 UTC, MATLAB 26.2.0.3468271 (R2026b) Update 2
+Commit c041d3ac5556aa3d0464266543260ed68e92fe3f, clean 1, short trial 1
+a8a64a1785f41e540876b11751f17302  M2/model/rope_rack_shovel.slx  PASS
+6f904545bc6d71e031ff0169ebb321d2  M2/model/rope_rack_shovel_build_receipt.txt  PASS
+b34e26460e0f4ac303c62288ccbaabcc  M2/scripts/rope_rack_shovel/drive_references.m  PASS
+b10a16e4b5a7d9a68ad57815bf7008f6  M2/scripts/rope_rack_shovel/load_at_contact_point.m  PASS
+0aba2e10b668cb2e9add5e2284bdcf0f  M2/scripts/rope_rack_shovel/rope_geometry.m  PASS
+f15c1fdf13b070f2f9f294bba031b12d  M2/scripts/rope_rack_shovel/rope_rack_case_settings.m  PASS
+4a9f2eea00d55e3e0c4d9c9875f9b297  M2/scripts/known_weight_test/known_weight_case_settings.m  PASS
+d01c2b33b05f314acbde9da0f4262832  M2/scripts/known_weight_test/run_known_weight_test.m  PASS
+020e68981ff36c89c9b4a9fbc568e14e  M2/experiments/10_known_weight_test/test_plan.md  PASS
+2d422d9fc2a880749cab1ac9328316cf  M2/experiments/10_known_weight_test/compare_with_predictions.py  PASS
+841f5392809cac5c8884f11c4ff9620a  M2/experiments/10_known_weight_test/code_tests/test_matlab_functions.py  PASS
+604930df3b662189f6af33eb56b89e6c  M2/experiments/10_known_weight_test/design/check_formulas.py  PASS
+db0c34c16da76248c314f0e016994045  M2/experiments/10_known_weight_test/design/check_formulas_output.txt  PASS
+4379acfa9ceeda1618d5a5014781cdfb  M2/experiments/10_known_weight_test/design/draw_figures.py  PASS
+20331e740ca1fa15136510592a05a15a  M2/experiments/10_known_weight_test/design/known_weight_model.py  PASS
+57a23a221f66d2e1e4e768fcad41fbc2  M2/experiments/10_known_weight_test/design/predict_known_weight_test.py  PASS
+910025cfefcf303d14556210d34dd501  M2/experiments/10_known_weight_test/design/predict_known_weight_test_output.txt  PASS
+26bcedd02721c3fe1d6603d98335c3bb  M2/experiments/10_known_weight_test/design/random_shovels.py  PASS
+513ffd286d0cc7373be546e51c23e730  M2/experiments/10_known_weight_test/design/summarise_random_shovels.py  PASS
+99d1e26e466b91a11457136472646038  M2/experiments/09_rope_rack_plant/design/rope_rack_shovel_model.py  PASS
+1dc1c2e7f2b22b1ec84f704450e33c44  M2/experiments/09_rope_rack_plant/design/predict_load_errors.py  PASS
+509d66d3f8ee114c9348f117c46c04eb  M2/experiments/09_rope_rack_plant/rev1/compare_simscape_with_python.py  PASS
+142bb93ddbf1790aea503133f2b1d5e0  M2/audit/rope_rack_shovel_audit_2026-12-23/recompute_from_signals.py  PASS
+Locked files: 23 listed -> PASS
+   values geometry_only_4 motion and test force -> PASS
+   values geometry_only_4 gravity [m/s^2]                        [0 -9.80665 0]                   -> PASS
+   values geometry_only_4 handle and dipper mass [kg]            62720                            -> PASS
+   values geometry_only_4 centre of mass [m]                     [0 0.3489729 -0.94142219]        -> PASS
+   values geometry_only_4 inertia [kg m^2]                       [346688.18 346688.18 346688.18]  -> PASS
+   values geometry_only_4 saddle damping [N m s/rad]             3800                             -> PASS
+   values geometry_only_4 crowd damping [N s/m]                  1473                             -> PASS
+   values geometry_only_4 saddle friction [N m]                  -340                             -> PASS
+   values geometry_only_4 crowd friction [N]                     -480                             -> PASS
+   values geometry_only_4 saddle friction speed scale            1000                             -> PASS
+   values geometry_only_4 crowd friction speed scale             1000                             -> PASS
+   values geometry_only_4 sheave centre [m]                      [6.5124535 6.5124535 0]          -> PASS
+   values geometry_only_4 sheave radius [m]                      1.085                            -> PASS
+   values geometry_only_4 pinion radius [m]                      0.34                             -> PASS
+   values geometry_only_4 rack line above the shaft [m]          [0 0.34 -6.8827385]              -> PASS
+   values geometry_only_4 bail [m]                               [0 0.639 1.5]                    -> PASS
+   values geometry_only_4 hoist drive inertia [kg m^2]           [970.225 970.225 970.225]        -> PASS
+   values geometry_only_4 crowd drive inertia [kg m^2]           [115.6 115.6 115.6]              -> PASS
+   values geometry_only_4 hoist losses                           0                                -> PASS
+   values geometry_only_4 crowd losses                           0                                -> PASS
+   values geometry_only_4 drum radius on the cable [m]           0.985                            -> PASS
+   values geometry_only_4 force to drum torque [m]               0.985                            -> PASS
+   values geometry_only_4 force to pinion torque [m]             -0.34                            -> PASS
+   values geometry_only_4 start angle [rad]                      -0.29670597                      -> PASS
+   values geometry_only_4 start crowd position [m]               7.85                             -> PASS
+   values geometry_only_4 rope stiffness on the drum [N m/rad]   11209021                         -> PASS
+   values geometry_only_4 tooth tip, function text, solver, empty model workspace -> PASS
+Values in the model equal the plan, 4 runs -> PASS
+
+=== Run geometry_only_4: geometry only; check motion; known weight; no force ===
+   simulated 12 s in 51 s
+   rope       drum travel error 1.44e-13 m, pull direction error 2.93e-07 deg -> PASS
+   rack       crowd travel error 4.27e-15 m -> PASS
+   energy     largest error 4.76e-07 of the swing of stored energy -> PASS
+   range      rope force 475.3 to 504.8 kN, bail station 9.3500 to 9.8972 m -> PASS
+   load       force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+
+=== Run geometry_only_8: geometry only; work motion; empty dipper; test force at the tooth tip ===
+   simulated 12 s in 46 s
+   rope       drum travel error 1.39e-13 m, pull direction error 3.03e-07 deg -> PASS
+   rack       crowd travel error 4.33e-15 m -> PASS
+   energy     largest error 6.30e-07 of the swing of stored energy -> PASS
+   range      rope force 276.2 to 448.8 kN, bail station 8.6275 to 9.8115 m -> PASS
+   load       force error 9.37e-11 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+
+=== Run with_drives_5: with drive inertia and losses (placeholders); check motion; full dipper; no force ===
+   simulated 12 s in 49 s
+   rope       drum travel error 1.37e-13 m, pull direction error 1.92e-07 deg -> PASS
+   rack       crowd travel error 4.91e-15 m -> PASS
+   energy     largest error 3.04e-07 of the swing of stored energy -> PASS
+   range      rope force 719.7 to 793.9 kN, bail station 9.3500 to 9.8910 m -> PASS
+   load       force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+
+=== Run with_drives_7: with drive inertia and losses (placeholders); work motion; empty dipper; test force at the bail ===
+   simulated 12 s in 44 s
+   rope       drum travel error 1.35e-13 m, pull direction error 2.83e-07 deg -> PASS
+   rack       crowd travel error 4.11e-15 m -> PASS
+   energy     largest error 6.27e-07 of the swing of stored energy -> PASS
+   range      rope force 296.1 to 454.8 kN, bail station 8.6185 to 9.7618 m -> PASS
+   load       force error 9.37e-11 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+
+MACHINE CHECKS: PASS  (short trial: energy printed only, nothing saved)
