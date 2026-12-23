@@ -60,13 +60,13 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 |---|---|---|
 | 1 | **Critical** | **The collapse of the calibration is mostly our own weighting.** `predict_load_errors.py` divides every moment equation by the distance shaft to bail (about 9 m) before the least-squares fit. Rasuli's equations (88) to (90) do not. The function text calls the fit "Rasuli's method"; the plan and `RESULTS.md` do not mention the division. *Diagnostic*, drive terms at placeholder size, sheave at the rim: with undivided equations the force scales are 0.90 and 0.77 (not 0.45 and 0.32), the known weight of 82.6 kN is read as 73.9 kN (not 37.1), and the error on the loaded runs is about 30 / 16 kN in F_x / F_y (not 41 to 49). Shown twice: with my code and with the project's own `calibrate()` (`confirm_with_project_code.py`). What remains true: unknown drive terms of this size still leave a large error after calibration. |
 | 2 | Major | **A bad reading of the known weight was left out.** `RESULTS.md` reports that the calibrated model with the sheave at the rim reads the known weight 0.3 % off. With the sheave at its centre, which is what Rasuli's equations use, the same fit reads 73.2 kN instead of 82.6 kN, 11 % low. Both belong in the text. *Diagnostic*: with Rasuli's undivided equations and weighing formula (96), the centre model reads 8,350 kg for 8,420 kg, close to the field values of the thesis (8,310 kg and 8,340 kg), while its load error with the load at the bail (run 4) is 31 / 20 kN. If a planned test confirms this, it is the most useful sentence of the whole experiment: a correct weight does not prove that the forces are correct. |
-| 3 | Major | **"The sheave radius matters most" is true only before a calibration.** *Diagnostic*, geometry layer, one term left out, then calibrated with our weighting, load at the bail (run 4): sheave taken at the rim 1.5 / 1.3 kN, rack moment 5.2 / 9.6 kN, offsets 9.4 / 9.2 kN, sheave taken at the centre 20.5 / 23.7 kN. The rack moment, the smallest term before calibration, grows after it. A paper needs the ranking after calibration, from a planned test. |
+| 3 | Major | **"The sheave radius matters most" depends on which point stands for the sheave.** It is true for the centre of the sheave, before and after a calibration. With the outermost point it is the smallest geometry term (1.4 / 0.2 kN before a calibration, *diagnostic*). What a calibration changes is the size of the terms. *Diagnostic*, geometry layer, one term left out, then calibrated with our weighting, load at the bail (run 4): sheave taken at the rim 1.5 / 1.3 kN, rack moment 5.2 / 9.6 kN, offsets 9.4 / 9.2 kN, sheave taken at the centre 20.5 / 23.7 kN. The rack moment grows from 1.6 / 3.0 kN and is then, in F_y, as large as the offsets. A paper needs the sizes after a calibration, from a planned test. |
 
 ### Load point and contact-free quantities
 
 | No. | Severity | Finding |
 |---|---|---|
-| 4 | Major | **"24 %" is one case.** The error is exact geometry: the force across the handle is wrong by the moment of the load about the bail divided by the distance shaft to bail, here (1.189 F_along + 2.318 F_across) / s. The force along the handle stays right. For a load of any direction the error runs from −7 % to +31 % of the load; it is zero when the load points 27° to one side of the handle. The largest value is 26 to 31 % over the travel in the runs. A reviewer will derive this in five lines, so the formula should come first and the 24 % as an example. |
+| 4 | Major | **"24 %" is one case.** The error is exact geometry: the force across the handle is wrong by the moment of the load about the bail divided by the distance shaft to bail, here (1.189 F_along + 2.318 F_across) / s. The force along the handle stays right. Depending on the direction of the load, the error lies between −31 % and +31 % of the load; it is zero when the load acts along a line 27° from the handle. The largest size is 26 to 31 % over the travel in the runs. A reviewer will derive this in five lines, so the formula should come first and the 24 % as an example. |
 | 5 | Major | **"Right without knowing the contact point" (0.6 N) needs a perfect model.** *Diagnostic*: the calibrated standard model has 5.1 kN error in the force along the handle (of 61 kN RMS) and 31 kN m in the moment (of 909) with the sheave at the rim; 24 kN and 160 kN m with the sheave at the centre. The two quantities do not depend on the contact point, but they do depend on the model. |
 
 ### What the evidence is
@@ -94,7 +94,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 | `RESULTS.md` Q3, 3rd point; claims row "calibration and the load point" | "the calibration itself fails: 41 to 49 kN … scales 0.45 and 0.32 … read as 37.1 kN" | "with our weighting of the equations (moment rows divided by the distance shaft to bail, not Rasuli's) the fit collapses; this must not be read as a property of the calibration method" | 1 |
 | `SPEC.md` section 9, reading of P4 | the same sentence | dated note that points to this audit; the predicted numbers stay | 1 |
 | `RESULTS.md` Q3, last point | known weight 0.3 % off (sheave at the rim) | add: 11 % low with the sheave at the centre | 2 |
-| `RESULTS.md` Q2; `research_log.md`, key result | sheave radius is the largest geometry term | add "before any calibration" | 3 |
+| `RESULTS.md` Q2; `research_log.md`, key result | sheave radius is the largest geometry term | add: with the sheave taken at its centre; the sizes hold before any calibration | 3 |
 | `RESULTS.md` Q1; claims row "load error by cause" | "24 % of the load's RMS" | put the formula first, with its range | 4 |
 | `RESULTS.md` Q1 and section 5; claims row "without the contact point" | "come out right" | add "if the model of the machine is right" | 5 |
 | `RESULTS.md`, introduction | "masses and friction are those of Machine A" | "identified by Rasuli with the standard model" | 6 |
@@ -108,7 +108,7 @@ All in simulation, without sensor noise, for sine loads of 100 kN and slow motio
 
 - A load at the tooth tip that is read as a load at the bail leaves the force along the handle right. The force across the handle is wrong by the moment of the load about the bail divided by the distance from the shipper shaft to the bail. In the run this is 9.9 kN in F_x and 17.1 kN in F_y (RMS) for loads of 70.7 kN RMS in each direction.
 - If the contact point moves by 1 m and the tooth tip is assumed, the error is 2.3 and 3.9 kN RMS.
-- **Before any calibration**, leaving out one term costs, in F_x / F_y: sheave radius 45 / 6.6 kN, offsets 9.2 / 5.5 kN, rack moment 1.6 / 3.0 kN.
+- **Before any calibration**, leaving out one term costs, in F_x / F_y: sheave taken at its centre 45 / 6.6 kN, offsets 9.2 / 5.5 kN, rack moment 1.6 / 3.0 kN.
 - With exact motor encoders, zeroed against the handle with the empty dipper, rope stretch costs 0.3 kN in each direction (geometry layer).
 
 Not quotable: every calibration number, every drive-term number (the sizes are placeholders), every *diagnostic*, and any statement about Machine A or about Rasuli's calibration.
@@ -124,6 +124,10 @@ Two lines of section 4 were handled differently:
 
 - `SPEC.md` was **not** edited. It is one of the 20 locked files and says itself that it is not edited after the lock. Its note stands in `RESULTS.md`, question 3.
 - The key result in `research_log.md` already says "and nothing is calibrated", so it needed no correction.
+
+**Second reading before the push** (08:30 UTC). It found two slips, corrected above; the version Suhail accepted is `b64ff4b`. Finding 4 gave the range as −7 to +31 %, because the table in `diagnostics_output.txt` covers only half of the
+directions; a load in the opposite direction gives the opposite sign. Finding 3 said that the sheave radius matters most only before a calibration; its own numbers show that the choice of the sheave point decides this, not the calibration.
+No status, no quotable number and no other finding changed.
 
 ## 7. Follow-up (nothing starts without a plan approved by Suhail)
 

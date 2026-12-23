@@ -59,7 +59,7 @@ RMS over the 48 s window, kN. The load is a 100 kN sine in x and in y, which is 
 > *Audit note, 23 Dec 2026 (findings 4 and 5).* The 24 % is one case of a simple rule. The force along the handle stays
 > right. The force across the handle is wrong by the moment of the load about the bail divided by the distance s from
 > the shipper shaft to the bail, here (1.189 F_along + 2.318 F_across) / s. Depending on the direction of the load, the
-> error is between -7 % and +31 % of the load. The two quantities that need no contact point are right only if the
+> error is between -31 % and +31 % of the load. The two quantities that need no contact point are right only if the
 > model of the machine is right.
 
 ![The same measurements read with the right and the wrong load point](results/figure2_load_over_time.png)
@@ -75,8 +75,9 @@ RMS over the 48 s window, kN. The load is a 100 kN sine in x and in y, which is 
 | Inertia of the crowd drive | 22.15 | 11.55 | placeholders |
 | Inertia of the hoist drive | 1.69 | 7.55 | placeholders |
 
-> *Audit note, 23 Dec 2026 (findings 3 and 13).* This order holds **before any calibration**. After a calibration it
-> changes (audit, finding 3). The offsets, F_y, are 5.50 kN, not 5.51 (rounded twice).
+> *Audit note, 23 Dec 2026 (findings 3 and 13).* The sheave radius is the largest geometry term when the sheave is
+> taken at its centre, as here. Taken at its outermost point it is the smallest (diagnostic of the audit). The sizes hold **before any
+> calibration**; a calibration changes them (audit, finding 3). The offsets, F_y, are 5.50 kN, not 5.51 (rounded twice).
 
 **Q3. Does a calibration with a known load hide the missing structure?**
 
