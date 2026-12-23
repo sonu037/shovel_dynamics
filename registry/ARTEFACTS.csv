@@ -118,7 +118,7 @@ M2/audit/MS02P05_audit_2026-12-20/compare_readback.py,M2,,script,881,2f418860d90
 M2/audit/MS02P05_audit_2026-12-20/recompute_part1.py,M2,,script,2818,4ae35792b21f5b406d88abefd66ecc83b11fea89,,3fd2067,2026-12-21
 M2/audit/MS02P05_audit_2026-12-20/recompute_spots.py,M2,,script,1545,796e709471f967bc0d50fcf35fab2f8021d99f63,,3fd2067,2026-12-21
 M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md,M2,AUD-MS02P06P08,audit-record,22122,080e05cbdbab85b22a252df7a3a9d497c20b07c5,,3079903,2026-12-03
-M2/audit/rope_rack_shovel_audit_2026-12-23/AUDIT.md,M2,,audit-record,14805,4c5b09b6ee34fb4f8acbfaf13d1303bb1765f914,,b64ff4b,2026-12-23
+M2/audit/rope_rack_shovel_audit_2026-12-23/AUDIT.md,M2,,audit-record,15688,2b1853671568a8dd07b14146446a56163b0ed523,,b64ff4b,2026-12-23
 M2/audit/rope_rack_shovel_audit_2026-12-23/confirm_with_project_code.py,M2,,script,1363,d0b9e40b385673c325c1b30c5bdcf0a46db685f2,,b64ff4b,2026-12-23
 M2/audit/rope_rack_shovel_audit_2026-12-23/confirm_with_project_code_output.txt,M2,,log,421,1b69816fd92f69a75a6b82bf776f842e0cc04827,,b64ff4b,2026-12-23
 M2/audit/rope_rack_shovel_audit_2026-12-23/diagnostics.py,M2,,script,7501,9ae2028efe346d869de9ed1754ec4f40bebe7f18,,b64ff4b,2026-12-23
@@ -406,7 +406,7 @@ M2/experiments/09_rope_rack_plant/design/figure2_predicted_load_errors.png,M2,G1
 M2/experiments/09_rope_rack_plant/design/predict_load_errors.py,M2,G1,script,10194,ed97079697647a51f23bd1b2efda59b7eccde63d,,,
 M2/experiments/09_rope_rack_plant/design/predict_load_errors_output.txt,M2,G1,log,17009,6d749554665d379a3e83b3c6917533d56f2577a6,,,
 M2/experiments/09_rope_rack_plant/design/rope_rack_shovel_model.py,M2,G1,script,12635,50a0a73fa3a781e8f92c877b91ae6196177e7711,,,
-M2/experiments/09_rope_rack_plant/rev1/RESULTS.md,M2,G1,results-md,10031,3046fa6faac9ae02b176bd4ba084c2259bf580b1,,d3708c0,2026-12-23
+M2/experiments/09_rope_rack_plant/rev1/RESULTS.md,M2,G1,results-md,10199,9a4296b3e5fc70beb279dc45bc465eb20861171f,,d3708c0,2026-12-23
 M2/experiments/09_rope_rack_plant/rev1/RUN_RECORD.md,M2,G1,document,3663,22f33c6c2617d2a7890aeccc938560d195db17fd,,d3708c0,2026-12-23
 M2/experiments/09_rope_rack_plant/rev1/SPEC.md,M2,G1,spec,27143,cc1ac00acb6adf7cf41086260a34d6d303784f38,,fd7956f,2026-12-22
 M2/experiments/09_rope_rack_plant/rev1/build_check_console.txt,M2,G1,other,4314,d212b47d63a6a406e9906827472ec366a969eca7,,ba9da27,2026-12-23
@@ -737,7 +737,7 @@ assets/README.md,assets,,document,540,4fc6c8ff33f59cee9f744127e78dc12174ad0e41,,
 assets/logos/iitkharagpurlogo.png,assets,,other,55112,0aa5e3ddff212ac1b70415f00567b81a8a254078,,fdc6bb6,2026-07-30
 assets/logos/material_dynamics_lab_logo.png,assets,,other,19237,4ee54ee638dd5e0f7bb8d761a194b9802bdc1021,,fdc6bb6,2026-07-30
 audit_verify_readonly.m,(root),,script,23753,3cb11e356f1c7fc468d700ae93a452c9b7f615ca,,b830d54,2026-11-18
-claims.md,(root),,document,116814,24ba697f92233dada9205311cbcf3e8b148e68f1,,67680e6,2026-07-08
+claims.md,(root),,document,116871,1dd593d070e0a6d8f80c9bc9799fdb76ab00f0da,,67680e6,2026-07-08
 deck/README.md,deck,PAPER1,document,3294,00b35aa9e438668883a6ba0beb24242caee5a623,,9fe1c3b,2026-12-02
 deck/build_deck.py,deck,PAPER1,script,31947,a205493a78e2a81d527d0adffcb0d47eb3399c30,,9fe1c3b,2026-12-02
 deck/figures/equations/M1_0.png,deck,PAPER1,figure,43301,f099d16834f74bd8a476da6bc8245b2c0ac04137,,7ef3f04,2026-12-02
