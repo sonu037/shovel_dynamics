@@ -1,0 +1,108 @@
+
+A, B. Point of the rope wheel. Handle, motors, handle/motors:
+                                       A shovel and calculation  | B only calculation:     | B2 standard model:      | B3 the same, handle
+                                         both have this point    |   point, rest right     |   no rack, no offsets   |   position still right
+  geometry only
+    centre                                11.7    7.2   1.62 |    49.5   51.6   0.96 |    39.0   39.2   0.99 |    39.0   39.4   0.99 |
+    half way out, 60 deg up               11.7    7.2   1.61 |    33.5   34.0   0.98 |    24.8   23.8   1.04 |    24.8   24.5   1.01 |
+    top of the rim                        11.7    7.2   1.63 |    37.6   37.8   0.99 |    29.3   28.5   1.03 |    29.3   29.3   1.00 |
+    rim, 60 deg up (thesis Fig. 43)       11.7    7.3   1.61 |    19.9   18.9   1.06 |    14.7   12.5   1.18 |    14.7   12.6   1.17 |
+    rim, 30 deg up                        11.7    7.4   1.59 |    11.9    8.4   1.41 |    14.2   11.6   1.22 |    14.2   10.3   1.39 |
+    rim, outer edge                       11.7    7.4   1.58 |    11.8    7.5   1.57 |    15.6   12.7   1.23 |    15.6   11.6   1.34 |
+  with drives
+    centre                                17.6    8.7   2.01 |    51.0   51.9   0.98 |    40.3   39.6   1.02 |    40.3   39.7   1.02 |
+    half way out, 60 deg up               17.7    8.8   2.02 |    35.7   34.4   1.04 |    27.3   24.2   1.13 |    27.3   24.9   1.10 |
+    top of the rim                        17.7    8.7   2.04 |    39.5   38.2   1.03 |    31.4   28.8   1.09 |    31.4   29.6   1.06 |
+    rim, 60 deg up (thesis Fig. 43)       17.9    8.8   2.03 |    23.6   19.5   1.21 |    19.1   13.3   1.43 |    19.1   13.4   1.42 |
+    rim, 30 deg up                        18.0    8.9   2.02 |    17.7    9.8   1.81 |    19.1   12.6   1.52 |    19.1   11.3   1.68 |
+    rim, outer edge                       17.9    8.9   2.01 |    17.6    9.0   1.96 |    20.2   13.6   1.49 |    20.2   12.6   1.60 |
+
+C. Force calculation calibrated with the sensors themselves (40 calibrations; middle and central 95 %)
+  geometry only
+    right structure, values fitted                     handle  15.7 (15.4 to 16.1)   motors   7.3 (7.2 to 8.0)   handle/motors 2.14
+    standard model, centre                             handle  38.9 (37.9 to 40.1)   motors  43.1 (43.1 to 43.1)   handle/motors 0.90
+    standard model, rim, 60 deg up (thesis Fig. 43)    handle  19.0 (16.6 to 22.0)   motors  25.2 (25.2 to 25.2)   handle/motors 0.75
+    standard model, rim, outer edge                    handle  16.2 (14.1 to 18.6)   motors  10.6 (10.6 to 10.6)   handle/motors 1.53
+  with drives
+    right structure, values fitted                     handle  24.4 (23.2 to 26.1)   motors   8.6 (8.6 to 8.6)   handle/motors 2.84
+    standard model, centre                             handle  48.9 (48.2 to 49.6)   motors  48.4 (48.4 to 48.4)   handle/motors 1.01
+    standard model, rim, 60 deg up (thesis Fig. 43)    handle  35.5 (35.0 to 35.9)   motors  33.4 (33.4 to 33.4)   handle/motors 1.06
+    standard model, rim, outer edge                    handle  35.9 (34.9 to 36.8)   motors  33.4 (33.4 to 33.4)   handle/motors 1.08
+
+D. Best filter, chosen on the calibration motion
+  geometry only
+    sensors on the handle                                             Kalman    15.0 rad/s   11.7
+    encoders on the motors                                            observer  60.0 rad/s    5.3
+    best linear filter with 0.0 s of delay allowed: handle  10.5   motors   4.6
+    best linear filter with 0.1 s of delay allowed: handle   6.1   motors   1.9
+    best linear filter with 0.2 s of delay allowed: handle   4.9   motors   1.9
+    the same speed noise in both sensor cases (mrad/s of the handle), filters chosen again:
+      1.0: handle   8.5 (Kalman 20)   motors   8.1 (Kalman 35)   handle/motors 1.04
+      2.2: handle   9.3 (Kalman 17.5)   motors  10.1 (Kalman 25)   handle/motors 0.92
+      5.5: handle  11.7 (Kalman 15)   motors  12.9 (Kalman 15)   handle/motors 0.91
+  with drives
+    sensors on the handle                                             Kalman     9.0 rad/s   17.8
+    encoders on the motors                                            observer  35.0 rad/s    8.5
+    best linear filter with 0.0 s of delay allowed: handle  18.0   motors   7.1
+    best linear filter with 0.1 s of delay allowed: handle  12.6   motors   2.7
+    best linear filter with 0.2 s of delay allowed: handle   9.5   motors   2.6
+    the same speed noise in both sensor cases (mrad/s of the handle), filters chosen again:
+      1.0: handle  14.1 (Kalman 10)   motors  12.7 (Kalman 17.5)   handle/motors 1.11
+      2.2: handle  14.8 (Kalman 10)   motors  14.6 (Kalman 12.5)   handle/motors 1.01
+      5.5: handle  17.8 (Kalman 9)   motors  18.5 (Kalman 9)   handle/motors 0.96
+
+E. Quieter gyro, filter chosen again for every case
+  geometry only; plan: encoders on the motors 7.2 kN, with their filter chosen freely 5.3 kN
+    gyro noise [mrad/s]                                                  0.00   0.30   0.50   0.77   1.00   1.50   2.20   3.40   5.50
+    gyro and laser (the handle case of the plan)                          8.2    8.3    8.3    8.4    8.5    8.8    9.3   10.2   11.7   as good as the encoders below never and never mrad/s
+    gyro and laser, drive inertia from the motor encoders                 8.2    8.2    8.3    8.3    8.4    8.7    9.2   10.1   11.6   as good as the encoders below never and never mrad/s
+    gyro and crowd motor encoder                                          3.7    4.6    5.3    6.0    6.5    7.4    8.4    9.6   11.4   as good as the encoders below 1.4 and 0.5 mrad/s
+    gyro and crowd motor encoder, drive inertia from the motor encoders    3.7    4.5    5.3    5.9    6.4    7.3    8.3    9.6   11.3   as good as the encoders below 1.4 and 0.5 mrad/s
+  with drives; plan: encoders on the motors 8.7 kN, with their filter chosen freely 8.5 kN
+    gyro noise [mrad/s]                                                  0.00   0.30   0.50   0.77   1.00   1.50   2.20   3.40   5.50
+    gyro and laser (the handle case of the plan)                         13.8   13.9   13.9   14.0   14.1   14.3   14.8   15.6   17.8   as good as the encoders below never and never mrad/s
+    gyro and laser, drive inertia from the motor encoders                 8.6    8.6    8.7    8.8    8.9    9.1    9.6   10.4   11.9   as good as the encoders below 0.7 and never mrad/s
+    gyro and crowd motor encoder                                          9.7    9.8   10.0   10.2   10.5   11.2   12.1   13.7   16.1   as good as the encoders below never and never mrad/s
+    gyro and crowd motor encoder, drive inertia from the motor encoders    4.5    5.0    5.5    6.2    6.8    7.7    8.7   10.0   11.6   as good as the encoders below 2.2 and 2.0 mrad/s
+
+F. Larger loads (handle, motors)
+  geometry only
+    load of the plan                         load  107 kN RMS, rope  139 to  664 kN | plan filters  11.7   7.2  ratio 1.62 | chosen again  11.8 (Kalman 15)   5.3 (observer 60)  ratio 2.22 | stretch corrected   6.2 (14 % lower; stiffness 30 % wrong 18 and 12 %)
+    digging, 100 kN and changes of 50 kN     load  108 kN RMS, rope  344 to  645 kN | plan filters  11.6   6.6  ratio 1.77 | chosen again  11.8 (Kalman 12.5)   5.3 (observer 60)  ratio 2.21 | stretch corrected   5.3 (19 % lower; stiffness 30 % wrong 23 and 16 %)
+    digging, 300 kN and changes of 150 kN    load  325 kN RMS, rope  322 to 1260 kN | plan filters  26.9  19.4  ratio 1.39 | chosen again  23.7 (Kalman 20)  15.4 (observer 60)  ratio 1.54 | stretch corrected  15.9 (18 % lower; stiffness 30 % wrong 23 and 14 %)
+    digging, 600 kN and changes of 300 kN    load  650 kN RMS, rope  288 to 2205 kN | plan filters  52.2  39.4  ratio 1.33 | chosen again  36.7 (Kalman 30)  31.3 (observer 60)  ratio 1.17 | stretch corrected  31.9 (19 % lower; stiffness 30 % wrong 24 and 15 %)
+  with drives
+    load of the plan                         load  107 kN RMS, rope  136 to  665 kN | plan filters  17.6   8.7  ratio 2.01 | chosen again  17.9 (Kalman 9)   8.5 (observer 35)  ratio 2.11 | stretch corrected   8.3 (5 % lower; stiffness 30 % wrong -0 and 6 %)
+    digging, 100 kN and changes of 50 kN     load  108 kN RMS, rope  331 to  649 kN | plan filters  17.3   8.2  ratio 2.10 | chosen again  17.4 (Kalman 7.5)   8.2 (observer 25)  ratio 2.11 | stretch corrected   8.0 (3 % lower; stiffness 30 % wrong -6 and 6 %)
+    digging, 300 kN and changes of 150 kN    load  325 kN RMS, rope  284 to 1268 kN | plan filters  43.3  24.1  ratio 1.80 | chosen again  37.4 (Kalman 12.5)  24.1 (observer 30)  ratio 1.55 | stretch corrected  21.8 (10 % lower; stiffness 30 % wrong 6 and 10 %)
+    digging, 600 kN and changes of 300 kN    load  650 kN RMS, rope  214 to 2214 kN | plan filters  84.3  48.8  ratio 1.73 | chosen again  62.3 (Kalman 12.5)  48.7 (observer 30)  ratio 1.28 | stretch corrected  42.4 (13 % lower; stiffness 30 % wrong 12 and 12 %)
+
+G. Correction of the rope stretch, encoders on the motors
+  geometry only                                                    observer 20       observer 40         Kalman 20
+    no correction                                                          7.2               5.7               9.1
+    plan: hoist force less its losses                                      6.2               4.4               7.7
+    also less the force that accelerates the motor                         6.2               4.3               7.7
+    true stretch (limit for any correction)                                6.1               4.3               7.7
+  with drives                                                      observer 20       observer 40         Kalman 20
+    no correction                                                          8.7               8.5              11.1
+    plan: hoist force less its losses                                      8.2               9.0               9.6
+    also less the force that accelerates the motor                         8.9              11.9               8.2
+    true stretch (limit for any correction)                                6.3               4.9               7.8
+
+H. Random shovels under other choices, filters of the plan unless stated
+  geometry only: 200 shovels
+    as in the plan                                                 motors lower on 200 of 200 (98 to 100 %), errors  11.8   7.7, handle/motors middle 1.51, from 1.04 to 2.23
+    drive inertia from the motor encoders, Kalman 15               motors lower on 200 of 200 (98 to 100 %), errors  11.7   7.7, handle/motors middle 1.50, from 1.04 to 2.18
+    the same, crowd encoder, gyro 0.77 mrad/s, Kalman 30           motors lower on   0 of 200 (0 to 2 %), errors   5.9   7.7, handle/motors middle 0.78, from 0.58 to 0.93
+    the same against encoders with a faster filter (observer 40)   motors lower on  69 of 200 (28 to 42 %), errors   5.9   6.2, handle/motors middle 0.96, from 0.64 to 1.42
+    force calculation with the wheel as a point at its centre      motors lower on  70 of 200 (28 to 42 %), errors  42.7  43.4, handle/motors middle 0.98, from 0.86 to 1.15
+    force calculation with the point 60 deg up on the rim          motors lower on 139 of 200 (63 to 76 %), errors  18.5  17.2, handle/motors middle 1.09, from 0.81 to 1.46
+    digging loads six times larger                                 motors lower on 197 of 200 (96 to 100 %), errors  54.2  40.5, handle/motors middle 1.33, from 0.95 to 1.61
+  with drives: 200 shovels
+    as in the plan                                                 motors lower on 200 of 200 (98 to 100 %), errors  23.2  10.7, handle/motors middle 2.24, from 1.42 to 7.20
+    drive inertia from the motor encoders, Kalman 15               motors lower on 159 of 200 (73 to 85 %), errors  12.1  10.7, handle/motors middle 1.23, from 0.48 to 1.75
+    the same, crowd encoder, gyro 0.77 mrad/s, Kalman 30           motors lower on   0 of 200 (0 to 2 %), errors   6.7  10.7, handle/motors middle 0.67, from 0.28 to 0.89
+    the same against encoders with a faster filter (observer 40)   motors lower on   5 of 200 (1 to 6 %), errors   6.7  10.5, handle/motors middle 0.65, from 0.18 to 1.08
+    force calculation with the wheel as a point at its centre      motors lower on 155 of 200 (71 to 83 %), errors  47.3  44.5, handle/motors middle 1.06, from 0.90 to 2.02
+    force calculation with the point 60 deg up on the rim          motors lower on 196 of 200 (95 to 99 %), errors  26.5  18.4, handle/motors middle 1.46, from 0.96 to 3.65
+    digging loads six times larger                                 motors lower on 174 of 174 (98 to 100 %), errors  94.7  48.2, handle/motors middle 2.00, from 1.32 to 4.28
