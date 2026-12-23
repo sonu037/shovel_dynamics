@@ -5,12 +5,21 @@
 commit. No restart. Signals and console committed unchanged in `4eb2884` (`results/`, 13 cases and `run_log.txt`).
 **Judged** by the locked script `compare_simscape_with_python.py`; its full output is `comparison_output.txt`.
 
-**Status: Recorded.** Not yet audited, so not yet quotable in a paper.
+**Status: Audited on 23 Dec 2026, except question 3 (calibration), which stays Recorded and may not be quoted.**
+The audit is `M2/audit/rope_rack_shovel_audit_2026-12-23/AUDIT.md`. Only its section 5 may be quoted. Its corrections are
+the notes marked *Audit note* below. Nothing was deleted. (Before the audit this line read: "Recorded. Not yet
+audited, so not yet quotable in a paper.")
 
 **Outcome: all 132 checks pass. Every gate holds in all 13 cases and every prediction P1 to P6 holds.**
 
+> *Audit note, 23 Dec 2026 (finding 8).* These are not 132 independent confirmations. Once the signals pass gate G7,
+> the load errors move by at most 43 N (tried on runs A5 and B5) and the tolerance is 50 N, so P1 to P3 could hardly fail.
+
 All numbers are simulation numbers. The masses and the friction are those of Machine A (Rasuli). The sheave,
 the pinion, the offsets, the tooth tip, the rope and the drives are **not** Machine A's (spec, section 6).
+
+> *Audit note, 23 Dec 2026 (finding 6).* The masses, the centre of mass and the friction are not measured values either.
+> Rasuli identified them with the standard model that is tested here.
 
 ![Errors of the load estimate for each missing piece](results/figure1_load_errors.png)
 
@@ -47,6 +56,12 @@ RMS over the 48 s window, kN. The load is a 100 kN sine in x and in y, which is 
 | moving by 1 m | tooth tip | 2.26 | 3.85 | 9.1 |
 | moving by 1 m | bail | 7.56 | 14.10 | 29.9 |
 
+> *Audit note, 23 Dec 2026 (findings 4 and 5).* The 24 % is one case of a simple rule. The force along the handle stays
+> right. The force across the handle is wrong by the moment of the load about the bail divided by the distance s from
+> the shipper shaft to the bail, here (1.189 F_along + 2.318 F_across) / s. Depending on the direction of the load, the
+> error is between -7 % and +31 % of the load. The two quantities that need no contact point are right only if the
+> model of the machine is right.
+
 ![The same measurements read with the right and the wrong load point](results/figure2_load_over_time.png)
 
 **Q2. Which missing piece of the rope and rack matters most?** One term left out, everything else true:
@@ -60,6 +75,9 @@ RMS over the 48 s window, kN. The load is a 100 kN sine in x and in y, which is 
 | Inertia of the crowd drive | 22.15 | 11.55 | placeholders |
 | Inertia of the hoist drive | 1.69 | 7.55 | placeholders |
 
+> *Audit note, 23 Dec 2026 (findings 3 and 13).* This order holds **before any calibration**. After a calibration it
+> changes (audit, finding 3). The offsets, F_y, are 5.50 kN, not 5.51 (rounded twice).
+
 **Q3. Does a calibration with a known load hide the missing structure?**
 
 - Geometry only (layer A): mostly yes, if the sheave point is chosen well. With the outermost point of the
@@ -71,6 +89,14 @@ RMS over the 48 s window, kN. The load is a 100 kN sine in x and in y, which is 
   41 to 49 kN on loaded runs. The fitted force scales are 0.45 (hoist) and 0.32 (crowd), and the known load of
   82.6 kN is read as 37.1 kN. This says how much depends on unknown drive data. It does not say that Rasuli's
   calibration failed: his results fit small drive terms better (spec, section 9, P4).
+
+> *Audit note, 23 Dec 2026 (finding 1).* **The sentence "the calibration itself fails" must not be used.** Our script
+> `predict_load_errors.py` divides the moment equations by the distance shaft to bail before the fit. Rasuli's equations
+> (88) to (90) do not, and neither the plan nor this file said so. Most of the collapse to 0.45 and 0.32 comes from this
+> weighting. It is not a property of the calibration method. All calibration numbers of question 3 were obtained with it
+> and are held back until a new, approved plan has tested the question. `SPEC.md` (section 9, P4) contains the same
+> sentence. It is a locked file and is not edited, so this note applies to it as well.
+
 - A calibrated model with the rope and rack in it finds all masses, offsets, losses and force scales within
   0.004 %. The inertia I_zz comes out 0.016 % off and the joint friction within 0.008 % (reported without a bound,
   as the spec says). There is no noise in this test, so it shows only that the values can be found in principle.
@@ -78,9 +104,15 @@ RMS over the 48 s window, kN. The load is a 100 kN sine in x and in y, which is 
   82.3 kN, 0.3 % off, on the data it was fitted to. A good reading of a known weight at the bail therefore does not
   show that a load at the lip is read correctly.
 
+> *Audit note, 23 Dec 2026 (finding 2).* This is the case with the sheave at its outermost point. With the sheave at its
+> centre, as in Rasuli's equations, the same fit reads the known load as 73.2 kN instead of 82.6 kN, 11 % low.
+
 **Q4. Are motor encoders enough for the position?** Almost. Rope stretch adds 0.30 / 0.26 kN in layer A and
 0.52 / 0.74 kN in layer B. The handle angle is then wrong by up to 0.18°, and its rate by 0.92 to 0.94 mrad/s RMS.
 The rate error scales with the rope stiffness, which is an estimate.
+
+> *Audit note, 23 Dec 2026 (findings 9 and 13).* "Almost" assumes that the drum is zeroed against the handle with the empty
+> dipper hanging on the rope, which hides 34 mm of stretch. Two values were rounded twice: 0.52 is 0.51 kN, 0.18° is 0.17°.
 
 ## 3. What this shows, and what it does not
 
@@ -90,6 +122,8 @@ The rate error scales with the rope stiffness, which is an estimate.
   real shovel behaves like this.
 - The zero error of the full estimator is a check of the code, not an accuracy. Evidence class: gates and the full
   estimator VER-IND; the standard model, the wrong contact points and the motor encoders VAL-SIM.
+  *(Audit note, 23 Dec 2026, finding 7: the wrong contact points are VER-IND, because the estimator has the same equations
+  as the shovel model.)*
 - The **order** of the geometry terms rests on the sheave, pinion and offsets of the WK-20, in the spec's own
   words "another machine". The drive rows are illustrations: a 1995 thesis on the P&H 2300XPA points to a hoist
   drive inertia up to ten times larger (spec, section 6).
@@ -108,6 +142,7 @@ wrong contact point and all six left-out terms (`independent_check_output.txt`).
 
 1. State the assumed contact point wherever F_x and F_y are reported. Report the force along the handle and the
    moment about the shipper shaft as well, because they do not depend on it.
+   *(Audit note, 23 Dec 2026, finding 5: they still depend on a correct model of the machine.)*
 2. The most useful missing data of the field machine are the motor inertias and gear ratios, the drive losses, and
    the sheave and pinion diameters.
 3. The motion E0 of the earlier experiments cannot be driven by a rope on this machine (spec, section 3; note in

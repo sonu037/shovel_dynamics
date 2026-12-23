@@ -1,7 +1,7 @@
 # Audit of the rope- and rack-driven shovel experiment
 
-**DRAFT of 23 December 2026, for Suhail to decide.** Nothing outside this folder has been changed: the plan, the locked files, the
-results, the claims table and the registry are as they were at `09a2cc7`. No MATLAB run was made for this audit.
+**Accepted by Suhail on 23 December 2026, 08:26 UTC (section 6).** Tree audited: `09a2cc7`. The draft (`b64ff4b`) changed nothing outside
+this folder; the corrections of section 4 were made after the decision. No MATLAB run was made for this audit.
 
 Experiment: `M2/experiments/09_rope_rack_plant/rev1/` (registry id G1). Calculations that go beyond a recomputation are marked
 *diagnostic*. They were made after the run and were not planned. They explain a saved number and may not be quoted.
@@ -87,7 +87,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 |---|---|---|
 | 12 | Major | **No part is shown to be new yet.** The formula of finding 4 is elementary statics. Sheave wrap, rack and motor inertia are in US patent 8,311,970. Moving contact of the rope on the wheels is in [Yang et al. 2026](https://consensus.app/papers/details/w:47fd126d-abea-4111-979e-2531b825c54e/?utm_source=claude_desktop). Payload estimation on rope shovels is in [Rasuli et al. 2014](https://consensus.app/papers/details/w:836f001b-6a3b-45a0-86ac-ec31e87cd7fe/?utm_source=claude_desktop), [Valenzuela Guzman et al. 2016](https://consensus.app/papers/details/w:d4370e2c-4c62-4442-b4a0-04a771293ae4/?utm_source=claude_desktop) and [Bi et al. 2019](https://consensus.app/papers/details/w:ba67ad77-2a70-4692-b0df-bbe41a1d9e49/?utm_source=claude_desktop). Force and payload with a calibrated model on hydraulic excavators is in [Werner et al. 2025](https://consensus.app/papers/details/w:36031db6-b061-4817-9e63-0640e42722a3/?utm_source=claude_desktop). Only abstracts were read. None of them reports what a known-weight calibration hides about the digging force, which makes finding 2 the best candidate for a new contribution. That is a lead, not a novelty claim. |
 
-## 4. Lines to correct (only after Suhail's decision; as dated notes, nothing deleted)
+## 4. Lines to correct (applied on 23 December 2026 after the decision, as dated notes; nothing deleted)
 
 | Where | Printed | Should be | Finding |
 |---|---|---|---|
@@ -102,7 +102,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 | `RESULTS.md`, outcome and Q4; claims row on E0 | | add the remarks of findings 8, 9 and 10 | 8, 9, 10 |
 | `RESULTS.md` Q2 and Q4; claims row "load error by cause" | 5.51; 0.52; 0.18° | 5.50; 0.51; 0.17° | 13 |
 
-## 5. What may be quoted, if this audit is accepted
+## 5. What may be quoted
 
 All in simulation, without sensor noise, for sine loads of 100 kN and slow motions; sheave, pinion, offsets and tooth tip of another machine (WK-20).
 
@@ -113,7 +113,18 @@ All in simulation, without sensor noise, for sine loads of 100 kN and slow motio
 
 Not quotable: every calibration number, every drive-term number (the sizes are placeholders), every *diagnostic*, and any statement about Machine A or about Rasuli's calibration.
 
-## 6. Decisions for Suhail
+## 6. Decision
 
-1. **Accept this audit?** Recommended: yes. Then I add the corrections of section 4 as dated notes, set the experiment to Audited with the calibration part held back, and push to the working branch. One typed "yes" covers these three steps.
-2. **After that, a plan for the calibration question** (findings 1 to 3): Rasuli's own form of the fit, with the known weight also on a motion that the fit has not seen. The old runs have been looked at, so a quotable answer needs new runs and a new approved plan. Nothing starts before Suhail has approved that plan.
+Suhail, typed "yes" in the project thread, 23 December 2026, 08:26:20 UTC. Question: "Do you accept the audit draft? If you type "yes", I will add the corrections as dated notes, mark the experiment Audited except for the calibration part, and push everything
+to the working branch on GitHub."
+
+Applied: the notes in `RESULTS.md` and `claims.md`; status **Audited** in `registry/EXPERIMENTS.csv`, with the calibration part held back; one status line in `registry/PAPERS.md`; an entry in `research_log.md`.
+
+Two lines of section 4 were handled differently:
+
+- `SPEC.md` was **not** edited. It is one of the 20 locked files and says itself that it is not edited after the lock. Its note stands in `RESULTS.md`, question 3.
+- The key result in `research_log.md` already says "and nothing is calibrated", so it needed no correction.
+
+## 7. Follow-up (nothing starts without a plan approved by Suhail)
+
+A plan for the calibration question (findings 1 to 3): Rasuli's own form of the fit, with the known weight also on a motion that the fit has not seen. The old runs have been looked at, so a quotable answer needs new runs.

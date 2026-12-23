@@ -52,7 +52,7 @@ Candidate journals: IEEE Transactions on Industrial Electronics; ISA Transaction
 | Observer equations are implemented as derived | MS03-SUITE | Audited 22 Dec, code check only (VER-MM) |
 | Friction-law smoothing mismatch | MS03-TEST9 | Audit done: not quotable; may become one case of MS04-NOISE |
 | Comparison with Rasuli inverse dynamics, GMO, KF-GMO, filtered inverse dynamics on the same data | G2 | Planned |
-| Holds on a rope/rack-driven plant with Monte Carlo intervals | G1, G3 | Planned |
+| Holds on a rope/rack-driven plant with Monte Carlo intervals | G1, G3 | G1: shovel model run and audited 23 Dec with limits (no noise; calibration part held back). G3: planned |
 
 Not for paper B: MS04P01 (superseded by MS04-IND1), MS04P02 and MS04P05 (Kalman filter setting about 30 times too slow), MS04P03 (oracle
 instrument; replaced by MS04-EIV, which may also serve A), MS04P06 (withdrawn), MS03-TEST1 (M7 scope). Status of 22 Dec 2026, after the M3 and M4 audits and the audit of MS04-EIV and MS04-NOISE.

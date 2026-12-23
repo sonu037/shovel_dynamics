@@ -3209,6 +3209,23 @@ not deleted, with the supersession recorded in place.
 **Next step:** audit of this experiment; field data that matter most: motor inertias and gear ratios, drive losses, sheave and pinion diameters.
 
 ---
+## 2026-12-23 (Phase 3, part 4) — Audit of the rope- and rack-driven shovel experiment
+
+**What was done:**
+- Separate code, written from the equations of motion up, recomputed the load errors, the calibration and the motor-encoder results from the raw signals. All agree; three printed values had been rounded twice.
+- Audit in `M2/audit/rope_rack_shovel_audit_2026-12-23/AUDIT.md`. Suhail accepted it (typed yes, 08:26 UTC). Corrections added as dated notes, nothing deleted, no MATLAB run.
+
+**Key result:**
+- "With placeholder drives the calibration fails" does not hold as written. Our script divides the moment equations by the distance shaft to bail, which Rasuli's method does not do, and most of the collapse comes from that.
+- The error of a wrong load point is a formula: moment of the load about the bail divided by the distance shaft to bail, across the handle only. "24 %" is one case.
+
+**Decisions & why:** the experiment is Audited with limits (section 5 of the audit). The calibration part stays Recorded and may not be quoted, because the corrected numbers were seen after the run.
+
+**Limits:** the same author (Claude) designed, ran and audited the experiment. No part is shown to be new yet.
+
+**Next step:** a plan for the calibration question, with new runs, for Suhail to approve. A lead to test: a calibrated model may read a known weight correctly while its forces are wrong.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
