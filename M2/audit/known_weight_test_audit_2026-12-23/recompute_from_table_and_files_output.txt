@@ -1,0 +1,72 @@
+A. Files
+  signal files listed in the log: 16, MD5 equal: 16
+  locked files: 23, unchanged: 23
+  words FAIL in the run log: 0;  first line: Known-weight test. 2026-12-23 09:07:24 UTC, MATLAB 26.2.0.3468271 (R2026b) Update 2
+
+B. Random shovels: 800 rows, usable 800
+
+ geometry only, sheave point at the centre ("Rasuli's own form")
+   weight right 168 of 400 (37 to 47 %); of these force wrong 168 = 100.0 % (97.8 to 100.0 %), above 20 % 157, middle error 30.2 kN
+   force wrong among the shovels whose weight is NOT right: 100.0 %; among all: 100.0 %
+   weight minus empty reading right: 384, of these force wrong 384
+   rank correlation with the force error: empty-dipper force +0.76 (+0.71 to +0.81), weight error +0.06 (-0.04 to +0.15), gap between two ways of weighing +0.61
+   wrong forces found: empty-dipper check 392 of 400 (false alarms 0 of 0), weight check 232 (false alarms 0)
+   chance of ranking a wrong shovel above a right one: weight nan, empty-dipper force nan
+   square rule on the calibration data 26 kg (middle), weight error on the check motion 178 kg; rank correlation of the two +0.02
+
+ geometry only, sheave point at the outer edge
+   weight right 329 of 400 (78 to 86 %); of these force wrong 190 = 57.8 % (52.2 to 63.1 %), above 20 % 14, middle error 8.9 kN
+   force wrong among the shovels whose weight is NOT right: 70.4 %; among all: 60.0 %
+   weight minus empty reading right: 399, of these force wrong 239
+   rank correlation with the force error: empty-dipper force +0.67 (+0.61 to +0.73), weight error +0.14 (+0.04 to +0.24), gap between two ways of weighing +0.57
+   wrong forces found: empty-dipper check 99 of 240 (false alarms 13 of 160), weight check 50 (false alarms 21)
+   chance of ranking a wrong shovel above a right one: weight 0.58, empty-dipper force 0.82
+   square rule on the calibration data 3 kg (middle), weight error on the check motion 63 kg; rank correlation of the two -0.06
+
+ geometry only, balanced equations
+   weight right 23 of 400 (4 to 9 %); of these force wrong 23 = 100.0 % (85.2 to 100.0 %), above 20 % 14, middle error 17.0 kN
+   force wrong among the shovels whose weight is NOT right: 100.0 %; among all: 100.0 %
+   weight minus empty reading right: 52, of these force wrong 52
+   rank correlation with the force error: empty-dipper force +0.53 (+0.46 to +0.60), weight error +0.30 (+0.20 to +0.40), gap between two ways of weighing +0.21
+   wrong forces found: empty-dipper check 282 of 400 (false alarms 0 of 0), weight check 377 (false alarms 0)
+   chance of ranking a wrong shovel above a right one: weight nan, empty-dipper force nan
+   square rule on the calibration data 130 kg (middle), weight error on the check motion 317 kg; rank correlation of the two +0.41
+
+ with drives, sheave point at the centre ("Rasuli's own form")
+   weight right 15 of 400 (2 to 6 %); of these force wrong 15 = 100.0 % (78.2 to 100.0 %), above 20 % 15, middle error 36.0 kN
+   force wrong among the shovels whose weight is NOT right: 100.0 %; among all: 100.0 %
+   weight minus empty reading right: 21, of these force wrong 21
+   rank correlation with the force error: empty-dipper force +0.53 (+0.45 to +0.61), weight error +0.15 (+0.05 to +0.25), gap between two ways of weighing +0.44
+   wrong forces found: empty-dipper check 400 of 400 (false alarms 0 of 0), weight check 385 (false alarms 0)
+   chance of ranking a wrong shovel above a right one: weight nan, empty-dipper force nan
+   square rule on the calibration data 363 kg (middle), weight error on the check motion 424 kg; rank correlation of the two +0.44
+
+ with drives, sheave point at the outer edge
+   weight right 21 of 400 (3 to 8 %); of these force wrong 21 = 100.0 % (83.9 to 100.0 %), above 20 % 20, middle error 25.8 kN
+   force wrong among the shovels whose weight is NOT right: 100.0 %; among all: 100.0 %
+   weight minus empty reading right: 26, of these force wrong 26
+   rank correlation with the force error: empty-dipper force +0.58 (+0.50 to +0.65), weight error +0.30 (+0.20 to +0.39), gap between two ways of weighing +0.42
+   wrong forces found: empty-dipper check 400 of 400 (false alarms 0 of 0), weight check 379 (false alarms 0)
+   chance of ranking a wrong shovel above a right one: weight nan, empty-dipper force nan
+   square rule on the calibration data 361 kg (middle), weight error on the check motion 399 kg; rank correlation of the two +0.57
+
+ with drives, balanced equations
+   weight right 0 of 400 (0 to 1 %); of these force wrong 0
+   force wrong among the shovels whose weight is NOT right: 100.0 %; among all: 100.0 %
+   weight minus empty reading right: 0, of these force wrong 0
+   rank correlation with the force error: empty-dipper force +0.43 (+0.34 to +0.52), weight error +0.58 (+0.49 to +0.66), gap between two ways of weighing +0.14
+   wrong forces found: empty-dipper check 400 of 400 (false alarms 0 of 0), weight check 400 (false alarms 0)
+   chance of ranking a wrong shovel above a right one: weight nan, empty-dipper force nan
+   square rule on the calibration data 1419 kg (middle), weight error on the check motion 1498 kg; rank correlation of the two +0.89
+
+C. Other limits, geometry only: weight right; share of these with a force error above 5, 10, 20, 30, 50 % of the known weight
+  centre       1%   82   100.0 100.0  93.9  63.4  14.6
+  centre       2%  168   100.0 100.0  93.5  71.4  20.2
+  centre       3%  263   100.0 100.0  94.3  70.3  18.6
+  centre       5%  345   100.0 100.0  93.6  69.9  18.8
+  centre      all  400   100.0 100.0  93.5  71.5  20.5
+  outer edge   1%  217    98.2  54.4   3.7   0.0   0.0
+  outer edge   2%  329    97.3  57.8   4.3   0.3   0.0
+  outer edge   3%  369    97.6  58.8   4.9   0.3   0.0
+  outer edge   5%  396    97.7  60.1   5.6   0.5   0.0
+  outer edge  all  400    97.8  60.0   5.8   0.5   0.0

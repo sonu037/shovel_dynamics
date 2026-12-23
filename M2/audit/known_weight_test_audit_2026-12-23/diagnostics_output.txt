@@ -1,0 +1,56 @@
+1. The saved Simscape signals, geometry only, read by the simple model with the sheave as a point at different places.   known weight, calibration / check motion [kg]; empty; force left over empty (check, work); force error [kN]
+  0.0 radius from the centre,   0 deg above horizontal:    8344    8264     12     37.0   35.3   38.3 = 46.4 % of the known weight
+  0.5 radius from the centre,  60 deg above horizontal:    8399    8352    -16     25.3   19.9   22.2 = 26.9 % of the known weight
+  1.0 radius from the centre,  90 deg above horizontal:    8394    8350    -13     35.5   24.2   27.4 = 33.1 % of the known weight
+  1.0 radius from the centre,  75 deg above horizontal:    8411    8385    -15     26.3   15.5   17.8 = 21.6 % of the known weight
+  1.0 radius from the centre,  60 deg above horizontal:    8419    8406     -7     18.3    8.7   10.1 = 12.2 % of the known weight
+  1.0 radius from the centre,  45 deg above horizontal:    8419    8417      5     12.5    6.2    6.4 =  7.7 % of the known weight
+  1.0 radius from the centre,  30 deg above horizontal:    8416    8421     15      9.9    7.7    7.7 =  9.3 % of the known weight
+  1.0 radius from the centre,   0 deg above horizontal:    8416    8415     15      7.8    7.6    8.2 =  9.9 % of the known weight
+   the same worked out backwards, point at the centre:            8343    8264     13     37.1   35.5   38.4
+
+2. Which missing piece makes the force wrong? The shovel keeps only the pieces named, the simple model has its point at the centre.   known weight, calibration / check motion [kg]; empty; force left over empty (check, work); force error [kN]
+  all                                    8343    8264     13     37.1   35.5   38.4
+  sheave only                            8296    8221     54     48.0   44.6   46.0
+  rack only                              8419    8447     22     19.1    9.3    9.9
+  offset of the bail only                8417    8416     18      9.5    6.8    9.8
+  height of the centre of mass only      8420    8396    -24     27.0   11.7   11.7
+  none                                   8420    8418     -1      0.1    0.3    0.3
+
+3. How do the errors shrink when all four missing pieces shrink together?  size; known weight off: calibration, check [kg]; force error [kN]
+  1.000     -76.80  -156.34    38.38
+  0.500     -15.53   -52.08    19.18
+  0.250      -3.39   -21.07     9.36
+  0.125      -0.77   -10.00     4.57
+
+4. Share of the weighing information in the moment rows (check motion): 0.9985;  ratio of the rows 25.8
+   error of the force read from the Simscape signals, point at the centre [kN]: along the handle, across it; in x, in y; mean in x, in y
+     run 3:  32.6  17.5    28.1  24.1    27.1  -9.1
+     run 4:  38.6  17.7    34.1  25.2    33.2  -9.3
+     run 6:  34.5   7.6    29.8  18.9    29.4 -12.8
+     run 7:  37.4   8.3    32.7  19.9    30.0 -13.3
+   applied force in run 7: 100.0 kN
+
+5. Digging-like load on the Simscape shovel, sheave point at the centre: peak in x and in y [kN]; RMS of the load; force error; part that grows with the load
+   100    86.6    33.4     7.0
+   300   259.8    33.3    21.0
+   600   519.6    42.9    42.0
+
+6. The Simscape shovel with 300 random sets of motions, point at the centre: weight right in 127, weight minus empty reading right in 300; force error 5/50/95 %: 22.2 / 34.5 / 62.4 kN
+
+7. The 400 random shovels, simple model with the sheave as a point at different places
+  0.0 radius,   0 deg: weight right 168, of these force wrong 168 (100.0 %, 98 to 100 %), force wrong among all 100.0 %, middle error  31.0 kN;  weight minus empty right 383, of these wrong 383;  empty-dipper check finds 392 of 400, false alarms 0 of 0, rank correlation 0.76;  chance of ranking a wrong shovel above a right one: weight nan, empty dipper nan
+  0.5 radius,  60 deg: weight right 222, of these force wrong 211 ( 95.0 %, 91 to 98 %), force wrong among all  95.2 %, middle error  17.0 kN;  weight minus empty right 394, of these wrong 375;  empty-dipper check finds 302 of 381, false alarms 3 of 19, rank correlation 0.75;  chance of ranking a wrong shovel above a right one: weight 0.54, empty dipper 0.92
+  1.0 radius,  90 deg: weight right 158, of these force wrong 156 ( 98.7 %, 96 to 100 %), force wrong among all  99.2 %, middle error  19.6 kN;  weight minus empty right 390, of these wrong 387;  empty-dipper check finds 337 of 397, false alarms 0 of 3, rank correlation 0.73;  chance of ranking a wrong shovel above a right one: weight 0.81, empty dipper 0.94
+  1.0 radius,  75 deg: weight right 204, of these force wrong 138 ( 67.6 %, 61 to 74 %), force wrong among all  75.5 %, middle error  11.7 kN;  weight minus empty right 392, of these wrong 294;  empty-dipper check finds 202 of 302, false alarms 12 of 98, rank correlation 0.69;  chance of ranking a wrong shovel above a right one: weight 0.65, empty dipper 0.89
+  1.0 radius,  60 deg: weight right 254, of these force wrong  59 ( 23.2 %, 18 to 29 %), force wrong among all  28.2 %, middle error   6.3 kN;  weight minus empty right 395, of these wrong 113;  empty-dipper check finds 45 of 113, false alarms 25 of 287, rank correlation 0.54;  chance of ranking a wrong shovel above a right one: weight 0.66, empty dipper 0.78
+  1.0 radius,  45 deg: weight right 291, of these force wrong  75 ( 25.8 %, 21 to 31 %), force wrong among all  30.0 %, middle error   6.7 kN;  weight minus empty right 396, of these wrong 120;  empty-dipper check finds 48 of 120, false alarms 22 of 280, rank correlation 0.59;  chance of ranking a wrong shovel above a right one: weight 0.61, empty dipper 0.79
+  1.0 radius,  30 deg: weight right 308, of these force wrong 162 ( 52.6 %, 47 to 58 %), force wrong among all  56.5 %, middle error   9.0 kN;  weight minus empty right 397, of these wrong 225;  empty-dipper check finds 103 of 226, false alarms 14 of 174, rank correlation 0.67;  chance of ranking a wrong shovel above a right one: weight 0.61, empty dipper 0.83
+  1.0 radius,   0 deg: weight right 328, of these force wrong 183 ( 55.8 %, 50 to 61 %), force wrong among all  57.5 %, middle error   8.9 kN;  weight minus empty right 399, of these wrong 229;  empty-dipper check finds 96 of 230, false alarms 15 of 170, rank correlation 0.66;  chance of ranking a wrong shovel above a right one: weight 0.57, empty dipper 0.82
+
+8. The 400 shovels with a digging-like load, point at the centre: peak [kN]; middle force error [kN]; the same in % of the load; middle part that grows with the load; rank correlation of the empty-dipper force with the whole error and with that part
+   100    21.0   24.2 %    14.7   +0.77  +0.35
+   300    40.4   15.5 %    44.0   +0.52  +0.35
+   600    80.7   15.5 %    88.0   +0.41  +0.35
+
+9. The known weight read moment by moment on the check motion, point at the centre: middle standard deviation 387 kg (5 to 95 %: 137 to 1941); rank correlation with the force error +0.07; every single lift within 2 % in 97 of 400

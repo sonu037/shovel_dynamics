@@ -1,0 +1,9 @@
+sheave point (share of the radius from the centre, angle above horizontal); known weight on the check motion [kg]; empty dipper [kg]; force error with the empty dipper and in run 7 [kN]; answer by the rule
+  0.0   0      8264    12    37.0  38.3   168 of 168: YES
+  0.5  60      8352   -16    25.3  22.2   211 of 222: YES
+  1.0  90      8350   -13    35.5  27.4   156 of 158: YES
+  1.0  75      8385   -15    26.3  17.8   138 of 204: SOMETIMES
+  1.0  60      8406    -7    18.3  10.1   59 of 254: NO
+  1.0  45      8417     5    12.5   6.4   75 of 291: NO
+  1.0  30      8421    15     9.9   7.7   162 of 308: NO
+  1.0   0      8415    15     7.8   8.2   183 of 328: NO
