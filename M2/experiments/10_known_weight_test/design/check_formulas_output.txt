@@ -1,0 +1,27 @@
+1. The left-over of the fitted standard model against the separately written audit code
+  pass  Rasuli's own form, moment: 1.68e-04 N m (limit 5)
+  pass  Rasuli's own form, force along the handle: 1.56e-04 N (limit 1)
+  pass  better sheave point, moment: 1.82e-04 N m (limit 5)
+  pass  better sheave point, force along the handle: 1.32e-04 N (limit 1)
+2. The payload as part of one rigid body against a separate point mass from the Lagrangian
+  pass  payload 0.0 m ahead, 0.639 m high, largest difference: 2.68e-09 N or N m (limit 0.001)
+  pass  payload 0.272 m ahead, -0.272 m high, largest difference: 2.44e-09 N or N m (limit 0.001)
+  pass  payload 0.5 m ahead, -0.361 m high, largest difference: 2.44e-09 N or N m (limit 0.001)
+  pass  column of 1 kg at the bail, eq. (95): 4.26e-14 N or N m (limit 1e-09)
+3. The exact rule: on the calibration data the known weight reads low by (unexplained share) x (known weight)
+  pass  Rasuli's own form, known weight: 3.09e-11 kg (limit 0.001)
+  pass  Rasuli's own form, empty dipper: 3.55e-11 kg (limit 0.001)
+  pass  better sheave point, known weight: 5.46e-12 kg (limit 0.001)
+  pass  better sheave point, empty dipper: 1.38e-11 kg (limit 0.001)
+4. Control: a shovel that really is the standard model. Then weight AND force must come out right
+  pass  Rasuli's own form, known weight on the check motion: 1.46e-03 kg (limit 5)
+  pass  Rasuli's own form, empty dipper on the check motion: 1.46e-03 kg (limit 5)
+  pass  Rasuli's own form, force error with the test force: 2.88e-04 kN (limit 0.1)
+  pass  balanced equations, known weight on the check motion: 4.98e-04 kg (limit 5)
+  pass  balanced equations, empty dipper on the check motion: 5.64e-04 kg (limit 5)
+  pass  balanced equations, force error with the test force: 2.62e-04 kN (limit 0.1)
+5. The fast solver of the random shovels against the slow one
+  pass  force error, run 7: 3.02e-04 kN (limit 0.05)
+  pass  known weight, run 2: 1.59e-05 kg (limit 2)
+
+20 of 20 checks pass

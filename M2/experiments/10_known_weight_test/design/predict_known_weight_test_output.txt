@@ -1,0 +1,93 @@
+Known weight 8420 kg = 82.57 kN. Window 24 to 72 s, 300 samples a second. Forces: RMS over the window.
+
+A. What the shovel does
+  geometry only 1 calibration motion, empty                  q3 -40.02 to +0.04 deg, bail 8.495 to 10.004 m, rope 348.3 to 414.9 kN, rope speed to 0.389, crowd speed to 0.295 m/s
+  geometry only 2 calibration motion, known weight           q3 -40.02 to +0.04 deg, bail 8.495 to 10.003 m, rope 431.0 to 505.1 kN, rope speed to 0.389, crowd speed to 0.295 m/s
+  geometry only 3 check motion, empty                        q3 -32.03 to -1.95 deg, bail 8.686 to 10.008 m, rope 356.5 to 419.0 kN, rope speed to 0.966, crowd speed to 0.176 m/s
+  geometry only 4 check motion, known weight                 q3 -32.03 to -1.95 deg, bail 8.687 to 10.007 m, rope 437.6 to 511.7 kN, rope speed to 0.965, crowd speed to 0.176 m/s
+  geometry only 5 check motion, full dipper                  q3 -32.04 to -1.94 deg, bail 8.689 to 10.007 m, rope 693.4 to 804.3 kN, rope speed to 0.965, crowd speed to 0.175 m/s
+  geometry only 6 work motion, empty                         q3 -38.98 to -4.91 deg, bail 8.541 to 9.760 m, rope 341.0 to 405.1 kN, rope speed to 0.845, crowd speed to 0.395 m/s
+  geometry only 7 work motion, test force at the bail        q3 -39.35 to -4.81 deg, bail 8.502 to 9.821 m, rope 208.4 to 508.5 kN, rope speed to 0.856, crowd speed to 0.449 m/s
+  geometry only 8 work motion, test force at the tooth tip   q3 -39.56 to -4.79 deg, bail 8.489 to 9.834 m, rope 163.6 to 557.5 kN, rope speed to 0.866, crowd speed to 0.457 m/s
+  with drives   1 calibration motion, empty                  q3 -40.05 to +0.04 deg, bail 8.499 to 10.001 m, rope 348.3 to 415.0 kN, rope speed to 0.388, crowd speed to 0.295 m/s
+  with drives   2 calibration motion, known weight           q3 -40.06 to +0.04 deg, bail 8.499 to 10.001 m, rope 431.1 to 505.3 kN, rope speed to 0.387, crowd speed to 0.295 m/s
+  with drives   3 check motion, empty                        q3 -32.06 to -1.97 deg, bail 8.698 to 10.001 m, rope 349.1 to 425.9 kN, rope speed to 0.964, crowd speed to 0.174 m/s
+  with drives   4 check motion, known weight                 q3 -32.07 to -1.96 deg, bail 8.698 to 10.001 m, rope 427.4 to 521.2 kN, rope speed to 0.964, crowd speed to 0.174 m/s
+  with drives   5 check motion, full dipper                  q3 -32.09 to -1.95 deg, bail 8.698 to 10.002 m, rope 674.4 to 823.3 kN, rope speed to 0.964, crowd speed to 0.176 m/s
+  with drives   6 work motion, empty                         q3 -39.11 to -4.92 deg, bail 8.546 to 9.754 m, rope 340.5 to 405.0 kN, rope speed to 0.842, crowd speed to 0.395 m/s
+  with drives   7 work motion, test force at the bail        q3 -39.08 to -4.77 deg, bail 8.539 to 9.764 m, rope 207.1 to 508.5 kN, rope speed to 0.846, crowd speed to 0.405 m/s
+  with drives   8 work motion, test force at the tooth tip   q3 -39.13 to -4.77 deg, bail 8.537 to 9.766 m, rope 162.0 to 557.1 kN, rope speed to 0.850, crowd speed to 0.407 m/s
+
+B. geometry only, Rasuli's own form: Md 54772 kg, L_COG +3.09 m, Izz -5.87e+06, friction 5.12e+04 -1.44e+03 1.71e+03 552, K_H 1.0336, K_C 1.1478, scaled condition number 43
+   share of the known load that the fit cannot explain, squared: 0.902 %
+   weight read [kg]          run 1 76, run 2 8344, run 3 12, run 4 8264, run 5 34315   (eq. 96)
+                             run 1 1240, run 2 9721, run 3 931, run 4 9367, run 5 35999   (mean vertical force)
+   run 3 empty dipper, check motion             error of F_x  28.06, F_y  24.07, along the handle  32.59, vector  36.97 kN =   45 % of the known weight
+   run 4 known weight taken off, check motion   error of F_x  34.14, F_y  25.24, along the handle  38.61, vector  42.46 kN =   51 % of the known weight
+   run 6 empty dipper, work motion              error of F_x  29.78, F_y  18.93, along the handle  34.45, vector  35.29 kN =   43 % of the known weight
+   run 7 test force at the bail                 error of F_x  32.73, F_y  19.85, along the handle  37.37, vector  38.28 kN =   46 % of the known weight
+   run 8 test force at the tip, told the bail   error of F_x  35.05, F_y  26.41, along the handle  37.56, vector  43.88 kN =   53 % of the known weight
+   run 8 test force at the tip, told the tip    error of F_x  32.96, F_y  19.57, along the handle  37.56, vector  38.33 kN =   46 % of the known weight
+   part that grows with the load (run 7 minus run 6): 11.92 kN for a load of 100 kN
+
+B. geometry only, better sheave point: Md 53202 kg, L_COG +2.78 m, Izz +7.86e+05, friction 1.55e+04 -91.9 1.41e+03 477, K_H 0.9902, K_C 0.9774, scaled condition number 43
+   share of the known load that the fit cannot explain, squared: 0.050 %
+   weight read [kg]          run 1 4, run 2 8416, run 3 15, run 4 8415, run 5 34931   (eq. 96)
+                             run 1 -252, run 2 8078, run 3 -210, run 4 8122, run 5 34423   (mean vertical force)
+   run 3 empty dipper, check motion             error of F_x   7.03, F_y   3.35, along the handle   7.64, vector   7.79 kN =    9 % of the known weight
+   run 4 known weight taken off, check motion   error of F_x   9.09, F_y   3.88, along the handle   9.83, vector   9.88 kN =   12 % of the known weight
+   run 6 empty dipper, work motion              error of F_x   6.68, F_y   3.55, along the handle   7.49, vector   7.56 kN =    9 % of the known weight
+   run 7 test force at the bail                 error of F_x   6.96, F_y   4.34, along the handle   7.78, vector   8.20 kN =   10 % of the known weight
+   run 8 test force at the tip, told the bail   error of F_x  12.43, F_y  14.72, along the handle   7.86, vector  19.26 kN =   23 % of the known weight
+   run 8 test force at the tip, told the tip    error of F_x   6.68, F_y   5.04, along the handle   7.86, vector   8.37 kN =   10 % of the known weight
+   part that grows with the load (run 7 minus run 6): 3.30 kN for a load of 100 kN
+
+B. geometry only, balanced equations: Md 55769 kg, L_COG +4.07 m, Izz -5.1e+06, friction 4.83e+04 -1.4e+03 1.67e+03 615, K_H 0.8986, K_C 1.2034, scaled condition number 33
+   share of the known load that the fit cannot explain, squared: 6.485 %
+   weight read [kg]          run 1 487, run 2 7674, run 3 349, run 4 7523, run 5 30168   (eq. 96)
+                             run 1 546, run 2 7874, run 3 352, run 4 7616, run 5 30545   (eq. 96, equations balanced)
+                             run 1 554, run 2 7883, run 3 311, run 4 7574, run 5 30500   (mean vertical force)
+   run 3 empty dipper, check motion             error of F_x  10.43, F_y  16.29, along the handle   8.66, vector  19.34 kN =   23 % of the known weight
+   run 4 known weight taken off, check motion   error of F_x  10.76, F_y  18.68, along the handle  10.67, vector  21.56 kN =   26 % of the known weight
+   run 6 empty dipper, work motion              error of F_x   6.31, F_y  10.51, along the handle   7.14, vector  12.26 kN =   15 % of the known weight
+   run 7 test force at the bail                 error of F_x  16.61, F_y  14.21, along the handle  19.00, vector  21.86 kN =   26 % of the known weight
+   run 8 test force at the tip, told the bail   error of F_x  23.27, F_y  11.51, along the handle  20.77, vector  25.96 kN =   31 % of the known weight
+   run 8 test force at the tip, told the tip    error of F_x  17.97, F_y  14.78, along the handle  20.77, vector  23.27 kN =   28 % of the known weight
+   part that grows with the load (run 7 minus run 6): 20.04 kN for a load of 100 kN
+
+B. with drives, Rasuli's own form: Md 55742 kg, L_COG +3.41 m, Izz -3.3e+05, friction 6.65e+05 2.07e+05 5.2e+03 1.13e+04, K_H 0.9956, K_C 1.1696, scaled condition number 44
+   share of the known load that the fit cannot explain, squared: 2.461 %
+   weight read [kg]          run 1 207, run 2 8213, run 3 27, run 4 8013, run 5 33230   (eq. 96)
+                             run 1 1030, run 2 9226, run 3 855, run 4 8999, run 5 34716   (mean vertical force)
+   run 3 empty dipper, check motion             error of F_x  25.96, F_y  22.77, along the handle  30.89, vector  34.53 kN =   42 % of the known weight
+   run 4 known weight taken off, check motion   error of F_x  30.22, F_y  24.06, along the handle  35.21, vector  38.63 kN =   47 % of the known weight
+   run 6 empty dipper, work motion              error of F_x  63.23, F_y  36.04, along the handle  71.53, vector  72.78 kN =   88 % of the known weight
+   run 7 test force at the bail                 error of F_x  59.10, F_y  42.67, along the handle  71.07, vector  72.90 kN =   88 % of the known weight
+   run 8 test force at the tip, told the bail   error of F_x  66.38, F_y  33.28, along the handle  72.06, vector  74.26 kN =   90 % of the known weight
+   run 8 test force at the tip, told the tip    error of F_x  58.39, F_y  45.11, along the handle  72.06, vector  73.79 kN =   89 % of the known weight
+   part that grows with the load (run 7 minus run 6): 19.08 kN for a load of 100 kN
+
+B. with drives, better sheave point: Md 53613 kg, L_COG +3.12 m, Izz +4.46e+06, friction 1.16e+06 1.92e+05 3.76e+03 9.22e+03, K_H 0.9451, K_C 0.9849, scaled condition number 43
+   share of the known load that the fit cannot explain, squared: 2.073 %
+   weight read [kg]          run 1 175, run 2 8245, run 3 64, run 4 8119, run 5 33554   (eq. 96)
+                             run 1 -386, run 2 7593, run 3 -250, run 4 7724, run 5 32903   (mean vertical force)
+   run 3 empty dipper, check motion             error of F_x  22.73, F_y  10.47, along the handle  22.76, vector  25.03 kN =   30 % of the known weight
+   run 4 known weight taken off, check motion   error of F_x  25.01, F_y  13.40, along the handle  26.61, vector  28.37 kN =   34 % of the known weight
+   run 6 empty dipper, work motion              error of F_x  52.41, F_y  31.00, along the handle  59.34, vector  60.89 kN =   74 % of the known weight
+   run 7 test force at the bail                 error of F_x  53.91, F_y  37.64, along the handle  63.55, vector  65.75 kN =   80 % of the known weight
+   run 8 test force at the tip, told the bail   error of F_x  60.58, F_y  27.82, along the handle  64.55, vector  66.66 kN =   81 % of the known weight
+   run 8 test force at the tip, told the tip    error of F_x  53.34, F_y  39.93, along the handle  64.55, vector  66.63 kN =   81 % of the known weight
+   part that grows with the load (run 7 minus run 6): 12.75 kN for a load of 100 kN
+
+B. with drives, balanced equations: Md 38253 kg, L_COG +4.27 m, Izz -3.05e+05, friction 1.2e+05 1.39e+05 3.18e+03 7.92e+03, K_H 0.6252, K_C 0.8564, scaled condition number 28
+   share of the known load that the fit cannot explain, squared: 19.598 %
+   weight read [kg]          run 1 1626, run 2 6653, run 3 1466, run 4 6481, run 5 22316   (eq. 96)
+                             run 1 1650, run 2 6770, run 3 1555, run 4 6627, run 5 22645   (eq. 96, equations balanced)
+                             run 1 1637, run 2 6758, run 3 1531, run 4 6604, run 5 22620   (mean vertical force)
+   run 3 empty dipper, check motion             error of F_x  11.73, F_y  19.13, along the handle  14.08, vector  22.44 kN =   27 % of the known weight
+   run 4 known weight taken off, check motion   error of F_x  12.33, F_y  22.05, along the handle  14.51, vector  25.26 kN =   31 % of the known weight
+   run 6 empty dipper, work motion              error of F_x  42.29, F_y  27.25, along the handle  47.47, vector  50.31 kN =   61 % of the known weight
+   run 7 test force at the bail                 error of F_x  41.67, F_y  54.16, along the handle  58.22, vector  68.34 kN =   83 % of the known weight
+   run 8 test force at the tip, told the bail   error of F_x  45.40, F_y  47.64, along the handle  59.89, vector  65.81 kN =   80 % of the known weight
+   run 8 test force at the tip, told the tip    error of F_x  41.36, F_y  57.12, along the handle  59.89, vector  70.52 kN =   85 % of the known weight
+   part that grows with the load (run 7 minus run 6): 35.18 kN for a load of 100 kN
