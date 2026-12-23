@@ -1,3 +1,9 @@
+> **LOCKED on 23 Dec 2026, before any part of the test was computed.** Approved by Suhail on 23 Dec 2026 at 10:10:41 UTC
+> (decision card, "Approve the plan as written"). The text below is version 8 of the shared document, which had not
+> changed when the card was answered. The random numbers therefore start from 202612231010. `locked_files_md5.txt` lists
+> every file that Parts A and C depend on. The MATLAB script of Part B is locked separately before its run. This file is
+> not edited after the lock; results go in `results.md`. All numbers below are design calculations or predictions.
+
 # Test plan: which sensors read digging forces better?
 
 Dec 23, 2026 · for approval by Suhail
