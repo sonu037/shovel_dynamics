@@ -1,0 +1,4 @@
+as run A scales 0.996 0.928 | 5.34/2.57 | 8.36/17.46 | 4.60/3.63 | known weight read 82.30 kN
+as run B scales 0.449 0.324 | 48.74/46.33 | 46.63/41.53 | 48.82/44.64 | known weight read 37.11 kN
+moment rows not divided A scales 0.990 0.979 | 6.94/4.35 | 12.36/15.43 | 6.76/4.76 | known weight read 81.67 kN
+moment rows not divided B scales 0.897 0.773 | 30.20/16.36 | 28.63/16.31 | 28.99/15.62 | known weight read 73.86 kN

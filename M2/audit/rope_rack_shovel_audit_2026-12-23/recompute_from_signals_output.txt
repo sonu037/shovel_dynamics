@@ -1,0 +1,62 @@
+A. Are the saved signals consistent with each other? Largest difference in the window, all 13 runs
+  d/dt q  against w : 1.5e-05 of the peak
+  d/dt w  against a : 5.8e-05 of the peak
+  d/dt d  against v : 2.2e-05 of the peak
+  d/dt v  against b : 4.8e-04 of the peak
+  d/dt xh against vh: 1.1e-05 of the peak
+  d/dt vh against ah: 3.1e-03 of the peak
+  d/dt xc against vc: 2.0e-05 of the peak
+  d/dt vc against ac: 4.7e-04 of the peak
+B. Forces: rope force from the hoist drive against the pull logged at the bail; rack force; load left over
+  A1 rope   0.38 N, rack   0.00 N, F_along  0.25 N, M_O   3.00 N m
+  A2 rope   0.38 N, rack   0.00 N, F_along  0.25 N, M_O   3.00 N m
+  A3 rope   0.53 N, rack   0.00 N, F_along  0.35 N, M_O   4.15 N m
+  A4 rope   0.56 N, rack   0.00 N, F_along  0.37 N, M_O   4.61 N m
+  A5 rope   0.60 N, rack   0.00 N, F_along  0.39 N, M_O   4.61 N m
+  A6 rope   0.58 N, rack   0.00 N, F_along  0.38 N, M_O   4.49 N m
+  B1 rope   0.68 N, rack   0.00 N, F_along  0.45 N, M_O   5.39 N m
+  B2 rope   0.70 N, rack   0.00 N, F_along  0.47 N, M_O   5.55 N m
+  B3 rope   0.92 N, rack   0.00 N, F_along  0.60 N, M_O   8.05 N m
+  B4 rope   0.94 N, rack   0.00 N, F_along  0.61 N, M_O   8.19 N m
+  B5 rope   0.93 N, rack   0.00 N, F_along  0.61 N, M_O   8.11 N m
+  B6 rope   0.93 N, rack   0.00 N, F_along  0.61 N, M_O   8.09 N m
+  Z  rope   0.55 N, rack   0.00 N, F_along  0.35 N, M_O   4.38 N m
+C. RMS errors, kN, F_x / F_y (bias in brackets) and largest F_y
+  A5 told the tip          0.000 ( -0.000)    0.000 ( -0.000)  largest   0.00
+  A5 told the bail         9.898 ( -0.137)   17.103 ( +0.086)  largest  31.45
+  A5 0.3 m too far out     0.922 ( +0.016)    1.781 ( -0.004)  largest   2.84
+  A5 0.3 m too high        0.450 ( +0.005)    1.526 ( +0.011)  largest   2.91
+  A6 told the tip          2.257 ( +0.031)    3.850 ( -0.010)  largest   9.13
+  A6 told the bail         7.564 ( -0.090)   14.099 ( +0.069)  largest  29.94
+  A6 told where it is      0.000 ( -0.000)    0.000 ( -0.000)  largest   0.00
+  sheave radius out       44.947 (+42.163)    6.622 ( +2.085)  largest  18.88
+  offsets out              9.157 ( -8.869)    5.505 ( +4.530)  largest  11.63
+  rack moment out          1.560 ( +0.531)    3.013 ( -0.051)  largest   6.27
+  losses out               9.800 ( +0.796)   24.818 ( -2.399)  largest  40.56
+  crowd inertia out       22.150 ( -0.136)   11.548 ( -0.315)  largest  30.08
+  hoist inertia out        1.688 ( -0.520)    7.546 ( -0.413)  largest  22.48
+D. Standard model, calibrated on runs 1 and 2
+  layer A, sheave centre: M 56932 kg, c -2.570 m, scales 0.9146 hoist, 1.2338 crowd
+     run A3 told the bail   9.430 /  12.294
+     run A4 told the bail  18.170 /  19.136
+     run A5 told the bail  25.687 /  13.495
+     run A5 told the tip   19.648 /  19.675
+     known weight 82.6 kN read as 73.15 kN (loaded minus empty, mean F_y)
+  layer A, sheave rim: M 51200 kg, c -0.982 m, scales 0.9963 hoist, 0.9277 crowd
+     run A3 told the bail   1.605 /   2.291
+     run A4 told the bail   5.340 /   2.571
+     run A5 told the bail   8.363 /  17.458
+     run A5 told the tip    4.604 /   3.627
+     known weight 82.6 kN read as 82.30 kN (loaded minus empty, mean F_y)
+  layer B, sheave rim: M 19918 kg, c -1.022 m, scales 0.4490 hoist, 0.3243 crowd
+     run B3 told the bail  12.840 /  25.814
+     run B4 told the bail  48.743 /  46.332
+     run B5 told the bail  46.631 /  41.534
+     run B5 told the tip   48.823 /  44.637
+     known weight 82.6 kN read as 37.11 kN (loaded minus empty, mean F_y)
+  layer B, rope and rack in the model, fitted value against true [%]: M +0.0000, c -0.0000, h -0.0004, Mh +0.0034, Mc +0.0000, lh -0.0000, lc +0.0000, kh -0.0000, kc -0.0000, I +0.0162, bv +0.0019, bc +0.0075, dv +0.0001, dc -0.0001
+     largest RMS error, runs B3 to B6: 0.0001 kN
+E. Motor encoders only
+  A3 0.068 / 0.024 kN, q3 0.0338 deg, q3 rate 0.092 RMS, 0.201 largest, mrad/s
+  A5 0.296 / 0.265 kN, q3 0.1715 deg, q3 rate 0.921 RMS, 2.130 largest, mrad/s
+  B5 0.515 / 0.741 kN, q3 0.1750 deg, q3 rate 0.944 RMS, 3.671 largest, mrad/s

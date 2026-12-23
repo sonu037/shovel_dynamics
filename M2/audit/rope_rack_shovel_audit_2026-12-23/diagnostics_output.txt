@@ -1,0 +1,79 @@
+1. Load at the tip read as a load at the bail: error of the load, as a share of its size, against its direction
+   (formula: moment of the load about the bail / distance shaft to bail; F_along stays right)
+   bail at  8.418 m: 0:+14% 15:+21% 30:+26% 45:+29% 60:+31% 75:+30% 90:+28% 105:+23% 120:+17% 135:+9% 150:+2% 165:-7% | largest 30.9 %, zero at -27.2 deg
+   bail at  9.250 m: 0:+13% 15:+19% 30:+24% 45:+27% 60:+28% 75:+28% 90:+25% 105:+21% 120:+15% 135:+9% 150:+1% 165:-6% | largest 28.2 %, zero at -27.2 deg
+   bail at 10.081 m: 0:+12% 15:+17% 30:+22% 45:+25% 60:+26% 75:+25% 90:+23% 105:+19% 120:+14% 135:+8% 150:+1% 165:-5% | largest 25.8 %, zero at -27.2 deg
+   check on run A5: formula against the signals, largest difference 0.52 N
+   run A5: error of the load vector 19.76 kN RMS on a load of 100.00 kN RMS
+2. The known weight of 8,420 kg read back by the calibrated standard model [kg]: loaded run, and empty run
+   Rasuli, thesis Table 7 and p. 81: 8,310 to 8,402 kg on other days, 176 kg empty
+   layer A, sheave centre
+     as run (moment rows divided by s, scales free)   mean F_y   7953, eq.(96)   7741 | empty   +426, empty held-out   +336 | M  56932 c -2.57 scales 0.915 1.234 | run 4  18.17 /  19.14 | run 5 told bail  25.69 /  13.49, told tip  19.65 /  19.67
+     rows as in Rasuli eq. 88 (moment not divided)    mean F_y   9696, eq.(96)   8350 | empty    +70, empty held-out    -23 | M  55239 c -1.63 scales 1.035 1.162 | run 4  31.20 /  19.95 | run 5 told bail  34.13 /  25.05, told tip  31.48 /  19.29
+     force scales known (fixed at 1)                  mean F_y   8325, eq.(96)   8104 | empty   +106, empty held-out    +11 | M  58951 c -2.22 scales 1.000 1.000 | run 4  26.69 /   8.48 | run 5 told bail  27.17 /  19.17, told tip  26.49 /   7.71
+   layer A, sheave rim
+     as run (moment rows divided by s, scales free)   mean F_y   8404, eq.(96)   8477 | empty    +14, empty held-out    +19 | M  51200 c -0.98 scales 0.996 0.928 | run 4   5.34 /   2.57 | run 5 told bail   8.36 /  17.46, told tip   4.60 /   3.63
+     rows as in Rasuli eq. 88 (moment not divided)    mean F_y   8074, eq.(96)   8416 | empty     +4, empty held-out     +8 | M  53248 c -1.28 scales 0.990 0.979 | run 4   6.94 /   4.35 | run 5 told bail  12.36 /  15.43, told tip   6.76 /   4.76
+     force scales known (fixed at 1)                  mean F_y   8416, eq.(96)   8486 | empty     -8, empty held-out     -4 | M  52136 c -1.08 scales 1.000 1.000 | run 4   5.43 /   2.91 | run 5 told bail  12.48 /  15.42, told tip   5.45 /   2.72
+   layer B, sheave centre
+     as run (moment rows divided by s, scales free)   mean F_y   5658, eq.(96)   5610 | empty  +2728, empty held-out  +2804 | M  19407 c -2.98 scales 0.362 0.415 | run 4  43.13 /  55.73 | run 5 told bail  40.72 /  51.93, told tip  42.61 /  54.19
+     rows as in Rasuli eq. 88 (moment not divided)    mean F_y   8831, eq.(96)   7934 | empty   +484, empty held-out   +690 | M  50054 c -1.75 scales 0.935 0.918 | run 4  38.98 /  23.44 | run 5 told bail  38.21 /  22.47, told tip  38.52 /  22.65
+     force scales known (fixed at 1)                  mean F_y   8235, eq.(96)   8098 | empty   +130, empty held-out   +340 | M  59405 c -2.29 scales 1.000 1.000 | run 4  36.25 /  14.37 | run 5 told bail  36.34 /  16.49, told tip  35.39 /  12.79
+   layer B, sheave rim
+     as run (moment rows divided by s, scales free)   mean F_y   6074, eq.(96)   6142 | empty  +2343, empty held-out  +2479 | M  19918 c -1.02 scales 0.449 0.324 | run 4  48.74 /  46.33 | run 5 told bail  46.63 /  41.53, told tip  48.82 /  44.64
+     rows as in Rasuli eq. 88 (moment not divided)    mean F_y   7353, eq.(96)   8004 | empty   +414, empty held-out   +690 | M  48729 c -1.45 scales 0.897 0.773 | run 4  30.20 /  16.36 | run 5 told bail  28.63 /  16.31, told tip  28.99 /  15.62
+     force scales known (fixed at 1)                  mean F_y   8326, eq.(96)   8486 | empty    +24, empty held-out   +327 | M  52629 c -1.17 scales 1.000 1.000 | run 4  29.42 /  17.22 | run 5 told bail  31.80 /  19.02, told tip  28.60 /  15.79
+3. Which missing term still hurts AFTER the calibration? Everything else true, model calibrated on runs 1 and 2
+   RMS F_x / F_y [kN]: before calibration, run 5 told the tip | after: run 3 empty | run 4 at the bail | run 5 told the tip
+   A without nothing                            0.00 /   0.00 | as run         0.00 /   0.00 |   0.00 /   0.00 |   0.00 /   0.00 | scales 1.000 1.000
+   A without nothing                            0.00 /   0.00 | Rasuli rows    0.00 /   0.00 |   0.00 /   0.00 |   0.00 /   0.00 | scales 1.000 1.000
+   A without nothing                            0.00 /   0.00 | scales known   0.00 /   0.00 |   0.00 /   0.00 |   0.00 /   0.00 | scales 1.000 1.000
+   A without sheave radius                     44.95 /   6.62 | as run        10.59 /  14.68 |  20.54 /  23.74 |  20.94 /  25.37 | scales 0.864 1.259
+   A without sheave radius                     44.95 /   6.62 | Rasuli rows   41.55 /  22.08 |  43.31 /  22.32 |  42.30 /  23.85 | scales 1.030 1.130
+   A without sheave radius                     44.95 /   6.62 | scales known  34.23 /  11.94 |  35.51 /  12.80 |  34.88 /   9.82 | scales 1.000 1.000
+   A without sheave radius, point at the rim    1.41 /   0.24 | as run         0.69 /   0.92 |   1.54 /   1.28 |   1.57 /   1.33 | scales 1.001 1.020
+   A without sheave radius, point at the rim    1.41 /   0.24 | Rasuli rows    1.89 /   0.78 |   1.98 /   0.93 |   1.87 /   0.96 | scales 1.001 1.006
+   A without sheave radius, point at the rim    1.41 /   0.24 | scales known   1.35 /   0.86 |   1.40 /   0.94 |   1.39 /   0.83 | scales 1.000 1.000
+   A without offsets                            9.16 /   5.50 | as run         4.51 /   7.93 |   9.36 /   9.21 |   8.48 /   7.01 | scales 1.001 0.917
+   A without offsets                            9.16 /   5.50 | Rasuli rows    4.77 /   9.25 |   7.71 /  11.04 |   6.90 /   8.94 | scales 0.996 0.953
+   A without offsets                            9.16 /   5.50 | scales known   8.19 /   7.68 |   9.11 /  10.66 |   8.22 /   8.38 | scales 1.000 1.000
+   A without rack moment                        1.56 /   3.01 | as run         3.76 /   8.00 |   5.21 /   9.63 |   4.71 /   8.27 | scales 0.995 0.996
+   A without rack moment                        1.56 /   3.01 | Rasuli rows    6.47 /   7.54 |   8.24 /   8.94 |   7.67 /   7.43 | scales 0.994 1.022
+   A without rack moment                        1.56 /   3.01 | scales known   3.79 /   8.05 |   5.37 /   9.74 |   4.89 /   8.39 | scales 1.000 1.000
+   B without nothing                            0.00 /   0.00 | as run         0.00 /   0.00 |   0.00 /   0.00 |   0.00 /   0.00 | scales 1.000 1.000
+   B without nothing                            0.00 /   0.00 | Rasuli rows    0.00 /   0.00 |   0.00 /   0.00 |   0.00 /   0.00 | scales 1.000 1.000
+   B without nothing                            0.00 /   0.00 | scales known   0.00 /   0.00 |   0.00 /   0.00 |   0.00 /   0.00 | scales 1.000 1.000
+   B without losses                             9.80 /  24.82 | as run        15.66 /  15.59 |  16.98 /  19.06 |  15.52 /  17.16 | scales 0.913 0.923
+   B without losses                             9.80 /  24.82 | Rasuli rows   18.66 /  17.95 |  20.84 /  19.89 |  19.50 /  18.04 | scales 0.924 0.875
+   B without losses                             9.80 /  24.82 | scales known  17.09 /  15.41 |  17.52 /  16.53 |  15.87 /  14.11 | scales 1.000 1.000
+   B without crowd inertia                     22.15 /  11.55 | as run        15.44 /  18.47 |  41.31 /  34.85 |  41.35 /  33.64 | scales 0.544 0.449
+   B without crowd inertia                     22.15 /  11.55 | Rasuli rows   24.55 /   9.79 |  25.79 /  10.41 |  24.88 /  13.00 | scales 0.985 0.873
+   B without crowd inertia                     22.15 /  11.55 | scales known  23.02 /   9.24 |  23.04 /   9.37 |  22.18 /  11.37 | scales 1.000 1.000
+   B without hoist inertia                      1.69 /   7.55 | as run         2.57 /   3.66 |   3.57 /   3.90 |   3.53 /   3.55 | scales 0.977 0.969
+   B without hoist inertia                      1.69 /   7.55 | Rasuli rows   12.17 /   5.13 |  12.90 /   5.82 |  12.48 /   7.06 | scales 0.994 1.067
+   B without hoist inertia                      1.69 /   7.55 | scales known   2.87 /   3.55 |   2.90 /   3.46 |   2.76 /   3.17 | scales 1.000 1.000
+   B without losses and both inertias          25.38 /  26.86 | as run        13.33 /  25.98 |  47.88 /  47.64 |  48.01 /  45.49 | scales 0.435 0.341
+   B without losses and both inertias          25.38 /  26.86 | Rasuli rows   28.22 /  15.27 |  30.62 /  16.33 |  29.01 /  14.52 | scales 0.903 0.815
+   B without losses and both inertias          25.38 /  26.86 | scales known  29.26 /  17.49 |  29.84 /  16.30 |  28.22 /  15.03 | scales 1.000 1.000
+4. The two quantities that need no contact point, with the calibrated standard model: error RMS, run 5
+   layer A, sheave centre: F_along  23.95 kN of 61.2; M_O   160.1 kN m of 909
+   layer A, sheave rim: F_along   5.12 kN of 61.2; M_O    31.1 kN m of 909
+   layer B, sheave rim: F_along  44.52 kN of 61.2; M_O   559.7 kN m of 909
+5. Motor encoders only: does the zero of the drum matter?
+   at the start: rope force 387.1 kN, stiffness 11.37 MN/m, stretch 34.0 mm
+   A3 zeroed on the handle, empty, at the start (as run)     0.07 /   0.02 kN, q3 up to 0.034 deg
+   A3 zeroed on the unloaded rope                            1.22 /   0.23 kN, q3 up to 0.259 deg
+   A5 zeroed on the handle, empty, at the start (as run)     0.30 /   0.26 kN, q3 up to 0.172 deg
+   A5 zeroed on the unloaded rope                            1.22 /   0.63 kN, q3 up to 0.410 deg
+   B5 zeroed on the handle, empty, at the start (as run)     0.51 /   0.74 kN, q3 up to 0.175 deg
+   B5 zeroed on the unloaded rope                            1.29 /   0.93 kN, q3 up to 0.406 deg
+6. Once gate G7 holds, can P1 to P3 still fail? Change of the error (RMS, F_x / F_y) when the signals move by the G7 limits
+   A5 q3 + 0.001 deg        4.7 /    2.0 N
+   A5 d4 + 0.1 mm           4.2 /    1.3 N
+   A5 rope force + 50 N     9.7 /   43.3 N
+   B5 q3 + 0.001 deg        4.7 /    2.0 N
+   B5 d4 + 0.1 mm           4.2 /    1.3 N
+   B5 rope force + 50 N     9.6 /   43.4 N
+7. The earlier motion E0: can a rope drive it? (statics, empty dipper, Machine A geometry)
+   sheave as a point, no rack (Rasuli): rope would have to push for 50 % of the cycle, bail inside the sheave 0.0 %, beyond 10.79 m 41 %; least distance 0.81 m
+   with the WK-20 sheave, offsets and pinion: rope would have to push for 44 % of the cycle, bail inside the sheave 23.7 %, beyond 10.79 m 41 %; least distance 0.43 m
