@@ -100,6 +100,20 @@ M2/figures/P03_P04/F7_P04_error_vs_omega.pdf,AUD-MS02P03P04,pdf,72219,6d8baadab6
 M2/figures/P03_P04/F7_P04_error_vs_omega.png,AUD-MS02P03P04,png,109519,b9aba875562f2acedbc370330e4b07eec09e1e2e,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
 M2/figures/P03_P04/F8_P03_crowd_and_two_channel.pdf,AUD-MS02P03P04,pdf,67720,b0b3e99ce47b4ba512faa1dd3daa0de74ae0832c,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
 M2/figures/P03_P04/F8_P03_crowd_and_two_channel.png,AUD-MS02P03P04,png,195603,e8d0ed2757a790a4941e23bcecfaa4562d0b4439,becc3b3,M2/scripts/plot_MS02P03_P04.m,from-data,,FIGURES.md and plot_MS02P03_P04_log.txt in folder.
+M2/figures/rope_rack_shovel/model_1_whole_model.png,,png,463692,7ac63250b2a229cba37771faf438c46829d344e7,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_1_whole_model.svg,,svg,272264,d0050feee6eff1384411baead6147548e0f45471,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_2_shovel_mechanics.png,,png,218840,802b49aef48c0393ecdb686333dde9a72341e34a,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_2_shovel_mechanics.svg,,svg,177532,5f1ea9920dd9519dd07558e3668cea2ffdb20399,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_3_hoist_rope.png,,png,414777,b1f7a777a4924281415543f95683b871f2259c4e,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_3_hoist_rope.svg,,svg,414361,f0afc12035102c5d9000ba1e6506750c546c64eb,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_4_crowd_rack.png,,png,166227,43b7e78a115dc9959fdbc32db20f812217b75602,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_4_crowd_rack.svg,,svg,119640,ac5c6c6673f082991f953191c7e0926c439d8db3,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_5_handle_and_dipper.png,,png,192110,3fa4f68d563343dc5ea646ff6efbda4d6847437a,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_5_handle_and_dipper.svg,,svg,150326,13548b94be530a5fd2761518dc86d231176e14b3,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_6_dipper_load.png,,png,67204,56af0a98aa6f95577734eeba6434ebd98cbe89a9,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_6_dipper_load.svg,,svg,45003,861055413a12b2454962f1cda3373a9b363be56d,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_7_hoist_drive.png,,png,165733,36ca29355ab81cc531cc1f8f88c38c1a18cba616,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
+M2/figures/rope_rack_shovel/model_7_hoist_drive.svg,,svg,121551,c99f831041828a20e985ace90b7fc1b955a8cff1,9c9dd50,M2/scripts/plot_m2.m,unverified,,Legacy M2 figures; provenance per figure to be checked.
 M2/figures/working/M2case01_accelerations.fig,M2-FIGS-LEGACY,fig,31680,decb3d5ffff4c75d7500b03a05c2b9334e0a14a0,,,unverified,,Working figures (README in folder).
 M2/figures/working/M2case01_analytical_JTF.fig,M2-FIGS-LEGACY,fig,33079,f45dbe6c1b5d6e180c000789fb97a017cc5fea51,,,unverified,,Working figures (README in folder).
 M2/figures/working/M2case01_kinematic_trajectory.fig,M2-FIGS-LEGACY,fig,59721,e0fba40a53ea5be52fe7eb338e4e073db8930de7,,,unverified,,Working figures (README in folder).
