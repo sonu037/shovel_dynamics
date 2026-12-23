@@ -1,6 +1,7 @@
 # Audit of the known-weight test
 
-**DRAFT. Waits for Suhail (section 6).** Tree audited: `5f70a41`. This draft changes nothing outside this folder. No MATLAB run was made for it.
+**Accepted by Suhail on 23 December 2026, 16:47 UTC (section 6).** Tree audited: `5f70a41`. The draft (`f20779e`) changed nothing outside this folder; the
+corrections of section 4 were made after the decision. No MATLAB run was made for this audit.
 
 Experiment: `M2/experiments/10_known_weight_test/` (registry id KNOWN-WEIGHT). Calculations that go beyond a recomputation are marked *diagnostic*.
 They were made after the run and were not planned. They explain a saved number or show how far it can be trusted, and may not be quoted.
@@ -13,7 +14,7 @@ They were made after the run and were not planned. They explain a saved number o
 4. **Our explanation is only half right.** "The weight squares the mistake" holds on the calibration data. On a new motion it does not predict the weight error at all (finding 4).
 5. **What stands:** a right weight does not prove that the digging forces are right. How often it misleads depends on the model, and no single percentage may be given without naming the sheave point.
 
-| Part of the experiment | Numbers reproduced? | Proposed status |
+| Part of the experiment | Numbers reproduced? | Status |
 |---|---|---|
 | Weight and force errors, one Simscape shovel and 400 random shovels | Yes | **Audited**, with the wording and limits of section 5 |
 | Empty-dipper check as the remedy | Yes | **Audited** as a number; "useful" only together with finding 6 |
@@ -101,7 +102,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 |---|---|---|
 | 13 | Major | **Partly known, as `results.md` says.** The numbers quoted there from Werner et al. 2025 were read once more in a text extraction of arXiv 2510.11574 and agree (5.7 kg mean error as payload; 6,183 N read for 5,690 N as force). With finding 4, the sentence "the square explanation" can no longer be listed as something new. What still looks new: the statement for digging machines, that the answer depends on the sheave point, and the comparison of the two checks. |
 
-## 4. Lines to correct after the decision (dated notes, nothing deleted; locked files are not edited)
+## 4. Lines to correct (applied on 23 December 2026 after the decision, as dated notes; nothing deleted, locked files not edited)
 
 | Where | Printed | Note | Finding |
 |---|---|---|---|
@@ -115,7 +116,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 | `test_plan.md` section 4 (locked) | "his equations 88 to 90, with the sheave as a point at its centre" | the note stands in `results.md` | 1 |
 | Audit of the rope and rack shovel, finding 2; `RESULTS.md` there, question 3 | sheave at its centre "is what Rasuli's equations use" | dated note: not supported by the thesis | 1 |
 
-## 5. What may be quoted (after acceptance)
+## 5. What may be quoted
 
 All in simulation, geometry mistakes only, no sensor noise, loads of 100 kN RMS, sheave, pinion and offsets of another machine (WK-20), shares only for the ranges of the plan.
 
@@ -128,7 +129,12 @@ Not quotable: every *diagnostic*, every number with drives (placeholder sizes), 
 
 ## 6. Decision
 
-Open. Waits for Suhail.
+Suhail chose "Accept with the corrections" on the card "Accept the audit of the known-weight test?", 23 December 2026, 16:47:58 UTC. The option read: "I add
+the corrections as dated notes and mark the test Audited. Nothing goes public until you say so separately."
+
+Applied: the notes in `results.md` and `claims.md`; the corrected sentence in the audit and the `RESULTS.md` of the rope and rack shovel; status **Audited** in
+`registry/EXPERIMENTS.csv`; an entry in `research_log.md`. The wrong name stays inside the locked files, in the outputs and in the footer of figure 1; the note at
+the top of `results.md` covers them. A figure for a paper has to be drawn again with the right name.
 
 ## 7. Follow-up (nothing starts without a plan approved by Suhail)
 

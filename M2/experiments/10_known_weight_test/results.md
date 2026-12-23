@@ -9,7 +9,16 @@ digging forces wrongly?
   inside the limit of 2 %. The same model reads the digging force wrong by 38.3 kN RMS, which is 46 % of the known weight.
 - **Among 400 random shovels** 168 read the weight right. All 168 read the force wrong (95 % interval: 98 to 100 %).
 
-**Status: Recorded. Not audited yet, so no number here may be quoted in a paper.** Plan: `test_plan.md`, approved on
+> *Audit note, 23 Dec 2026 (findings 1 and 2).* **This "yes" holds for a standard model with the sheave as a point at its centre.** For
+> a point at the outer edge of the sheave the same rule gives "no" (8.20 kN, limit 8.26 kN). The name **"Rasuli's own form" is wrong** wherever it
+> stands in this folder, also in the plan, the scripts and the figures. The equations are Rasuli's, but the thesis does not say that the point is the centre
+> of the sheave, and its Figure 43 draws the point on the rim. Read it as "standard model with the sheave as a point at its centre".
+
+**Status: Audited on 23 Dec 2026 with limits.** Accepted by Suhail. Only section 5 of
+`M2/audit/known_weight_test_audit_2026-12-23/AUDIT.md` may be quoted. Its corrections are the notes marked *Audit note*. Nothing was deleted. (Before
+the audit this line read: "Recorded. Not audited yet, so no number here may be quoted in a paper.")
+
+Plan: `test_plan.md`, approved on
 23 Dec 2026, locked in commit `c041d3a`. Run: once, 23 Dec 2026, 09:07 to 10:22 UTC, no restart (`run_record.md`). Judged by the
 locked script `compare_with_predictions.py`; its full output is `comparison_output.txt`.
 
@@ -30,6 +39,8 @@ All 132 checks pass, so the results may be read.
 | Force error of a model that knows every true value | 0.05 kN | 0.0005 kN |
 | Exact rule (section 4) on the Simscape data | 1 kg | 4e-11 kg |
 | Random shovels that could not be used | 5 % | 0 of 800 |
+
+> *Audit note, 23 Dec 2026 (finding 10).* These are not 132 independent confirmations. Python and Simscape share the choice of physics.
 
 ## 2. Part A: one shovel in Simscape
 
@@ -52,6 +63,10 @@ within 10 kg and 0.2 kN.
   row and would raise an alarm.
 - Most of the force error of the first row does not come from the load: 35.3 kN is there with the empty dipper and no
   force at all. For larger digging forces the error in percent is therefore smaller.
+
+  > *Audit note, 23 Dec 2026 (findings 5, 7 and 9).* Smaller only at first, because one part of the error grows with the load. The same 38.3 kN are 38 % of
+  > the applied force (100 kN RMS); give both percentages. Most of the error comes from the sheave point, so this is above all a test of that point.
+
 - With the force at the tooth tip, the error of the first row is 38.3 kN if the tip position is known and 43.9 kN if the
   force is assumed at the bail.
 
@@ -73,6 +88,10 @@ Random numbers from the minute of the approval (202612230850).
 In the main case 157 of the 168 are wrong by more than 20 % of the known weight. All 400 forces are wrong in the main
 case, with or without a right weight. So the right weight does not cause the wrong force. It just does not reveal it.
 
+> *Audit note, 23 Dec 2026 (findings 3 and 8).* Always give "all 400 forces are wrong" together with "168 of 168", because the second number alone looks
+> like a link that is not there. The weight check carried no information. For the point at the outer edge the force is wrong in 57.8 % of the shovels
+> with a right weight and in 70.4 % of the others. If the empty reading is subtracted first, as a scale does, the weight is right in 384 of 400 (main case).
+
 **The remedy: move the empty dipper and read the left-over signal as a force. It should be zero.**
 
 | Main case, 400 shovels | Weight check | Force check with the empty dipper |
@@ -87,12 +106,20 @@ By the rule of the plan the force check is **useful** (correlation at least 0.5,
 - **It is weak near the limit.** For the better sheave point it finds only 99 of 240 wrong forces, with 13 false alarms among
   160 right ones. The weight check finds 50, with 21 false alarms.
 
+> *Audit note, 23 Dec 2026 (finding 6).* "Useful" means better than the weight check, not a proof of right forces. An alarm that always rings would also
+> find 400 of 400. At 100 kN most of the force error is already there with the empty dipper, so the check and the error are nearly the same number. With
+> larger digging forces the link gets weaker.
+
 ## 4. Why it happens
 
 **The weight squares the mistake, the force does not.** For this kind of fit there is an exact rule on the calibration data:
 if the model cannot explain a share r of the signal of the known weight, the weight reads low by r × r. The Simscape data
 follow it (75.95 kg low in run 2, rule 75.95 kg). A miss of 9.5 % costs only 0.9 % of the weight. The force error grows with
 r itself.
+
+> *Audit note, 23 Dec 2026 (finding 4).* **The square rule holds on the calibration data only and must not be used as the explanation.** On the check motion,
+> which decides the answer, it would predict 26 kg (middle of the 400 shovels) and the real error is 178 kg, with a rank correlation of 0.02 between the
+> two. The next paragraph holds on both motions.
 
 **The fit listens almost only to the hoist.** Moments in N·m and forces in N go into one sum, and here the moment numbers are
 about 20 times larger. A mistake in the force along the handle is hardly noticed.
@@ -123,6 +150,9 @@ From the novelty check of 23 Dec 2026. "Not found" is not a proof that nobody di
 - **Not found so far:** the statement itself for digging machines, the square explanation of why a weight check misses force
   errors, how often it happens over many machines, and a test of the empty-dipper force check as the remedy.
 
+> *Audit note, 23 Dec 2026 (finding 13).* "The square explanation" is taken back (see section 4). What still looks new: the statement for digging machines,
+> that the answer depends on the sheave point, and the comparison of the two checks.
+
 ## 7. Limits
 
 - **Simulation only.** Simscape and Python solve the equations separately, but the same author chose the physics of both. The
@@ -138,5 +168,6 @@ From the novelty check of 23 Dec 2026. "Not found" is not a proof that nobody di
 ## 8. What would make this stronger
 
 1. An audit of this experiment, before any number is quoted.
+   *(Audit note, 23 Dec 2026: done.)*
 2. A second type of machine, such as an excavator or a robot arm.
 3. Real data with a measured force.

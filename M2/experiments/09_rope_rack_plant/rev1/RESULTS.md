@@ -107,6 +107,9 @@ RMS over the 48 s window, kN. The load is a 100 kN sine in x and in y, which is 
 
 > *Audit note, 23 Dec 2026 (finding 2).* This is the case with the sheave at its outermost point. With the sheave at its
 > centre, as in Rasuli's equations, the same fit reads the known load as 73.2 kN instead of 82.6 kN, 11 % low.
+>
+> *Correction, 23 Dec 2026, from the audit of the known-weight test (finding 1):* "as in Rasuli's equations" is not supported by the thesis. It gives
+> only the distance from the saddle block to the sheave, and its Figure 43 draws the point on the rim. The numbers do not change.
 
 **Q4. Are motor encoders enough for the position?** Almost. Rope stretch adds 0.30 / 0.26 kN in layer A and
 0.52 / 0.74 kN in layer B. The handle angle is then wrong by up to 0.18°, and its rate by 0.92 to 0.94 mrad/s RMS.

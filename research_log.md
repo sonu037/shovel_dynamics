@@ -3243,6 +3243,22 @@ not deleted, with the supersession recorded in place.
 **Next step:** audit of this experiment; then a second type of machine and data with a measured force.
 
 ---
+## 2026-12-23 (Phase 3, part 6) — Audit of the known-weight test accepted
+
+**What was done:**
+- Audit without a new run: files, lock, every count worked out again from the saved table, thesis read again, and calculations on what the answer depends on (`M2/audit/known_weight_test_audit_2026-12-23/`).
+- Suhail accepted it (card, 16:47 UTC). Corrections added as dated notes in `results.md`, `claims.md` and the records of the rope and rack shovel. Status: Audited with limits.
+
+**Key result:**
+- All numbers are right. The answer "yes" holds for a standard model with the sheave as a point at its centre. For a point at the outer edge the same rule gives "no".
+- The name "Rasuli's own form" was wrong: the thesis does not fix the point and draws it on the rim of the sheave.
+- The square rule explains the calibration data only, not the reading on a new motion.
+
+**Decisions & why:** only section 5 of the audit may be quoted, and no percentage without naming the sheave point. In the main case all 400 forces are wrong, so "168 of 168" alone would suggest a link that is not there.
+
+**Next step:** find out whether the 9.21 m of the P&H 2100BL reach the centre or the rim of the sheave. For a paper: a new planned run with the sheave point as a variable, the tared weight, larger digging loads and a second type of machine.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
