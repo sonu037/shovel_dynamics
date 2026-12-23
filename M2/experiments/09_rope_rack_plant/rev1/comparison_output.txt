@@ -1,0 +1,136 @@
+Gates and predictions, value (prediction). Forces in kN unless stated.
+  PASS  prediction   the Python model still gives the stored prediction file, 13 runs
+  PASS  A1 grid      21601 samples at 300 Hz
+  PASS  A1 G1        drum travel 1.4e-10 mm, rope direction 4.6e-07 deg
+  PASS  A1 G2        crowd travel 4.4e-12 mm (speed 7.2e-16 m/s)
+  PASS  A1 G4        energy balance 1.9e-07 of the swing of stored energy
+  PASS  A1 G5        smallest rope force 334.5 kN, bail station 8.4955 to 10.0051 m
+  PASS  A1 G6        load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  A1 G7        against Python: q3 1.2e-06 deg, d4 7.2e-06 mm, rope force 0.02 N
+  PASS  A2 grid      21601 samples at 300 Hz
+  PASS  A2 G1        drum travel 1.4e-10 mm, rope direction 3.8e-07 deg
+  PASS  A2 G2        crowd travel 4.4e-12 mm (speed 6.7e-16 m/s)
+  PASS  A2 G4        energy balance 2.0e-07 of the swing of stored energy
+  PASS  A2 G5        smallest rope force 387.1 kN, bail station 8.4951 to 10.0050 m
+  PASS  A2 G6        load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  A2 G7        against Python: q3 1.2e-06 deg, d4 3.9e-05 mm, rope force 0.02 N
+  PASS  A3 grid      21601 samples at 300 Hz
+  PASS  A3 G1        drum travel 1.4e-10 mm, rope direction 4.8e-07 deg
+  PASS  A3 G2        crowd travel 4.4e-12 mm (speed 5.6e-16 m/s)
+  PASS  A3 G4        energy balance 3.4e-07 of the swing of stored energy
+  PASS  A3 G5        smallest rope force 339.7 kN, bail station 8.4936 to 10.0140 m
+  PASS  A3 G6        load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  A3 G7        against Python: q3 1.1e-06 deg, d4 3.2e-05 mm, rope force 0.02 N
+  PASS  A4 grid      21601 samples at 300 Hz
+  PASS  A4 G1        drum travel 1.4e-10 mm, rope direction 5.3e-07 deg
+  PASS  A4 G2        crowd travel 4.4e-12 mm (speed 4.7e-16 m/s)
+  PASS  A4 G4        energy balance 3.4e-07 of the swing of stored energy
+  PASS  A4 G5        smallest rope force 185.1 kN, bail station 8.4336 to 10.0660 m
+  PASS  A4 G6        load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  A4 G7        against Python: q3 1.8e-06 deg, d4 3.3e-05 mm, rope force 0.02 N
+  PASS  A5 grid      21601 samples at 300 Hz
+  PASS  A5 G1        drum travel 1.4e-10 mm, rope direction 5.4e-07 deg
+  PASS  A5 G2        crowd travel 4.4e-12 mm (speed 4.5e-16 m/s)
+  PASS  A5 G4        energy balance 3.4e-07 of the swing of stored energy
+  PASS  A5 G5        smallest rope force 138.5 kN, bail station 8.4183 to 10.0811 m
+  PASS  A5 G6        load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  A5 G7        against Python: q3 2.1e-06 deg, d4 3.5e-05 mm, rope force 0.03 N
+  PASS  A6 grid      21601 samples at 300 Hz
+  PASS  A6 G1        drum travel 1.4e-10 mm, rope direction 5.3e-07 deg
+  PASS  A6 G2        crowd travel 4.4e-12 mm (speed 4.5e-16 m/s)
+  PASS  A6 G4        energy balance 3.5e-07 of the swing of stored energy
+  PASS  A6 G5        smallest rope force 156.6 kN, bail station 8.4236 to 10.0759 m
+  PASS  A6 G6        load 1.0e-10 N, contact point 1.8e-12 mm
+  PASS  A6 G7        against Python: q3 1.9e-06 deg, d4 2.9e-05 mm, rope force 0.02 N
+  PASS  B1 grid      21601 samples at 300 Hz
+  PASS  B1 G1        drum travel 1.4e-10 mm, rope direction 4.7e-07 deg
+  PASS  B1 G2        crowd travel 4.4e-12 mm (speed 6.8e-16 m/s)
+  PASS  B1 G4        energy balance 1.9e-07 of the swing of stored energy
+  PASS  B1 G5        smallest rope force 333.9 kN, bail station 8.4980 to 10.0018 m
+  PASS  B1 G6        load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  B1 G7        against Python: q3 1.1e-06 deg, d4 3.9e-05 mm, rope force 0.47 N
+  PASS  B2 grid      21601 samples at 300 Hz
+  PASS  B2 G1        drum travel 1.4e-10 mm, rope direction 3.8e-07 deg
+  PASS  B2 G2        crowd travel 4.4e-12 mm (speed 6.5e-16 m/s)
+  PASS  B2 G4        energy balance 1.9e-07 of the swing of stored energy
+  PASS  B2 G5        smallest rope force 387.1 kN, bail station 8.4977 to 10.0015 m
+  PASS  B2 G6        load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  B2 G7        against Python: q3 1.3e-06 deg, d4 2.9e-05 mm, rope force 0.52 N
+  PASS  B3 grid      21601 samples at 300 Hz
+  PASS  B3 G1        drum travel 1.4e-10 mm, rope direction 4.8e-07 deg
+  PASS  B3 G2        crowd travel 4.4e-12 mm (speed 5.0e-16 m/s)
+  PASS  B3 G4        energy balance 3.4e-07 of the swing of stored energy
+  PASS  B3 G5        smallest rope force 338.9 kN, bail station 8.4988 to 10.0027 m
+  PASS  B3 G6        load 0.0e+00 N, contact point 0.0e+00 mm
+  PASS  B3 G7        against Python: q3 1.3e-06 deg, d4 3.1e-05 mm, rope force 0.73 N
+  PASS  B4 grid      21601 samples at 300 Hz
+  PASS  B4 G1        drum travel 1.4e-10 mm, rope direction 5.4e-07 deg
+  PASS  B4 G2        crowd travel 4.4e-12 mm (speed 5.2e-16 m/s)
+  PASS  B4 G4        energy balance 3.3e-07 of the swing of stored energy
+  PASS  B4 G5        smallest rope force 179.5 kN, bail station 8.4866 to 10.0119 m
+  PASS  B4 G6        load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  B4 G7        against Python: q3 1.2e-06 deg, d4 2.5e-05 mm, rope force 0.76 N
+  PASS  B5 grid      21601 samples at 300 Hz
+  PASS  B5 G1        drum travel 1.4e-10 mm, rope direction 5.5e-07 deg
+  PASS  B5 G2        crowd travel 4.4e-12 mm (speed 4.8e-16 m/s)
+  PASS  B5 G4        energy balance 3.4e-07 of the swing of stored energy
+  PASS  B5 G5        smallest rope force 136.2 kN, bail station 8.4836 to 10.0147 m
+  PASS  B5 G6        load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  B5 G7        against Python: q3 1.2e-06 deg, d4 3.1e-05 mm, rope force 0.75 N
+  PASS  B6 grid      21601 samples at 300 Hz
+  PASS  B6 G1        drum travel 1.4e-10 mm, rope direction 5.4e-07 deg
+  PASS  B6 G2        crowd travel 4.4e-12 mm (speed 4.9e-16 m/s)
+  PASS  B6 G4        energy balance 3.4e-07 of the swing of stored energy
+  PASS  B6 G5        smallest rope force 154.2 kN, bail station 8.4846 to 10.0138 m
+  PASS  B6 G6        load 1.0e-10 N, contact point 1.8e-12 mm
+  PASS  B6 G7        against Python: q3 1.3e-06 deg, d4 3.2e-05 mm, rope force 0.75 N
+  PASS  Z grid       21601 samples at 300 Hz
+  PASS  Z G1         drum travel 1.4e-10 mm, rope direction 4.6e-07 deg
+  PASS  Z G2         crowd travel 3.6e-12 mm (speed 5.1e-16 m/s)
+  PASS  Z G3         M1 equations: saddle 2.8e-09, crowd 8.1e-09 of the peak
+  PASS  Z G4         energy balance 3.3e-07 of the swing of stored energy
+  PASS  Z G5         smallest rope force 174.8 kN, bail station 8.4330 to 10.0665 m
+  PASS  Z G6         load 1.0e-10 N, contact point 0.0e+00 mm
+  PASS  Z G7         against Python: q3 1.8e-06 deg, d4 1.6e-05 mm, rope force 0.02 N
+  PASS  P1 A4        without the contact point: F_along 0.37 N (10), M_O 4.61 N m (100)
+  PASS  P1 A5        without the contact point: F_along 0.39 N (10), M_O 4.61 N m (100)
+  PASS  P1 A6        without the contact point: F_along 0.38 N (10), M_O 4.49 N m (100)
+  PASS  P1 B4        without the contact point: F_along 0.61 N (10), M_O 8.19 N m (100)
+  PASS  P1 B5        without the contact point: F_along 0.61 N (10), M_O 8.11 N m (100)
+  PASS  P1 B6        without the contact point: F_along 0.61 N (10), M_O 8.09 N m (100)
+  PASS  P2 A5        told the true point: largest error 0.57 N (20)
+  PASS  P2 A6        told the true point: largest error 0.57 N (20)
+  PASS  P2 A5        told bail (0, 0): +9.898 (+9.898), +17.103 (+17.103), largest F_y 31.4
+  PASS  P2 A5        told tip (0.3, 0): +0.922 (+0.922), +1.781 (+1.781), largest F_y 2.8
+  PASS  P2 A5        told tip (0, 0.3): +0.450 (+0.450), +1.526 (+1.526), largest F_y 2.9
+  PASS  P2 A6        told tip (0, 0): +2.257 (+2.257), +3.850 (+3.850), largest F_y 9.1
+  PASS  P2 A6        told bail (0, 0): +7.564 (+7.564), +14.099 (+14.099), largest F_y 29.9
+  PASS  P3 A5        without sheave radius: +42.163 (+42.163), +44.947 (+44.947), +2.085 (+2.085), +6.622 (+6.622)
+  PASS  P3 A5        without normal offsets: -8.869 (-8.869), +9.157 (+9.157), +4.530 (+4.530), +5.505 (+5.505)
+  PASS  P3 A5        without rack moment: +0.531 (+0.531), +1.560 (+1.560), -0.051 (-0.051), +3.013 (+3.013)
+  PASS  P3 B5        without drive losses: +0.796 (+0.796), +9.800 (+9.800), -2.399 (-2.399), +24.818 (+24.818)
+  PASS  P3 B5        without crowd drive inertia: -0.136 (-0.136), +22.150 (+22.150), -0.315 (-0.315), +11.548 (+11.548)
+  PASS  P3 B5        without hoist drive inertia: -0.520 (-0.520), +1.688 (+1.688), -0.413 (-0.413), +7.546 (+7.546)
+  PASS  P4 A3        calibrated standard model, sheave centre, told bail: +9.430 (+9.430), +12.294 (+12.294)
+  PASS  P4 A4        calibrated standard model, sheave centre, told bail: +18.170 (+18.169), +19.136 (+19.136)
+  PASS  P4 A5        calibrated standard model, sheave centre, told bail: +25.687 (+25.687), +13.495 (+13.495)
+  PASS  P4 A5        calibrated standard model, sheave centre, told tip: +19.648 (+19.648), +19.675 (+19.675)
+  PASS  P4 A3        calibrated standard model, sheave rim, told bail: +1.605 (+1.605), +2.291 (+2.291)
+  PASS  P4 A4        calibrated standard model, sheave rim, told bail: +5.340 (+5.340), +2.571 (+2.571)
+  PASS  P4 A5        calibrated standard model, sheave rim, told bail: +8.363 (+8.363), +17.458 (+17.458)
+  PASS  P4 A5        calibrated standard model, sheave rim, told tip: +4.604 (+4.604), +3.627 (+3.627)
+  PASS  P4 B3        calibrated standard model, sheave rim, told bail: +12.840 (+12.840), +25.814 (+25.814)
+  PASS  P4 B4        calibrated standard model, sheave rim, told bail: +48.743 (+48.743), +46.332 (+46.332)
+  PASS  P4 B5        calibrated standard model, sheave rim, told bail: +46.631 (+46.631), +41.534 (+41.533)
+  PASS  P4 B5        calibrated standard model, sheave rim, told tip: +48.823 (+48.823), +44.637 (+44.637)
+  PASS  P5 values    calibrated rope-and-rack model: Md +0.000 %, c -0.000 %, hM -0.000 %, Mh +0.003 %, Mc +0.000 %, muh -0.000 %, muc +0.000 %, hoist scale -0.000 %, crowd scale -0.000 %
+  PASS  P5 B3        calibrated rope-and-rack model: RMS 0.0000, 0.0001 (0.1)
+  PASS  P5 B4        calibrated rope-and-rack model: RMS 0.0000, 0.0001 (0.1)
+  PASS  P5 B5        calibrated rope-and-rack model: RMS 0.0000, 0.0001 (0.1)
+  PASS  P5 B6        calibrated rope-and-rack model: RMS 0.0000, 0.0001 (0.1)
+  PASS  P6 A3        motor encoders only (kN, kN, deg, mrad/s, mrad/s): +0.068 (+0.068), +0.024 (+0.024), +0.034 (+0.034), +0.092 (+0.092), +0.201 (+0.201)
+  PASS  P6 A5        motor encoders only (kN, kN, deg, mrad/s, mrad/s): +0.296 (+0.296), +0.265 (+0.264), +0.172 (+0.172), +0.921 (+0.921), +2.130 (+2.130)
+  PASS  P6 B5        motor encoders only (kN, kN, deg, mrad/s, mrad/s): +0.515 (+0.515), +0.741 (+0.741), +0.175 (+0.175), +0.944 (+0.944), +3.671 (+3.671)
+
+132 checks, 0 failed []
+OVERALL: PASS

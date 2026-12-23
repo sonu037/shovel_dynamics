@@ -1,0 +1,9 @@
+A5, told the tooth tip               F_x   0.000 (spec  0.000)   F_y   0.000 (spec  0.000) kN RMS
+A5, told the bail                    F_x   9.898 (spec  9.898)   F_y  17.103 (spec 17.103) kN RMS
+A5, sheave radius left out           F_x  44.947 (spec 44.947)   F_y   6.622 (spec  6.622) kN RMS
+A5, bail and mass offsets left out   F_x   9.157 (spec  9.157)   F_y   5.505 (spec  5.505) kN RMS
+A5, rack moment left out             F_x   1.560 (spec  1.560)   F_y   3.013 (spec  3.013) kN RMS
+B5, told the tooth tip               F_x   0.000 (spec  0.000)   F_y   0.000 (spec  0.000) kN RMS
+B5, drive losses left out            F_x   9.800 (spec  9.800)   F_y  24.818 (spec 24.818) kN RMS
+B5, crowd drive inertia left out     F_x  22.150 (spec 22.150)   F_y  11.548 (spec 11.548) kN RMS
+B5, hoist drive inertia left out     F_x   1.688 (spec  1.688)   F_y   7.546 (spec  7.546) kN RMS

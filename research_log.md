@@ -3190,6 +3190,24 @@ not deleted, with the supersession recorded in place.
 
 **Next step:** build on MATLAB Online, check on short runs, lock, smoke check, one run of the 13 cases.
 
+## 2026-12-23 (Phase 3, part 3) — Rope- and rack-driven shovel: model built, locked, run once, all predictions hold
+
+**What was done:**
+- Simscape model built on MATLAB Online R2026b (`M2/model/rope_rack_shovel.slx`): hoist rope over the boom-point sheave, crowd pinion and rack, load at the bail, the tooth tip or a moving point. The rack frame had to be turned and shifted before the model assembled (build note in the spec).
+- Locked in `ba9da27`, 2 s smoke check PASS, one run of the 13 cases (06:51 to 07:48 UTC), no restart. Results `4eb2884`, 15 files, all MD5s equal.
+- Compared with the predictions by the locked script: 132 checks, 0 failed. An independent check from Newton's laws gives the same numbers.
+- Dated note in `claims.md`: the motion E0 of the earlier experiments cannot be driven by a rope on Machine A. Those results are checks of the equations, not a digging motion.
+
+**Key result:** (simulation, `M2/experiments/09_rope_rack_plant/rev1/RESULTS.md`)
+- A load at the bucket lip read as a load at the bail is wrong by 17.1 kN RMS in F_y and 9.9 kN in F_x (100 kN sine loads). Calibration with a known load at the bail does not remove this.
+- Largest single geometry term: the sheave radius, 44.9 kN in F_x if the sheave is taken as a point and nothing is calibrated.
+- The force along the handle and the moment about the shipper shaft need no contact point.
+- The drive inertia and loss terms (up to 25 kN) are of the same order as the geometry terms, but their values are placeholders.
+
+**Decisions & why:** status Recorded, not Audited: an audit comes before any quote in a paper. The full agreement shows that the equations are right for the machine described, not that a real shovel behaves like this.
+
+**Next step:** audit of this experiment; field data that matter most: motor inertias and gear ratios, drive losses, sheave and pinion diameters.
+
 ---
 ## TEMPLATE — copy for each new session
 
