@@ -193,11 +193,11 @@ function h = add_handle(sys, name, pos)
         'CenterOfMass','[0 settings.mass_height settings.mass_along]', 'CenterOfMassUnits','m', ...
         'MomentsOfInertia','settings.dipper_inertia*[1 1 1]', 'MomentsOfInertiaUnits','kg*m^2', ...
         'ProductsOfInertia','[0 0 0]', 'ProductsOfInertiaUnits','kg*m^2', 'Orientation','left');
-    bail = sm(s, 'Rigid Transform', 'Bail position', [1020 y-15 1060 y+15], 'TranslationMethod','Cartesian', ...
+    bail = sm(s, 'Rigid Transform', 'Bail position', [1000 y-15 1040 y+15], 'TranslationMethod','Cartesian', ...
         'TranslationCartesianOffset','[0 settings.bail_height settings.bail_along]', 'TranslationCartesianOffsetUnits','m');
     level(bail,'LConn',1, y); level(bailp,'Frame',1, port(bail,'RConn',1)); level(handle,'Frame',1, y-50);
     wire(s, H, port(bail,'LConn',1)); wire(s, port(bail,'RConn',1), port(bailp,'Frame',1));
-    tap(s, port(body,'RConn',1), H, [960 y]); tap(s, port(handle,'Frame',1), H, [960 y-50]);
+    tap(s, port(body,'RConn',1), H, [910 y]); tap(s, port(handle,'Frame',1), H, [950 y]);
 
     friction(s, saddle, 'Saddle friction', 'settings.saddle_friction', 'rad/s', 'N*m');
     friction(s, slide,  'Crowd friction',  'settings.crowd_friction',  'm/s',   'N');
@@ -205,8 +205,8 @@ function h = add_handle(sys, name, pos)
     send(s, port(q,'Outport',1), 440, 'saddle_motion');
     d = mux(s, 'Crowd motion',  810, sense(s, slide,  2:4, 750, {'m','m/s','m/s^2'}));
     y = xy(port(d,'Outport',1), 2);
-    m = mux(s, 'Handle motion group', 1060, [y-50 y]);
-    wire(s, port(d,'Outport',1), port(m,'Inport',2)); get_(s, port(m,'Inport',1), 1000, 'saddle_motion');
+    m = mux(s, 'Handle motion group', 1100, [y-50 y]);
+    wire(s, port(d,'Outport',1), port(m,'Inport',2)); get_(s, port(m,'Inport',1), 1060, 'saddle_motion');
     level(out,'Inport',1, port(m,'Outport',1)); wire(s, port(m,'Outport',1), port(out,'Inport',1));
 end
 
@@ -288,7 +288,7 @@ function h = add_hoist_rope(sys, name, pos)
     wire(s, port(sheave,'RConn',1), port(rope_end,'RConn',1), 1310);
     wire(s, port(sheave,'RConn',2), port(spool,'RConn',1), 1310);
     prop = sm(s, 'Belt-Cable Properties', 'Rope properties', [1370 410 1410 450]);
-    tap(s, port(prop,'LConn',1), port(sheave,'RConn',2), [1310 xy(port(prop,'LConn',1),2)]);
+    B = port(sheave,'RConn',2); level(prop,'LConn',1, B); tap(s, port(prop,'LConn',1), B, [1310 xy(B,2)]);
 
     % force after losses -> torque on the drum shaft
     torque_in(s, in, 'Drum radius', 'settings.drum_radius', port(shaft,'LConn',2));
@@ -360,7 +360,7 @@ function h = add_controller(mdl, name, pos, drive, wanted, start_field)
     o2 = add(s, 'simulink/Sinks/Out1', 'Both forces', [1080 63 1110 77]);
     w  = add(s, 'simulink/Signal Routing/Selector', 'Travel and speed wanted', [110 80 140 110], 'InputPortWidth','4', 'Indices',wanted);
     v  = add(s, 'simulink/Signal Routing/Selector', 'Travel and speed', [110 225 140 255], 'InputPortWidth','3', 'Indices','[1 2]');
-    e  = add(s, 'simulink/Math Operations/Sum', 'Error', [230 85 250 105], 'IconShape','round', 'Inputs','|+-');
+    e  = add(s, 'simulink/Math Operations/Sum', 'Error', [230 85 250 105], 'IconShape','round', 'Inputs','|+-', 'ShowName','off');
     d  = add(s, 'simulink/Signal Routing/Demux', 'Travel error, speed error', [300 45 305 145], 'Outputs','2', 'ShowName','off');
     it = add(s, 'simulink/Continuous/Integrator', 'Integral', [380 5 410 35], 'ShowName','off');
     ki = add(s, 'simulink/Math Operations/Gain', 'Ki', [450 5 500 35],    'Gain',['settings.' drive '_Ki']);

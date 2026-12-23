@@ -1,8 +1,26 @@
 # G1: a rope- and rack-driven shovel model, with the load at the bail and at the bucket lip
 
-**APPROVED** by Suhail, 23 Dec 2026 05:38 UTC (typed "yes" in the project chat), in the version of commit
-73e65a1 (SHA-256 `789db0ffdb1f0a2dd26fe1e67ebc0af22a6a45c0eff859eb32770581d8cdc1e6`). Not locked yet. The
-numbers below are design calculations and predictions. They are not results and must not be quoted as results.
+**LOCKED** on 23 Dec 2026, before the smoke check and the run (section 11, step 4). **APPROVED** by Suhail,
+23 Dec 2026 05:38 UTC (typed "yes" in the project chat), in the version of commit 73e65a1 (SHA-256
+`789db0ffdb1f0a2dd26fe1e67ebc0af22a6a45c0eff859eb32770581d8cdc1e6`). The MD5 of every file the run depends on
+is in `locked_files_md5.txt`. The numbers below are design calculations and predictions. They are not results
+and must not be quoted as results. This file is not edited after the lock; results go in `RESULTS.md`.
+
+> **Build note of 23 Dec 2026.** Built on MATLAB Online, MATLAB 26.2.0.3468271 (R2026b) Update 2, receipt
+> `M2/model/rope_rack_shovel_build_receipt.txt`. The build checks G0 to G3 pass on 12 s of runs A5, B5 and Z,
+> and so do G4 to G6 (`build_check_console.txt`; its line "A1 ... FAIL" only says that no lock list existed yet).
+> Three things were settled during the build. No value, run, gate or prediction of this file changed.
+>
+> 1. Simscape wants the y axis of the rack frame to point to the pinion, and it meshes the teeth at an absolute
+>    angle. The rack frame is therefore turned by 180° about x and shifted by R_p (q3 + π) − d4 of the start
+>    pose along the handle, so that the pinion angle is zero at the start. The rack line stays R_p above the
+>    shaft, as in section 7. Without this the model does not assemble.
+> 2. The canvas was redrawn: hoist rope, crowd rack, handle and dipper, and load are one block each. On 12 s of
+>    run B6 the first and the tidy drawing agree within 4e-7 of the peak in every force and within 3e-6 in the
+>    accelerations, which is the size of the solver error.
+> 3. The console of the build check shows the rope force range of these 12 s. It was compared with the Python
+>    prediction: 235.4 to 476.8 kN in run A5, 234.2 to 489.0 kN in B5 and 259.2 to 465.3 kN in Z, the same in
+>    both to the printed digit. Nothing was changed because of it.
 
 > **Note of 23 Dec 2026, file names only.** After the approval Suhail asked for plain file names instead of
 > codes (05:42 UTC). The files were renamed and the references in this text updated. No value, run, gate,

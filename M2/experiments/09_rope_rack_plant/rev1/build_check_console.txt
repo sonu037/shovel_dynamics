@@ -1,0 +1,57 @@
+Rope- and rack-driven shovel. 2026-12-23 06:42:07 UTC, MATLAB 26.2.0.3468271 (R2026b) Update 2
+Commit 3b53bdedade131fb35c4257a091aa26ffceeeb66, clean 0, build check 1, smoke test 0
+A1 locked files: 0 listed -> FAIL
+   G0 A5 gravity [m/s^2]                        [0 -9.80665 0]                   -> PASS
+   G0 A5 handle and dipper mass [kg]            54300                            -> PASS
+   G0 A5 centre of mass [m]                     [0 0.304 -1.32]                  -> PASS
+   G0 A5 inertia [kg m^2]                       [287900 287900 287900]           -> PASS
+   G0 A5 saddle damping [N m s/rad]             3800                             -> PASS
+   G0 A5 crowd damping [N s/m]                  1473                             -> PASS
+   G0 A5 saddle friction [N m]                  -340                             -> PASS
+   G0 A5 crowd friction [N]                     -480                             -> PASS
+   G0 A5 saddle friction speed scale            1000                             -> PASS
+   G0 A5 crowd friction speed scale             1000                             -> PASS
+   G0 A5 sheave centre [m]                      [6.5124535 6.5124535 0]          -> PASS
+   G0 A5 sheave radius [m]                      1.085                            -> PASS
+   G0 A5 pinion radius [m]                      0.34                             -> PASS
+   G0 A5 rack line above the shaft [m]          [0 0.34 -6.8005409]              -> PASS
+   G0 A5 bail [m]                               [0 0.639 1.5]                    -> PASS
+   G0 A5 hoist drive inertia [kg m^2]           [970.225 970.225 970.225]        -> PASS
+   G0 A5 crowd drive inertia [kg m^2]           [115.6 115.6 115.6]              -> PASS
+   G0 A5 hoist losses                           0                                -> PASS
+   G0 A5 crowd losses                           0                                -> PASS
+   G0 A5 drum radius on the cable [m]           0.985                            -> PASS
+   G0 A5 force to drum torque [m]               0.985                            -> PASS
+   G0 A5 force to pinion torque [m]             -0.34                            -> PASS
+   G0 A5 start angle [rad]                      -0.34906585                      -> PASS
+   G0 A5 start crowd position [m]               7.75                             -> PASS
+   G0 A5 rope stiffness on the drum [N m/rad]   11036259                         -> PASS
+   G0 A5 tooth tip, function text, solver, empty model workspace -> PASS
+G0 values in the model equal the specification, 3 runs -> PASS
+
+=== Run A5: geometry only; held-out motion; load in x and y at the tooth tip ===
+   simulated 12 s in 44 s
+   G1 rope    drum travel error 1.35e-13 m, pull direction error 3.19e-07 deg -> PASS
+   G2 rack    crowd travel error 3.94e-15 m -> PASS
+   G4 energy  largest error 5.47e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 235.4 to 476.8 kN, bail station 8.5556 to 9.6256 m -> PASS
+   G6 load    force error 9.37e-11 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+
+=== Run B5: with drive inertia and losses (placeholders); held-out motion; load in x and y at the tooth tip ===
+   simulated 12 s in 41 s
+   G1 rope    drum travel error 1.40e-13 m, pull direction error 3.20e-07 deg -> PASS
+   G2 rack    crowd travel error 3.55e-15 m -> PASS
+   G4 energy  largest error 5.48e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 234.2 to 489.0 kN, bail station 8.5097 to 9.6237 m -> PASS
+   G6 load    force error 9.37e-11 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+
+=== Run Z: bridge to the M1 equations; held-out motion; load in x and y at the bail ===
+   simulated 12 s in 44 s
+   G1 rope    drum travel error 1.36e-13 m, pull direction error 2.82e-07 deg -> PASS
+   G2 rack    crowd travel error 3.16e-15 m -> PASS
+   G3 bridge  M1 equations: 2.09e-09 of the peak saddle torque, 1.13e-08 of the peak crowd force -> PASS
+   G4 energy  largest error 5.32e-07 of the swing of stored energy -> PASS
+   G5 range   rope force 259.2 to 465.3 kN, bail station 8.5517 to 9.6270 m -> PASS
+   G6 load    force error 9.37e-11 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+
+PLANT GATES: PASS  (short run: energy printed only, nothing saved)

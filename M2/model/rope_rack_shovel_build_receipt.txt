@@ -1,0 +1,8 @@
+Build receipt: rope_rack_shovel.slx (shovel driven by a hoist rope and a crowd rack)
+Built:   2026-12-23 06:39:53 UTC
+MATLAB:  26.2.0.3468271 (R2026b) Update 2
+Script:  M2/scripts/rope_rack_shovel/build_rope_rack_shovel_model.m  MD5 e76116b2f05aed05ba45d29b3a75017d
+Script:  M2/scripts/rope_rack_shovel/drive_references.m  MD5 b34e26460e0f4ac303c62288ccbaabcc
+Script:  M2/scripts/rope_rack_shovel/rope_geometry.m  MD5 0aba2e10b668cb2e9add5e2284bdcf0f
+Script:  M2/scripts/rope_rack_shovel/load_at_contact_point.m  MD5 b10a16e4b5a7d9a68ad57815bf7008f6
+Output:  M2/model/rope_rack_shovel.slx  MD5 a8a64a1785f41e540876b11751f17302
