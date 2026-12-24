@@ -1,0 +1,8 @@
+DIAGNOSTIC, not quotable. Load error while digging [kN RMS], largest digging force 400 kN
+   change               in Simscape   formula of the random shovels (healthy forces)   Simscape is larger by   after the correction in Simscape
+   worn_hoist_drive       47.9                   45.0                                   6.4 %                 0.00
+   worn_crowd_drive       21.3                   19.7                                   7.8 %                 0.00
+   saddle_friction         3.5                    3.5                                   0.0 %                 0.00
+   slide_friction         10.0                   10.0                                  -0.0 %                 0.00
+   stuck_rock             17.1                   17.1                                  -0.0 %                 0.00
+   for the hoist drive theory gives (1 - 0.07)/(1 - 0.13) = 6.9 %
