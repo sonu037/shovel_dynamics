@@ -1,0 +1,204 @@
+Load or machine condition. 2026-12-24 07:08:04 UTC, MATLAB 26.2.0.3468271 (R2026b) Update 2
+Commit c00d1bb3d3417fdd041302eeb492457b7c993a36, clean 1, short trial 0
+a8a64a1785f41e540876b11751f17302  M2/model/rope_rack_shovel.slx  PASS
+6f904545bc6d71e031ff0169ebb321d2  M2/model/rope_rack_shovel_build_receipt.txt  PASS
+b34e26460e0f4ac303c62288ccbaabcc  M2/scripts/rope_rack_shovel/drive_references.m  PASS
+b10a16e4b5a7d9a68ad57815bf7008f6  M2/scripts/rope_rack_shovel/load_at_contact_point.m  PASS
+0aba2e10b668cb2e9add5e2284bdcf0f  M2/scripts/rope_rack_shovel/rope_geometry.m  PASS
+f15c1fdf13b070f2f9f294bba031b12d  M2/scripts/rope_rack_shovel/rope_rack_case_settings.m  PASS
+805b5c25ee1e947e0ed9b018e58f200e  M2/scripts/load_or_machine_condition/condition_case_settings.m  PASS
+76ac735b702bcbba1dd8e4298b2453d8  M2/scripts/load_or_machine_condition/load_from_table.m  PASS
+f5c8ea1f385f36a64299e051fa1bd428  M2/scripts/load_or_machine_condition/run_load_or_machine_condition.m  PASS
+5e66921de2a608cf4409d13272764f6f  M2/experiments/11_load_or_machine_condition/code_tests/test_matlab_functions.py  PASS
+4ecc0bf1ccdfd18fd77f1bb418d7f63c  M2/experiments/11_load_or_machine_condition/code_tests/test_matlab_functions_output.txt  PASS
+cbd21fc075642997cefb5f07aec6adcd  M2/experiments/11_load_or_machine_condition/compare_with_predictions.py  PASS
+c61bb7d0f8eb040ef3ee8c3a9a0e27dc  M2/experiments/11_load_or_machine_condition/design/alarm_limits.json  PASS
+316bb506e42f9cfc483d2ac89d1e1d06  M2/experiments/11_load_or_machine_condition/design/check_formulas.py  PASS
+11e0d968e05b1ad7c1cd039e76875d55  M2/experiments/11_load_or_machine_condition/design/check_formulas_output.txt  PASS
+cb46d157ecc7e465dfff9ccafc1dad67  M2/experiments/11_load_or_machine_condition/design/condition_model.py  PASS
+259002bcdc0363d2afef25bd88abd2da  M2/experiments/11_load_or_machine_condition/design/draw_figures.py  PASS
+ecc6328df7e044c73810c305ac043495  M2/experiments/11_load_or_machine_condition/design/figure1_same_signals_different_loads.png  PASS
+48df3b30638f08a8f6de50900d3fafd7  M2/experiments/11_load_or_machine_condition/design/figure2_smallest_change_found.png  PASS
+9eb21a76903a2b0382427eecfa954f01  M2/experiments/11_load_or_machine_condition/design/load_tables.mat  PASS
+80821fa4665916a85e35bc10e0e81e02  M2/experiments/11_load_or_machine_condition/design/predict_simscape_runs.py  PASS
+12ab33f0d29825a673829644f0e721dc  M2/experiments/11_load_or_machine_condition/design/predict_simscape_runs_output.txt  PASS
+a95954868566616f520146e478e003f6  M2/experiments/11_load_or_machine_condition/design/random_shovels.py  PASS
+f5afff92a468f2de61f6c513c8e425ad  M2/experiments/11_load_or_machine_condition/design/shares_start1.json  PASS
+56e7c1a1f43d5f1b37cc5d7f824c9591  M2/experiments/11_load_or_machine_condition/design/trial_400_random_shovels.txt  PASS
+3f70c2455562166a756bd4c16532d558  M2/experiments/11_load_or_machine_condition/self_test_output.txt  PASS
+4934606ac1121410dd1f90139a7e38f5  M2/experiments/11_load_or_machine_condition/test_plan.md  PASS
+99d1e26e466b91a11457136472646038  M2/experiments/09_rope_rack_plant/design/rope_rack_shovel_model.py  PASS
+509d66d3f8ee114c9348f117c46c04eb  M2/experiments/09_rope_rack_plant/rev1/compare_simscape_with_python.py  PASS
+Locked files: 29 listed -> PASS
+   values healthy_first_check motion and load table, largest load 400.0 kN -> PASS
+   values healthy_first_check gravity [m/s^2]                        [0 -9.80665 0]                   -> PASS
+   values healthy_first_check handle and dipper mass [kg]            54300                            -> PASS
+   values healthy_first_check centre of mass [m]                     [0 0.304 -1.32]                  -> PASS
+   values healthy_first_check inertia [kg m^2]                       [287900 287900 287900]           -> PASS
+   values healthy_first_check saddle damping [N m s/rad]             3800                             -> PASS
+   values healthy_first_check crowd damping [N s/m]                  1473                             -> PASS
+   values healthy_first_check saddle friction [N m]                  -340                             -> PASS
+   values healthy_first_check crowd friction [N]                     -480                             -> PASS
+   values healthy_first_check saddle friction speed scale            1000                             -> PASS
+   values healthy_first_check crowd friction speed scale             1000                             -> PASS
+   values healthy_first_check sheave centre [m]                      [6.5124535 6.5124535 0]          -> PASS
+   values healthy_first_check sheave radius [m]                      1.085                            -> PASS
+   values healthy_first_check pinion radius [m]                      0.34                             -> PASS
+   values healthy_first_check rack line above the shaft [m]          [0 0.34 -6.8005409]              -> PASS
+   values healthy_first_check bail [m]                               [0 0.639 1.5]                    -> PASS
+   values healthy_first_check hoist drive inertia [kg m^2]           [55637.28 55637.28 55637.28]     -> PASS
+   values healthy_first_check crowd drive inertia [kg m^2]           [34957.008 34957.008 34957.008]  -> PASS
+   values healthy_first_check hoist losses                           0.07                             -> PASS
+   values healthy_first_check crowd losses                           0.08                             -> PASS
+   values healthy_first_check drum radius on the cable [m]           0.985                            -> PASS
+   values healthy_first_check force to drum torque [m]               0.985                            -> PASS
+   values healthy_first_check force to pinion torque [m]             -0.34                            -> PASS
+   values healthy_first_check start angle [rad]                      -0.34906585                      -> PASS
+   values healthy_first_check start crowd position [m]               7.75                             -> PASS
+   values healthy_first_check rope stiffness on the drum [N m/rad]   11036259                         -> PASS
+   values healthy_first_check tooth tip, function text, solver, empty model workspace -> PASS
+Values in the model equal the plan, 14 runs -> PASS
+The load block holds the function that reads a table, in memory -> PASS
+
+=== Run 1, healthy_first_check: healthy; first check motion; no load ===
+   simulated 72 s in 385 s
+   rope       drum travel error 1.40e-13 m, pull direction error 4.01e-07 deg -> PASS
+   rack       crowd travel error 4.16e-15 m -> PASS
+   energy     largest error 1.63e-07 of the swing of stored energy -> PASS
+   range      rope force 348.3 to 415.0 kN, bail station 8.4989 to 10.0010 m -> PASS
+   load       force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_01_healthy_first_check.mat
+
+=== Run 2, healthy_second_check: healthy; second check motion; no load ===
+   simulated 72 s in 363 s
+   rope       drum travel error 1.43e-13 m, pull direction error 4.71e-07 deg -> PASS
+   rack       crowd travel error 4.44e-15 m -> PASS
+   energy     largest error 4.76e-07 of the swing of stored energy -> PASS
+   range      rope force 349.1 to 425.9 kN, bail station 8.6981 to 10.0013 m -> PASS
+   load       force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_02_healthy_second_check.mat
+
+=== Run 3, worn_hoist_drive_second_check: hoist loss 7 to 13 %; second check motion; no load ===
+   simulated 72 s in 367 s
+   rope       drum travel error 1.40e-13 m, pull direction error 4.73e-07 deg -> PASS
+   rack       crowd travel error 4.22e-15 m -> PASS
+   energy     largest error 4.75e-07 of the swing of stored energy -> PASS
+   range      rope force 346.0 to 429.3 kN, bail station 8.6981 to 10.0013 m -> PASS
+   load       force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_03_worn_hoist_drive_second_check.mat
+
+=== Run 4, worn_crowd_drive_second_check: crowd loss 8 to 16 %; second check motion; no load ===
+   simulated 72 s in 326 s
+   rope       drum travel error 1.43e-13 m, pull direction error 4.71e-07 deg -> PASS
+   rack       crowd travel error 5.33e-15 m -> PASS
+   energy     largest error 4.76e-07 of the swing of stored energy -> PASS
+   range      rope force 349.1 to 425.9 kN, bail station 8.6983 to 10.0014 m -> PASS
+   load       force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_04_worn_crowd_drive_second_check.mat
+
+=== Run 5, saddle_friction_second_check: saddle friction +40 kN m; second check motion; no load ===
+   simulated 72 s in 324 s
+   rope       drum travel error 1.41e-13 m, pull direction error 4.73e-07 deg -> PASS
+   rack       crowd travel error 4.66e-15 m -> PASS
+   energy     largest error 4.76e-07 of the swing of stored energy -> PASS
+   range      rope force 345.9 to 432.7 kN, bail station 8.6981 to 10.0014 m -> PASS
+   load       force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_05_saddle_friction_second_check.mat
+
+=== Run 6, slide_friction_second_check: slide friction +10 kN; second check motion; no load ===
+   simulated 72 s in 301 s
+   rope       drum travel error 1.42e-13 m, pull direction error 4.70e-07 deg -> PASS
+   rack       crowd travel error 4.88e-15 m -> PASS
+   energy     largest error 4.82e-07 of the swing of stored energy -> PASS
+   range      rope force 349.5 to 426.3 kN, bail station 8.6981 to 10.0013 m -> PASS
+   load       force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_06_slide_friction_second_check.mat
+
+=== Run 7, stuck_rock_second_check: 2 t of rock stuck in the dipper; second check motion; no load ===
+   simulated 72 s in 283 s
+   rope       drum travel error 1.41e-13 m, pull direction error 4.48e-07 deg -> PASS
+   rack       crowd travel error 5.27e-15 m -> PASS
+   energy     largest error 4.51e-07 of the swing of stored energy -> PASS
+   range      rope force 367.7 to 448.5 kN, bail station 8.6981 to 10.0013 m -> PASS
+   load       force error 0.00e+00 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_07_stuck_rock_second_check.mat
+
+=== Run 8, healthy_digging: healthy; digging motion; digging load ===
+   simulated 72 s in 262 s
+   rope       drum travel error 1.41e-13 m, pull direction error 3.81e-07 deg -> PASS
+   rack       crowd travel error 4.33e-15 m -> PASS
+   energy     largest error 3.61e-07 of the swing of stored energy -> PASS
+   range      rope force 340.5 to 963.2 kN, bail station 8.5251 to 9.7589 m -> PASS
+   load       force error 2.76e-09 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_08_healthy_digging.mat
+
+=== Run 9, worn_hoist_drive_digging: hoist loss 7 to 13 %; digging motion; digging load ===
+   simulated 72 s in 263 s
+   rope       drum travel error 1.39e-13 m, pull direction error 3.81e-07 deg -> PASS
+   rack       crowd travel error 4.66e-15 m -> PASS
+   energy     largest error 3.57e-07 of the swing of stored energy -> PASS
+   range      rope force 340.5 to 962.0 kN, bail station 8.5248 to 9.7590 m -> PASS
+   load       force error 2.76e-09 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_09_worn_hoist_drive_digging.mat
+
+=== Run 10, worn_crowd_drive_digging: crowd loss 8 to 16 %; digging motion; digging load ===
+   simulated 72 s in 260 s
+   rope       drum travel error 1.40e-13 m, pull direction error 3.81e-07 deg -> PASS
+   rack       crowd travel error 4.50e-15 m -> PASS
+   energy     largest error 3.49e-07 of the swing of stored energy -> PASS
+   range      rope force 340.2 to 963.1 kN, bail station 8.5259 to 9.7605 m -> PASS
+   load       force error 2.76e-09 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_10_worn_crowd_drive_digging.mat
+
+=== Run 11, saddle_friction_digging: saddle friction +40 kN m; digging motion; digging load ===
+   simulated 72 s in 261 s
+   rope       drum travel error 1.43e-13 m, pull direction error 3.85e-07 deg -> PASS
+   rack       crowd travel error 4.44e-15 m -> PASS
+   energy     largest error 3.50e-07 of the swing of stored energy -> PASS
+   range      rope force 334.9 to 968.2 kN, bail station 8.5251 to 9.7590 m -> PASS
+   load       force error 2.76e-09 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_11_saddle_friction_digging.mat
+
+=== Run 12, slide_friction_digging: slide friction +10 kN; digging motion; digging load ===
+   simulated 72 s in 256 s
+   rope       drum travel error 1.42e-13 m, pull direction error 3.83e-07 deg -> PASS
+   rack       crowd travel error 4.33e-15 m -> PASS
+   energy     largest error 3.58e-07 of the swing of stored energy -> PASS
+   range      rope force 340.0 to 962.5 kN, bail station 8.5250 to 9.7590 m -> PASS
+   load       force error 2.76e-09 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_12_slide_friction_digging.mat
+
+=== Run 13, stuck_rock_digging: 2 t of rock stuck in the dipper; digging motion; digging load ===
+   simulated 72 s in 260 s
+   rope       drum travel error 1.41e-13 m, pull direction error 3.62e-07 deg -> PASS
+   rack       crowd travel error 5.16e-15 m -> PASS
+   energy     largest error 3.36e-07 of the swing of stored energy -> PASS
+   range      rope force 359.9 to 984.2 kN, bail station 8.5252 to 9.7588 m -> PASS
+   load       force error 2.76e-09 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_13_stuck_rock_digging.mat
+
+=== Run 14, healthy_twin_load: healthy; digging motion; twin of the digging load ===
+   simulated 72 s in 261 s
+   rope       drum travel error 1.39e-13 m, pull direction error 4.03e-07 deg -> PASS
+   rack       crowd travel error 4.77e-15 m -> PASS
+   energy     largest error 3.55e-07 of the swing of stored energy -> PASS
+   range      rope force 322.5 to 1029.0 kN, bail station 8.5245 to 9.7588 m -> PASS
+   load       force error 5.06e-09 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   saved /tmp/shovel/M2/experiments/11_load_or_machine_condition/results/run_14_healthy_twin_load.mat
+
+The model file on disk is unchanged -> PASS
+MACHINE CHECKS: PASS
+5a7ee2b4d9ee63685b4835bf52877fdd  run_01_healthy_first_check.mat
+b94cdd2480ca12105704ded4f9073bbc  run_02_healthy_second_check.mat
+23810548e6fd9ee6298eb921076a0aba  run_03_worn_hoist_drive_second_check.mat
+9c2d43a8a7e1a77dbb42028ea408ab72  run_04_worn_crowd_drive_second_check.mat
+7169afe18a4b18a86b229ae7c32f4676  run_05_saddle_friction_second_check.mat
+7629db92de497fe53586435ff918792d  run_06_slide_friction_second_check.mat
+671284a671b09a66257850ce0947d730  run_07_stuck_rock_second_check.mat
+e35ead6e6388e68b5e2321ea212486bc  run_08_healthy_digging.mat
+04c3258967771611efbeb1890f0ddc00  run_09_worn_hoist_drive_digging.mat
+9728bea8769d62d792a6f6791048a29a  run_10_worn_crowd_drive_digging.mat
+2be8083a4676bfd4bf7a0348566892a9  run_11_saddle_friction_digging.mat
+9f822570de001521488358dd6bd6c1f9  run_12_slide_friction_digging.mat
+6d97dc3036d69c02403de0748ac11027  run_13_stuck_rock_digging.mat
+0b6e1f6ec0a604cf2bb0614d011ca97a  run_14_healthy_twin_load.mat
