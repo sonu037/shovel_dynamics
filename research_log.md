@@ -3269,7 +3269,7 @@ not deleted, with the supersession recorded in place.
 
 **Key result:** (simulation, `M5/experiments/01_which_motor_signals/results.md`)
 - One motor cable, as recorded in October, is not enough. The torque value of the drive is not enough either if the drive does not correct for heat.
-- Currents and voltages are enough, and so is the torque value of a drive that corrects for heat. This is the motor part only.
+- Currents and voltages are enough, and so is the torque value of a drive that corrects for heat. This is the motor part only. *[Audit note 2026-12-24: currents and voltages only as electric power.]*
 - With small errors of the shovel model added, no way stays below 10 % in enough shovels. A calibration is needed as well.
 
 **Decisions & why:** correcting for heat afterwards stays "not enough" although it misses by ten shovels only; the limit was fixed before. Raw files (67 MB) stay out of git because of its size limit.
@@ -3293,6 +3293,24 @@ not deleted, with the supersession recorded in place.
 **Limits:** the same author (Claude) designed, ran and audited the experiment.
 
 **Next step:** read Austin et al. 2007 (friction of a real mining shovel) in full.
+
+---
+## 2026-12-24 (Phase 3, M5) — Audit of the motor signals test
+
+**What was done:**
+- New code counted every number again from the saved table and read the four Simulink runs again from the raw currents and voltages; all are equal. The weak points were tested with 2,000 new random shovels (diagnostic only). No MATLAB run, no locked random shovel drawn again.
+- Audit in `M5/audit/which_motor_signals_audit_2026-12-24/AUDIT.md`. Suhail accepted it (card, 13:10 UTC). Corrections added as dated notes, nothing deleted.
+
+**Key result:**
+- One motor cable is not enough; this stands without conditions.
+- "Currents and voltages" is enough only as electric power. The sizes alone, ten times per second, are not enough.
+- The torque value of the drive fails only if the drive does not know the heat of the motor. Which setting the WK-20 uses is an open question.
+
+**Decisions & why:** the experiment is Audited with limits (section 5 of the audit). The list of data to ask for gets four more points: electric power, both parts of the current, the heat setting, and values that are not smoothed.
+
+**Limits:** the same author (Claude) designed, ran and audited the experiment. Magnetic saturation is not in the model.
+
+**Next step:** add the four points when the team answers the email of 24 December.
 
 ---
 ## TEMPLATE — copy for each new session

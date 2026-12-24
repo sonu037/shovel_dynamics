@@ -13,13 +13,21 @@
 | Currents and voltages | 381 | 5.5 % | **enough** |
 | Torque value of a drive that corrects for heat | 388 | 3.8 % | **enough** |
 
+*[Audit note 2026-12-24, findings 1 to 4: "Currents and voltages" means the electric power of the motor, with the angle between current and voltage right to about 1 degree and sensors that work down to
+1 Hz. "Torque value of the drive: not enough" holds for a drive that does not know the heat of the motor. "Corrected afterwards" fails almost only in shovels whose drive runs above its rated speed
+(33 of 38), because the calculation has to guess the field current there.]*
+
 "Enough" is about the motor part only. **When the small errors of the shovel model are added, no way reaches 372:** at best 349 of 400 shovels
 stay below 10 %. Section 3 shows this.
 
 **What must be known besides the signals:** the heat of the rotor, the loss in the gears, and clocks that are clearly less than 0.3 s apart (0.1 s is good enough). The gear
 ratio, the drum radius, the number of rope parts and the factor of the current sensor can be found from a few minutes with an empty dipper.
+*[Audit note 2026-12-24, finding 9: the heat of the rotor must be known only if the torque value of the drive is used. Currents and voltages do without it.]*
 
-**Status: Recorded. Not audited yet, so no number here may be quoted in a paper.** Plan: `test_plan.md`, approved on 24 Dec 2026, locked and on
+**Status since 24 December 2026, 13:10 UTC: Audited with limits. Quote only what section 5 of the audit allows (`M5/audit/which_motor_signals_audit_2026-12-24/AUDIT.md`).** The corrections are
+dated notes in italics; nothing was deleted, and no locked file was changed.
+
+Status before the audit: Recorded. Plan: `test_plan.md`, approved on 24 Dec 2026, locked and on
 GitHub (commit `701ceb3`) before the first calculation. Everything ran once (`run_record.md`). Judged by the locked script
 `compare_with_predictions.py`; its full output is `comparison_output.txt`.
 
@@ -61,6 +69,7 @@ Load error that the motor signals add, in % of the largest digging force:
   instead of 400 kN.
 - **The hoist motor decides.** With the hoist signal alone in error, the torque value passes in 262 shovels; with the crowd signal alone in error, in 397.
 - Correcting afterwards fails narrowly: it needs 372 and gets 362. It passes the limit in all four Simulink runs, but the rule asks for both.
+  *[Audit note 2026-12-24, finding 2: 33 of the 38 failing shovels have a drive above its rated speed. The drive should record its field current too.]*
 
 ## 3. The shovel model adds its own error
 
@@ -94,6 +103,7 @@ Here the torque value of the drive is right, and one thing at a time is missing.
 | Factor of the current sensor, 18 % low | 0 | 400 | useful, the empty dipper repairs it |
 
 - **The empty dipper repairs a wrong factor, nothing else.** If the temperature or the inertia is unknown, the same calibration makes the load reading worse.
+- *[Audit note 2026-12-24, finding 9: "temperature of the rotor: must" belongs to the ways that use the torque value.]*
 - **Inertia passes by three shovels.** Ask for it anyway: without it the calibration with the empty dipper is not safe.
 
 ## 5. The October recordings, looked at only
@@ -134,6 +144,10 @@ In this order. The first three decide.
 
 If the drive does not correct for heat, currents and voltages are the way out: they also pass, without a temperature sensor.
 
+*[Audit note 2026-12-24, findings 1, 2, 3 and 5. Ask also for: the electric power of each motor (`r0082` in a Siemens SINAMICS drive); the two parts of the motor current, along and across the
+field; the setting that corrects for heat (`p0620`) and the temperature sensor it uses; all values as they are, not the smoothed display values (`r0080` for the torque). Sizes of current and voltage alone,
+ten times per second, are not enough. The number names come from the manual of the G130, a drive of the same family.]*
+
 ## 9. Limits
 
 - Simulation only. It says what to measure, not how good the reading on a real WK-20 will be.
@@ -146,6 +160,9 @@ If the drive does not correct for heat, currents and voltages are the way out: t
 - Resistance range (80 to 120 %), errors of the known values and noise are assumptions. The passing counts belong to our ranges, not to real fleets.
 - The same author wrote the models and the checks. No claim of something new without a wider literature search: payload has been read from the drive
   signals of a working rope shovel before (2016).
+- *[Audit note 2026-12-24, findings 7, 10, 12 to 14: all errors in the Simulink runs had the same sign; other choices change no answer. 10 % of the largest digging force is about 12.5 % of the average
+  (RMS) force. Magnetic saturation can change the size and the direction of the heat error. That heat spoils the torque value is known and measured (Nguyen Phuc et al. 2019), and motor signals of shovels have been
+  used before (Patnayak et al. 2005, Slob 2007, Chavez Peralta et al. 2026).]*
 
 ## 10. Files
 
