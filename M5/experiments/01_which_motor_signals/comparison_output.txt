@@ -1,0 +1,146 @@
+A. Checks of section 7
+  PASS  digging_cold hoist values                    the model used the numbers of the plan
+  PASS  digging_cold hoist_heat_corrected values     the model used the numbers of the plan
+  PASS  digging_cold crowd values                    the model used the numbers of the plan
+  PASS  digging_cold crowd_heat_corrected values     the model used the numbers of the plan
+  PASS  digging_hot hoist values                     the model used the numbers of the plan
+  PASS  digging_hot hoist_heat_corrected values      the model used the numbers of the plan
+  PASS  digging_hot crowd values                     the model used the numbers of the plan
+  PASS  digging_hot crowd_heat_corrected values      the model used the numbers of the plan
+  PASS  empty_cold hoist values                      the model used the numbers of the plan
+  PASS  empty_cold hoist_heat_corrected values       the model used the numbers of the plan
+  PASS  empty_cold crowd values                      the model used the numbers of the plan
+  PASS  empty_cold crowd_heat_corrected values       the model used the numbers of the plan
+  PASS  empty_hot hoist values                       the model used the numbers of the plan
+  PASS  empty_hot hoist_heat_corrected values        the model used the numbers of the plan
+  PASS  empty_hot crowd values                       the model used the numbers of the plan
+  PASS  empty_hot crowd_heat_corrected values        the model used the numbers of the plan
+  PASS  digging_cold hoist shovel                    the motor got the force and speed of the saved shovel run, largest difference 8e-15
+  PASS  digging_cold hoist Python                    largest difference from Python: i 1e-05, v 1e-05, inside 1e-06, true 4e-07 (0.005)
+  PASS  digging_cold hoist_heat_corrected shovel     the motor got the force and speed of the saved shovel run, largest difference 8e-15
+  PASS  digging_cold hoist_heat_corrected Python     largest difference from Python: i 8e-06, v 9e-06, inside 8e-07, true 5e-07 (0.005)
+  PASS  digging_cold crowd shovel                    the motor got the force and speed of the saved shovel run, largest difference 7e-15
+  PASS  digging_cold crowd Python                    largest difference from Python: i 7e-07, v 1e-06, inside 4e-07, true 1e-07 (0.005)
+  PASS  digging_cold crowd_heat_corrected shovel     the motor got the force and speed of the saved shovel run, largest difference 7e-15
+  PASS  digging_cold crowd_heat_corrected Python     largest difference from Python: i 7e-07, v 1e-06, inside 4e-07, true 1e-07 (0.005)
+  PASS  digging_hot hoist shovel                     the motor got the force and speed of the saved shovel run, largest difference 8e-15
+  PASS  digging_hot hoist Python                     largest difference from Python: i 6e-06, v 7e-06, inside 7e-07, true 5e-07 (0.005)
+  PASS  digging_hot hoist_heat_corrected shovel      the motor got the force and speed of the saved shovel run, largest difference 8e-15
+  PASS  digging_hot hoist_heat_corrected Python      largest difference from Python: i 8e-06, v 8e-06, inside 6e-07, true 5e-07 (0.005)
+  PASS  digging_hot crowd shovel                     the motor got the force and speed of the saved shovel run, largest difference 7e-15
+  PASS  digging_hot crowd Python                     largest difference from Python: i 7e-07, v 9e-07, inside 4e-07, true 1e-07 (0.005)
+  PASS  digging_hot crowd_heat_corrected shovel      the motor got the force and speed of the saved shovel run, largest difference 7e-15
+  PASS  digging_hot crowd_heat_corrected Python      largest difference from Python: i 6e-07, v 9e-07, inside 4e-07, true 1e-07 (0.005)
+  PASS  empty_cold hoist shovel                      the motor got the force and speed of the saved shovel run, largest difference 2e-15
+  PASS  empty_cold hoist Python                      largest difference from Python: i 4e-07, v 6e-07, inside 5e-07, true 5e-07 (0.005)
+  PASS  empty_cold hoist_heat_corrected shovel       the motor got the force and speed of the saved shovel run, largest difference 2e-15
+  PASS  empty_cold hoist_heat_corrected Python       largest difference from Python: i 4e-07, v 7e-07, inside 5e-07, true 5e-07 (0.005)
+  PASS  empty_cold crowd shovel                      the motor got the force and speed of the saved shovel run, largest difference 3e-15
+  PASS  empty_cold crowd Python                      largest difference from Python: i 2e-07, v 2e-07, inside 1e-07, true 3e-08 (0.005)
+  PASS  empty_cold crowd_heat_corrected shovel       the motor got the force and speed of the saved shovel run, largest difference 3e-15
+  PASS  empty_cold crowd_heat_corrected Python       largest difference from Python: i 2e-07, v 2e-07, inside 1e-07, true 3e-08 (0.005)
+  PASS  empty_hot hoist shovel                       the motor got the force and speed of the saved shovel run, largest difference 2e-15
+  PASS  empty_hot hoist Python                       largest difference from Python: i 4e-07, v 6e-07, inside 5e-07, true 5e-07 (0.005)
+  PASS  empty_hot hoist_heat_corrected shovel        the motor got the force and speed of the saved shovel run, largest difference 2e-15
+  PASS  empty_hot hoist_heat_corrected Python        largest difference from Python: i 4e-07, v 6e-07, inside 5e-07, true 5e-07 (0.005)
+  PASS  empty_hot crowd shovel                       the motor got the force and speed of the saved shovel run, largest difference 3e-15
+  PASS  empty_hot crowd Python                       largest difference from Python: i 2e-07, v 2e-07, inside 1e-07, true 4e-08 (0.005)
+  PASS  empty_hot crowd_heat_corrected shovel        the motor got the force and speed of the saved shovel run, largest difference 3e-15
+  PASS  empty_hot crowd_heat_corrected Python        largest difference from Python: i 2e-07, v 1e-07, inside 1e-07, true 3e-08 (0.005)
+  PASS  random shovels                               400 different shovels, all numbers finite
+  -> 49 checks, failed: []
+B. Four Simulink runs
+load error in % of the largest digging force    digging_cold   digging_hot    empty_cold     empty_hot
+  one cable                                            39.85         27.68         34.33         32.43
+  one cable, push or pull known                        36.65         22.58         23.38         20.35
+  torque value of the drive                            24.24          8.02          8.53         11.17
+  torque value, corrected afterwards for heat           6.21          4.05          1.88          1.83
+  currents and voltages                                 4.62          5.46          3.58          3.44
+  torque value of a drive that corrects for heat          3.11          2.92          3.77          3.76
+C. Random shovels, start 202612240848
+Shovels with a load error of at most 10 % of the largest digging force
+  one cable                                      motor part only                               8 of 400 (  1 to   4 %), middle  25.0, 90 % below  43.8  -> not enough
+                                                 with a shovel model that has small errors     6 of 400 (  1 to   3 %), middle  25.0, 90 % below  43.6
+                                                 hoist motor only                            109 of 400 ( 23 to  32 %), middle  14.3, 90 % below  29.4
+                                                 crowd motor only                             60 of 400 ( 12 to  19 %), middle  17.5, 90 % below  34.8
+  one cable, push or pull known                  motor part only                              19 of 400 (  3 to   7 %), middle  19.8, 90 % below  35.1  -> not enough
+                                                 with a shovel model that has small errors    15 of 400 (  2 to   6 %), middle  20.0, 90 % below  34.7
+                                                 hoist motor only                            109 of 400 ( 23 to  32 %), middle  14.3, 90 % below  29.4
+                                                 crowd motor only                            137 of 400 ( 30 to  39 %), middle  11.7, 90 % below  20.2
+  torque value of the drive                      motor part only                             244 of 400 ( 56 to  66 %), middle   8.1, 90 % below  19.5  -> not enough
+                                                 with a shovel model that has small errors   213 of 400 ( 48 to  58 %), middle   9.5, 90 % below  21.6
+                                                 hoist motor only                            262 of 400 ( 61 to  70 %), middle   7.4, 90 % below  18.4
+                                                 crowd motor only                            397 of 400 ( 98 to 100 %), middle   2.7, 90 % below   6.1
+  torque value, corrected afterwards for heat    motor part only                             362 of 400 ( 87 to  93 %), middle   3.7, 90 % below   9.5  -> not enough
+                                                 with a shovel model that has small errors   316 of 400 ( 75 to  83 %), middle   5.9, 90 % below  12.6
+                                                 hoist motor only                            363 of 400 ( 88 to  93 %), middle   3.3, 90 % below   9.3
+                                                 crowd motor only                            400 of 400 ( 99 to 100 %), middle   1.4, 90 % below   2.3
+  currents and voltages                          motor part only                             381 of 400 ( 93 to  97 %), middle   3.7, 90 % below   7.8  -> passes
+                                                 with a shovel model that has small errors   333 of 400 ( 79 to  87 %), middle   5.4, 90 % below  11.8
+                                                 hoist motor only                            383 of 400 ( 93 to  97 %), middle   3.2, 90 % below   7.5
+                                                 crowd motor only                            400 of 400 ( 99 to 100 %), middle   1.7, 90 % below   2.5
+  torque value of a drive that corrects for heat motor part only                             388 of 400 ( 95 to  98 %), middle   3.5, 90 % below   7.0  -> passes
+                                                 with a shovel model that has small errors   349 of 400 ( 84 to  90 %), middle   5.1, 90 % below  10.8
+                                                 hoist motor only                            389 of 400 ( 95 to  98 %), middle   3.2, 90 % below   6.8
+                                                 crowd motor only                            400 of 400 ( 99 to 100 %), middle   1.3, 90 % below   2.2
+  true drive forces                              with a shovel model that has small errors   381 of 400 ( 93 to  97 %), middle   3.6, 90 % below   8.1
+One thing missing, torque value of the drive otherwise right
+  nothing missing                                       400 of 400 ( 99 to 100 %), middle   1.6, 90 % below   2.5 | after the empty dipper  400 of 400 ( 99 to 100 %), middle   1.6, 90 % below   2.6 -> not needed
+  gear ratio, drum radius, rope parts or pole number     20 of 400 (  3 to   8 %), middle  37.2, 90 % below  65.4 | after the empty dipper  400 of 400 ( 99 to 100 %), middle   1.7, 90 % below   2.7 -> useful, repaired by the empty dipper
+  temperature of the rotor                              250 of 400 ( 58 to  67 %), middle   8.3, 90 % below  19.7 | after the empty dipper  120 of 400 ( 26 to  35 %), middle  13.6, 90 % below  27.6 -> must
+  inertia of motor and gears                            375 of 400 ( 91 to  96 %), middle   2.9, 90 % below   8.2 | after the empty dipper  324 of 400 ( 77 to  85 %), middle   3.9, 90 % below  13.5 -> not needed
+  loss in the gears                                     309 of 400 ( 73 to  81 %), middle   5.7, 90 % below  13.8 | after the empty dipper  343 of 400 ( 82 to  89 %), middle   4.8, 90 % below  11.0 -> must
+  clocks 0.1 s apart                                    400 of 400 ( 99 to 100 %), middle   3.8, 90 % below   5.1 | after the empty dipper  400 of 400 ( 99 to 100 %), middle   3.9, 90 % below   5.1 -> not needed
+  clocks 0.3 s apart                                    196 of 400 ( 44 to  54 %), middle  10.1, 90 % below  12.8 | after the empty dipper  195 of 400 ( 44 to  54 %), middle  10.1, 90 % below  12.8 -> must
+  only 1 reading per second, held                        51 of 400 ( 10 to  16 %), middle  16.9, 90 % below  21.8 | after the empty dipper   51 of 400 ( 10 to  16 %), middle  16.9, 90 % below  21.7 -> must
+  only 1 reading per second, straight lines             400 of 400 ( 99 to 100 %), middle   3.1, 90 % below   5.0 | after the empty dipper  400 of 400 ( 99 to 100 %), middle   3.2, 90 % below   5.1 -> not needed
+  factor of the current sensor, 18 % low                  0 of 400 (  0 to   1 %), middle  28.6, 90 % below  38.4 | after the empty dipper  400 of 400 ( 99 to 100 %), middle   2.0, 90 % below   3.1 -> useful, repaired by the empty dipper
+D. Predictions of section 6, value (prediction)
+  PASS  digging_cold, six ways                       load error (prediction): 39.85 (39.85), 36.65 (36.65), 24.24 (24.24), 6.21 (6.21), 4.62 (4.62), 3.11 (3.11)
+  PASS  digging_hot, six ways                        load error (prediction): 27.68 (27.68), 22.58 (22.58), 8.02 (8.02), 4.05 (4.05), 5.46 (5.46), 2.92 (2.92)
+  PASS  empty_cold, six ways                         load error (prediction): 34.33 (34.33), 23.38 (23.38), 8.53 (8.53), 1.88 (1.88), 3.58 (3.58), 3.77 (3.77)
+  PASS  empty_hot, six ways                          load error (prediction): 32.43 (32.43), 20.35 (20.35), 11.17 (11.17), 1.83 (1.83), 3.44 (3.44), 3.76 (3.76)
+  PASS  one cable                                    8 of 400 shovels pass (0 to 15), middle 25.0 (23.8)
+  PASS  one cable, push or pull known                19 of 400 shovels pass (7 to 28), middle 19.8 (19.8)
+  PASS  torque value of the drive                    244 of 400 shovels pass (191 to 267), middle 8.1 (8.8)
+  PASS  torque value, corrected afterwards for heat  362 of 400 shovels pass (344 to 389), middle 3.7 (3.8)
+  PASS  currents and voltages                        381 of 400 shovels pass (378 to 398), middle 3.7 (3.6)
+  PASS  torque value of a drive that corrects for heat 388 of 400 shovels pass (388 to 400), middle 3.5 (3.4)
+  PASS  missing: nothing missing                     400 of 400 shovels pass (397 to 400), middle 1.6 (1.5)
+  PASS  missing: gear ratio, drum radius, rope parts or pole number 20 of 400 shovels pass (13 to 40), middle 37.2 (33.6)
+  PASS  missing: temperature of the rotor            250 of 400 shovels pass (193 to 274), middle 8.3 (8.6)
+  PASS  missing: inertia of motor and gears          375 of 400 shovels pass (358 to 384), middle 2.9 (2.9)
+  PASS  missing: loss in the gears                   309 of 400 shovels pass (290 to 335), middle 5.7 (6.0)
+  PASS  missing: clocks 0.1 s apart                  400 of 400 shovels pass (397 to 400), middle 3.8 (3.9)
+  PASS  missing: clocks 0.3 s apart                  196 of 400 shovels pass (161 to 231), middle 10.1 (10.0)
+  PASS  missing: only 1 reading per second, held     51 of 400 shovels pass (27 to 69), middle 16.9 (16.8)
+  PASS  missing: only 1 reading per second, straight lines 400 of 400 shovels pass (396 to 400), middle 3.1 (3.1)
+  PASS  missing: factor of the current sensor, 18 % low 0 of 400 shovels pass (0 to 3), middle 28.6 (27.9)
+  PASS  nothing missing, after empty dipper          400 of 400 shovels pass (397 to 400), middle 1.6 (1.5)
+  PASS  gear ratio, drum radius, rope parts or pole number, after empty dipper 400 of 400 shovels pass (397 to 400), middle 1.7 (1.6)
+  PASS  temperature of the rotor, after empty dipper 120 of 400 shovels pass (88 to 156), middle 13.6 (14.2)
+  PASS  inertia of motor and gears, after empty dipper 324 of 400 shovels pass (315 to 357), middle 3.9 (3.8)
+  PASS  loss in the gears, after empty dipper        343 of 400 shovels pass (340 to 370), middle 4.8 (5.0)
+  PASS  clocks 0.1 s apart, after empty dipper       400 of 400 shovels pass (397 to 400), middle 3.9 (3.9)
+  PASS  clocks 0.3 s apart, after empty dipper       195 of 400 shovels pass (162 to 231), middle 10.1 (10.0)
+  PASS  only 1 reading per second, held, after empty dipper 51 of 400 shovels pass (28 to 69), middle 16.9 (16.8)
+  PASS  only 1 reading per second, straight lines, after empty dipper 400 of 400 shovels pass (396 to 400), middle 3.2 (3.2)
+  PASS  factor of the current sensor, 18 % low, after empty dipper 400 of 400 shovels pass (397 to 400), middle 2.0 (1.9)
+  -> 30 rows, missed: []
+E. ANSWERS BY THE RULE OF SECTION 5
+   one cable                                        NOT ENOUGH
+   one cable, push or pull known                    NOT ENOUGH
+   torque value of the drive                        NOT ENOUGH
+   torque value, corrected afterwards for heat      NOT ENOUGH
+   currents and voltages                            ENOUGH
+   torque value of a drive that corrects for heat   ENOUGH
+   Data that is missing:
+   gear ratio, drum radius, rope parts or pole number   useful, repaired by the empty dipper
+   temperature of the rotor                             MUST
+   inertia of motor and gears                           not needed for this limit
+   loss in the gears                                    MUST
+   clocks 0.1 s apart                                   not needed for this limit
+   clocks 0.3 s apart                                   MUST
+   only 1 reading per second, held                      MUST
+   only 1 reading per second, straight lines            not needed for this limit
+   factor of the current sensor, 18 % low               useful, repaired by the empty dipper

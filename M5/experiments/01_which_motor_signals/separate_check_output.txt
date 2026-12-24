@@ -1,0 +1,7 @@
+400 shovels. Load error in % of the largest digging force; shovels with at most 10 %
+  one cable                                        middle 25.02, here 24.43; pass   8, here   5; single shovels differ by 1.76 (middle), 6.97 (95 % below)  PASS
+  one cable, push or pull known                    middle 19.81, here 19.68; pass  19, here  14; single shovels differ by 1.63 (middle), 7.37 (95 % below)  PASS
+  torque value of the drive                        middle  8.14, here  7.89; pass 244, here 249; single shovels differ by 0.18 (middle), 0.82 (95 % below)  PASS
+  torque value, corrected afterwards for heat      middle  3.75, here  3.13; pass 362, here 364; single shovels differ by 0.42 (middle), 1.35 (95 % below)  PASS
+  currents and voltages                            middle  3.71, here  3.27; pass 381, here 383; single shovels differ by 0.36 (middle), 1.11 (95 % below)  PASS
+  torque value of a drive that corrects for heat   middle  3.55, here  3.04; pass 388, here 389; single shovels differ by 0.45 (middle), 1.44 (95 % below)  PASS

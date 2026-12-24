@@ -1,0 +1,36 @@
+Which motor signals are enough. 2026-12-24 09:46:09 UTC, MATLAB 26.2.0.3476561 (R2026b) Update 3, commit 701ceb329e4d8b1b898321b966aa74f0b0e7667c
+99d1e26e466b91a11457136472646038  M2/experiments/09_rope_rack_plant/design/rope_rack_shovel_model.py  PASS
+cb46d157ecc7e465dfff9ccafc1dad67  M2/experiments/11_load_or_machine_condition/design/condition_model.py  PASS
+a95954868566616f520146e478e003f6  M2/experiments/11_load_or_machine_condition/design/random_shovels.py  PASS
+3cf26204e2ca29897a8f79078e4f2081  M5/experiments/01_which_motor_signals/code_tests/compare_trial_with_python.py  PASS
+84669a9c5907d52bf22c6ddc0af2d515  M5/experiments/01_which_motor_signals/code_tests/compare_trial_with_python_output.txt  PASS
+d369d19f153c0a3b5cdd714480dcfef2  M5/experiments/01_which_motor_signals/compare_with_predictions.py  PASS
+a7e8fb013bf40dc2f315e93841184263  M5/experiments/01_which_motor_signals/design/four_runs.py  PASS
+630b27fc3e413ec67adc6645cd620f96  M5/experiments/01_which_motor_signals/design/make_predictions.py  PASS
+3fd0bf10fc23f7d04a449d990bbae2f4  M5/experiments/01_which_motor_signals/design/motor_and_drive.py  PASS
+2510c7bd655a3b4ce91d81a14b6f3e90  M5/experiments/01_which_motor_signals/design/predictions.json  PASS
+af33c0cff66c14b9d03d30b292c69438  M5/experiments/01_which_motor_signals/design/random_shovels_start1.json  PASS
+e208babb0afff6dfaaca8e65b3221d6c  M5/experiments/01_which_motor_signals/design/random_shovels_with_motors.py  PASS
+d3046521e77d009b82c68d2174acc85f  M5/experiments/01_which_motor_signals/design/trial_random_shovels_start1.txt  PASS
+35bbb53efe301ea9e15d15ca96032a87  M5/experiments/01_which_motor_signals/self_test_output.txt  PASS
+30a100f8be8158caab284c57df41599c  M5/experiments/01_which_motor_signals/separate_check.py  PASS
+10f654ed14c557d326cf0ea25509362d  M5/experiments/01_which_motor_signals/test_plan.md  PASS
+aabe35e48809ec5625cb9e11c825f1d3  M5/model/motor_and_drive.slx  PASS
+993e569065a8af03833b70ee984c5ff8  M5/model/motor_and_drive_build_receipt.txt  PASS
+abca4fd27353225bac823589dacb906d  M5/scripts/which_motor_signals/build_motor_and_drive_model.m  PASS
+8cd3c6803c7c023c64cd8c2d6e34664b  M5/scripts/which_motor_signals/drive_control.m  PASS
+2e57c98f009d8365eabcf327ff5e5522  M5/scripts/which_motor_signals/motor_current_and_torque.m  PASS
+99e7fc325964d95e1cbe794328cfb815  M5/scripts/which_motor_signals/motor_field_change.m  PASS
+7b911f91ee0d2082ebb0bf1232dbd070  M5/scripts/which_motor_signals/motor_run_settings.m  PASS
+5dd50d15c572228bb792ec5cd40335da  M5/scripts/which_motor_signals/run_which_motor_signals.m  PASS
+Saved shovel run run_08_healthy_digging.mat is the right file -> PASS
+Saved shovel run run_01_healthy_first_check.mat is the right file -> PASS
+Run 1, digging_cold: digging, resistances 0.80 of the values in the drive, 72 s simulated in 139 s; largest current 0.868, voltage 0.811
+Run 2, digging_hot: digging, resistances 1.20 of the values in the drive, 72 s simulated in 31 s; largest current 0.765, voltage 1.071
+Run 3, empty_cold: empty, resistances 0.80 of the values in the drive, 72 s simulated in 27 s; largest current 0.495, voltage 0.649
+Run 4, empty_hot: empty, resistances 1.20 of the values in the drive, 72 s simulated in 14 s; largest current 0.520, voltage 0.737
+The model file on disk is unchanged -> PASS
+4b951bcbff6f7af76e58a9c04e125f86  run_01_digging_cold.mat
+ea6c668f6ca5fd6fbd6a7689feb2f924  run_02_digging_hot.mat
+ba4a8c388696f37516f12762054ba357  run_03_empty_cold.mat
+3056c206b3145edcf18a0b609a2fdc76  run_04_empty_hot.mat

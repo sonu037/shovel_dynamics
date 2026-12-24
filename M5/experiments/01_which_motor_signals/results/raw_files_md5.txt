@@ -1,0 +1,4 @@
+4b951bcbff6f7af76e58a9c04e125f86  run_01_digging_cold.mat
+ea6c668f6ca5fd6fbd6a7689feb2f924  run_02_digging_hot.mat
+ba4a8c388696f37516f12762054ba357  run_03_empty_cold.mat
+3056c206b3145edcf18a0b609a2fdc76  run_04_empty_hot.mat

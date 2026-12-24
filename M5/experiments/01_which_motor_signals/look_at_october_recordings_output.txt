@@ -1,0 +1,9 @@
+Level: the lowest current below 25.4 Hz is 150 A, 0.38 of the current in heavy pulls (400 A). The model draws 0.30 to 0.50 of the rated current.
+Lowest current as a share of its level at slow turning
+     5 to 10 Hz   recorded 1.02   model 1.00
+    10 to 15 Hz   recorded 1.03   model 1.00
+    15 to 20 Hz   recorded 0.99   model 1.00
+    20 to 25 Hz   recorded 0.97   model 1.00
+    25 to 30 Hz   recorded 0.77   model 0.92
+    30 to 35 Hz   recorded 0.45   model 0.78
+Highest frequency in heavy pulls: 38.5 Hz, 1.52 of the rated one. Largest hoist speed: random shovels 1.58, the four Simulink runs 0.96 of the rated one.
