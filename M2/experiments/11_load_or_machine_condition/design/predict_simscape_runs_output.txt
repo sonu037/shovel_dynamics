@@ -1,0 +1,41 @@
+healthy          hoist 318 to 1050 kN, crowd -198 to 455 kN, rope at least 341 kN, digging 42 % of the time
+hoist loss       hoist 295 to 1119 kN, crowd -202 to 455 kN, rope at least 341 kN, digging 43 % of the time
+crowd loss       hoist 318 to 1051 kN, crowd -221 to 498 kN, rope at least 340 kN, digging 42 % of the time
+saddle friction  hoist 312 to 1055 kN, crowd -202 to 458 kN, rope at least 335 kN, digging 43 % of the time
+slide friction   hoist 317 to 1050 kN, crowd -212 to 466 kN, rope at least 340 kN, digging 42 % of the time
+dead weight      hoist 335 to 1072 kN, crowd -198 to 457 kN, rope at least 360 kN, digging 43 % of the time
+
+model with the true values: load error of the healthy shovel 0.0 kN
+  healthy          named: healthy              score    0.0 (limit 7.7) read [ 0.  0.  0. -0.  0.  0. -0.]  load error   0.0 ->   0.0 kN
+  hoist loss       named: hoist loss           score   28.3 (limit 7.7) read [ 6. -0. -0.  0.  0.  0. -0.]  load error  48.3 ->   0.0 kN
+  crowd loss       named: crowd loss           score   27.6 (limit 7.7) read [-0.  8.  0. -0.  0.  0. -0.]  load error  21.6 ->   0.0 kN
+  saddle friction  named: saddle friction      score   21.8 (limit 7.7) read [ 0. -0.  2.  0. -0. -0.  0.]  load error   3.5 ->   0.0 kN
+  slide friction   named: slide friction       score  118.8 (limit 7.7) read [ 0. -0. -0.  2. -0. -0.  0.]  load error  10.0 ->   0.0 kN
+  dead weight      named: dead weight          score   35.1 (limit 7.7) read [ 0. -0. -0.  0. -0. -0.  2.]  load error  17.1 ->   0.0 kN
+
+point at the centre: load error of the healthy shovel 64.2 kN
+  healthy          named: healthy              score    4.2 (limit 7.7) read [ 0.3  -0.3  -0.35  0.06 -1.88 -4.25  0.53]  load error  64.2 ->  58.5 kN
+  hoist loss       named: hoist loss           score   12.1 (limit 7.7) read [ 4.2  -0.33 -0.32  0.06 -1.92 -4.26  0.54]  load error  83.8 ->  63.5 kN
+  crowd loss       named: crowd loss           score   19.2 (limit 7.7) read [ 0.3   7.05 -0.35  0.06 -1.88 -4.28  0.53]  load error  59.5 ->  57.6 kN
+  saddle friction  named: healthy              score    7.2 (limit 7.7) read [ 0.16 -0.35  1.08  0.06 -1.87 -4.23  0.53]  load error  62.9 ->  58.5 kN
+  slide friction   named: slide friction       score   98.5 (limit 7.7) read [ 0.31 -0.75 -0.36  1.94 -1.91 -4.17  0.54]  load error  64.8 ->  58.4 kN
+  dead weight      named: dead weight          score    9.7 (limit 7.7) read [ 0.27 -0.27 -0.35  0.05 -1.5  -3.67  1.62]  load error  66.1 ->  60.4 kN
+
+point as drawn: load error of the healthy shovel 17.2 kN
+  healthy          named: healthy              score    0.2 (limit 7.7) read [ 0.14 -0.27 -0.2   0.02 -0.49  0.3   0.17]  load error  17.2 ->  16.9 kN
+  hoist loss       named: hoist loss           score   23.9 (limit 7.7) read [ 5.66 -0.28 -0.18  0.02 -0.5   0.29  0.17]  load error  44.1 ->  16.3 kN
+  crowd loss       named: crowd loss           score   24.9 (limit 7.7) read [ 0.14  7.34 -0.2   0.02 -0.49  0.27  0.17]  load error  24.3 ->  16.6 kN
+  saddle friction  named: saddle friction      score   14.4 (limit 7.7) read [ 0.13 -0.3   1.61  0.02 -0.49  0.3   0.17]  load error  14.8 ->  16.8 kN
+  slide friction   named: slide friction       score  108.3 (limit 7.7) read [ 0.14 -0.42 -0.19  1.94 -0.51  0.29  0.17]  load error  19.7 ->  16.8 kN
+  dead weight      named: dead weight          score   29.6 (limit 7.7) read [ 0.13 -0.24 -0.2   0.01 -0.27  0.5   1.9 ]  load error  17.9 ->  17.0 kN
+
+point at the outer edge: load error of the healthy shovel 20.7 kN
+  healthy          named: healthy              score    2.4 (limit 7.7) read [-0.05  0.73  0.18 -0.13 -0.66  1.84  0.31]  load error  20.7 ->  15.1 kN
+  hoist loss       named: hoist loss           score   36.8 (limit 7.7) read [ 6.85  0.74  0.17 -0.13 -0.59  1.87  0.28]  load error  38.1 ->  19.5 kN
+  crowd loss       named: crowd loss           score   33.3 (limit 7.7) read [-0.05  9.17  0.19 -0.13 -0.65  1.8   0.31]  load error  35.7 ->  14.8 kN
+  saddle friction  named: saddle friction      score   31.2 (limit 7.7) read [-0.02  0.75  2.42 -0.13 -0.65  1.83  0.31]  load error  20.7 ->  15.3 kN
+  slide friction   named: slide friction       score  127.1 (limit 7.7) read [-0.07  0.89  0.22  1.97 -0.65  1.72  0.31]  load error  23.1 ->  15.3 kN
+  dead weight      named: dead weight          score   56.1 (limit 7.7) read [-0.02  0.71  0.18 -0.13 -1.13  1.48  2.81]  load error  18.9 ->  16.2 kN
+
+twin: hoist forces differ by 0.93 kN RMS, crowd forces 0.63; the true loads differ by 34.5 (while digging 48.3)
+      same load, worn against healthy: hoist forces differ by 41.2 kN RMS; 6 s

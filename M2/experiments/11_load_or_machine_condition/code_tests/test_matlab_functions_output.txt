@@ -1,0 +1,37 @@
+      healthy_first_check              healthy                          first check motion   no load
+      healthy_second_check             healthy                          second check motion  no load
+      worn_hoist_drive_second_check    hoist loss 7 to 13 %             second check motion  no load
+      worn_crowd_drive_second_check    crowd loss 8 to 16 %             second check motion  no load
+      saddle_friction_second_check     saddle friction +40 kN m         second check motion  no load
+      slide_friction_second_check      slide friction +10 kN            second check motion  no load
+      stuck_rock_second_check          2 t of rock stuck in the dipper  second check motion  no load
+      healthy_digging                  healthy                          digging motion       digging load
+      worn_hoist_drive_digging         hoist loss 7 to 13 %             digging motion       digging load
+      worn_crowd_drive_digging         crowd loss 8 to 16 %             digging motion       digging load
+      saddle_friction_digging          saddle friction +40 kN m         digging motion       digging load
+      slide_friction_digging           slide friction +10 kN            digging motion       digging load
+      stuck_rock_digging               2 t of rock stuck in the dipper  digging motion       digging load
+      healthy_twin_load                healthy                          digging motion       twin of the digging load
+PASS  settings, drive references and load, 14 runs, 62 times: largest difference 5.3e-14
+      rope       drum travel error 1.78e-15 m, pull direction error 3.07e-14 deg -> PASS
+      rack       crowd travel error 0.00e+00 m -> PASS
+      energy     largest error 1.52e-07 of the swing of stored energy -> PASS
+      range      rope force 340.5 to 962.0 kN, bail station 8.5248 to 9.7590 m -> PASS
+      load       force error 1.38e-09 N, contact point error 1.33e-15 m, moment error 6.98e-10 N m -> PASS
+PASS  signals of saddle_friction_second_check, settings of saddle_friction_second_check, planted mistake for none: failed checks []
+PASS  signals of worn_hoist_drive_digging, settings of worn_hoist_drive_digging, planted mistake for none: failed checks []
+PASS  signals of stuck_rock_digging, settings of stuck_rock_digging, planted mistake for none: failed checks []
+PASS  signals of healthy_twin_load, settings of healthy_twin_load, planted mistake for none: failed checks []
+PASS  signals of saddle_friction_second_check, settings of saddle_friction_second_check, planted mistake for rope_path: failed checks ['rope_path']
+PASS  signals of worn_hoist_drive_digging, settings of worn_hoist_drive_digging, planted mistake for rack_path: failed checks ['rack_path']
+PASS  signals of worn_hoist_drive_digging, settings of worn_hoist_drive_digging, planted mistake for energy: failed checks ['energy']
+PASS  signals of saddle_friction_second_check, settings of saddle_friction_second_check, planted mistake for pull_and_range: failed checks ['rope_path', 'pull_and_range']
+PASS  signals of stuck_rock_digging, settings of stuck_rock_digging, planted mistake for load: failed checks ['load']
+PASS  signals of healthy_twin_load, settings of healthy_twin_load, planted mistake for load: failed checks ['load']
+PASS  signals of stuck_rock_digging, settings of stuck_rock_digging, planted mistake for load: failed checks ['energy', 'load']
+PASS  signals of worn_hoist_drive_digging, settings of healthy_digging, planted mistake for energy: failed checks ['energy']
+PASS  signals of saddle_friction_second_check, settings of healthy_second_check, planted mistake for energy: failed checks ['energy']
+PASS  signals of stuck_rock_digging, settings of healthy_digging, planted mistake for energy: failed checks ['energy']
+PASS  signals of healthy_twin_load, settings of healthy_digging, planted mistake for load: failed checks ['load']
+PASS  signals of worn_hoist_drive_digging, settings of healthy_twin_load, planted mistake for load: failed checks ['energy', 'load']
+CODE TEST: PASS
