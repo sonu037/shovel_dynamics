@@ -791,7 +791,7 @@ M5/experiments/01_which_motor_signals/draw_results.py,M5,WHICH-MOTOR-SIGNALS,scr
 M5/experiments/01_which_motor_signals/locked_files_md5.txt,M5,WHICH-MOTOR-SIGNALS,other,2290,bbac1f27e354d4fe50b9963433eda03e1d831a6a,,701ceb3,2026-12-24
 M5/experiments/01_which_motor_signals/look_at_october_recordings.py,M5,WHICH-MOTOR-SIGNALS,script,1266,4f24a3ee878fa7f05a74e25c766321915aedb282,,b4d9e38,2026-12-24
 M5/experiments/01_which_motor_signals/look_at_october_recordings_output.txt,M5,WHICH-MOTOR-SIGNALS,log,624,2fb2341c6ed195768a59583fb1022b62af4b43b8,,b4d9e38,2026-12-24
-M5/experiments/01_which_motor_signals/results.md,M5,WHICH-MOTOR-SIGNALS,results-md,10568,ddb86907df6c8b025af20d0550f8cbd8e328dd30,,b4d9e38,2026-12-24
+M5/experiments/01_which_motor_signals/results.md,M5,WHICH-MOTOR-SIGNALS,results-md,10570,27424d9b5707dacf4b42f5ccb3518a0c4ce17f7d,,b4d9e38,2026-12-24
 M5/experiments/01_which_motor_signals/results/figure_1_which_signals_are_enough.png,M5,WHICH-MOTOR-SIGNALS,figure,200390,d2f3effd7bc1f09b0ecdf9d5c806f0bb81aabbf8,,b4d9e38,2026-12-24
 M5/experiments/01_which_motor_signals/results/figure_2_what_a_missing_piece_of_data_costs.png,M5,WHICH-MOTOR-SIGNALS,figure,238446,b9a26b6de1c47837b6636cf5d315ce3736c0fc3f,,b4d9e38,2026-12-24
 M5/experiments/01_which_motor_signals/results/figure_3_digging_force_read_from_the_motor.png,M5,WHICH-MOTOR-SIGNALS,figure,204367,2fb1014c49a151b086e24f1a3bb6c62267b4cd59,,b4d9e38,2026-12-24
