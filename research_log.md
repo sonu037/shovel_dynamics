@@ -3243,6 +3243,23 @@ not deleted, with the supersession recorded in place.
 **Next step:** audit of this experiment; then a second type of machine and data with a measured force.
 
 ---
+## 2026-12-24 (Phase 3) — Load or machine condition: can the shovel tell its own wear from the load?
+
+**What was done:**
+- Plan with fixed limits, approved by Suhail (05:02 UTC), locked and pushed in `c00d1bb` before the first calculation. Audited rope and rack model used unchanged.
+- 3,600 random shovels in Python and 14 cases in Simscape. The files of the first Simscape run were lost with the MATLAB Online session (mistake of Claude). Suhail approved one repeat; nothing had been judged before.
+- Judged by the locked script: 100 checks, 0 failed, all predictions hold. Separate code gives the same answers.
+
+**Key result:** (simulation, `M2/experiments/11_load_or_machine_condition/results.md`)
+- While digging: no. A worn and a healthy shovel with loads 34.5 kN apart give the same two drive forces within 1 kN.
+- Empty dipper: the answer does not count. 32 of 400 healthy shovels gave a false alarm, more than the rule allows, although all five changes were found in time.
+- Correcting the load helps for the drive losses and for stuck rock, not for the two frictions.
+
+**Decisions & why:** the limit for false alarms was not changed after the result. Raw files (68 MB) stay out of git because of its size limit.
+
+**Next step:** audit; then, only with a new approval, a repeat of the random shovels with an alarm limit set on many more healthy shovels. The day-to-day friction change of a real healthy shovel is the missing number.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
