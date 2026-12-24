@@ -1,0 +1,8 @@
+Build receipt: motor_and_drive.slx (hoist and crowd motors with their drives)
+Built:   2026-12-24 09:28:25 UTC
+MATLAB:  26.2.0.3476561 (R2026b) Update 3
+Script:  M5/scripts/which_motor_signals/build_motor_and_drive_model.m  MD5 abca4fd27353225bac823589dacb906d
+Script:  M5/scripts/which_motor_signals/drive_control.m  MD5 8cd3c6803c7c023c64cd8c2d6e34664b
+Script:  M5/scripts/which_motor_signals/motor_field_change.m  MD5 99e7fc325964d95e1cbe794328cfb815
+Script:  M5/scripts/which_motor_signals/motor_current_and_torque.m  MD5 2e57c98f009d8365eabcf327ff5e5522
+Output:  motor_and_drive.slx  MD5 aabe35e48809ec5625cb9e11c825f1d3

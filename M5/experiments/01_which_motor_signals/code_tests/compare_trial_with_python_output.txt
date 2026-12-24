@@ -1,0 +1,5 @@
+hoist, drive without heat correction: largest difference of current 1.1e-06, voltage 2.0e-06, torque value of the drive 6.7e-07, true torque 4.7e-07
+hoist, drive with heat correction: largest difference of current 1.1e-06, voltage 1.9e-06, torque value of the drive 6.5e-07, true torque 4.7e-07
+crowd, drive without heat correction: largest difference of current 5.1e-07, voltage 6.6e-07, torque value of the drive 3.7e-07, true torque 5.2e-08
+crowd, drive with heat correction: largest difference of current 5.1e-07, voltage 6.6e-07, torque value of the drive 3.6e-07, true torque 5.3e-08
+CODE TEST: PASS (limit 0.005 of the rated value, worst 2.0e-06)

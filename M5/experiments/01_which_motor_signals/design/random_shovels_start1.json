@@ -1,0 +1,453 @@
+{
+ "ways": {
+  "one cable": {
+   "motor part only": {
+    "passed": 7,
+    "shovels": 400,
+    "low": 0.008502182660789141,
+    "high": 0.03567751551790271,
+    "enough": false,
+    "middle": 24.33754802811601,
+    "ninety": 42.53250346145006
+   },
+   "with a shovel model that has small errors": {
+    "passed": 7,
+    "shovels": 400,
+    "low": 0.008502182660789141,
+    "high": 0.03567751551790271,
+    "enough": false,
+    "middle": 25.20754991000668,
+    "ninety": 42.401589943781154
+   },
+   "hoist motor only": {
+    "passed": 103,
+    "shovels": 400,
+    "low": 0.2170975795094459,
+    "high": 0.30251605118139924,
+    "enough": false,
+    "middle": 14.903373536318615,
+    "ninety": 30.074817065571057
+   },
+   "crowd motor only": {
+    "passed": 69,
+    "shovels": 400,
+    "low": 0.13863464284363428,
+    "high": 0.21259613674915653,
+    "enough": false,
+    "middle": 15.609084327961801,
+    "ninety": 34.84503838030896
+   }
+  },
+  "one cable, push or pull known": {
+   "motor part only": {
+    "passed": 17,
+    "shovels": 400,
+    "low": 0.02670146955162519,
+    "high": 0.06700259659708263,
+    "enough": false,
+    "middle": 19.629930514150757,
+    "ninety": 34.77038883661882
+   },
+   "with a shovel model that has small errors": {
+    "passed": 15,
+    "shovels": 400,
+    "low": 0.022854824841380277,
+    "high": 0.06094436771332434,
+    "enough": false,
+    "middle": 20.077991887622133,
+    "ninety": 35.14248802393215
+   },
+   "hoist motor only": {
+    "passed": 103,
+    "shovels": 400,
+    "low": 0.2170975795094459,
+    "high": 0.30251605118139924,
+    "enough": false,
+    "middle": 14.903373536318615,
+    "ninety": 30.074817065571057
+   },
+   "crowd motor only": {
+    "passed": 159,
+    "shovels": 400,
+    "low": 0.3507344059122796,
+    "high": 0.446215685410655,
+    "enough": false,
+    "middle": 11.023925926538446,
+    "ninety": 19.8375724939194
+   }
+  },
+  "torque value of the drive": {
+   "motor part only": {
+    "passed": 224,
+    "shovels": 400,
+    "low": 0.511011885079453,
+    "high": 0.6078465980485853,
+    "enough": false,
+    "middle": 9.097068564508685,
+    "ninety": 21.436991831335828
+   },
+   "with a shovel model that has small errors": {
+    "passed": 202,
+    "shovels": 400,
+    "low": 0.4561884685810796,
+    "high": 0.5537164050129236,
+    "enough": false,
+    "middle": 9.948732776750795,
+    "ninety": 21.50227754991643
+   },
+   "hoist motor only": {
+    "passed": 240,
+    "shovels": 400,
+    "low": 0.5512581652462732,
+    "high": 0.6468393066337906,
+    "enough": false,
+    "middle": 8.155199009788452,
+    "ninety": 20.476858853012
+   },
+   "crowd motor only": {
+    "passed": 397,
+    "shovels": 400,
+    "low": 0.9781838919722998,
+    "high": 0.9974461570370148,
+    "enough": true,
+    "middle": 2.742569364704367,
+    "ninety": 6.375363956629678
+   }
+  },
+  "torque value, corrected afterwards for heat": {
+   "motor part only": {
+    "passed": 365,
+    "shovels": 400,
+    "low": 0.88073860783094,
+    "high": 0.9364134636743233,
+    "enough": false,
+    "middle": 3.7311372155975877,
+    "ninety": 9.255281078521012
+   },
+   "with a shovel model that has small errors": {
+    "passed": 329,
+    "shovels": 400,
+    "low": 0.7820396924303856,
+    "high": 0.8568246543828204,
+    "enough": false,
+    "middle": 5.298820168897997,
+    "ninety": 11.630421418611379
+   },
+   "hoist motor only": {
+    "passed": 366,
+    "shovels": 400,
+    "low": 0.8835671614656891,
+    "high": 0.938537346836576,
+    "enough": false,
+    "middle": 3.4409952072832914,
+    "ninety": 8.979552693089108
+   },
+   "crowd motor only": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 1.348773022483091,
+    "ninety": 2.2518822770889635
+   }
+  },
+  "currents and voltages": {
+   "motor part only": {
+    "passed": 385,
+    "shovels": 400,
+    "low": 0.9390556322866757,
+    "high": 0.9771451751586198,
+    "enough": true,
+    "middle": 3.511951758826129,
+    "ninety": 7.041890108581373
+   },
+   "with a shovel model that has small errors": {
+    "passed": 350,
+    "shovels": 400,
+    "low": 0.8389801748486139,
+    "high": 0.9038853447016257,
+    "enough": false,
+    "middle": 5.443873252827759,
+    "ninety": 10.466153194034257
+   },
+   "hoist motor only": {
+    "passed": 385,
+    "shovels": 400,
+    "low": 0.9390556322866757,
+    "high": 0.9771451751586198,
+    "enough": true,
+    "middle": 2.8653787864291234,
+    "ninety": 6.663802361991404
+   },
+   "crowd motor only": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 1.6163917158854684,
+    "ninety": 2.41708346480121
+   }
+  },
+  "torque value of a drive that corrects for heat": {
+   "motor part only": {
+    "passed": 394,
+    "shovels": 400,
+    "low": 0.9676649364884468,
+    "high": 0.993107802129863,
+    "enough": true,
+    "middle": 3.4278256310700073,
+    "ninety": 7.036616386339815
+   },
+   "with a shovel model that has small errors": {
+    "passed": 361,
+    "shovels": 400,
+    "low": 0.8694870411682052,
+    "high": 0.9278552831490519,
+    "enough": false,
+    "middle": 5.020772326990012,
+    "ninety": 9.961758444710485
+   },
+   "hoist motor only": {
+    "passed": 396,
+    "shovels": 400,
+    "low": 0.9745730330055918,
+    "high": 0.9961045792067212,
+    "enough": true,
+    "middle": 3.0883919704564757,
+    "ninety": 6.7792698963035845
+   },
+   "crowd motor only": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 1.3808169919028364,
+    "ninety": 2.2557326794927617
+   }
+  }
+ },
+ "shovel model alone": {
+  "passed": 394,
+  "shovels": 400,
+  "low": 0.9676649364884468,
+  "high": 0.993107802129863,
+  "enough": true,
+  "middle": 3.5403003522426646,
+  "ninety": 7.438349716486885
+ },
+ "missing": {
+  "nothing missing": {
+   "without it": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 1.4905242273714514,
+    "ninety": 2.5081571368136544
+   },
+   "after the empty dipper": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 1.5035808366339833,
+    "ninety": 2.5240494625268903
+   },
+   "verdict": "not needed"
+  },
+  "gear ratio, drum radius, rope parts or pole number": {
+   "without it": {
+    "passed": 29,
+    "shovels": 400,
+    "low": 0.05095018845006176,
+    "high": 0.1021831192626652,
+    "enough": false,
+    "middle": 31.751194861572195,
+    "ninety": 64.9627096630033
+   },
+   "after the empty dipper": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 1.5892431876969542,
+    "ninety": 2.6460308879477568
+   },
+   "verdict": "useful, repaired by the empty dipper"
+  },
+  "temperature of the rotor": {
+   "without it": {
+    "passed": 220,
+    "shovels": 400,
+    "low": 0.5010000980193108,
+    "high": 0.5980486379207213,
+    "enough": false,
+    "middle": 9.11306466837102,
+    "ninety": 21.16003008318834
+   },
+   "after the empty dipper": {
+    "passed": 104,
+    "shovels": 400,
+    "low": 0.2194409481918117,
+    "high": 0.30512511929603503,
+    "enough": false,
+    "middle": 15.049338046586861,
+    "ninety": 28.883198831898962
+   },
+   "verdict": "must"
+  },
+  "inertia of motor and gears": {
+   "without it": {
+    "passed": 375,
+    "shovels": 400,
+    "low": 0.9093652829110908,
+    "high": 0.9573111565641887,
+    "enough": true,
+    "middle": 3.081061144023689,
+    "ninety": 7.808410170193464
+   },
+   "after the empty dipper": {
+    "passed": 349,
+    "shovels": 400,
+    "low": 0.8362337983417458,
+    "high": 0.9016792844114923,
+    "enough": false,
+    "middle": 3.767231849493384,
+    "ninety": 11.973316696816394
+   },
+   "verdict": "not needed"
+  },
+  "loss in the gears": {
+   "without it": {
+    "passed": 304,
+    "shovels": 400,
+    "low": 0.7157987516945628,
+    "high": 0.7992546751936034,
+    "enough": false,
+    "middle": 5.641669917774164,
+    "ninety": 12.790374936820285
+   },
+   "after the empty dipper": {
+    "passed": 353,
+    "shovels": 400,
+    "low": 0.847244320271723,
+    "high": 0.9104785096695212,
+    "enough": false,
+    "middle": 4.776833946012512,
+    "ninety": 10.489991623644226
+   },
+   "verdict": "must"
+  },
+  "clocks 0.1 s apart": {
+   "without it": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 3.905405374172526,
+    "ninety": 4.93559282650628
+   },
+   "after the empty dipper": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 3.9027961208135684,
+    "ninety": 4.937597105209247
+   },
+   "verdict": "not needed"
+  },
+  "clocks 0.3 s apart": {
+   "without it": {
+    "passed": 188,
+    "shovels": 400,
+    "low": 0.42160601793747937,
+    "high": 0.5189647404985014,
+    "enough": false,
+    "middle": 10.199412410574439,
+    "ninety": 12.738949470392967
+   },
+   "after the empty dipper": {
+    "passed": 188,
+    "shovels": 400,
+    "low": 0.42160601793747937,
+    "high": 0.5189647404985014,
+    "enough": false,
+    "middle": 10.204152185915678,
+    "ninety": 12.714927285405725
+   },
+   "verdict": "must"
+  },
+  "only 1 reading per second, held": {
+   "without it": {
+    "passed": 43,
+    "shovels": 400,
+    "low": 0.08079329401678037,
+    "high": 0.14167412885396896,
+    "enough": false,
+    "middle": 17.111677445292067,
+    "ninety": 21.356022029347635
+   },
+   "after the empty dipper": {
+    "passed": 43,
+    "shovels": 400,
+    "low": 0.08079329401678037,
+    "high": 0.14167412885396896,
+    "enough": false,
+    "middle": 16.99621471480443,
+    "ninety": 21.38375432992608
+   },
+   "verdict": "must"
+  },
+  "only 1 reading per second, straight lines": {
+   "without it": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 3.1721649376022567,
+    "ninety": 4.738354255248164
+   },
+   "after the empty dipper": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 3.295530592771808,
+    "ninety": 4.828601907547693
+   },
+   "verdict": "not needed"
+  },
+  "factor of the current sensor, 18 % low": {
+   "without it": {
+    "passed": 0,
+    "shovels": 400,
+    "low": 0.0,
+    "high": 0.009512640599680667,
+    "enough": false,
+    "middle": 28.23834775045075,
+    "ninety": 38.1907538038199
+   },
+   "after the empty dipper": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 1.8370487863791924,
+    "ninety": 3.0543218702280446
+   },
+   "verdict": "useful, repaired by the empty dipper"
+  }
+ }
+}

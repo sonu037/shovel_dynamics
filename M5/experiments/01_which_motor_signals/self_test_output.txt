@@ -1,0 +1,71 @@
+  PASS  digging_cold hoist shovel                    the motor got the force and speed of the saved shovel run, largest difference 8e-15
+  PASS  digging_cold hoist Python                    largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  digging_cold hoist_heat_corrected shovel     the motor got the force and speed of the saved shovel run, largest difference 8e-15
+  PASS  digging_cold hoist_heat_corrected Python     largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  digging_cold crowd shovel                    the motor got the force and speed of the saved shovel run, largest difference 7e-15
+  PASS  digging_cold crowd Python                    largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  digging_cold crowd_heat_corrected shovel     the motor got the force and speed of the saved shovel run, largest difference 7e-15
+  PASS  digging_cold crowd_heat_corrected Python     largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  digging_hot hoist shovel                     the motor got the force and speed of the saved shovel run, largest difference 8e-15
+  PASS  digging_hot hoist Python                     largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  digging_hot hoist_heat_corrected shovel      the motor got the force and speed of the saved shovel run, largest difference 8e-15
+  PASS  digging_hot hoist_heat_corrected Python      largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  digging_hot crowd shovel                     the motor got the force and speed of the saved shovel run, largest difference 7e-15
+  PASS  digging_hot crowd Python                     largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  digging_hot crowd_heat_corrected shovel      the motor got the force and speed of the saved shovel run, largest difference 7e-15
+  PASS  digging_hot crowd_heat_corrected Python      largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  empty_cold hoist shovel                      the motor got the force and speed of the saved shovel run, largest difference 2e-15
+  PASS  empty_cold hoist Python                      largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  empty_cold hoist_heat_corrected shovel       the motor got the force and speed of the saved shovel run, largest difference 2e-15
+  PASS  empty_cold hoist_heat_corrected Python       largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  empty_cold crowd shovel                      the motor got the force and speed of the saved shovel run, largest difference 3e-15
+  PASS  empty_cold crowd Python                      largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  empty_cold crowd_heat_corrected shovel       the motor got the force and speed of the saved shovel run, largest difference 3e-15
+  PASS  empty_cold crowd_heat_corrected Python       largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  empty_hot hoist shovel                       the motor got the force and speed of the saved shovel run, largest difference 2e-15
+  PASS  empty_hot hoist Python                       largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  empty_hot hoist_heat_corrected shovel        the motor got the force and speed of the saved shovel run, largest difference 2e-15
+  PASS  empty_hot hoist_heat_corrected Python        largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  empty_hot crowd shovel                       the motor got the force and speed of the saved shovel run, largest difference 3e-15
+  PASS  empty_hot crowd Python                       largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  empty_hot crowd_heat_corrected shovel        the motor got the force and speed of the saved shovel run, largest difference 3e-15
+  PASS  empty_hot crowd_heat_corrected Python        largest difference from Python: i 0e+00, v 0e+00, inside 0e+00, true 0e+00 (0.005)
+  PASS  digging_cold, six ways                       load error (prediction): 39.85 (39.85), 36.65 (36.65), 24.24 (24.24), 6.21 (6.21), 4.62 (4.62), 3.11 (3.11)
+  PASS  digging_hot, six ways                        load error (prediction): 27.68 (27.68), 22.58 (22.58), 8.02 (8.02), 4.05 (4.05), 5.46 (5.46), 2.92 (2.92)
+  PASS  empty_cold, six ways                         load error (prediction): 34.33 (34.33), 23.38 (23.38), 8.53 (8.53), 1.88 (1.88), 3.58 (3.58), 3.77 (3.77)
+  PASS  empty_hot, six ways                          load error (prediction): 32.43 (32.43), 20.35 (20.35), 11.17 (11.17), 1.83 (1.83), 3.44 (3.44), 3.76 (3.76)
+  PASS  one cable                                    7 of 400 shovels pass (0 to 15), middle 24.3 (23.8)
+  PASS  one cable, push or pull known                17 of 400 shovels pass (7 to 28), middle 19.6 (19.8)
+  PASS  torque value of the drive                    224 of 400 shovels pass (191 to 267), middle 9.1 (8.8)
+  PASS  torque value, corrected afterwards for heat  365 of 400 shovels pass (344 to 389), middle 3.7 (3.8)
+  PASS  currents and voltages                        385 of 400 shovels pass (378 to 398), middle 3.5 (3.6)
+  PASS  torque value of a drive that corrects for heat 394 of 400 shovels pass (388 to 400), middle 3.4 (3.4)
+  PASS  missing: nothing missing                     400 of 400 shovels pass (397 to 400), middle 1.5 (1.5)
+  PASS  missing: gear ratio, drum radius, rope parts or pole number 29 of 400 shovels pass (13 to 40), middle 31.8 (33.6)
+  PASS  missing: temperature of the rotor            220 of 400 shovels pass (193 to 274), middle 9.1 (8.6)
+  PASS  missing: inertia of motor and gears          375 of 400 shovels pass (358 to 384), middle 3.1 (2.9)
+  PASS  missing: loss in the gears                   304 of 400 shovels pass (290 to 335), middle 5.6 (6.0)
+  PASS  missing: clocks 0.1 s apart                  400 of 400 shovels pass (397 to 400), middle 3.9 (3.9)
+  PASS  missing: clocks 0.3 s apart                  188 of 400 shovels pass (161 to 231), middle 10.2 (10.0)
+  PASS  missing: only 1 reading per second, held     43 of 400 shovels pass (27 to 69), middle 17.1 (16.8)
+  PASS  missing: only 1 reading per second, straight lines 400 of 400 shovels pass (396 to 400), middle 3.2 (3.1)
+  PASS  missing: factor of the current sensor, 18 % low 0 of 400 shovels pass (0 to 3), middle 28.2 (27.9)
+  PASS  nothing missing, after empty dipper          400 of 400 shovels pass (397 to 400), middle 1.5 (1.5)
+  PASS  gear ratio, drum radius, rope parts or pole number, after empty dipper 400 of 400 shovels pass (397 to 400), middle 1.6 (1.6)
+  PASS  temperature of the rotor, after empty dipper 104 of 400 shovels pass (88 to 156), middle 15.0 (14.2)
+  PASS  inertia of motor and gears, after empty dipper 349 of 400 shovels pass (315 to 357), middle 3.8 (3.8)
+  PASS  loss in the gears, after empty dipper        353 of 400 shovels pass (340 to 370), middle 4.8 (5.0)
+  PASS  clocks 0.1 s apart, after empty dipper       400 of 400 shovels pass (397 to 400), middle 3.9 (3.9)
+  PASS  clocks 0.3 s apart, after empty dipper       188 of 400 shovels pass (162 to 231), middle 10.2 (10.0)
+  PASS  only 1 reading per second, held, after empty dipper 43 of 400 shovels pass (28 to 69), middle 17.0 (16.8)
+  PASS  only 1 reading per second, straight lines, after empty dipper 400 of 400 shovels pass (396 to 400), middle 3.3 (3.2)
+  PASS  factor of the current sensor, 18 % low, after empty dipper 400 of 400 shovels pass (397 to 400), middle 1.8 (1.9)
+  -> 62 checks, failed: []
+Planted mistakes, each must be caught by the named check
+  PASS  hoist current 1 % too large, hot digging: caught by ['digging_hot hoist Python', 'digging_hot, six ways']
+  PASS  voltage 1 % too large, hot digging: caught by ['digging_hot hoist Python', 'digging_hot, six ways']
+  PASS  torque value of the crowd drive without its sign: caught by ['digging_cold crowd Python', 'digging_cold, six ways']
+  PASS  shovel run shifted by 0.01 s: caught by ['digging_cold crowd shovel']
+  PASS  drive without instead of with heat correction: caught by ['empty_hot hoist_heat_corrected Python', 'empty_hot, six ways']
+  PASS  the rules on six made-up outcomes: ['ENOUGH', 'NOT ENOUGH', 'NOT SETTLED', 'not ne', 'useful', 'MUST']
+SELF-TEST: PASS
