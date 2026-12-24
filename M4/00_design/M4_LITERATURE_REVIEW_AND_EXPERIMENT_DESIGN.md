@@ -208,7 +208,7 @@ $$\operatorname{plim}_{N \to \infty} \boldsymbol{\hat{\theta}}_{\mathrm{IV}} = \
 | **Swevers1997** | Swevers et al. (1997), *IEEE Trans. Robot. Autom.*, 13(5):730–740 | Regressor condition number $\kappa(\mathbf{Y})^2$ noise amplification and periodic trajectory optimization. |
 | **Harnefors1996** | Harnefors (1996), *IEEE Trans. Ind. Electron.* | Resolver trigonometric decoding, Type-II tracking loop dynamics, and quantization noise models. |
 | **Sun2018** | Sun, Du, Wang, Luan & Li (2018), *Shock and Vibration* | AC electric mining shovel electromechanical drive torque harmonics and gear transmission ripple. |
-| **Hu2025** | Hu, Lin, Gong, He, Pang & Song (2025), *Struct. Multidiscip. Optim.*, 68:101 | Concurrent mining shovel parameter identification under external disturbances. |
+| **Hu2025** | Hu, Lin, Gong, He, Pang & Song (2025), *Struct. Multidiscip. Optim.*, 68:101 | Mining shovel parameter identification with an empty dipper; the disturbances are noise added to simulated signals, not digging loads. |
 
 ---
 
