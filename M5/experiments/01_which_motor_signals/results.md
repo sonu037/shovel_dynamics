@@ -152,7 +152,7 @@ If the drive does not correct for heat, currents and voltages are the way out: t
 - `test_plan.md`, `locked_files_md5.txt`, `design/`: plan, locked files, calculation and predictions. `run_record.md`: what ran when.
 - `comparison_output.txt`: judged by the locked script. `separate_check_output.txt`: the separate check.
 - `results/`: logs, random shovels, figures. Model: `M5/model/motor_and_drive.slx`, built by `M5/scripts/which_motor_signals/`.
-- **Raw data, 67 MB, not on GitHub because of its size limits:** the four run files are kept in the project folder, "01 Which motor signals are enough".
+- **Raw data, 67 MB, not on GitHub because of its size limits:** the four run files are kept in the project folder, "M5 - Which motor signals are enough".
   `results/raw_files_md5.txt` has their checksums. Put them into `results/` to run the scripts again. The two saved shovel runs belong to
   `M2/experiments/11_load_or_machine_condition`.
 - Written after the lock: `draw_results.py`, `look_at_october_recordings.py`. The older motor work of M5 was not used or changed.
