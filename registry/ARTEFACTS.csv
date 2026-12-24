@@ -784,6 +784,13 @@ M4/scripts/run_MS04P06_HeldOutValidation.py,M4,MS04P06,script,13196,49d7f2a96969
 M4/scripts/run_MS04_IND1_noise_on_P08B.m,M4,MS04-IND1,script,13003,08c105f029de83806ce9f1eb9544dd7c0179f547,,1afd1e3,2026-11-18
 M4_README.md,(root),,document,14894,ba80ed40a5f9cd8ba94079de408ee49c83ef1255,,6d3f1e3,2026-11-17
 M5/00_design/MS05_SPECIFICATION.md,M5,MS05-SUITE,document,8973,d248f6d93e2076c8401d7654575c67e971de17e7,,d5d4c7a,2026-11-16
+M5/audit/which_motor_signals_audit_2026-12-24/AUDIT.md,M5,MS05-SUITE,audit-record,13795,8f69e9be6bb750a7667bdda5fd0289a352f8c4ba,,41c4215,2026-12-24
+M5/audit/which_motor_signals_audit_2026-12-24/diagnostics.py,M5,MS05-SUITE,script,10117,66775b8fe32980dd245ce17227c40e7f89be8627,,41c4215,2026-12-24
+M5/audit/which_motor_signals_audit_2026-12-24/diagnostics_output.txt,M5,MS05-SUITE,log,7900,6c3308de748323e5c6371eb57c0171dfc023f765,,41c4215,2026-12-24
+M5/audit/which_motor_signals_audit_2026-12-24/other_errors_on_the_simulink_runs.py,M5,MS05-SUITE,script,4775,d04613c143ffe920ac10294cf2b3a96aed98b89a,,41c4215,2026-12-24
+M5/audit/which_motor_signals_audit_2026-12-24/other_errors_on_the_simulink_runs_output.txt,M5,MS05-SUITE,log,2019,3de7e5c1014ed6a5666565bfb83d69905486a3d3,,41c4215,2026-12-24
+M5/audit/which_motor_signals_audit_2026-12-24/recompute_from_saved_files.py,M5,MS05-SUITE,script,12221,0375ab4dc99b59deb84177ec1f0490f0d2ab626a,,41c4215,2026-12-24
+M5/audit/which_motor_signals_audit_2026-12-24/recompute_from_saved_files_output.txt,M5,MS05-SUITE,log,4147,1633268da3b38d05892d06a34da52229b6ab3585,,41c4215,2026-12-24
 M5/experiments/01_which_motor_signals/code_tests/compare_trial_with_python.py,M5,WHICH-MOTOR-SIGNALS,script,1784,8c4cdc6b24b712af80e107848f784f48ee2816a1,,701ceb3,2026-12-24
 M5/experiments/01_which_motor_signals/code_tests/compare_trial_with_python_output.txt,M5,WHICH-MOTOR-SIGNALS,log,654,065dffb1a82fe55887feda80281e406b5c252811,,701ceb3,2026-12-24
 M5/experiments/01_which_motor_signals/compare_with_predictions.py,M5,WHICH-MOTOR-SIGNALS,script,10158,968d7591d8f3e2060f9085d50f02a89cd14baa3b,,701ceb3,2026-12-24
@@ -799,7 +806,7 @@ M5/experiments/01_which_motor_signals/draw_results.py,M5,WHICH-MOTOR-SIGNALS,scr
 M5/experiments/01_which_motor_signals/locked_files_md5.txt,M5,WHICH-MOTOR-SIGNALS,other,2290,bbac1f27e354d4fe50b9963433eda03e1d831a6a,,701ceb3,2026-12-24
 M5/experiments/01_which_motor_signals/look_at_october_recordings.py,M5,WHICH-MOTOR-SIGNALS,script,1266,4f24a3ee878fa7f05a74e25c766321915aedb282,,b4d9e38,2026-12-24
 M5/experiments/01_which_motor_signals/look_at_october_recordings_output.txt,M5,WHICH-MOTOR-SIGNALS,log,624,2fb2341c6ed195768a59583fb1022b62af4b43b8,,b4d9e38,2026-12-24
-M5/experiments/01_which_motor_signals/results.md,M5,WHICH-MOTOR-SIGNALS,results-md,10570,27424d9b5707dacf4b42f5ccb3518a0c4ce17f7d,,b4d9e38,2026-12-24
+M5/experiments/01_which_motor_signals/results.md,M5,WHICH-MOTOR-SIGNALS,results-md,12711,d4eea77bde74e3acb8a26345e957ba6af66edafe,,b4d9e38,2026-12-24
 M5/experiments/01_which_motor_signals/results/figure_1_which_signals_are_enough.png,M5,WHICH-MOTOR-SIGNALS,figure,200390,d2f3effd7bc1f09b0ecdf9d5c806f0bb81aabbf8,,b4d9e38,2026-12-24
 M5/experiments/01_which_motor_signals/results/figure_2_what_a_missing_piece_of_data_costs.png,M5,WHICH-MOTOR-SIGNALS,figure,238446,b9a26b6de1c47837b6636cf5d315ce3736c0fc3f,,b4d9e38,2026-12-24
 M5/experiments/01_which_motor_signals/results/figure_3_digging_force_read_from_the_motor.png,M5,WHICH-MOTOR-SIGNALS,figure,204367,2fb1014c49a151b086e24f1a3bb6c62267b4cd59,,b4d9e38,2026-12-24
@@ -866,7 +873,7 @@ assets/README.md,assets,,document,540,4fc6c8ff33f59cee9f744127e78dc12174ad0e41,,
 assets/logos/iitkharagpurlogo.png,assets,,other,55112,0aa5e3ddff212ac1b70415f00567b81a8a254078,,fdc6bb6,2026-07-30
 assets/logos/material_dynamics_lab_logo.png,assets,,other,19237,4ee54ee638dd5e0f7bb8d761a194b9802bdc1021,,fdc6bb6,2026-07-30
 audit_verify_readonly.m,(root),,script,23753,3cb11e356f1c7fc468d700ae93a452c9b7f615ca,,b830d54,2026-11-18
-claims.md,(root),,document,121435,798b3992f1b0256e13a8f4b4ba0fc35a56b9f2b2,,67680e6,2026-07-08
+claims.md,(root),,document,121952,f161debedddf7f3787493df066e48113e02bc0ba,,67680e6,2026-07-08
 deck/README.md,deck,PAPER1,document,3294,00b35aa9e438668883a6ba0beb24242caee5a623,,9fe1c3b,2026-12-02
 deck/build_deck.py,deck,PAPER1,script,31947,a205493a78e2a81d527d0adffcb0d47eb3399c30,,9fe1c3b,2026-12-02
 deck/figures/equations/M1_0.png,deck,PAPER1,figure,43301,f099d16834f74bd8a476da6bc8245b2c0ac04137,,7ef3f04,2026-12-02
@@ -1565,7 +1572,7 @@ reproduction/R0_2026b_M3M4/out/MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND
 reproduction/R0_2026b_M3M4/out/MS04-IND1/MS04-IND1_console.txt,reproduction,R0-M3M4-26b,other,1068,825e5f12edc4089ba362f34a8a79f7d92ff445ce,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/out/R0_batch_run_log.txt,reproduction,R0-M3M4-26b,log,5436,f81934f65a201a79e6990a9ced078cb2a9f14c93,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,247734,f6321cb307d09ca29cb1f46f37bfe9866ec17c4b,,67680e6,2026-07-08
+research_log.md,(root),,document,249108,b05b5e6acad0706656467532cffafb306f7cd136,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14
