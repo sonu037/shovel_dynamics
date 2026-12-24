@@ -81,6 +81,10 @@ FIG_RULES = [
      "unverified", "Audit of 3 Dec: paper 1 figures 1 and 4 are not drawn from data. Rebuild from RESULTS.json."),
     ("papers/paper1_identifiability_gmo/figures/fig1", "", "schematic", "Machine and abstraction drawings."),
     ("papers/paper1_identifiability_gmo/figures/fig_skeleton", "", "schematic", "Skeleton drawing."),
+    ("M5/experiments/01_which_motor_signals/results/figure_4", "", "schematic",
+     "Picture of the Simulink model, printed from MATLAB."),
+    ("M5/experiments/01_which_motor_signals/results/", "M5/experiments/01_which_motor_signals/draw_results.py", "unverified",
+     "Drawn from the run files (not in git, checksums in the folder) and the table of random shovels; no log of plotted values."),
     ("papers/paper2_electromechanical_drive/figures/", "M5/scripts/generate_paper2_figures.m", "unverified", "M5 is a frozen draft model."),
 ]
 

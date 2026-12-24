@@ -3260,6 +3260,23 @@ not deleted, with the supersession recorded in place.
 **Next step:** audit; then, only with a new approval, a repeat of the random shovels with an alarm limit set on many more healthy shovels. The day-to-day friction change of a real healthy shovel is the missing number.
 
 ---
+## 2026-12-24 (Phase 3, M5) — Which motor signals are enough to read the digging force?
+
+**What was done:**
+- Plan with fixed limits, approved by Suhail (08:48 UTC), locked and pushed in `701ceb3` before the first calculation. New motor and drive model; the frozen M5 model was not used.
+- 400 random shovels in Python and four runs in Simulink (MATLAB on the laptop), each once. The motors follow saved runs of the audited rope and rack shovel.
+- Judged by the locked script: 49 checks, 0 failed, all predictions hold. Separate code gives the same answers.
+
+**Key result:** (simulation, `M5/experiments/01_which_motor_signals/results.md`)
+- One motor cable, as recorded in October, is not enough. The torque value of the drive is not enough either if the drive does not correct for heat.
+- Currents and voltages are enough, and so is the torque value of a drive that corrects for heat. This is the motor part only.
+- With small errors of the shovel model added, no way stays below 10 % in enough shovels. A calibration is needed as well.
+
+**Decisions & why:** correcting for heat afterwards stays "not enough" although it misses by ten shovels only; the limit was fixed before. Raw files (67 MB) stay out of git because of its size limit.
+
+**Next step:** ask the team for drive recordings, temperature correction, a common clock and an empty-dipper run (list in section 8 of the results). Then an audit.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
