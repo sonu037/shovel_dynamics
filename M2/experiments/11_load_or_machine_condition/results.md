@@ -9,10 +9,15 @@
 2. **With an empty dipper, before the wear spoils the load reading: the answer does not count.** Too many healthy shovels gave
    a false alarm: 32 of 400, with an upper end of 11.1 %. The plan allows at most 10 %. All five changes were found in time among
    the random shovels, but by our own rule this may not be called a "yes".
+   *[Audit note 2026-12-24, finding 1: four of five. The hoist loss is at the limit of 10 %, because its cost was calculated with the force of the healthy drive.]*
 3. **Does correcting the load help?** Yes for a hoist loss from +3 points, a crowd loss from +8 points and stuck rock from 2.5 t.
    No for the two frictions, at every tested size.
+   *[Audit note 2026-12-24, finding 2: answer 3 is withdrawn. The formula counts a real daily change of the shovel as an error of the correction.]*
 
-**Status: Recorded. Not audited yet, so no number here may be quoted in a paper.** Plan: `test_plan.md`, approved and locked on
+**Status since 24 December 2026, 12:50 UTC: Audited with limits. Quote only what section 5 of the audit allows (`M2/audit/load_or_machine_condition_audit_2026-12-24/AUDIT.md`).** The corrections are
+dated notes in italics; nothing was deleted, and no locked file was changed.
+
+Status before the audit: Recorded. Plan: `test_plan.md`, approved and locked on
 24 Dec 2026 (commit `c00d1bb`). The random shovels ran once. The 14 Simscape cases ran twice: the files of the first run were lost
 by a mistake of Claude before anybody read an answer from them, and Suhail approved one repeat (`run_record.md`). Judged by the
 locked script `compare_with_predictions.py`; its full output is `comparison_output.txt`.
@@ -94,6 +99,9 @@ Main case. "Found" is the smallest size that is named rightly in at least 90 % o
 | Slide friction | +5 kN | 98 % (96 to 99) | 1.3 % | the same, 1.2 % |
 | Stuck rock | 2 t | 97 % (95 to 98) | 4.2 % | the same, 4.2 % |
 
+*[Audit note 2026-12-24, findings 1 and 6: the cost of the hoist and the crowd loss, here and in the table of the eight other cases, is too low by about 6 to 8 % of its value. The cost is
+a middle value: half of the shovels pay more.]*
+
 ### The false alarms
 
 ![Share of healthy shovels with a false alarm in nine cases](results/figure_3_false_alarms.png)
@@ -122,12 +130,14 @@ About 9 to 10 kN of error stays after every correction, 2.4 to 2.8 % of the larg
 when the wear costs more than about 20 kN. For small changes it makes the load worse: a hoist loss of +1 point costs 7.5 kN before
 and 9.7 kN after.
 
+*[Audit note 2026-12-24, finding 2: this whole part is withdrawn. How much a correction helps depends on what it is compared with; see the table in the audit.]*
+
 ## 5. A look back at the false alarms (not a result)
 
 Done after the answer was known, with `look_back_at_false_alarms.py`. It draws no new shovels and changes no answer.
 
 - The alarm limit of the main case is 7.65. The new healthy shovels would have needed 8.43 for 5 % false alarms. So 1,000 shovels
-  were too few to set the limit safely, or this draw was unlucky.
+  were too few to set the limit safely, or this draw was unlucky. *[Audit note 2026-12-24, finding 3: both.]*
 - All nine cases together gave 213 false alarms among 3,600, or 5.9 % (5.2 to 6.7), a little more than the planned 5 %.
 - The rule was strict: with a true rate of 6 % it fails in 17 of 100 tests, with 7 % in 45 of 100.
 - With a limit of 8.5 the same shovels give 20 false alarms, and all five changes would still be found in time. This is a lead for a new
@@ -137,10 +147,12 @@ Done after the answer was known, with `look_back_at_false_alarms.py`. It draws n
 
 - **Digging alone never shows wear.** A hoist drive that loses 6 points more is read as 48 kN of digging force that is not there, and
   nothing in the two drive forces tells us so. This holds for every model that uses only these two signals, also for a learning one,
-  unless it assumes something about the load.
+  unless it assumes something about the load. *[Audit note 2026-12-24, finding 5: this holds while the dipper is in the material. A dipper that hangs free carries no load, and that
+  part of a cycle can give the wear away.]*
 - **An empty, free motion can show wear.** In these simulations changes that cost 1 to 10 % of the largest digging force were named
   rightly. But the alarm limit has to be set with more healthy shovels before this can be called a result.
 - **The hoist drive is the weak point.** It is found only when it already costs 9.5 %, and not at all if the healthy friction varies by 20 %.
+  *[Audit note 2026-12-24, findings 1 and 7: at the limit of 10 %, not below it. With 20 % it is not found reliably up to +10 points.]*
 - **The number that decides is missing:** how much the friction of one healthy shovel changes from day to day. Only a real shovel can give it.
 
 ## 7. Checked with separate code
@@ -156,10 +168,13 @@ Done after the answer was known, with `look_back_at_false_alarms.py`. It draws n
 
 - Simulation only. The same author wrote the Simscape model, the Python model and the checks.
 - Drive losses are placeholders. The 10 % day-to-day change of healthy friction has no source, and the answer hangs on it: with 20 %
-  the hoist loss is not found at all.
+  the hoist loss is not found at all. *[Audit note 2026-12-24, finding 7: not found reliably up to +10 points.]*
 - One change at a time, empty dipper, house standing still, five minutes of check motion.
 - The outcome was expected: a trial with other random numbers was seen before the approval (section 6 of the plan).
 - The shares belong to our ranges, not to the shovels that work in mines.
+- *[Audit note 2026-12-24, findings 4, 9 and 10: the house must stand at the same angle on every day, or a small tilt looks like a change of the machine. The basic "no" of question 1 is
+  known theory (Keller 1999, Automatica). Friction of a real mining shovel has been read from free motion before (Austin et al. 2007, Journal of Field Robotics); that paper must
+  be read in full before any claim.]*
 
 ## 9. Files
 

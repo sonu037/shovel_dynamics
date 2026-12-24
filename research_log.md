@@ -3252,8 +3252,8 @@ not deleted, with the supersession recorded in place.
 
 **Key result:** (simulation, `M2/experiments/11_load_or_machine_condition/results.md`)
 - While digging: no. A worn and a healthy shovel with loads 34.5 kN apart give the same two drive forces within 1 kN.
-- Empty dipper: the answer does not count. 32 of 400 healthy shovels gave a false alarm, more than the rule allows, although all five changes were found in time.
-- Correcting the load helps for the drive losses and for stuck rock, not for the two frictions.
+- Empty dipper: the answer does not count. 32 of 400 healthy shovels gave a false alarm, more than the rule allows, although all five changes were found in time. *[Audit note 2026-12-24: four of five; the hoist loss is at the limit.]*
+- Correcting the load helps for the drive losses and for stuck rock, not for the two frictions. *[Audit note 2026-12-24: withdrawn, see the audit entry below.]*
 
 **Decisions & why:** the limit for false alarms was not changed after the result. Raw files (68 MB) stay out of git because of its size limit.
 
@@ -3275,6 +3275,24 @@ not deleted, with the supersession recorded in place.
 **Decisions & why:** correcting for heat afterwards stays "not enough" although it misses by ten shovels only; the limit was fixed before. Raw files (67 MB) stay out of git because of its size limit.
 
 **Next step:** ask the team for drive recordings, temperature correction, a common clock and an empty-dipper run (list in section 8 of the results). Then an audit.
+
+---
+## 2026-12-24 (Phase 3) — Audit of the wear test (load or machine condition)
+
+**What was done:**
+- New code counted every number again from the saved files; all are equal. What the answers depend on was tested with new random shovels (diagnostic only). No MATLAB run, no locked random shovel drawn again.
+- Audit in `M2/audit/load_or_machine_condition_audit_2026-12-24/AUDIT.md`. Suhail accepted it (card, 12:50 UTC). Corrections added as dated notes, nothing deleted.
+
+**Key result:**
+- Question 1 stands: while the dipper is in the material, the two drive forces cannot tell wear from load. In general this is known theory; our part is the size for a rope shovel.
+- The cost of a worn hoist drive was calculated with the force of the healthy drive. Calculated rightly it is at the limit of 10 %, so "found in time" is not shown for it.
+- The error after a correction was counted wrongly. Answer 3 is withdrawn.
+
+**Decisions & why:** the experiment is Audited with limits (section 5 of the audit). A new test of the daily check needs a new plan: alarm limit from many more shovels, exact cost, tilt of the house.
+
+**Limits:** the same author (Claude) designed, ran and audited the experiment.
+
+**Next step:** read Austin et al. 2007 (friction of a real mining shovel) in full.
 
 ---
 ## TEMPLATE — copy for each new session

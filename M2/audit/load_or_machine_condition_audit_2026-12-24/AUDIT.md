@@ -1,6 +1,6 @@
 # Audit of the wear test (can the shovel tell its own wear from the load?)
 
-**Draft of 24 December 2026, waits for Suhail's decision (section 6).** Tree audited: `685b605`. This draft changes nothing outside this folder.
+**Accepted by Suhail on 24 December 2026, 12:50 UTC (section 6).** Tree audited: `685b605`.
 No MATLAB run was made, and the locked random shovels were not drawn again.
 
 Experiment: `M2/experiments/11_load_or_machine_condition/` (registry id LOAD-OR-CONDITION). Calculations that go beyond a recomputation are marked *diagnostic*.
@@ -96,7 +96,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 
 What still looks open, as a lead and not as a claim: how many kN of digging force a given wear is mistaken for on a rope shovel, and how small a change can be named between two days.
 
-## 4. Lines to correct (proposed; to be added as dated notes after the decision, nothing deleted, locked files not edited)
+## 4. Lines corrected (added as dated notes after the decision, nothing deleted, locked files not edited)
 
 | Where | Printed | Note | Finding |
 |---|---|---|---|
@@ -126,7 +126,8 @@ Not quotable: every *diagnostic*, the cost of hoist and crowd losses from the ra
 
 ## 6. Decision
 
-Open. Suhail decides on a card in the project thread.
+Suhail chose "Accept the audit", with its corrections, on a card in the project thread on 24 December 2026, 12:50:03 UTC. The experiment is **Audited with limits**.
+The corrections of section 4 were added on the same day. Putting them on GitHub needs a separate yes.
 
 ## 7. Follow-up (nothing starts without a plan approved by Suhail)
 
