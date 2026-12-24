@@ -1,0 +1,46 @@
+1. FILES AND LOCK
+  equal      24 locked files (24), changed since: none
+  equal      git: no locked file differs from commit 701ceb3
+  equal      4 run files (4) against raw_files_md5.txt, different: none
+2. RANDOM SHOVELS, start 202612240848: counted again from the saved table
+  equal      400 shovels, 400 different ones, all numbers finite
+  equal      fewest shovels that must pass, from the 95 % interval: 372 (372)
+  equal      one cable: 8 pass (1.0 to 3.9 %), middle 25.02, nine of ten below 43.77
+  equal      one cable, push or pull known: 19 pass (3.1 to 7.3 %), middle 19.81, nine of ten below 35.07
+  equal      torque value of the drive: 244 pass (56.1 to 65.7 %), middle 8.14, nine of ten below 19.46
+  equal      torque value, corrected afterwards: 362 pass (87.2 to 93.0 %), middle 3.75, nine of ten below 9.45
+  equal      currents and voltages: 381 pass (92.7 to 96.9 %), middle 3.71, nine of ten below 7.77
+  equal      torque value, drive corrects for heat: 388 pass (94.8 to 98.3 %), middle 3.55, nine of ten below 6.97
+  equal      torque value, only hoist in error 262, only crowd 397 (262, 397)
+  equal      with small errors of the shovel model: 333 (79, 87), 349 (84, 90), exact drive forces 381 (93, 97)
+  equal      exact drive forces, exact shovel model: 400 (400), largest error 4.4e-14 %
+  equal      best way with small errors of the shovel model: 349 (349)
+  equal      missing: nothing missing: 400, after the empty dipper 400 -> not needed
+  equal      missing: gear ratio, drum, rope parts, poles: 20, after the empty dipper 400 -> useful
+  equal      missing: temperature of the rotor: 250, after the empty dipper 120 -> must
+  equal      missing: inertia: 375, after the empty dipper 324 -> not needed
+  equal      missing: loss in the gears: 309, after the empty dipper 343 -> must
+  equal      missing: clocks 0.1 s: 400, after the empty dipper 400 -> not needed
+  equal      missing: clocks 0.3 s: 196, after the empty dipper 195 -> must
+  equal      missing: 1 per s, held: 51, after the empty dipper 51 -> must
+  equal      missing: 1 per s, lines: 400, after the empty dipper 400 -> not needed
+  equal      missing: sensor factor 18 % low: 0, after the empty dipper 400 -> useful
+3. THE FOUR SIMULINK RUNS: motor signals read, turned into forces and into a digging force with own code; range of twenty draws of the measuring noise (printed value)
+  equal      one cable: 39.7 to 40.1 (39.9), 27.6 to 27.8 (27.7), 34.3 to 34.6 (34.3), 32.4 to 32.6 (32.4)
+  equal      one cable, push or pull known: 36.5 to 36.8 (36.7), 22.5 to 22.8 (22.6), 23.2 to 23.5 (23.4), 20.4 to 20.5 (20.4)
+  equal      torque value of the drive: 24.2 to 24.6 (24.2), 7.9 to 8.4 (8.0), 8.4 to 8.8 (8.5), 11.0 to 11.3 (11.2)
+  equal      torque value, corrected afterwards: 5.9 to 6.4 (6.2), 3.9 to 4.3 (4.0), 1.8 to 2.0 (1.9), 1.8 to 1.9 (1.8)
+  equal      currents and voltages: 4.4 to 4.7 (4.6), 5.3 to 5.9 (5.5), 3.4 to 3.6 (3.6), 3.3 to 3.5 (3.4)
+  equal      torque value, drive corrects for heat: 2.8 to 3.2 (3.1), 2.8 to 3.1 (2.9), 3.5 to 3.8 (3.8), 3.6 to 3.7 (3.8)
+  equal      largest speed in the four runs 0.96 of the rated one (0.96); random shovels, hoist 1.58 (1.58)
+4. PREDICTIONS
+  equal      26 of 26 counts inside their ranges (26 of 26), four runs within 0.05 of the prediction (0.5): 30 of 30 (30 of 30)
+5. MORE FROM THE SAME TABLE (not planned, so diagnostic): shovels that pass, split by the largest speed of their two drives
+  one cable                                  never above 1.05 of the rated speed   6 of 333, above it  2 of 67
+  one cable, push or pull known              never above 1.05 of the rated speed  16 of 333, above it  3 of 67
+  torque value of the drive                  never above 1.05 of the rated speed 210 of 333, above it 34 of 67
+  torque value, corrected afterwards         never above 1.05 of the rated speed 328 of 333, above it 34 of 67
+  currents and voltages                      never above 1.05 of the rated speed 314 of 333, above it 67 of 67
+  torque value, drive corrects for heat      never above 1.05 of the rated speed 326 of 333, above it 62 of 67
+
+ALL EQUAL

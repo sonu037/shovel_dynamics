@@ -1,0 +1,79 @@
+DIAGNOSTIC. 2000 new random shovels, start 20261224. Share of the shovels with a motor part of the load error of at most 10 % of the largest digging force
+(the rule of the test asks for 372 of 400, which is 93.0 %)
+  as in the test
+      torque value                                57.8 % (55.6 to 59.9), middle  8.7, nine of ten below 20.7
+      torque value, corrected afterwards          92.8 % (91.6 to 93.9), middle  3.8, nine of ten below  8.7
+      currents and voltages                       96.4 % (95.5 to 97.1), middle  3.5, nine of ten below  6.8
+      drive corrects for heat                     98.8 % (98.2 to 99.2), middle  3.4, nine of ten below  6.5
+  corrected afterwards, with recorded current parts       98.5 % (97.9 to 98.9), middle  3.4, nine of ten below  6.7
+  right torque value, smoothed with 0.1 s                100.0 % (99.8 to 100.0), middle  3.6, nine of ten below  4.6
+  right torque value, smoothed with 0.3 s                 60.5 % (58.3 to 62.6), middle  9.5, nine of ten below 12.0
+  power way, nothing usable below 2 Hz                    88.9 % (87.4 to 90.2), middle  4.2, nine of ten below 10.8
+  power way, nothing usable below 3 Hz                    75.6 % (73.7 to 77.4), middle  5.5, nine of ten below 18.3
+  power way, nothing usable below 5 Hz                    46.7 % (44.5 to 48.9), middle 10.8, nine of ten below 33.4
+  power way, angle wrong by 0.5 degrees                   95.8 % (94.9 to 96.6), middle  3.8, nine of ten below  7.4
+  power way, angle wrong by 1 degrees                     93.4 % (92.2 to 94.4), middle  4.5, nine of ten below  8.8
+  power way, angle wrong by 2 degrees                     78.8 % (76.9 to 80.5), middle  6.8, nine of ten below 12.7
+  power way, current sensor 2 % instead of 1 %            93.4 % (92.2 to 94.4), middle  4.3, nine of ten below  8.6
+  power way, voltage 1 % instead of 0.5 %                 95.7 % (94.7 to 96.5), middle  3.7, nine of ten below  7.4
+  power way, both                                         92.0 % (90.8 to 93.2), middle  4.5, nine of ten below  9.3
+  only sizes of current and voltage                       85.9 % (84.3 to 87.4), middle  6.1, nine of ten below 11.3
+  only sizes, heat of the stator known                    86.2 % (84.6 to 87.6), middle  6.1, nine of ten below 11.2
+  drive value 2 % wrong instead of 1 %
+      torque value                                55.7 % (53.5 to 57.9), middle  9.1, nine of ten below 21.3
+      torque value, corrected afterwards          88.5 % (87.0 to 89.8), middle  4.6, nine of ten below 10.8
+      currents and voltages                       96.4 % (95.5 to 97.1), middle  3.5, nine of ten below  6.8
+      drive corrects for heat                     94.8 % (93.7 to 95.6), middle  4.2, nine of ten below  8.4
+  temperature 6 % wrong instead of 3 %
+      torque value                                57.8 % (55.6 to 59.9), middle  8.7, nine of ten below 20.7
+      torque value, corrected afterwards          82.3 % (80.6 to 84.0), middle  5.2, nine of ten below 12.3
+      currents and voltages                       96.4 % (95.5 to 97.1), middle  3.5, nine of ten below  6.8
+      drive corrects for heat                     98.8 % (98.2 to 99.2), middle  3.4, nine of ten below  6.5
+  heat: resistance within 5 %
+      torque value                                99.0 % (98.5 to 99.4), middle  3.4, nine of ten below  6.6
+      torque value, corrected afterwards          92.8 % (91.6 to 93.9), middle  3.7, nine of ten below  8.6
+      currents and voltages                       96.8 % (96.0 to 97.5), middle  3.3, nine of ten below  6.3
+      drive corrects for heat                     98.8 % (98.2 to 99.2), middle  3.4, nine of ten below  6.5
+  heat: resistance within 7.5 %
+      torque value                                96.2 % (95.2 to 96.9), middle  4.2, nine of ten below  8.3
+      torque value, corrected afterwards          93.0 % (91.7 to 94.0), middle  3.7, nine of ten below  8.7
+      currents and voltages                       96.8 % (96.0 to 97.5), middle  3.3, nine of ten below  6.3
+      drive corrects for heat                     98.8 % (98.2 to 99.2), middle  3.4, nine of ten below  6.4
+  heat: resistance within 10 %
+      torque value                                89.0 % (87.6 to 90.3), middle  5.0, nine of ten below 10.3
+      torque value, corrected afterwards          92.9 % (91.7 to 93.9), middle  3.7, nine of ten below  8.7
+      currents and voltages                       96.7 % (95.8 to 97.4), middle  3.3, nine of ten below  6.3
+      drive corrects for heat                     98.8 % (98.2 to 99.2), middle  3.4, nine of ten below  6.4
+  heat: resistance within 12.5 %
+      torque value                                80.2 % (78.3 to 81.8), middle  5.9, nine of ten below 12.6
+      torque value, corrected afterwards          92.9 % (91.7 to 93.9), middle  3.7, nine of ten below  8.7
+      currents and voltages                       96.5 % (95.7 to 97.3), middle  3.3, nine of ten below  6.4
+      drive corrects for heat                     98.8 % (98.2 to 99.2), middle  3.4, nine of ten below  6.5
+  heat: resistance within 15 %
+      torque value                                72.0 % (70.0 to 74.0), middle  6.8, nine of ten below 15.3
+      torque value, corrected afterwards          92.8 % (91.5 to 93.8), middle  3.7, nine of ten below  8.7
+      currents and voltages                       96.5 % (95.5 to 97.2), middle  3.4, nine of ten below  6.5
+      drive corrects for heat                     98.8 % (98.2 to 99.2), middle  3.4, nine of ten below  6.5
+  heat: resistance within 30 %
+      torque value                                38.0 % (35.9 to 40.1), middle 12.5, nine of ten below 35.9
+      torque value, corrected afterwards          92.5 % (91.2 to 93.5), middle  3.8, nine of ten below  8.9
+      currents and voltages                       95.5 % (94.4 to 96.3), middle  3.8, nine of ten below  7.6
+      drive corrects for heat                     98.8 % (98.2 to 99.2), middle  3.4, nine of ten below  6.5
+  field falls faster, known
+      torque value                                56.5 % (54.3 to 58.6), middle  8.9, nine of ten below 21.2
+      torque value, corrected afterwards          84.8 % (83.2 to 86.3), middle  3.9, nine of ten below 16.0
+      currents and voltages                       96.4 % (95.5 to 97.1), middle  3.5, nine of ten below  6.8
+      drive corrects for heat                     98.5 % (97.9 to 99.0), middle  3.4, nine of ten below  6.6
+  field falls faster, not known
+      torque value                                56.5 % (54.3 to 58.6), middle  8.9, nine of ten below 21.2
+      torque value, corrected afterwards          92.3 % (91.1 to 93.4), middle  3.8, nine of ten below  8.7
+      currents and voltages                       96.4 % (95.5 to 97.1), middle  3.5, nine of ten below  6.8
+      drive corrects for heat                     98.5 % (97.9 to 99.0), middle  3.4, nine of ten below  6.6
+Share of the digging time in which the motor turns slower than 1, 2, 3 Hz, mean of the shovels: hoist 3 %, 7 %, 11 %; crowd 5 %, 10 %, 15 %
+Longest time without a break below 1 Hz: hoist 0.8 s (nine of ten below 2.9), crowd 0.3 s (nine of ten below 1.2)
+Shovels in which a drive passes 1.05 times its rated speed: 17 %
+      torque value                               pass, field as in the test 55 % (all slower shovels 58.3 %); field falls faster, not known 47 %
+      torque value, corrected afterwards         pass, field as in the test 64 % (all slower shovels 98.6 %); field falls faster, not known 61 %
+      currents and voltages                      pass, field as in the test 100 % (all slower shovels 95.7 %); field falls faster, not known 100 %
+      drive corrects for heat                    pass, field as in the test 99 % (all slower shovels 98.7 %); field falls faster, not known 98 %
+144 s

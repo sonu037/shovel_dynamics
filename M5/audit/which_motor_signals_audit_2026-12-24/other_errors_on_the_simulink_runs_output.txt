@@ -1,0 +1,21 @@
+DIAGNOSTIC. Load error of the motor part in % of the largest digging force, four Simulink runs (limit of the test: 10 %)
+
+1. The known values are wrong by one standard deviation, as in the test, but not all upwards: smallest and largest error over all choices of the signs
+                                                  digging_cold   digging_hot    empty_cold     empty_hot
+  one cable                                       35.3 to 40.9  27.0 to 33.8  25.7 to 51.6  29.7 to 42.6
+  one cable, push or pull known                   30.3 to 38.8  22.3 to 26.8  17.7 to 32.8  18.4 to 31.2
+  torque value of the drive                       18.2 to 25.5   7.2 to 11.9   8.5 to 11.6   7.3 to 11.1
+  torque value, corrected afterwards                2.1 to 7.2    1.4 to 5.0    1.4 to 3.3    1.3 to 3.7
+  currents and voltages                             3.0 to 6.6    2.1 to 6.5    2.2 to 3.3    2.2 to 3.3
+  torque value, drive corrects (temperature + 3 %)    2.0 to 5.7    2.0 to 5.7    1.4 to 3.4    1.4 to 3.4
+
+2. Currents and voltages, weaker recordings (no reading noise)
+                                                  digging_cold   digging_hot    empty_cold     empty_hot
+  as in the test                                           4.2           5.2           3.0           2.9
+  angle wrong by +1 degree                                 3.2           3.0           2.3           2.3
+  angle wrong by -1 degree                                 5.8           7.9           4.7           5.1
+  angle wrong by +2 degrees                                3.3           2.9           3.3           4.0
+  angle wrong by -2 degrees                                7.6          10.7           6.7           7.5
+  nothing usable below 2 Hz                                4.1           5.7           2.9           2.7
+  nothing usable below 3 Hz                                4.6           6.0           3.0           2.7
+  only the sizes, no power                                 8.8           7.9           5.2           5.1
