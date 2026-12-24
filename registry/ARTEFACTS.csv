@@ -118,6 +118,14 @@ M2/audit/MS02P05_audit_2026-12-20/compare_readback.py,M2,,script,881,2f418860d90
 M2/audit/MS02P05_audit_2026-12-20/recompute_part1.py,M2,,script,2818,4ae35792b21f5b406d88abefd66ecc83b11fea89,,3fd2067,2026-12-21
 M2/audit/MS02P05_audit_2026-12-20/recompute_spots.py,M2,,script,1545,796e709471f967bc0d50fcf35fab2f8021d99f63,,3fd2067,2026-12-21
 M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md,M2,AUD-MS02P06P08,audit-record,22122,080e05cbdbab85b22a252df7a3a9d497c20b07c5,,3079903,2026-12-03
+M2/audit/load_or_machine_condition_audit_2026-12-24/AUDIT.md,M2,,audit-record,14711,5e1bc57e733e2fb8cf86b41a4e7e71d012e9cbe8,,b2c06a4,2026-12-24
+M2/audit/load_or_machine_condition_audit_2026-12-24/confirm_on_simscape_runs.py,M2,,script,2135,e71a40ca9aa3b592fa460593e4836ee0eeff2744,,b2c06a4,2026-12-24
+M2/audit/load_or_machine_condition_audit_2026-12-24/confirm_on_simscape_runs_output.txt,M2,,log,875,c8d1cac9c0fa4998d3a4145201d283e719cd3919,,b2c06a4,2026-12-24
+M2/audit/load_or_machine_condition_audit_2026-12-24/diagnostics.py,M2,,script,10695,6052a4f952f3edba010aad5857b82c86ab35444e,,b2c06a4,2026-12-24
+M2/audit/load_or_machine_condition_audit_2026-12-24/diagnostics_output.txt,M2,,log,7919,05c74f3c82e6e2cfc61aa7f7986845f0f989e4ee,,b2c06a4,2026-12-24
+M2/audit/load_or_machine_condition_audit_2026-12-24/diagnostics_separate_physics_output.txt,M2,,log,6767,03b8684f614b5930f8d1cbe4b341b9221f20625f,,b2c06a4,2026-12-24
+M2/audit/load_or_machine_condition_audit_2026-12-24/recompute_from_saved_files.py,M2,,script,9448,95fe268d40ef97ead42e270353c0f6051282ed6b,,b2c06a4,2026-12-24
+M2/audit/load_or_machine_condition_audit_2026-12-24/recompute_from_saved_files_output.txt,M2,,log,4106,20338600f223ee68d9e89379ddf61bb88b732854,,b2c06a4,2026-12-24
 M2/audit/rope_rack_shovel_audit_2026-12-23/AUDIT.md,M2,,audit-record,15688,2b1853671568a8dd07b14146446a56163b0ed523,,b64ff4b,2026-12-23
 M2/audit/rope_rack_shovel_audit_2026-12-23/confirm_with_project_code.py,M2,,script,1363,d0b9e40b385673c325c1b30c5bdcf0a46db685f2,,b64ff4b,2026-12-23
 M2/audit/rope_rack_shovel_audit_2026-12-23/confirm_with_project_code_output.txt,M2,,log,421,1b69816fd92f69a75a6b82bf776f842e0cc04827,,b64ff4b,2026-12-23
@@ -500,7 +508,7 @@ M2/experiments/11_load_or_machine_condition/draw_results.py,M2,LOAD-OR-CONDITION
 M2/experiments/11_load_or_machine_condition/locked_files_md5.txt,M2,LOAD-OR-CONDITION,other,2919,61dd1f15f0416d92c1b3e7c9d747a34fea6cf4f0,,c00d1bb,2026-12-24
 M2/experiments/11_load_or_machine_condition/look_back_at_false_alarms.py,M2,LOAD-OR-CONDITION,script,2361,466d73fbab3e2dd11cdca97be3cdc595a9db3304,,cb655ba,2026-12-24
 M2/experiments/11_load_or_machine_condition/look_back_output.txt,M2,LOAD-OR-CONDITION,log,1576,ddf69c820c80287f53e2fb186ffb938463eba040,,cb655ba,2026-12-24
-M2/experiments/11_load_or_machine_condition/results.md,M2,LOAD-OR-CONDITION,results-md,11252,9f8cc054e7a6ade43e449562718fc275a89c6a81,,cb655ba,2026-12-24
+M2/experiments/11_load_or_machine_condition/results.md,M2,LOAD-OR-CONDITION,results-md,13028,9ef10f9ce7b9fb119418543bc6d6ab28955bc181,,cb655ba,2026-12-24
 M2/experiments/11_load_or_machine_condition/results/figure_1_same_signals_different_loads.png,M2,LOAD-OR-CONDITION,figure,189690,c44698522cfc143ac099b814cc2e3cd488636420,,cb655ba,2026-12-24
 M2/experiments/11_load_or_machine_condition/results/figure_2_smallest_change_found.png,M2,LOAD-OR-CONDITION,figure,176695,ed2d30b71d2d82fc01c585fdd3ed820be8dbfda3,,cb655ba,2026-12-24
 M2/experiments/11_load_or_machine_condition/results/figure_3_false_alarms.png,M2,LOAD-OR-CONDITION,figure,203579,35b5e3db549858f5826784bf299dd0708679ebb1,,cb655ba,2026-12-24
@@ -858,7 +866,7 @@ assets/README.md,assets,,document,540,4fc6c8ff33f59cee9f744127e78dc12174ad0e41,,
 assets/logos/iitkharagpurlogo.png,assets,,other,55112,0aa5e3ddff212ac1b70415f00567b81a8a254078,,fdc6bb6,2026-07-30
 assets/logos/material_dynamics_lab_logo.png,assets,,other,19237,4ee54ee638dd5e0f7bb8d761a194b9802bdc1021,,fdc6bb6,2026-07-30
 audit_verify_readonly.m,(root),,script,23753,3cb11e356f1c7fc468d700ae93a452c9b7f615ca,,b830d54,2026-11-18
-claims.md,(root),,document,120946,1237b018473a9bce764a6eff0326fa24acdefbe6,,67680e6,2026-07-08
+claims.md,(root),,document,121435,798b3992f1b0256e13a8f4b4ba0fc35a56b9f2b2,,67680e6,2026-07-08
 deck/README.md,deck,PAPER1,document,3294,00b35aa9e438668883a6ba0beb24242caee5a623,,9fe1c3b,2026-12-02
 deck/build_deck.py,deck,PAPER1,script,31947,a205493a78e2a81d527d0adffcb0d47eb3399c30,,9fe1c3b,2026-12-02
 deck/figures/equations/M1_0.png,deck,PAPER1,figure,43301,f099d16834f74bd8a476da6bc8245b2c0ac04137,,7ef3f04,2026-12-02
@@ -1557,7 +1565,7 @@ reproduction/R0_2026b_M3M4/out/MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND
 reproduction/R0_2026b_M3M4/out/MS04-IND1/MS04-IND1_console.txt,reproduction,R0-M3M4-26b,other,1068,825e5f12edc4089ba362f34a8a79f7d92ff445ce,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/out/R0_batch_run_log.txt,reproduction,R0-M3M4-26b,log,5436,f81934f65a201a79e6990a9ced078cb2a9f14c93,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,246311,855b62d9aa6989b4cd089f898d89c5bbaa5ca57f,,67680e6,2026-07-08
+research_log.md,(root),,document,247734,f6321cb307d09ca29cb1f46f37bfe9866ec17c4b,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14
