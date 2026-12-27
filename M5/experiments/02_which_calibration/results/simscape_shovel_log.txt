@@ -1,0 +1,91 @@
+Started 2026-12-27 15:12:17 UTC
+commit 5e2a893fb0283ac277f9b333f76072a34b1cea79, changed files: 0
+5a7ee2b4d9ee63685b4835bf52877fdd  run_01_healthy_first_check.mat
+e35ead6e6388e68b5e2321ea212486bc  run_08_healthy_digging.mat
+1d687ea71585fbf923cc2f1410cd3919  run_with_drives_1_empty_dipper_no_force.mat
+c7f1a54252e422781285824a98784f4e  run_with_drives_2_known_weight_no_force.mat
+ea12f1c6743aa54eeb71be37cda42e90  run_with_drives_3_empty_dipper_no_force.mat
+fab1b0b8051a82335076b38ebc0e4a0a  run_with_drives_4_known_weight_no_force.mat
+d3f349c6fb1d28d88e3c687dc997b8b6  run_with_drives_5_full_dipper_no_force.mat
+80c06438257ac6101b78061dbd934f85  run_with_drives_6_empty_dipper_no_force.mat
+
+good machine data, electric power
+  calibrated, then digging with               cold, then cold   cold, then hot   hot, then cold    hot, then hot
+  1. none                                                4.61             2.62             4.61             2.62
+  2. empty dipper, simple                                4.19             3.43             4.16             3.19
+  3. empty dipper, full                                  4.53             5.74             3.95             3.17
+  4. steel weight                                        4.66             5.91             3.96             3.16
+  5. full dipper                                         4.64             5.86             3.93             3.41
+  6. full dipper and a daily check                       5.12             3.03             5.08             3.10
+  number 5 with the simple textbook model                3.64             3.79             4.57             2.89
+
+good machine data, torque value, drive corrects for heat
+  calibrated, then digging with               cold, then cold   cold, then hot   hot, then cold    hot, then hot
+  1. none                                                3.72             3.80             3.72             3.80
+  2. empty dipper, simple                                3.08             3.17             3.06             3.14
+  3. empty dipper, full                                  1.90             1.91             1.88             1.89
+  4. steel weight                                        2.09             2.03             2.10             2.04
+  5. full dipper                                         2.23             2.17             2.24             2.18
+  6. full dipper and a daily check                       2.18             2.13             2.19             2.13
+  number 5 with the simple textbook model                3.04             3.10             3.04             3.09
+
+rough machine data, electric power
+  calibrated, then digging with               cold, then cold   cold, then hot   hot, then cold    hot, then hot
+  1. none                                               19.89            20.84            19.89            20.84
+  2. empty dipper, simple                               14.16            13.54            13.88            13.18
+  3. empty dipper, full                                 13.44            15.21            10.22            11.36
+  4. steel weight                                        4.81             6.09             3.97             3.13
+  5. full dipper                                         5.20             6.53             4.10             3.89
+  6. full dipper and a daily check                       5.63             3.39             5.66             3.51
+  number 5 with the simple textbook model                3.77             4.26             4.30             2.73
+
+rough machine data, torque value, drive corrects for heat
+  calibrated, then digging with               cold, then cold   cold, then hot   hot, then cold    hot, then hot
+  1. none                                               18.44            18.39            18.44            18.39
+  2. empty dipper, simple                               13.05            13.07            12.97            12.99
+  3. empty dipper, full                                  9.30             9.22             9.32             9.23
+  4. steel weight                                        2.66             2.58             2.63             2.55
+  5. full dipper                                         4.82             4.74             4.76             4.68
+  6. full dipper and a daily check                       4.72             4.64             4.65             4.57
+  number 5 with the simple textbook model                2.84             2.80             2.80             2.77
+
+Looked at only: 16 other patterns of ups and downs, four heat cases each. Cases within 10 %, largest error
+
+good machine data, electric power
+  1. none                                     62 of 64     10.2
+  2. empty dipper, simple                     64 of 64      8.1
+  3. empty dipper, full                       64 of 64      6.5
+  4. steel weight                             64 of 64      5.6
+  5. full dipper                              64 of 64      5.9
+  6. full dipper and a daily check            64 of 64      4.5
+  number 5 with the simple textbook model     64 of 64      8.3
+
+good machine data, torque value, drive corrects for heat
+  1. none                                     60 of 64     10.7
+  2. empty dipper, simple                     60 of 64     10.3
+  3. empty dipper, full                       64 of 64      6.9
+  4. steel weight                             64 of 64      4.9
+  5. full dipper                              64 of 64      4.8
+  6. full dipper and a daily check            64 of 64      4.6
+  number 5 with the simple textbook model     64 of 64      6.0
+
+rough machine data, electric power
+  1. none                                      0 of 64     64.6
+  2. empty dipper, simple                      1 of 64     27.6
+  3. empty dipper, full                        5 of 64     15.9
+  4. steel weight                             64 of 64      5.9
+  5. full dipper                              64 of 64      6.3
+  6. full dipper and a daily check            64 of 64      5.2
+  number 5 with the simple textbook model     64 of 64      9.3
+
+rough machine data, torque value, drive corrects for heat
+  1. none                                      0 of 64     65.3
+  2. empty dipper, simple                      8 of 64     28.8
+  3. empty dipper, full                       32 of 64     16.6
+  4. steel weight                             64 of 64      4.0
+  5. full dipper                              64 of 64      4.4
+  6. full dipper and a daily check            64 of 64      4.3
+  number 5 with the simple textbook model     64 of 64      7.9
+
+102 s
+Finished 2026-12-27 15:14:00 UTC

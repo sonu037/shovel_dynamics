@@ -1,0 +1,34 @@
+Started 2026-12-27 15:24:11 UTC
+400 shovels: error of the digging force, this file against the main calculation
+  PASS  good  electric power                            1. none                                    pass 343, here 343; single shovels differ by 0.000 (middle), 0.000 (95 % below)
+  PASS  good  electric power                            2. empty dipper, simple                    pass 372, here 372; single shovels differ by 0.000 (middle), 0.000 (95 % below)
+  PASS  good  electric power                            3. empty dipper, full                      pass 371, here 371; single shovels differ by 0.001 (middle), 0.008 (95 % below)
+  PASS  good  electric power                            4. steel weight                            pass 376, here 376; single shovels differ by 0.001 (middle), 0.010 (95 % below)
+  PASS  good  electric power                            5. full dipper                             pass 375, here 375; single shovels differ by 0.001 (middle), 0.019 (95 % below)
+  PASS  good  electric power                            6. full dipper and a daily check           pass 382, here 381; single shovels differ by 0.001 (middle), 0.017 (95 % below)
+  PASS  good  electric power                            number 5 with the simple textbook model    pass 371, here 372; single shovels differ by 0.002 (middle), 0.021 (95 % below)
+  PASS  good  torque value, drive corrects for heat     1. none                                    pass 345, here 345; single shovels differ by 0.000 (middle), 0.000 (95 % below)
+  PASS  good  torque value, drive corrects for heat     2. empty dipper, simple                    pass 368, here 368; single shovels differ by 0.000 (middle), 0.000 (95 % below)
+  PASS  good  torque value, drive corrects for heat     3. empty dipper, full                      pass 381, here 381; single shovels differ by 0.000 (middle), 0.002 (95 % below)
+  PASS  good  torque value, drive corrects for heat     4. steel weight                            pass 394, here 394; single shovels differ by 0.000 (middle), 0.002 (95 % below)
+  PASS  good  torque value, drive corrects for heat     5. full dipper                             pass 395, here 395; single shovels differ by 0.000 (middle), 0.002 (95 % below)
+  PASS  good  torque value, drive corrects for heat     6. full dipper and a daily check           pass 400, here 400; single shovels differ by 0.000 (middle), 0.002 (95 % below)
+  PASS  good  torque value, drive corrects for heat     number 5 with the simple textbook model    pass 392, here 392; single shovels differ by 0.001 (middle), 0.015 (95 % below)
+  PASS  rough electric power                            1. none                                    pass  22, here  22; single shovels differ by 0.000 (middle), 0.000 (95 % below)
+  PASS  rough electric power                            2. empty dipper, simple                    pass 120, here 120; single shovels differ by 0.000 (middle), 0.000 (95 % below)
+  PASS  rough electric power                            3. empty dipper, full                      pass 196, here 196; single shovels differ by 0.001 (middle), 0.017 (95 % below)
+  PASS  rough electric power                            4. steel weight                            pass 374, here 374; single shovels differ by 0.001 (middle), 0.010 (95 % below)
+  PASS  rough electric power                            5. full dipper                             pass 374, here 374; single shovels differ by 0.001 (middle), 0.014 (95 % below)
+  PASS  rough electric power                            6. full dipper and a daily check           pass 380, here 380; single shovels differ by 0.001 (middle), 0.012 (95 % below)
+  PASS  rough electric power                            number 5 with the simple textbook model    pass 365, here 365; single shovels differ by 0.002 (middle), 0.021 (95 % below)
+  PASS  rough torque value, drive corrects for heat     1. none                                    pass  22, here  22; single shovels differ by 0.000 (middle), 0.000 (95 % below)
+  PASS  rough torque value, drive corrects for heat     2. empty dipper, simple                    pass 128, here 128; single shovels differ by 0.000 (middle), 0.000 (95 % below)
+  PASS  rough torque value, drive corrects for heat     3. empty dipper, full                      pass 214, here 214; single shovels differ by 0.000 (middle), 0.001 (95 % below)
+  PASS  rough torque value, drive corrects for heat     4. steel weight                            pass 393, here 393; single shovels differ by 0.000 (middle), 0.002 (95 % below)
+  PASS  rough torque value, drive corrects for heat     5. full dipper                             pass 397, here 397; single shovels differ by 0.000 (middle), 0.001 (95 % below)
+  PASS  rough torque value, drive corrects for heat     6. full dipper and a daily check           pass 399, here 399; single shovels differ by 0.000 (middle), 0.001 (95 % below)
+  PASS  rough torque value, drive corrects for heat     number 5 with the simple textbook model    pass 391, here 391; single shovels differ by 0.001 (middle), 0.012 (95 % below)
+  PASS  Simscape shovel, 112 cases: largest difference 0.195 % of the largest digging force
+1127 s
+exit code 0
+Finished 2026-12-27 15:42:59 UTC

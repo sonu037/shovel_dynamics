@@ -1,0 +1,33 @@
+Test of this script: true drive forces and true sizes give the true digging force, largest error 4.2e-14 %
+
+electric power: with a perfect shovel model 380 of 400 pass, middle error 3.4 %
+  good  1. none                               57 fail,  20 of them also with a perfect shovel model; pass although the perfect model fails: 0
+  good  2. empty dipper, simple               28 fail,  19 of them also with a perfect shovel model; pass although the perfect model fails: 1
+  good  3. empty dipper, full                 29 fail,  20 of them also with a perfect shovel model; pass although the perfect model fails: 0
+  good  4. steel weight                       24 fail,  20 of them also with a perfect shovel model; pass although the perfect model fails: 0
+  good  5. full dipper                        25 fail,  20 of them also with a perfect shovel model; pass although the perfect model fails: 0
+  good  6. full dipper and a daily check      18 fail,  18 of them also with a perfect shovel model; pass although the perfect model fails: 2
+  rough 1. none                              378 fail,  20 of them also with a perfect shovel model; pass although the perfect model fails: 0
+  rough 2. empty dipper, simple              280 fail,  20 of them also with a perfect shovel model; pass although the perfect model fails: 0
+  rough 3. empty dipper, full                204 fail,  20 of them also with a perfect shovel model; pass although the perfect model fails: 0
+  rough 4. steel weight                       26 fail,  20 of them also with a perfect shovel model; pass although the perfect model fails: 0
+  rough 5. full dipper                        26 fail,  20 of them also with a perfect shovel model; pass although the perfect model fails: 0
+  rough 6. full dipper and a daily check      20 fail,  19 of them also with a perfect shovel model; pass although the perfect model fails: 1
+  rough data, the same shovels: 178 pass with number 4 and not with 3, 0 the other way
+  good data, the same shovels: 5 pass with number 4 and not with 3, 0 the other way
+
+torque value, drive corrects for heat: with a perfect shovel model 394 of 400 pass, middle error 3.3 %
+  good  1. none                               55 fail,   5 of them also with a perfect shovel model; pass although the perfect model fails: 1
+  good  2. empty dipper, simple               32 fail,   4 of them also with a perfect shovel model; pass although the perfect model fails: 2
+  good  3. empty dipper, full                 19 fail,   2 of them also with a perfect shovel model; pass although the perfect model fails: 4
+  good  4. steel weight                        6 fail,   1 of them also with a perfect shovel model; pass although the perfect model fails: 5
+  good  5. full dipper                         5 fail,   1 of them also with a perfect shovel model; pass although the perfect model fails: 5
+  good  6. full dipper and a daily check       0 fail,   0 of them also with a perfect shovel model; pass although the perfect model fails: 6
+  rough 1. none                              378 fail,   2 of them also with a perfect shovel model; pass although the perfect model fails: 4
+  rough 2. empty dipper, simple              272 fail,   5 of them also with a perfect shovel model; pass although the perfect model fails: 1
+  rough 3. empty dipper, full                186 fail,   5 of them also with a perfect shovel model; pass although the perfect model fails: 1
+  rough 4. steel weight                        7 fail,   1 of them also with a perfect shovel model; pass although the perfect model fails: 5
+  rough 5. full dipper                         3 fail,   1 of them also with a perfect shovel model; pass although the perfect model fails: 5
+  rough 6. full dipper and a daily check       1 fail,   1 of them also with a perfect shovel model; pass although the perfect model fails: 5
+  rough data, the same shovels: 180 pass with number 4 and not with 3, 1 the other way
+  good data, the same shovels: 13 pass with number 4 and not with 3, 0 the other way

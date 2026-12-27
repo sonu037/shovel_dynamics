@@ -1,0 +1,87 @@
+Started 2026-12-27 15:12:04 UTC
+commit 5e2a893fb0283ac277f9b333f76072a34b1cea79, changed files: 0
+locked files that differ: 0
+Shovels whose digging force is read within 10 % of the largest one (95 % interval), middle error, error that 90 % stay below
+
+good
+                                                                              electric power           torque value, drive corrects for heat
+  1. none                                            343 of 400 ( 82 to  89 %)   5.1  11.9   no         345 of 400 ( 83 to  89 %)   5.3  10.9   no
+  2. empty dipper, simple                            372 of 400 ( 90 to  95 %)   4.5   8.6  yes         368 of 400 ( 89 to  94 %)   5.2   9.6   no
+  3. empty dipper, full                              371 of 400 ( 90 to  95 %)   4.0   7.6   no         381 of 400 ( 93 to  97 %)   4.3   8.7  yes
+  4. steel weight                                    376 of 400 ( 91 to  96 %)   3.5   7.2  yes         394 of 400 ( 97 to  99 %)   3.4   6.9  yes
+  5. full dipper                                     375 of 400 ( 91 to  96 %)   3.5   7.5  yes         395 of 400 ( 97 to  99 %)   3.2   6.4  yes
+  6. full dipper and a daily check                   382 of 400 ( 93 to  97 %)   2.8   5.4  yes         400 of 400 ( 99 to 100 %)   2.8   5.0  yes
+  number 5 with the simple textbook model            371 of 400 ( 90 to  95 %)   4.4   8.5   no         392 of 400 ( 96 to  99 %)   4.0   7.0  yes
+
+rough
+                                                                              electric power           torque value, drive corrects for heat
+  1. none                                             22 of 400 (  4 to   8 %)  32.8  70.2   no          22 of 400 (  4 to   8 %)  33.2  68.8   no
+  2. empty dipper, simple                            120 of 400 ( 26 to  35 %)  14.0  28.9   no         128 of 400 ( 28 to  37 %)  13.6  28.3   no
+  3. empty dipper, full                              196 of 400 ( 44 to  54 %)  10.1  21.2   no         214 of 400 ( 49 to  58 %)   9.3  20.8   no
+  4. steel weight                                    374 of 400 ( 91 to  96 %)   3.7   7.0  yes         393 of 400 ( 96 to  99 %)   3.6   6.7  yes
+  5. full dipper                                     374 of 400 ( 91 to  96 %)   4.1   8.5  yes         397 of 400 ( 98 to 100 %)   3.7   6.6  yes
+  6. full dipper and a daily check                   380 of 400 ( 92 to  97 %)   3.4   6.5  yes         399 of 400 ( 99 to 100 %)   3.1   5.3  yes
+  number 5 with the simple textbook model            365 of 400 ( 88 to  94 %)   4.9   9.8   no         391 of 400 ( 96 to  99 %)   4.4   7.5  yes
+
+good, tilt 1 degree
+                                                                              electric power           torque value, drive corrects for heat
+  1. none                                            334 of 400 ( 80 to  87 %)   5.7  11.7   no         336 of 400 ( 80 to  87 %)   5.7  11.8   no
+  2. empty dipper, simple                            358 of 400 ( 86 to  92 %)   5.4  10.3   no         349 of 400 ( 84 to  90 %)   5.9  10.4   no
+  3. empty dipper, full                              333 of 400 ( 79 to  87 %)   5.5  11.4   no         334 of 400 ( 80 to  87 %)   5.6  11.6   no
+  4. steel weight                                    348 of 400 ( 83 to  90 %)   5.1  10.9   no         352 of 400 ( 84 to  91 %)   5.0  10.5   no
+  5. full dipper                                     351 of 400 ( 84 to  91 %)   5.0  10.9   no         365 of 400 ( 88 to  94 %)   4.8   9.9   no
+  6. full dipper and a daily check                   361 of 400 ( 87 to  93 %)   4.6   9.9   no         368 of 400 ( 89 to  94 %)   4.6   9.3   no
+  number 5 with the simple textbook model            341 of 400 ( 81 to  88 %)   5.6  11.3   no         360 of 400 ( 87 to  93 %)   5.4  10.0   no
+
+rough, tilt 1 degree
+                                                                              electric power           torque value, drive corrects for heat
+  1. none                                             17 of 400 (  3 to   7 %)  32.9  70.6   no          23 of 400 (  4 to   8 %)  33.8  68.9   no
+  2. empty dipper, simple                            108 of 400 ( 23 to  32 %)  14.8  29.5   no         121 of 400 ( 26 to  35 %)  14.2  29.6   no
+  3. empty dipper, full                              172 of 400 ( 38 to  48 %)  11.1  21.6   no         177 of 400 ( 39 to  49 %)  11.0  21.3   no
+  4. steel weight                                    348 of 400 ( 83 to  90 %)   5.3  10.9   no         354 of 400 ( 85 to  91 %)   5.1  10.4   no
+  5. full dipper                                     346 of 400 ( 83 to  90 %)   5.5  11.1   no         358 of 400 ( 86 to  92 %)   5.1  10.3   no
+  6. full dipper and a daily check                   357 of 400 ( 86 to  92 %)   4.9  10.5   no         368 of 400 ( 89 to  94 %)   5.0   9.8   no
+  number 5 with the simple textbook model            329 of 400 ( 78 to  86 %)   6.1  11.9   no         354 of 400 ( 85 to  91 %)   5.9  10.7   no
+
+good, friction 20 %
+                                                                              electric power           torque value, drive corrects for heat
+  1. none                                            326 of 400 ( 77 to  85 %)   5.5  13.5   no         330 of 400 ( 78 to  86 %)   5.9  12.0   no
+  2. empty dipper, simple                            354 of 400 ( 85 to  91 %)   5.0  10.4   no         345 of 400 ( 83 to  89 %)   5.7  11.2   no
+  3. empty dipper, full                              347 of 400 ( 83 to  90 %)   5.0  11.5   no         344 of 400 ( 82 to  89 %)   5.2  11.4   no
+  4. steel weight                                    352 of 400 ( 84 to  91 %)   4.5  10.9   no         354 of 400 ( 85 to  91 %)   4.2  10.6   no
+  5. full dipper                                     349 of 400 ( 84 to  90 %)   4.5  11.4   no         356 of 400 ( 86 to  92 %)   4.1  10.3   no
+  6. full dipper and a daily check                   383 of 400 ( 93 to  97 %)   2.9   5.4  yes         400 of 400 ( 99 to 100 %)   2.8   5.0  yes
+  number 5 with the simple textbook model            346 of 400 ( 83 to  90 %)   5.3  11.7   no         365 of 400 ( 88 to  94 %)   4.8   9.6   no
+
+rough, friction 20 %
+                                                                              electric power           torque value, drive corrects for heat
+  1. none                                             23 of 400 (  4 to   8 %)  33.0  71.8   no          21 of 400 (  3 to   8 %)  33.5  69.0   no
+  2. empty dipper, simple                            111 of 400 ( 24 to  32 %)  14.3  29.5   no         121 of 400 ( 26 to  35 %)  14.2  28.5   no
+  3. empty dipper, full                              182 of 400 ( 41 to  50 %)  10.9  21.9   no         190 of 400 ( 43 to  52 %)  10.4  21.6   no
+  4. steel weight                                    349 of 400 ( 84 to  90 %)   4.7  11.0   no         360 of 400 ( 87 to  93 %)   4.6  10.0   no
+  5. full dipper                                     338 of 400 ( 81 to  88 %)   5.1  12.0   no         359 of 400 ( 86 to  92 %)   4.6  10.4   no
+  6. full dipper and a daily check                   382 of 400 ( 93 to  97 %)   3.4   6.5  yes         399 of 400 ( 99 to 100 %)   3.1   5.3  yes
+  number 5 with the simple textbook model            331 of 400 ( 79 to  86 %)   5.7  12.4   no         355 of 400 ( 85 to  91 %)   5.2  10.3   no
+
+good, distances twice as bad
+                                                                              electric power           torque value, drive corrects for heat
+  1. none                                            333 of 400 ( 79 to  87 %)   5.8  11.9   no         335 of 400 ( 80 to  87 %)   5.8  11.4   no
+  2. empty dipper, simple                            361 of 400 ( 87 to  93 %)   5.3  10.0   no         346 of 400 ( 83 to  90 %)   5.7  10.9   no
+  3. empty dipper, full                              370 of 400 ( 89 to  95 %)   4.0   7.8   no         382 of 400 ( 93 to  97 %)   4.2   8.6  yes
+  4. steel weight                                    375 of 400 ( 91 to  96 %)   3.6   7.2  yes         394 of 400 ( 97 to  99 %)   3.4   6.8  yes
+  5. full dipper                                     372 of 400 ( 90 to  95 %)   3.6   7.8  yes         396 of 400 ( 97 to 100 %)   3.2   6.4  yes
+  6. full dipper and a daily check                   379 of 400 ( 92 to  97 %)   3.0   5.8  yes         400 of 400 ( 99 to 100 %)   2.8   4.8  yes
+  number 5 with the simple textbook model            374 of 400 ( 91 to  96 %)   3.9   8.3  yes         394 of 400 ( 97 to  99 %)   3.6   6.6  yes
+
+rough, distances twice as bad
+                                                                              electric power           torque value, drive corrects for heat
+  1. none                                             21 of 400 (  3 to   8 %)  32.6  70.7   no          21 of 400 (  3 to   8 %)  33.4  69.5   no
+  2. empty dipper, simple                            114 of 400 ( 24 to  33 %)  14.7  28.6   no         119 of 400 ( 25 to  34 %)  13.8  28.3   no
+  3. empty dipper, full                              194 of 400 ( 44 to  53 %)  10.2  21.3   no         215 of 400 ( 49 to  59 %)   9.3  20.6   no
+  4. steel weight                                    375 of 400 ( 91 to  96 %)   3.9   7.2  yes         393 of 400 ( 96 to  99 %)   3.5   6.7  yes
+  5. full dipper                                     373 of 400 ( 90 to  95 %)   4.2   8.9  yes         396 of 400 ( 97 to 100 %)   3.7   6.5  yes
+  6. full dipper and a daily check                   379 of 400 ( 92 to  97 %)   3.5   6.9  yes         399 of 400 ( 99 to 100 %)   3.1   5.4  yes
+  number 5 with the simple textbook model            369 of 400 ( 89 to  94 %)   4.6   9.3   no         394 of 400 ( 97 to  99 %)   4.1   7.1  yes
+
+400 shovels, 400 different ones; calculations that failed: 0 of 44800; 711 s
+Finished 2026-12-27 15:23:56 UTC

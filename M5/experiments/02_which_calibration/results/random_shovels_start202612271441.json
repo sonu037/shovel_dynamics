@@ -1,0 +1,1058 @@
+{
+ "good": {
+  "electric power": {
+   "1. none": {
+    "passed": 343,
+    "shovels": 400,
+    "low": 0.8198362705594275,
+    "high": 0.888362191411801,
+    "enough": false,
+    "middle": 5.081845478705789,
+    "ninety": 11.858334634996769
+   },
+   "2. empty dipper, simple": {
+    "passed": 372,
+    "shovels": 400,
+    "low": 0.9006904336040151,
+    "high": 0.9511286954802596,
+    "enough": true,
+    "middle": 4.500200373793911,
+    "ninety": 8.572834340777645
+   },
+   "3. empty dipper, full": {
+    "passed": 371,
+    "shovels": 400,
+    "low": 0.8978168807373348,
+    "high": 0.9490498115499382,
+    "enough": false,
+    "middle": 4.005830860332352,
+    "ninety": 7.614926212190206
+   },
+   "4. steel weight": {
+    "passed": 376,
+    "shovels": 400,
+    "low": 0.9122765567969421,
+    "high": 0.9593523194753389,
+    "enough": true,
+    "middle": 3.5214362564137547,
+    "ninety": 7.248336875954038
+   },
+   "5. full dipper": {
+    "passed": 375,
+    "shovels": 400,
+    "low": 0.9093652829110908,
+    "high": 0.9573111565641887,
+    "enough": true,
+    "middle": 3.466209214144599,
+    "ninety": 7.533513649850718
+   },
+   "6. full dipper and a daily check": {
+    "passed": 382,
+    "shovels": 400,
+    "low": 0.929994720438381,
+    "high": 0.9713487766159096,
+    "enough": true,
+    "middle": 2.8409320606508324,
+    "ninety": 5.383997363720867
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 371,
+    "shovels": 400,
+    "low": 0.8978168807373348,
+    "high": 0.9490498115499382,
+    "enough": false,
+    "middle": 4.428230291157558,
+    "ninety": 8.478379713227806
+   }
+  },
+  "torque value, drive corrects for heat": {
+   "1. none": {
+    "passed": 345,
+    "shovels": 400,
+    "low": 0.825287326885749,
+    "high": 0.8928160086794825,
+    "enough": false,
+    "middle": 5.33153742520977,
+    "ninety": 10.948388586327658
+   },
+   "2. empty dipper, simple": {
+    "passed": 368,
+    "shovels": 400,
+    "low": 0.8892447798392307,
+    "high": 0.9427646020570377,
+    "enough": false,
+    "middle": 5.227106978700464,
+    "ninety": 9.575343995168996
+   },
+   "3. empty dipper, full": {
+    "passed": 381,
+    "shovels": 400,
+    "low": 0.9270078923649577,
+    "high": 0.9693831678923314,
+    "enough": true,
+    "middle": 4.2876987511056015,
+    "ninety": 8.717311661702901
+   },
+   "4. steel weight": {
+    "passed": 394,
+    "shovels": 400,
+    "low": 0.9676649364884468,
+    "high": 0.993107802129863,
+    "enough": true,
+    "middle": 3.4050559967116776,
+    "ninety": 6.926200293209937
+   },
+   "5. full dipper": {
+    "passed": 395,
+    "shovels": 400,
+    "low": 0.9710758472688621,
+    "high": 0.9946493281464495,
+    "enough": true,
+    "middle": 3.1940973247282214,
+    "ninety": 6.4066097843660685
+   },
+   "6. full dipper and a daily check": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 2.7788139807449945,
+    "ninety": 5.04062471650457
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 392,
+    "shovels": 400,
+    "low": 0.9610361296222221,
+    "high": 0.9898317354020845,
+    "enough": true,
+    "middle": 4.040964324434246,
+    "ninety": 6.950117714354792
+   }
+  }
+ },
+ "rough": {
+  "electric power": {
+   "1. none": {
+    "passed": 22,
+    "shovels": 400,
+    "low": 0.036598221864059276,
+    "high": 0.08186802826965653,
+    "enough": false,
+    "middle": 32.75422361897388,
+    "ninety": 70.2064262750355
+   },
+   "2. empty dipper, simple": {
+    "passed": 120,
+    "shovels": 400,
+    "low": 0.2571669255289339,
+    "high": 0.34663813071093835,
+    "enough": false,
+    "middle": 13.988631937575898,
+    "ninety": 28.931634317962807
+   },
+   "3. empty dipper, full": {
+    "passed": 196,
+    "shovels": 400,
+    "low": 0.4413384044602659,
+    "high": 0.5388518483517277,
+    "enough": false,
+    "middle": 10.102064343375387,
+    "ninety": 21.219478330464202
+   },
+   "4. steel weight": {
+    "passed": 374,
+    "shovels": 400,
+    "low": 0.9064641783755448,
+    "high": 0.9552598243027332,
+    "enough": true,
+    "middle": 3.7130671949749985,
+    "ninety": 6.995636516679663
+   },
+   "5. full dipper": {
+    "passed": 374,
+    "shovels": 400,
+    "low": 0.9064641783755448,
+    "high": 0.9552598243027332,
+    "enough": true,
+    "middle": 4.103490937062142,
+    "ninety": 8.536623909090553
+   },
+   "6. full dipper and a daily check": {
+    "passed": 380,
+    "shovels": 400,
+    "low": 0.9240357990869275,
+    "high": 0.9674028243733599,
+    "enough": true,
+    "middle": 3.3675878303126527,
+    "ninety": 6.5382463150916745
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 365,
+    "shovels": 400,
+    "low": 0.88073860783094,
+    "high": 0.9364134636743233,
+    "enough": false,
+    "middle": 4.9030149710528885,
+    "ninety": 9.768346098802853
+   }
+  },
+  "torque value, drive corrects for heat": {
+   "1. none": {
+    "passed": 22,
+    "shovels": 400,
+    "low": 0.036598221864059276,
+    "high": 0.08186802826965653,
+    "enough": false,
+    "middle": 33.15001102841897,
+    "ninety": 68.79951050506884
+   },
+   "2. empty dipper, simple": {
+    "passed": 128,
+    "shovels": 400,
+    "low": 0.2761833561331949,
+    "high": 0.3672411944826901,
+    "enough": false,
+    "middle": 13.561275422802174,
+    "ninety": 28.29198296253744
+   },
+   "3. empty dipper, full": {
+    "passed": 214,
+    "shovels": 400,
+    "low": 0.4860191592087707,
+    "high": 0.5833149559492518,
+    "enough": false,
+    "middle": 9.305886412831713,
+    "ninety": 20.810936795500304
+   },
+   "4. steel weight": {
+    "passed": 393,
+    "shovels": 400,
+    "low": 0.9643224844820973,
+    "high": 0.9914978173392109,
+    "enough": true,
+    "middle": 3.569583226333185,
+    "ninety": 6.702521345231043
+   },
+   "5. full dipper": {
+    "passed": 397,
+    "shovels": 400,
+    "low": 0.9781838919722998,
+    "high": 0.9974461570370148,
+    "enough": true,
+    "middle": 3.721825167541268,
+    "ninety": 6.584060362815424
+   },
+   "6. full dipper and a daily check": {
+    "passed": 399,
+    "shovels": 400,
+    "low": 0.9859763590327523,
+    "high": 0.9995585635705656,
+    "enough": true,
+    "middle": 3.13465657346628,
+    "ninety": 5.3109025821410905
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 391,
+    "shovels": 400,
+    "low": 0.9577968763972683,
+    "high": 0.9881185518300367,
+    "enough": true,
+    "middle": 4.381523084131485,
+    "ninety": 7.546488635246714
+   }
+  }
+ },
+ "good, tilt 1 degree": {
+  "electric power": {
+   "1. none": {
+    "passed": 334,
+    "shovels": 400,
+    "low": 0.7954710126340742,
+    "high": 0.8681555181641397,
+    "enough": false,
+    "middle": 5.747726168247982,
+    "ninety": 11.71564400688553
+   },
+   "2. empty dipper, simple": {
+    "passed": 358,
+    "shovels": 400,
+    "low": 0.861108321155689,
+    "high": 0.9213766927705632,
+    "enough": false,
+    "middle": 5.445377126759898,
+    "ninety": 10.311616738155932
+   },
+   "3. empty dipper, full": {
+    "passed": 333,
+    "shovels": 400,
+    "low": 0.7927791128508475,
+    "high": 0.8658949811503649,
+    "enough": false,
+    "middle": 5.491175213989742,
+    "ninety": 11.386607112424688
+   },
+   "4. steel weight": {
+    "passed": 348,
+    "shovels": 400,
+    "low": 0.8334914191139058,
+    "high": 0.8994692268423305,
+    "enough": false,
+    "middle": 5.124160160977546,
+    "ninety": 10.880430020190106
+   },
+   "5. full dipper": {
+    "passed": 351,
+    "shovels": 400,
+    "low": 0.8417306493136648,
+    "high": 0.9060873070335763,
+    "enough": false,
+    "middle": 4.960709310279965,
+    "ninety": 10.943737665848822
+   },
+   "6. full dipper and a daily check": {
+    "passed": 361,
+    "shovels": 400,
+    "low": 0.8694870411682052,
+    "high": 0.9278552831490519,
+    "enough": false,
+    "middle": 4.585981196563693,
+    "ninety": 9.920439403953786
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 341,
+    "shovels": 400,
+    "low": 0.8143991454822668,
+    "high": 0.8838944428949584,
+    "enough": false,
+    "middle": 5.641183952194741,
+    "ninety": 11.28051649015951
+   }
+  },
+  "torque value, drive corrects for heat": {
+   "1. none": {
+    "passed": 336,
+    "shovels": 400,
+    "low": 0.8008636189852232,
+    "high": 0.872667785406994,
+    "enough": false,
+    "middle": 5.6702306213157,
+    "ninety": 11.846162222886262
+   },
+   "2. empty dipper, simple": {
+    "passed": 349,
+    "shovels": 400,
+    "low": 0.8362337983417458,
+    "high": 0.9016792844114923,
+    "enough": false,
+    "middle": 5.903180185251288,
+    "ninety": 10.445588295902674
+   },
+   "3. empty dipper, full": {
+    "passed": 334,
+    "shovels": 400,
+    "low": 0.7954710126340742,
+    "high": 0.8681555181641397,
+    "enough": false,
+    "middle": 5.606548619845772,
+    "ninety": 11.628910597653844
+   },
+   "4. steel weight": {
+    "passed": 352,
+    "shovels": 400,
+    "low": 0.8444853274321313,
+    "high": 0.9082850657121113,
+    "enough": false,
+    "middle": 4.970899577719171,
+    "ninety": 10.52074605771322
+   },
+   "5. full dipper": {
+    "passed": 365,
+    "shovels": 400,
+    "low": 0.88073860783094,
+    "high": 0.9364134636743233,
+    "enough": false,
+    "middle": 4.811395542193705,
+    "ninety": 9.914041778057573
+   },
+   "6. full dipper and a daily check": {
+    "passed": 368,
+    "shovels": 400,
+    "low": 0.8892447798392307,
+    "high": 0.9427646020570377,
+    "enough": false,
+    "middle": 4.57160827789806,
+    "ninety": 9.34015285384984
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 360,
+    "shovels": 400,
+    "low": 0.8666887392099005,
+    "high": 0.925701148310355,
+    "enough": false,
+    "middle": 5.3862373731542545,
+    "ninety": 10.028282824424679
+   }
+  }
+ },
+ "rough, tilt 1 degree": {
+  "electric power": {
+   "1. none": {
+    "passed": 17,
+    "shovels": 400,
+    "low": 0.02670146955162519,
+    "high": 0.06700259659708263,
+    "enough": false,
+    "middle": 32.90948859462581,
+    "ninety": 70.63264809369454
+   },
+   "2. empty dipper, simple": {
+    "passed": 108,
+    "shovels": 400,
+    "low": 0.22883207265888467,
+    "high": 0.3155437420169685,
+    "enough": false,
+    "middle": 14.76651021955788,
+    "ninety": 29.53333183094503
+   },
+   "3. empty dipper, full": {
+    "passed": 172,
+    "shovels": 400,
+    "low": 0.3823751858037104,
+    "high": 0.4789565838802449,
+    "enough": false,
+    "middle": 11.081376406025614,
+    "ninety": 21.554489060017662
+   },
+   "4. steel weight": {
+    "passed": 348,
+    "shovels": 400,
+    "low": 0.8334914191139058,
+    "high": 0.8994692268423305,
+    "enough": false,
+    "middle": 5.3059170160371405,
+    "ninety": 10.94545456628083
+   },
+   "5. full dipper": {
+    "passed": 346,
+    "shovels": 400,
+    "low": 0.8280182729276188,
+    "high": 0.8950374994346143,
+    "enough": false,
+    "middle": 5.495149861116437,
+    "ninety": 11.059998615026227
+   },
+   "6. full dipper and a daily check": {
+    "passed": 357,
+    "shovels": 400,
+    "low": 0.8583258711460311,
+    "high": 0.9192067059832196,
+    "enough": false,
+    "middle": 4.929949428001234,
+    "ninety": 10.535242493762249
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 329,
+    "shovels": 400,
+    "low": 0.7820396924303856,
+    "high": 0.8568246543828204,
+    "enough": false,
+    "middle": 6.120576796658183,
+    "ninety": 11.889836063661171
+   }
+  },
+  "torque value, drive corrects for heat": {
+   "1. none": {
+    "passed": 23,
+    "shovels": 400,
+    "low": 0.038617261729224514,
+    "high": 0.08480142520149289,
+    "enough": false,
+    "middle": 33.81457944636444,
+    "ninety": 68.92506114535747
+   },
+   "2. empty dipper, simple": {
+    "passed": 121,
+    "shovels": 400,
+    "low": 0.25953861492842695,
+    "high": 0.34921887810844693,
+    "enough": false,
+    "middle": 14.197984696130145,
+    "ninety": 29.639098506906922
+   },
+   "3. empty dipper, full": {
+    "passed": 177,
+    "shovels": 400,
+    "low": 0.3946010465039066,
+    "high": 0.49149290716505667,
+    "enough": false,
+    "middle": 11.006044187520931,
+    "ninety": 21.325896324225894
+   },
+   "4. steel weight": {
+    "passed": 354,
+    "shovels": 400,
+    "low": 0.8500077446624668,
+    "high": 0.9126675220757792,
+    "enough": false,
+    "middle": 5.056601172993551,
+    "ninety": 10.357649931731185
+   },
+   "5. full dipper": {
+    "passed": 358,
+    "shovels": 400,
+    "low": 0.861108321155689,
+    "high": 0.9213766927705632,
+    "enough": false,
+    "middle": 5.098798743736417,
+    "ninety": 10.267692629279889
+   },
+   "6. full dipper and a daily check": {
+    "passed": 368,
+    "shovels": 400,
+    "low": 0.8892447798392307,
+    "high": 0.9427646020570377,
+    "enough": false,
+    "middle": 4.959895963538456,
+    "ninety": 9.775974402668632
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 354,
+    "shovels": 400,
+    "low": 0.8500077446624668,
+    "high": 0.9126675220757792,
+    "enough": false,
+    "middle": 5.884579227957335,
+    "ninety": 10.746423475533305
+   }
+  }
+ },
+ "good, friction 20 %": {
+  "electric power": {
+   "1. none": {
+    "passed": 326,
+    "shovels": 400,
+    "low": 0.7740134235872639,
+    "high": 0.8499936128349371,
+    "enough": false,
+    "middle": 5.535789904370038,
+    "ninety": 13.4710564594638
+   },
+   "2. empty dipper, simple": {
+    "passed": 354,
+    "shovels": 400,
+    "low": 0.8500077446624668,
+    "high": 0.9126675220757792,
+    "enough": false,
+    "middle": 5.031344773231831,
+    "ninety": 10.353141640758794
+   },
+   "3. empty dipper, full": {
+    "passed": 347,
+    "shovels": 400,
+    "low": 0.830752941175613,
+    "high": 0.8972552679836218,
+    "enough": false,
+    "middle": 4.964008345437522,
+    "ninety": 11.45258599122219
+   },
+   "4. steel weight": {
+    "passed": 352,
+    "shovels": 400,
+    "low": 0.8444853274321313,
+    "high": 0.9082850657121113,
+    "enough": false,
+    "middle": 4.486835624877864,
+    "ninety": 10.935234048472038
+   },
+   "5. full dipper": {
+    "passed": 349,
+    "shovels": 400,
+    "low": 0.8362337983417458,
+    "high": 0.9016792844114923,
+    "enough": false,
+    "middle": 4.46507039410465,
+    "ninety": 11.444401255439622
+   },
+   "6. full dipper and a daily check": {
+    "passed": 383,
+    "shovels": 400,
+    "low": 0.9329974034029175,
+    "high": 0.9732985304483749,
+    "enough": true,
+    "middle": 2.876067395597129,
+    "ninety": 5.352423307830604
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 346,
+    "shovels": 400,
+    "low": 0.8280182729276188,
+    "high": 0.8950374994346143,
+    "enough": false,
+    "middle": 5.328956584786733,
+    "ninety": 11.708344803040392
+   }
+  },
+  "torque value, drive corrects for heat": {
+   "1. none": {
+    "passed": 330,
+    "shovels": 400,
+    "low": 0.7847204162241496,
+    "high": 0.859096367386058,
+    "enough": false,
+    "middle": 5.869566116340328,
+    "ninety": 11.98555237034097
+   },
+   "2. empty dipper, simple": {
+    "passed": 345,
+    "shovels": 400,
+    "low": 0.825287326885749,
+    "high": 0.8928160086794825,
+    "enough": false,
+    "middle": 5.723090843711708,
+    "ninety": 11.224250932195819
+   },
+   "3. empty dipper, full": {
+    "passed": 344,
+    "shovels": 400,
+    "low": 0.8225600194276628,
+    "high": 0.8905908793405672,
+    "enough": false,
+    "middle": 5.239044997469435,
+    "ninety": 11.40628390310634
+   },
+   "4. steel weight": {
+    "passed": 354,
+    "shovels": 400,
+    "low": 0.8500077446624668,
+    "high": 0.9126675220757792,
+    "enough": false,
+    "middle": 4.198456977719802,
+    "ninety": 10.553430428102551
+   },
+   "5. full dipper": {
+    "passed": 356,
+    "shovels": 400,
+    "low": 0.8555483868341889,
+    "high": 0.9170317534980603,
+    "enough": false,
+    "middle": 4.115596376989579,
+    "ninety": 10.332128136210963
+   },
+   "6. full dipper and a daily check": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 2.789627212230961,
+    "ninety": 5.046241031930945
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 365,
+    "shovels": 400,
+    "low": 0.88073860783094,
+    "high": 0.9364134636743233,
+    "enough": false,
+    "middle": 4.769359959585881,
+    "ninety": 9.634275992214395
+   }
+  }
+ },
+ "rough, friction 20 %": {
+  "electric power": {
+   "1. none": {
+    "passed": 23,
+    "shovels": 400,
+    "low": 0.038617261729224514,
+    "high": 0.08480142520149289,
+    "enough": false,
+    "middle": 32.958470754528655,
+    "ninety": 71.80827340732391
+   },
+   "2. empty dipper, simple": {
+    "passed": 111,
+    "shovels": 400,
+    "low": 0.23589351571381517,
+    "high": 0.3233396093530428,
+    "enough": false,
+    "middle": 14.271116155663911,
+    "ninety": 29.488462202015633
+   },
+   "3. empty dipper, full": {
+    "passed": 182,
+    "shovels": 400,
+    "low": 0.4068577044508926,
+    "high": 0.5039984332030787,
+    "enough": false,
+    "middle": 10.890506047240585,
+    "ninety": 21.87303680674493
+   },
+   "4. steel weight": {
+    "passed": 349,
+    "shovels": 400,
+    "low": 0.8362337983417458,
+    "high": 0.9016792844114923,
+    "enough": false,
+    "middle": 4.6986301665754535,
+    "ninety": 11.020917958248324
+   },
+   "5. full dipper": {
+    "passed": 338,
+    "shovels": 400,
+    "low": 0.8062683334335345,
+    "high": 0.8771679445526859,
+    "enough": false,
+    "middle": 5.094533165353857,
+    "ninety": 11.977949207203059
+   },
+   "6. full dipper and a daily check": {
+    "passed": 382,
+    "shovels": 400,
+    "low": 0.929994720438381,
+    "high": 0.9713487766159096,
+    "enough": true,
+    "middle": 3.438634454246662,
+    "ninety": 6.51792427867455
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 331,
+    "shovels": 400,
+    "low": 0.7874038632508435,
+    "high": 0.8613653571563658,
+    "enough": false,
+    "middle": 5.680403524380378,
+    "ninety": 12.41937250413966
+   }
+  },
+  "torque value, drive corrects for heat": {
+   "1. none": {
+    "passed": 21,
+    "shovels": 400,
+    "low": 0.03459126500804263,
+    "high": 0.07892254832867157,
+    "enough": false,
+    "middle": 33.48656763139689,
+    "ninety": 68.97710997949157
+   },
+   "2. empty dipper, simple": {
+    "passed": 121,
+    "shovels": 400,
+    "low": 0.25953861492842695,
+    "high": 0.34921887810844693,
+    "enough": false,
+    "middle": 14.197453054583686,
+    "ninety": 28.46049268894109
+   },
+   "3. empty dipper, full": {
+    "passed": 190,
+    "shovels": 400,
+    "low": 0.4265318481465433,
+    "high": 0.5239437838834407,
+    "enough": false,
+    "middle": 10.440395698405855,
+    "ninety": 21.58343338999078
+   },
+   "4. steel weight": {
+    "passed": 360,
+    "shovels": 400,
+    "low": 0.8666887392099005,
+    "high": 0.925701148310355,
+    "enough": false,
+    "middle": 4.557844221686348,
+    "ninety": 10.03567396318126
+   },
+   "5. full dipper": {
+    "passed": 359,
+    "shovels": 400,
+    "low": 0.8638958898314886,
+    "high": 0.9235415608917652,
+    "enough": false,
+    "middle": 4.6449209166818175,
+    "ninety": 10.373292328296982
+   },
+   "6. full dipper and a daily check": {
+    "passed": 399,
+    "shovels": 400,
+    "low": 0.9859763590327523,
+    "high": 0.9995585635705656,
+    "enough": true,
+    "middle": 3.1221882381804904,
+    "ninety": 5.262929402843337
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 355,
+    "shovels": 400,
+    "low": 0.8527757236239129,
+    "high": 0.9148519799113346,
+    "enough": false,
+    "middle": 5.2127281562899626,
+    "ninety": 10.25249496273469
+   }
+  }
+ },
+ "good, distances twice as bad": {
+  "electric power": {
+   "1. none": {
+    "passed": 333,
+    "shovels": 400,
+    "low": 0.7927791128508475,
+    "high": 0.8658949811503649,
+    "enough": false,
+    "middle": 5.825114669923948,
+    "ninety": 11.936398312229425
+   },
+   "2. empty dipper, simple": {
+    "passed": 361,
+    "shovels": 400,
+    "low": 0.8694870411682052,
+    "high": 0.9278552831490519,
+    "enough": false,
+    "middle": 5.324885872329104,
+    "ninety": 9.956218480993838
+   },
+   "3. empty dipper, full": {
+    "passed": 370,
+    "shovels": 400,
+    "low": 0.8949516618259873,
+    "high": 0.9469625936642844,
+    "enough": false,
+    "middle": 4.037166234270429,
+    "ninety": 7.764685207108737
+   },
+   "4. steel weight": {
+    "passed": 375,
+    "shovels": 400,
+    "low": 0.9093652829110908,
+    "high": 0.9573111565641887,
+    "enough": true,
+    "middle": 3.552524729943408,
+    "ninety": 7.188150075688129
+   },
+   "5. full dipper": {
+    "passed": 372,
+    "shovels": 400,
+    "low": 0.9006904336040151,
+    "high": 0.9511286954802596,
+    "enough": true,
+    "middle": 3.6078108846605708,
+    "ninety": 7.815974662376255
+   },
+   "6. full dipper and a daily check": {
+    "passed": 379,
+    "shovels": 400,
+    "low": 0.9210774516713285,
+    "high": 0.9654087349919573,
+    "enough": true,
+    "middle": 3.001285728418207,
+    "ninety": 5.796499869376214
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 374,
+    "shovels": 400,
+    "low": 0.9064641783755448,
+    "high": 0.9552598243027332,
+    "enough": true,
+    "middle": 3.854037234210233,
+    "ninety": 8.26219867944664
+   }
+  },
+  "torque value, drive corrects for heat": {
+   "1. none": {
+    "passed": 335,
+    "shovels": 400,
+    "low": 0.7981658302462488,
+    "high": 0.8704131373489669,
+    "enough": false,
+    "middle": 5.769848586926143,
+    "ninety": 11.410926706348796
+   },
+   "2. empty dipper, simple": {
+    "passed": 346,
+    "shovels": 400,
+    "low": 0.8280182729276188,
+    "high": 0.8950374994346143,
+    "enough": false,
+    "middle": 5.662009523940914,
+    "ninety": 10.882469811374461
+   },
+   "3. empty dipper, full": {
+    "passed": 382,
+    "shovels": 400,
+    "low": 0.929994720438381,
+    "high": 0.9713487766159096,
+    "enough": true,
+    "middle": 4.161834812447697,
+    "ninety": 8.617681815578505
+   },
+   "4. steel weight": {
+    "passed": 394,
+    "shovels": 400,
+    "low": 0.9676649364884468,
+    "high": 0.993107802129863,
+    "enough": true,
+    "middle": 3.3587450981254223,
+    "ninety": 6.769206180777239
+   },
+   "5. full dipper": {
+    "passed": 396,
+    "shovels": 400,
+    "low": 0.9745730330055918,
+    "high": 0.9961045792067212,
+    "enough": true,
+    "middle": 3.1998770216670493,
+    "ninety": 6.410175097793257
+   },
+   "6. full dipper and a daily check": {
+    "passed": 400,
+    "shovels": 400,
+    "low": 0.9904873594003194,
+    "high": 1.0,
+    "enough": true,
+    "middle": 2.7853361142038393,
+    "ninety": 4.827466672825041
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 394,
+    "shovels": 400,
+    "low": 0.9676649364884468,
+    "high": 0.993107802129863,
+    "enough": true,
+    "middle": 3.5639955776030385,
+    "ninety": 6.57200479731089
+   }
+  }
+ },
+ "rough, distances twice as bad": {
+  "electric power": {
+   "1. none": {
+    "passed": 21,
+    "shovels": 400,
+    "low": 0.03459126500804263,
+    "high": 0.07892254832867157,
+    "enough": false,
+    "middle": 32.578255592507276,
+    "ninety": 70.67610985034528
+   },
+   "2. empty dipper, simple": {
+    "passed": 114,
+    "shovels": 400,
+    "low": 0.24297004043196901,
+    "high": 0.33112039502589363,
+    "enough": false,
+    "middle": 14.65756633871447,
+    "ninety": 28.551172263257644
+   },
+   "3. empty dipper, full": {
+    "passed": 194,
+    "shovels": 400,
+    "low": 0.4363980471740593,
+    "high": 0.5338873320439311,
+    "enough": false,
+    "middle": 10.179228056039783,
+    "ninety": 21.27508615372291
+   },
+   "4. steel weight": {
+    "passed": 375,
+    "shovels": 400,
+    "low": 0.9093652829110908,
+    "high": 0.9573111565641887,
+    "enough": true,
+    "middle": 3.874072466241188,
+    "ninety": 7.217046073854844
+   },
+   "5. full dipper": {
+    "passed": 373,
+    "shovels": 400,
+    "low": 0.9035727207806045,
+    "high": 0.9531988451006718,
+    "enough": true,
+    "middle": 4.219082609719575,
+    "ninety": 8.85282651572335
+   },
+   "6. full dipper and a daily check": {
+    "passed": 379,
+    "shovels": 400,
+    "low": 0.9210774516713285,
+    "high": 0.9654087349919573,
+    "enough": true,
+    "middle": 3.5409655036867935,
+    "ninety": 6.887505673440813
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 369,
+    "shovels": 400,
+    "low": 0.8920944082797374,
+    "high": 0.9448674104135325,
+    "enough": false,
+    "middle": 4.56392157563023,
+    "ninety": 9.275717968363276
+   }
+  },
+  "torque value, drive corrects for heat": {
+   "1. none": {
+    "passed": 21,
+    "shovels": 400,
+    "low": 0.03459126500804263,
+    "high": 0.07892254832867157,
+    "enough": false,
+    "middle": 33.413058972298245,
+    "ninety": 69.48516592149205
+   },
+   "2. empty dipper, simple": {
+    "passed": 119,
+    "shovels": 400,
+    "low": 0.25479680042016234,
+    "high": 0.34405581902270826,
+    "enough": false,
+    "middle": 13.815643055112282,
+    "ninety": 28.25740335831396
+   },
+   "3. empty dipper, full": {
+    "passed": 215,
+    "shovels": 400,
+    "low": 0.4885129330720267,
+    "high": 0.5857736188829973,
+    "enough": false,
+    "middle": 9.314166284894503,
+    "ninety": 20.602270072717946
+   },
+   "4. steel weight": {
+    "passed": 393,
+    "shovels": 400,
+    "low": 0.9643224844820973,
+    "high": 0.9914978173392109,
+    "enough": true,
+    "middle": 3.525922454136635,
+    "ninety": 6.7055171319364915
+   },
+   "5. full dipper": {
+    "passed": 396,
+    "shovels": 400,
+    "low": 0.9745730330055918,
+    "high": 0.9961045792067212,
+    "enough": true,
+    "middle": 3.699507871972906,
+    "ninety": 6.490057242604039
+   },
+   "6. full dipper and a daily check": {
+    "passed": 399,
+    "shovels": 400,
+    "low": 0.9859763590327523,
+    "high": 0.9995585635705656,
+    "enough": true,
+    "middle": 3.1200285726526427,
+    "ninety": 5.385238635910379
+   },
+   "number 5 with the simple textbook model": {
+    "passed": 394,
+    "shovels": 400,
+    "low": 0.9676649364884468,
+    "high": 0.993107802129863,
+    "enough": true,
+    "middle": 4.058458012709629,
+    "ninety": 7.08035577055013
+   }
+  }
+ }
+}

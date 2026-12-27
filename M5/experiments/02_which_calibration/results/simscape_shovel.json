@@ -1,0 +1,3098 @@
+{
+ "judged": {
+  "good": {
+   "electric power": {
+    "1. none": {
+     "cold, then cold": 4.613899809799903,
+     "cold, then hot": 2.6229916839017395,
+     "hot, then cold": 4.613899809799903,
+     "hot, then hot": 2.6229916839017395
+    },
+    "2. empty dipper, simple": {
+     "cold, then cold": 4.194210535712402,
+     "cold, then hot": 3.4329634928742148,
+     "hot, then cold": 4.156385997725356,
+     "hot, then hot": 3.1850803910531504
+    },
+    "3. empty dipper, full": {
+     "cold, then cold": 4.526180421265985,
+     "cold, then hot": 5.738501979718247,
+     "hot, then cold": 3.954720009639706,
+     "hot, then hot": 3.168396123137559
+    },
+    "4. steel weight": {
+     "cold, then cold": 4.661479438592667,
+     "cold, then hot": 5.909695472994876,
+     "hot, then cold": 3.9567623597959893,
+     "hot, then hot": 3.1572787691028044
+    },
+    "5. full dipper": {
+     "cold, then cold": 4.643843440083154,
+     "cold, then hot": 5.863570385821332,
+     "hot, then cold": 3.9263503429594238,
+     "hot, then hot": 3.413191691787712
+    },
+    "6. full dipper and a daily check": {
+     "cold, then cold": 5.121917626527459,
+     "cold, then hot": 3.028589293677284,
+     "hot, then cold": 5.079954244827391,
+     "hot, then hot": 3.0955385645735602
+    },
+    "number 5 with the simple textbook model": {
+     "cold, then cold": 3.6401229087834484,
+     "cold, then hot": 3.787413322340645,
+     "hot, then cold": 4.569090471388608,
+     "hot, then hot": 2.892185734044903
+    }
+   },
+   "torque value, drive corrects for heat": {
+    "1. none": {
+     "cold, then cold": 3.720916695766834,
+     "cold, then hot": 3.8013140572434296,
+     "hot, then cold": 3.720916695766834,
+     "hot, then hot": 3.8013140572434296
+    },
+    "2. empty dipper, simple": {
+     "cold, then cold": 3.0842043024291375,
+     "cold, then hot": 3.1656959866044594,
+     "hot, then cold": 3.059858291731399,
+     "hot, then hot": 3.1429107935298912
+    },
+    "3. empty dipper, full": {
+     "cold, then cold": 1.8993377544566237,
+     "cold, then hot": 1.9059354227786693,
+     "hot, then cold": 1.8816812247103973,
+     "hot, then hot": 1.8887868944386406
+    },
+    "4. steel weight": {
+     "cold, then cold": 2.0853986161511897,
+     "cold, then hot": 2.0318617943911015,
+     "hot, then cold": 2.0963017673796376,
+     "hot, then hot": 2.0421510143578803
+    },
+    "5. full dipper": {
+     "cold, then cold": 2.2298728140531483,
+     "cold, then hot": 2.1704859548686377,
+     "hot, then cold": 2.237411709034172,
+     "hot, then hot": 2.177598372392172
+    },
+    "6. full dipper and a daily check": {
+     "cold, then cold": 2.183255335444145,
+     "cold, then hot": 2.1280097748687115,
+     "hot, then cold": 2.1859184549709427,
+     "hot, then hot": 2.1309021797960446
+    },
+    "number 5 with the simple textbook model": {
+     "cold, then cold": 3.043882362890981,
+     "cold, then hot": 3.0990888663334584,
+     "hot, then cold": 3.03951782480623,
+     "hot, then hot": 3.094765326025361
+    }
+   }
+  },
+  "rough": {
+   "electric power": {
+    "1. none": {
+     "cold, then cold": 19.885299426061984,
+     "cold, then hot": 20.837435603258857,
+     "hot, then cold": 19.885299426061984,
+     "hot, then hot": 20.837435603258857
+    },
+    "2. empty dipper, simple": {
+     "cold, then cold": 14.15959836781244,
+     "cold, then hot": 13.543133791827897,
+     "hot, then cold": 13.881701920463923,
+     "hot, then hot": 13.183455583951597
+    },
+    "3. empty dipper, full": {
+     "cold, then cold": 13.441332480245036,
+     "cold, then hot": 15.206594364138141,
+     "hot, then cold": 10.223547053591417,
+     "hot, then hot": 11.359942759252533
+    },
+    "4. steel weight": {
+     "cold, then cold": 4.807971304421692,
+     "cold, then hot": 6.0892529244595,
+     "hot, then cold": 3.9699719908488724,
+     "hot, then hot": 3.133571086330623
+    },
+    "5. full dipper": {
+     "cold, then cold": 5.2016259826650915,
+     "cold, then hot": 6.533171544563192,
+     "hot, then cold": 4.097906286625489,
+     "hot, then hot": 3.888866665168738
+    },
+    "6. full dipper and a daily check": {
+     "cold, then cold": 5.629068884990796,
+     "cold, then hot": 3.389852190554135,
+     "hot, then cold": 5.655487353376305,
+     "hot, then hot": 3.512016054694575
+    },
+    "number 5 with the simple textbook model": {
+     "cold, then cold": 3.76552496237269,
+     "cold, then hot": 4.263219599496682,
+     "hot, then cold": 4.297059143694886,
+     "hot, then hot": 2.7258918580250153
+    }
+   },
+   "torque value, drive corrects for heat": {
+    "1. none": {
+     "cold, then cold": 18.436256889288362,
+     "cold, then hot": 18.394761218390883,
+     "hot, then cold": 18.436256889288362,
+     "hot, then hot": 18.394761218390883
+    },
+    "2. empty dipper, simple": {
+     "cold, then cold": 13.052704486732026,
+     "cold, then hot": 13.0701866912091,
+     "hot, then cold": 12.9694057249706,
+     "hot, then hot": 12.987538057466399
+    },
+    "3. empty dipper, full": {
+     "cold, then cold": 9.303166623735587,
+     "cold, then hot": 9.21539662770323,
+     "hot, then cold": 9.316380886352222,
+     "hot, then hot": 9.228567421755836
+    },
+    "4. steel weight": {
+     "cold, then cold": 2.6606323446141023,
+     "cold, then hot": 2.5797100196278135,
+     "hot, then cold": 2.6347344362190808,
+     "hot, then hot": 2.5536850599228753
+    },
+    "5. full dipper": {
+     "cold, then cold": 4.824644508749001,
+     "cold, then hot": 4.737466836096478,
+     "hot, then cold": 4.76415457709848,
+     "hot, then hot": 4.676588760796622
+    },
+    "6. full dipper and a daily check": {
+     "cold, then cold": 4.7218015233518,
+     "cold, then hot": 4.643824355240288,
+     "hot, then cold": 4.652202004441115,
+     "hot, then hot": 4.57410729833461
+    },
+    "number 5 with the simple textbook model": {
+     "cold, then cold": 2.837296355470695,
+     "cold, then hot": 2.8032649922551593,
+     "hot, then cold": 2.8032585115803994,
+     "hot, then hot": 2.770356180611438
+    }
+   }
+  }
+ },
+ "other_patterns": [
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 4.647740056779661,
+      "cold, then hot": 4.569660319471801,
+      "hot, then cold": 4.647740056779661,
+      "hot, then hot": 4.569660319471801
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 5.611799078561146,
+      "cold, then hot": 3.825048624731513,
+      "hot, then cold": 5.852814286814703,
+      "hot, then hot": 4.023402218544674
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 3.5644183984315574,
+      "cold, then hot": 2.9462925944929683,
+      "hot, then cold": 5.986049523795197,
+      "hot, then hot": 3.955693508154557
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.452578857847204,
+      "cold, then hot": 4.277486159874005,
+      "hot, then cold": 4.054971862552256,
+      "hot, then hot": 2.5235606836759708
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.3201968768233168,
+      "cold, then hot": 3.941792030551583,
+      "hot, then cold": 3.9841604490298552,
+      "hot, then hot": 2.5272076553934846
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.446335158747357,
+      "cold, then hot": 2.490507960377823,
+      "hot, then cold": 3.713046421857399,
+      "hot, then hot": 2.55090395848447
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.247549235761704,
+      "cold, then hot": 3.644321290555536,
+      "hot, then cold": 5.835578576888301,
+      "hot, then hot": 4.016066946532018
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 4.061234101894346,
+      "cold, then hot": 4.0671222536858656,
+      "hot, then cold": 4.061234101894346,
+      "hot, then hot": 4.0671222536858656
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 6.669775450641734,
+      "cold, then hot": 6.7154924716396796,
+      "hot, then cold": 6.650573526922858,
+      "hot, then hot": 6.696949031699971
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 5.567210520200118,
+      "cold, then hot": 5.6220054365375765,
+      "hot, then cold": 5.548584217522283,
+      "hot, then hot": 5.603617858767252
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.326974106581093,
+      "cold, then hot": 2.3461823310522987,
+      "hot, then cold": 2.304645737123455,
+      "hot, then hot": 2.323282296522769
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.7631211989119917,
+      "cold, then hot": 2.7983431164518078,
+      "hot, then cold": 2.7577469322703725,
+      "hot, then hot": 2.792561389827586
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.840578182523056,
+      "cold, then hot": 2.876743189458966,
+      "hot, then cold": 2.8400599041536383,
+      "hot, then hot": 2.8763340685450576
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.362244548784419,
+      "cold, then hot": 5.422199879231035,
+      "hot, then cold": 5.355348007442997,
+      "hot, then hot": 5.415360530182111
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 41.57749412258937,
+      "cold, then hot": 43.180809352179736,
+      "hot, then cold": 41.57749412258937,
+      "hot, then hot": 43.180809352179736
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 24.454087227259734,
+      "cold, then hot": 23.18811075029111,
+      "hot, then cold": 24.73047208813576,
+      "hot, then hot": 23.45913425742823
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 11.437250260567852,
+      "cold, then hot": 10.173115682067525,
+      "hot, then cold": 14.001103809042995,
+      "hot, then hot": 12.505977820640567
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.1548662636199247,
+      "cold, then hot": 3.679241488967409,
+      "hot, then cold": 4.7247538799025515,
+      "hot, then hot": 2.909152068362958
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.6195781807104255,
+      "cold, then hot": 3.019150333328429,
+      "hot, then cold": 5.6829436017056185,
+      "hot, then hot": 3.8495695942045374
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.341352230331257,
+      "cold, then hot": 4.355294579885661,
+      "hot, then cold": 3.38976229760875,
+      "hot, then hot": 4.161821540151885
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 6.047721722275183,
+      "cold, then hot": 4.8805461701886825,
+      "hot, then cold": 8.322608454154851,
+      "hot, then hot": 6.627332381585084
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 36.973470435943206,
+      "cold, then hot": 36.87907165650196,
+      "hot, then cold": 36.973470435943206,
+      "hot, then hot": 36.87907165650196
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 25.910681052507034,
+      "cold, then hot": 25.919376457026996,
+      "hot, then cold": 25.835713252782746,
+      "hot, then hot": 25.844872804279312
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 14.63196694771311,
+      "cold, then hot": 14.690557335793319,
+      "hot, then cold": 14.616365458986184,
+      "hot, then hot": 14.67495389069823
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.04374866902738,
+      "cold, then hot": 2.0541604110002933,
+      "hot, then cold": 2.067238730637368,
+      "hot, then hot": 2.0782523567002826
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.490708491093642,
+      "cold, then hot": 2.523331214618181,
+      "hot, then cold": 2.5325439355002115,
+      "hot, then hot": 2.5656805301421426
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.5802603283436443,
+      "cold, then hot": 2.6122762258666987,
+      "hot, then cold": 2.628647497298345,
+      "hot, then hot": 2.6615616740621912
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.180609934000391,
+      "cold, then hot": 5.240584913201451,
+      "hot, then cold": 5.238031326315189,
+      "hot, then hot": 5.2980287164146
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 5.556363019024698,
+      "cold, then hot": 4.2896971319701915,
+      "hot, then cold": 5.556363019024698,
+      "hot, then hot": 4.2896971319701915
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 4.886511773082354,
+      "cold, then hot": 4.008453483724871,
+      "hot, then cold": 4.974863572920064,
+      "hot, then hot": 3.9505890580612846
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 4.1331305698207705,
+      "cold, then hot": 5.195986605830387,
+      "hot, then cold": 3.9506297089373166,
+      "hot, then hot": 2.8625836494182555
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.658646289446346,
+      "cold, then hot": 4.489399928269862,
+      "hot, then cold": 4.1761878235716505,
+      "hot, then hot": 2.538384421987281
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.5070235147879005,
+      "cold, then hot": 4.0481294322617325,
+      "hot, then cold": 4.213702133836545,
+      "hot, then hot": 2.54135388072734
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.5410779595034425,
+      "cold, then hot": 2.6630506142180916,
+      "hot, then cold": 3.4507843028675245,
+      "hot, then hot": 2.6240847650454375
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.8030087947146205,
+      "cold, then hot": 4.097984338531909,
+      "hot, then cold": 6.2965728710029225,
+      "hot, then hot": 4.518554524193665
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 6.403145900465704,
+      "cold, then hot": 6.426571330062941,
+      "hot, then cold": 6.403145900465704,
+      "hot, then hot": 6.426571330062941
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 5.020521591915433,
+      "cold, then hot": 5.036941262688832,
+      "hot, then cold": 4.967889476098714,
+      "hot, then hot": 4.98520417753582
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 2.7518270257817856,
+      "cold, then hot": 2.7630307211322958,
+      "hot, then cold": 2.719413384584755,
+      "hot, then hot": 2.7308811533890456
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.623780051820712,
+      "cold, then hot": 2.6453443851563345,
+      "hot, then cold": 2.592211051058057,
+      "hot, then hot": 2.613486429477555
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.618162874195911,
+      "cold, then hot": 2.6450071463666887,
+      "hot, then cold": 2.6167831115699554,
+      "hot, then hot": 2.643150024235735
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.5158257905542754,
+      "cold, then hot": 2.5424727266247804,
+      "hot, then cold": 2.5176510308126274,
+      "hot, then hot": 2.5444190857249116
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.361048434589829,
+      "cold, then hot": 5.426102801782349,
+      "hot, then cold": 5.35409339279393,
+      "hot, then hot": 5.419220633967146
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 46.82485246270465,
+      "cold, then hot": 45.49113161596928,
+      "hot, then cold": 46.82485246270465,
+      "hot, then hot": 45.49113161596928
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 11.556856285811003,
+      "cold, then hot": 11.756279761539624,
+      "hot, then cold": 11.381460843400289,
+      "hot, then hot": 11.496556107028244
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 12.803660045749975,
+      "cold, then hot": 14.484291180746958,
+      "hot, then cold": 9.927872373220223,
+      "hot, then hot": 10.985574177675252
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.711675563737496,
+      "cold, then hot": 4.508180337722852,
+      "hot, then cold": 4.345326048232363,
+      "hot, then hot": 2.567792777217361
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.4141551766891705,
+      "cold, then hot": 3.128767395983069,
+      "hot, then cold": 5.187550676031668,
+      "hot, then hot": 3.178746824477876
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.038989728209323,
+      "cold, then hot": 3.5308663315814757,
+      "hot, then cold": 2.987138760096976,
+      "hot, then hot": 3.4529139577099466
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 6.7050103473218945,
+      "cold, then hot": 5.5554145981621765,
+      "hot, then cold": 8.716730784278845,
+      "hot, then hot": 6.982983468063802
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 48.46570814825528,
+      "cold, then hot": 48.51800068827637,
+      "hot, then cold": 48.46570814825528,
+      "hot, then hot": 48.51800068827637
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 9.87262771728007,
+      "cold, then hot": 9.818639785793454,
+      "hot, then cold": 9.805228996840201,
+      "hot, then hot": 9.751461642812862
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 8.855657222376186,
+      "cold, then hot": 8.772601927383723,
+      "hot, then cold": 8.85205382056223,
+      "hot, then hot": 8.7688813965368
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.511307790265314,
+      "cold, then hot": 2.5129772357748785,
+      "hot, then cold": 2.4813701896839753,
+      "hot, then hot": 2.483235817990856
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.4713011842408807,
+      "cold, then hot": 2.479868286124737,
+      "hot, then cold": 2.479763616134579,
+      "hot, then hot": 2.489453763447068
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.396375737317586,
+      "cold, then hot": 2.4044324956992846,
+      "hot, then cold": 2.4045595067467334,
+      "hot, then hot": 2.414268782098726
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 6.072890823253088,
+      "cold, then hot": 6.133991554573544,
+      "hot, then cold": 6.107336650903741,
+      "hot, then hot": 6.168639856809594
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 8.59090124851424,
+      "cold, then hot": 7.066471442548443,
+      "hot, then cold": 8.59090124851424,
+      "hot, then hot": 7.066471442548443
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 6.713487431796755,
+      "cold, then hot": 5.87234033086428,
+      "hot, then cold": 6.827447430101666,
+      "hot, then hot": 5.8917073826629585
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 3.984112036627533,
+      "cold, then hot": 5.3292559626244085,
+      "hot, then cold": 3.5745165731204276,
+      "hot, then hot": 3.0297735964529275
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.9987038903618015,
+      "cold, then hot": 3.684202633914886,
+      "hot, then cold": 4.477310633088233,
+      "hot, then hot": 2.783450037335089
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.0388824555631633,
+      "cold, then hot": 3.5181629973359216,
+      "hot, then cold": 4.172956608040039,
+      "hot, then hot": 2.6577190334181884
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.9040998380471508,
+      "cold, then hot": 3.245970785154431,
+      "hot, then cold": 2.9136852553605808,
+      "hot, then hot": 3.0011571925660703
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.700279357405415,
+      "cold, then hot": 4.095511482259038,
+      "hot, then cold": 6.44240116025437,
+      "hot, then hot": 4.847644812472538
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 4.547113562493023,
+      "cold, then hot": 4.5916193719703395,
+      "hot, then cold": 4.547113562493023,
+      "hot, then hot": 4.5916193719703395
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 5.891640184359996,
+      "cold, then hot": 5.980028279083805,
+      "hot, then cold": 5.950686729685742,
+      "hot, then hot": 6.039107429609503
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 6.44328264898338,
+      "cold, then hot": 6.525062249563219,
+      "hot, then cold": 6.418380352783457,
+      "hot, then hot": 6.500523798569143
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.191309122387029,
+      "cold, then hot": 3.2589720999071825,
+      "hot, then cold": 3.1582739048410917,
+      "hot, then hot": 3.226034518558935
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.92151397761971,
+      "cold, then hot": 2.988124169927768,
+      "hot, then cold": 2.9141445016184626,
+      "hot, then hot": 2.980323258382991
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.8693895395804003,
+      "cold, then hot": 2.918677913873851,
+      "hot, then cold": 2.869357995409216,
+      "hot, then hot": 2.91882641240961
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 2.787157406836515,
+      "cold, then hot": 2.7775281260369304,
+      "hot, then cold": 2.786151505762006,
+      "hot, then hot": 2.7764142872637265
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 51.16565960695563,
+      "cold, then hot": 49.85318123401839,
+      "hot, then cold": 51.16565960695563,
+      "hot, then hot": 49.85318123401839
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 18.949607947882637,
+      "cold, then hot": 18.72785060560304,
+      "hot, then cold": 18.92231743759509,
+      "hot, then hot": 18.648127681626818
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 12.888168455136503,
+      "cold, then hot": 14.679595185612552,
+      "hot, then cold": 10.043186106133124,
+      "hot, then hot": 11.29770537470037
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.0439423305840103,
+      "cold, then hot": 3.3292650979909277,
+      "hot, then cold": 5.220338854992675,
+      "hot, then hot": 3.457368759693129
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.3249723347562177,
+      "cold, then hot": 3.1503797083119625,
+      "hot, then cold": 5.180280806319298,
+      "hot, then hot": 3.4723327983308803
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.084957479185044,
+      "cold, then hot": 4.244262251637123,
+      "hot, then cold": 3.038390475218409,
+      "hot, then hot": 4.009073255654741
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 6.589603244137458,
+      "cold, then hot": 5.590354640059035,
+      "hot, then cold": 8.701515738403106,
+      "hot, then hot": 7.127337546894397
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 46.56990217489805,
+      "cold, then hot": 46.51561122817728,
+      "hot, then cold": 46.56990217489805,
+      "hot, then hot": 46.51561122817728
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 19.352696204681838,
+      "cold, then hot": 19.453863466487064,
+      "hot, then cold": 19.456948994691984,
+      "hot, then hot": 19.558375624782936
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 16.03720726024564,
+      "cold, then hot": 16.127634726332317,
+      "hot, then cold": 16.01111792793426,
+      "hot, then hot": 16.101595022549038
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.0925134809720816,
+      "cold, then hot": 2.0831956789044486,
+      "hot, then cold": 2.075237230683543,
+      "hot, then hot": 2.0658289686540345
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.244256274479719,
+      "cold, then hot": 3.1936010879768078,
+      "hot, then cold": 3.2045448963821395,
+      "hot, then hot": 3.153605889120734
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.29989801800354,
+      "cold, then hot": 3.2514375759143195,
+      "hot, then cold": 3.2534278981791385,
+      "hot, then hot": 3.205104416270657
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 6.949959281431248,
+      "cold, then hot": 6.88818782348989,
+      "hot, then cold": 6.906629945039752,
+      "hot, then hot": 6.84476736405321
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 3.6946646369670266,
+      "cold, then hot": 3.9931502810274853,
+      "hot, then cold": 3.6946646369670266,
+      "hot, then hot": 3.9931502810274853
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 5.785717677482386,
+      "cold, then hot": 7.052692186201975,
+      "hot, then cold": 5.589157551685327,
+      "hot, then hot": 6.811701197577258
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 4.874795634637862,
+      "cold, then hot": 6.263189800668835,
+      "hot, then cold": 3.837363500864362,
+      "hot, then hot": 3.4966307582519303
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.8134207692075153,
+      "cold, then hot": 4.971886073177662,
+      "hot, then cold": 3.8023509481910995,
+      "hot, then hot": 2.585862567381223
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.6990533439170115,
+      "cold, then hot": 4.762959611801077,
+      "hot, then cold": 3.6950511431425594,
+      "hot, then hot": 2.6640836534083885
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.9294704786416457,
+      "cold, then hot": 2.3205224306011085,
+      "hot, then cold": 3.941978409193062,
+      "hot, then hot": 2.386657232348409
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 3.79692664174207,
+      "cold, then hot": 3.482085273589941,
+      "hot, then cold": 5.141620708290958,
+      "hot, then hot": 3.350330917153621
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 3.433374395856725,
+      "cold, then hot": 3.5322769628986044,
+      "hot, then cold": 3.433374395856725,
+      "hot, then hot": 3.5322769628986044
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 3.1429999324776756,
+      "cold, then hot": 3.1700793535850935,
+      "hot, then cold": 3.1728310416565724,
+      "hot, then hot": 3.2004574850935366
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 1.9908238454480587,
+      "cold, then hot": 2.025931942491757,
+      "hot, then cold": 1.980685855252346,
+      "hot, then hot": 2.016242323405094
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.212385487364013,
+      "cold, then hot": 2.260176888181142,
+      "hot, then cold": 2.1894252789630775,
+      "hot, then hot": 2.236985308687773
+     },
+     "5. full dipper": {
+      "cold, then cold": 1.9809694865128922,
+      "cold, then hot": 2.018202216916751,
+      "hot, then cold": 1.9813122924473316,
+      "hot, then hot": 2.0179766886212223
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 1.9701214458472496,
+      "cold, then hot": 2.001280611748115,
+      "hot, then cold": 1.974065109746187,
+      "hot, then hot": 2.0053699081334857
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.468239912638614,
+      "cold, then hot": 4.544587362562974,
+      "hot, then cold": 4.462688456960954,
+      "hot, then hot": 4.539132296756849
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 31.228382475146216,
+      "cold, then hot": 33.25232973982917,
+      "hot, then cold": 31.228382475146216,
+      "hot, then hot": 33.25232973982917
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 17.92441541217183,
+      "cold, then hot": 19.31515989161151,
+      "hot, then cold": 17.615116080945114,
+      "hot, then hot": 18.99952951129171
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 14.032709443687924,
+      "cold, then hot": 15.859155300583813,
+      "hot, then cold": 10.895004821834991,
+      "hot, then hot": 12.196219556699374
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.0174857949572282,
+      "cold, then hot": 3.658157784158075,
+      "hot, then cold": 4.729033910605749,
+      "hot, then hot": 2.9704927710170446
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.0133794716006976,
+      "cold, then hot": 3.1660210237883986,
+      "hot, then cold": 4.8741119334365415,
+      "hot, then hot": 3.1396296985511665
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.974298235314084,
+      "cold, then hot": 3.397682286047105,
+      "hot, then cold": 3.102996622056956,
+      "hot, then hot": 3.4288788257043508
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.058118752684609,
+      "cold, then hot": 4.050973478591071,
+      "hot, then cold": 7.206484326825706,
+      "hot, then hot": 5.460107923557772
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 27.706546329928376,
+      "cold, then hot": 27.6512822447386,
+      "hot, then cold": 27.706546329928376,
+      "hot, then hot": 27.6512822447386
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 15.52564010110045,
+      "cold, then hot": 15.498679023320154,
+      "hot, then cold": 15.50325024230584,
+      "hot, then hot": 15.476618023073762
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 9.371919668709625,
+      "cold, then hot": 9.290727618758384,
+      "hot, then cold": 9.386612176990324,
+      "hot, then hot": 9.305399451163577
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.628877048184882,
+      "cold, then hot": 2.6758273761607714,
+      "hot, then cold": 2.6436264808761694,
+      "hot, then hot": 2.6907855394658915
+     },
+     "5. full dipper": {
+      "cold, then cold": 1.9581086027289774,
+      "cold, then hot": 1.9688179075471188,
+      "hot, then cold": 1.9762698151774436,
+      "hot, then hot": 1.9883325129858944
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 1.9599186924039267,
+      "cold, then hot": 1.9655328916156432,
+      "hot, then cold": 1.9828597146627454,
+      "hot, then hot": 1.9904724577593322
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.405430527481663,
+      "cold, then hot": 4.4699105394346645,
+      "hot, then cold": 4.450726829865874,
+      "hot, then hot": 4.515298118188467
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 4.273055003963636,
+      "cold, then hot": 4.787390865857708,
+      "hot, then cold": 4.273055003963636,
+      "hot, then hot": 4.787390865857708
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 6.23006371825822,
+      "cold, then hot": 7.505232746942475,
+      "hot, then cold": 6.056194028906432,
+      "hot, then hot": 7.286609058647538
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 4.654566130030114,
+      "cold, then hot": 5.975493787340487,
+      "hot, then cold": 3.924882355630098,
+      "hot, then hot": 3.402944182551132
+     },
+     "4. steel weight": {
+      "cold, then cold": 4.1488391688855195,
+      "cold, then hot": 5.361269184081359,
+      "hot, then cold": 3.930767688034252,
+      "hot, then hot": 2.948548698802111
+     },
+     "5. full dipper": {
+      "cold, then cold": 4.228304611778997,
+      "cold, then hot": 5.436772104307158,
+      "hot, then cold": 3.864795578357537,
+      "hot, then hot": 3.2564791025343105
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 4.448279158721749,
+      "cold, then hot": 2.6763356599195287,
+      "hot, then cold": 4.479775432175284,
+      "hot, then hot": 2.784175901006884
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 3.585317765921038,
+      "cold, then hot": 3.569361083671393,
+      "hot, then cold": 4.819272699241237,
+      "hot, then hot": 3.13596938571774
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 6.24340787741618,
+      "cold, then hot": 6.248723091916848,
+      "hot, then cold": 6.24340787741618,
+      "hot, then hot": 6.248723091916848
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 10.261429067501593,
+      "cold, then hot": 10.30661298100315,
+      "hot, then cold": 10.223608133750986,
+      "hot, then hot": 10.26925235597086
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 6.830618070747977,
+      "cold, then hot": 6.8915810799314325,
+      "hot, then cold": 6.807503443188824,
+      "hot, then hot": 6.868750485332002
+     },
+     "4. steel weight": {
+      "cold, then cold": 4.820133950453606,
+      "cold, then hot": 4.873284526408732,
+      "hot, then cold": 4.778004389095739,
+      "hot, then hot": 4.831193256434496
+     },
+     "5. full dipper": {
+      "cold, then cold": 4.716045425056074,
+      "cold, then hot": 4.768284499353161,
+      "hot, then cold": 4.7101191862169935,
+      "hot, then hot": 4.762058934795639
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 4.599606975910426,
+      "cold, then hot": 4.641511729271753,
+      "hot, then cold": 4.599035586318027,
+      "hot, then hot": 4.6410262737080155
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 2.679562234226251,
+      "cold, then hot": 2.666178505503112,
+      "hot, then cold": 2.6756299403270045,
+      "hot, then hot": 2.662098406191282
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 44.93968210866191,
+      "cold, then hot": 46.970511057146645,
+      "hot, then cold": 44.93968210866191,
+      "hot, then hot": 46.970511057146645
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 17.316652921384396,
+      "cold, then hot": 18.80788161596434,
+      "hot, then cold": 17.01573554320331,
+      "hot, then hot": 18.50217805471516
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 13.608844948419891,
+      "cold, then hot": 15.416619052839824,
+      "hot, then cold": 10.379816356963724,
+      "hot, then hot": 11.603418085694843
+     },
+     "4. steel weight": {
+      "cold, then cold": 4.151033636874312,
+      "cold, then hot": 5.370073066911021,
+      "hot, then cold": 3.9637138093187363,
+      "hot, then hot": 2.845574446233566
+     },
+     "5. full dipper": {
+      "cold, then cold": 4.807656700335122,
+      "cold, then hot": 6.129792224681528,
+      "hot, then cold": 4.0173603138472185,
+      "hot, then hot": 3.790094304228618
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 5.032698481117795,
+      "cold, then hot": 2.9717986045191624,
+      "hot, then cold": 5.211617872583001,
+      "hot, then hot": 3.196495770329876
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 3.7942475898217523,
+      "cold, then hot": 3.882902508636605,
+      "hot, then cold": 4.7802699195514995,
+      "hot, then hot": 3.117207783445244
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 49.06185483503182,
+      "cold, then hot": 49.119330659383984,
+      "hot, then cold": 49.06185483503182,
+      "hot, then hot": 49.119330659383984
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 21.933522907053494,
+      "cold, then hot": 22.003025434985375,
+      "hot, then cold": 21.928406772446063,
+      "hot, then hot": 21.998240642435178
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 16.47093122037638,
+      "cold, then hot": 16.551828193875323,
+      "hot, then cold": 16.43681467933039,
+      "hot, then hot": 16.517728654539475
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.9669678652332,
+      "cold, then hot": 4.012386350546183,
+      "hot, then cold": 3.9535235259093726,
+      "hot, then hot": 3.999167338001131
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.4386171788080113,
+      "cold, then hot": 3.476033756336501,
+      "hot, then cold": 3.4720898718371065,
+      "hot, then hot": 3.5095773283599567
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.3468852610584108,
+      "cold, then hot": 3.373438785480775,
+      "hot, then cold": 3.384571697914039,
+      "hot, then hot": 3.411716744369904
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 2.829995137255705,
+      "cold, then hot": 2.7655953165090956,
+      "hot, then cold": 2.807820149873489,
+      "hot, then hot": 2.7438777126294016
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 5.332076345242137,
+      "cold, then hot": 6.459017292610038,
+      "hot, then cold": 5.332076345242137,
+      "hot, then hot": 6.459017292610038
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 3.7741301736005677,
+      "cold, then hot": 3.1257544617191066,
+      "hot, then cold": 3.913191458583657,
+      "hot, then hot": 3.148561541726967
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 3.225959738490175,
+      "cold, then hot": 3.082798698335252,
+      "hot, then cold": 5.407859512561297,
+      "hot, then hot": 3.717987320868693
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.9653882515017957,
+      "cold, then hot": 3.756012204036158,
+      "hot, then cold": 4.535463508956859,
+      "hot, then hot": 2.9388228816009394
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.982298248855844,
+      "cold, then hot": 3.7196893639851756,
+      "hot, then cold": 4.228954883920834,
+      "hot, then hot": 2.783065825082638
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.063439711414422,
+      "cold, then hot": 2.9444401101993054,
+      "hot, then cold": 3.077192298829361,
+      "hot, then hot": 2.971493409279033
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.5863883521518085,
+      "cold, then hot": 3.9468137371488305,
+      "hot, then cold": 6.490831497502903,
+      "hot, then hot": 4.881019237640372
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 4.95050771619092,
+      "cold, then hot": 4.926077136992823,
+      "hot, then cold": 4.95050771619092,
+      "hot, then hot": 4.926077136992823
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 5.588540532122636,
+      "cold, then hot": 5.662139025851531,
+      "hot, then cold": 5.566942181425092,
+      "hot, then hot": 5.6413152003260185
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 5.718928707166279,
+      "cold, then hot": 5.781512765594685,
+      "hot, then cold": 5.699583015317782,
+      "hot, then hot": 5.762432515690706
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.9112354000781298,
+      "cold, then hot": 2.9489236044750498,
+      "hot, then cold": 2.88042362061111,
+      "hot, then hot": 2.9179726114290334
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.4346191754539435,
+      "cold, then hot": 2.45957777351106,
+      "hot, then cold": 2.4342276977616946,
+      "hot, then hot": 2.4586812345035303
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.55389059845706,
+      "cold, then hot": 2.57429535459247,
+      "hot, then cold": 2.5563918494721003,
+      "hot, then hot": 2.576902848365541
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.339229793190196,
+      "cold, then hot": 5.404008793362237,
+      "hot, then cold": 5.332242770329909,
+      "hot, then hot": 5.397084253198968
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 20.02263528567844,
+      "cold, then hot": 18.859874646191823,
+      "hot, then cold": 20.02263528567844,
+      "hot, then hot": 18.859874646191823
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 17.98111224387081,
+      "cold, then hot": 16.785020110638065,
+      "hot, then cold": 17.946032165127267,
+      "hot, then hot": 16.73169742418441
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 11.463972655036825,
+      "cold, then hot": 10.2537938917737,
+      "hot, then cold": 14.154624092934432,
+      "hot, then hot": 12.716270925169475
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.9545312669476114,
+      "cold, then hot": 3.717234841149382,
+      "hot, then cold": 4.72559201961427,
+      "hot, then hot": 3.0848379019049332
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.5335599325115314,
+      "cold, then hot": 4.718601509918521,
+      "hot, then cold": 3.755062379931089,
+      "hot, then hot": 2.802162798057611
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.743233339597715,
+      "cold, then hot": 2.6077726158287513,
+      "hot, then cold": 3.721616591380807,
+      "hot, then hot": 2.663305152602037
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.612398101529966,
+      "cold, then hot": 4.165454664258894,
+      "hot, then cold": 6.314933184956962,
+      "hot, then hot": 4.705660761270792
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 19.836414140104615,
+      "cold, then hot": 19.92303229810009,
+      "hot, then cold": 19.836414140104615,
+      "hot, then hot": 19.92303229810009
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 20.16694138504283,
+      "cold, then hot": 20.21668847293231,
+      "hot, then cold": 20.1020550476327,
+      "hot, then hot": 20.15230360801917
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 14.627912495477778,
+      "cold, then hot": 14.68720148598624,
+      "hot, then cold": 14.613426388122274,
+      "hot, then hot": 14.67272761412867
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.6986449626759907,
+      "cold, then hot": 2.7221407904613235,
+      "hot, then cold": 2.6848708271438992,
+      "hot, then hot": 2.7086127381292235
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.826536256074507,
+      "cold, then hot": 2.7515786894400103,
+      "hot, then cold": 2.7900824230474828,
+      "hot, then hot": 2.7151832539256655
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.7854612236288085,
+      "cold, then hot": 2.717296360220929,
+      "hot, then cold": 2.7443727366109663,
+      "hot, then hot": 2.676692173171707
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.353182636147051,
+      "cold, then hot": 4.391833913767402,
+      "hot, then cold": 4.37445804613517,
+      "hot, then hot": 4.4137542373676
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 4.3364513315925155,
+      "cold, then hot": 3.5219958160428733,
+      "hot, then cold": 4.3364513315925155,
+      "hot, then hot": 3.5219958160428733
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 7.740770405850757,
+      "cold, then hot": 6.030963155742322,
+      "hot, then cold": 7.99604093596357,
+      "hot, then hot": 6.265771732019079
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 4.076613859418774,
+      "cold, then hot": 3.1332023449475632,
+      "hot, then cold": 6.513474275398538,
+      "hot, then hot": 4.484432989680211
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.403859952045599,
+      "cold, then hot": 3.386912287350881,
+      "hot, then cold": 5.054776475045567,
+      "hot, then hot": 3.0126744053717966
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.451191784148425,
+      "cold, then hot": 3.532198054734469,
+      "hot, then cold": 4.560728049120335,
+      "hot, then hot": 2.6708296593545877
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.316119151769038,
+      "cold, then hot": 3.236253257219152,
+      "hot, then cold": 3.1663522996273876,
+      "hot, then hot": 3.0321505333827354
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.1264543823892,
+      "cold, then hot": 4.235070298954511,
+      "hot, then cold": 6.802205514061103,
+      "hot, then hot": 5.027980532677301
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 4.78494058144394,
+      "cold, then hot": 4.716603835705402,
+      "hot, then cold": 4.78494058144394,
+      "hot, then hot": 4.716603835705402
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 9.443744643028763,
+      "cold, then hot": 9.484884367037786,
+      "hot, then cold": 9.399482516242678,
+      "hot, then hot": 9.44126517693079
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 6.310119168336073,
+      "cold, then hot": 6.360356007873812,
+      "hot, then cold": 6.2810834957462,
+      "hot, then hot": 6.331616296357376
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.1788822532308663,
+      "cold, then hot": 3.1827295155855486,
+      "hot, then cold": 3.1358179924225604,
+      "hot, then hot": 3.139240059977268
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.310738497446837,
+      "cold, then hot": 2.269632268857199,
+      "hot, then cold": 2.3124003869382266,
+      "hot, then hot": 2.2706819600602697
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.255551039390145,
+      "cold, then hot": 2.214254825527727,
+      "hot, then cold": 2.255800356350403,
+      "hot, then hot": 2.2146617339896038
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.533923766887178,
+      "cold, then hot": 4.579984291672939,
+      "hot, then cold": 4.525609661405065,
+      "hot, then hot": 4.571722393071223
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 49.91253472788765,
+      "cold, then hot": 51.41883038062166,
+      "hot, then cold": 49.91253472788765,
+      "hot, then hot": 51.41883038062166
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 27.31388504967915,
+      "cold, then hot": 26.175310133451344,
+      "hot, then cold": 27.56823751202995,
+      "hot, then hot": 26.423514645219964
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 12.119378725172302,
+      "cold, then hot": 10.77192026426816,
+      "hot, then cold": 14.847192046329189,
+      "hot, then hot": 13.309498970533038
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.614950601579398,
+      "cold, then hot": 3.9233861180023397,
+      "hot, then cold": 5.016938342553485,
+      "hot, then hot": 3.021226140338606
+     },
+     "5. full dipper": {
+      "cold, then cold": 4.862446812032435,
+      "cold, then hot": 5.768975098722355,
+      "hot, then cold": 4.360279712608737,
+      "hot, then hot": 3.4470449602453903
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 4.936684288294783,
+      "cold, then hot": 3.2826201763086527,
+      "hot, then cold": 4.827747281764358,
+      "hot, then hot": 3.353841462265799
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.9694491609760485,
+      "cold, then hot": 4.589691244536538,
+      "hot, then cold": 6.089232327214462,
+      "hot, then hot": 4.38471039204672
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 53.55231658082178,
+      "cold, then hot": 53.497018732796384,
+      "hot, then cold": 53.55231658082178,
+      "hot, then hot": 53.497018732796384
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 28.825427400746424,
+      "cold, then hot": 28.844273506599478,
+      "hot, then cold": 28.746247181556125,
+      "hot, then hot": 28.765557078542802
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 14.957618941695939,
+      "cold, then hot": 15.014586468450375,
+      "hot, then cold": 14.938072567771515,
+      "hot, then hot": 14.995071016243177
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.2894374023646673,
+      "cold, then hot": 3.29663823988603,
+      "hot, then cold": 3.2550897725500927,
+      "hot, then hot": 3.262675851459363
+     },
+     "5. full dipper": {
+      "cold, then cold": 4.210541803216921,
+      "cold, then hot": 4.129301971353322,
+      "hot, then cold": 4.1557431378197105,
+      "hot, then hot": 4.074279715252279
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 4.253557290038341,
+      "cold, then hot": 4.179992617345092,
+      "hot, then cold": 4.188251888574095,
+      "hot, then hot": 4.11476133975934
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 3.8911635041394557,
+      "cold, then hot": 3.897153336082243,
+      "hot, then cold": 3.8824966073228806,
+      "hot, then hot": 3.8894801465445865
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 4.206187077395129,
+      "cold, then hot": 3.6690015988084435,
+      "hot, then cold": 4.206187077395129,
+      "hot, then hot": 3.6690015988084435
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 5.864605815217501,
+      "cold, then hot": 4.342645992274238,
+      "hot, then cold": 6.117406612674585,
+      "hot, then hot": 4.547355073677649
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 2.8802234586118645,
+      "cold, then hot": 3.07351940386431,
+      "hot, then cold": 5.197517117916463,
+      "hot, then hot": 3.485467052541991
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.853814624137996,
+      "cold, then hot": 3.934063315675637,
+      "hot, then cold": 4.1917226843215305,
+      "hot, then hot": 2.7014970686246635
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.879435499330797,
+      "cold, then hot": 3.961681064993219,
+      "hot, then cold": 3.8733886452852397,
+      "hot, then hot": 2.6549842304510025
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.9910224789132136,
+      "cold, then hot": 2.737390446857022,
+      "hot, then cold": 3.0161215799671646,
+      "hot, then hot": 2.7956053106555103
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.071761639029015,
+      "cold, then hot": 3.7104069711805496,
+      "hot, then cold": 5.767156539128548,
+      "hot, then hot": 4.228100698954379
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 2.6279471764685103,
+      "cold, then hot": 2.683298585987203,
+      "hot, then cold": 2.6279471764685103,
+      "hot, then hot": 2.683298585987203
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 2.6104006374975035,
+      "cold, then hot": 2.6440742994826807,
+      "hot, then cold": 2.6479231460035497,
+      "hot, then hot": 2.682738713723618
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 2.825584504385096,
+      "cold, then hot": 2.8667216516663783,
+      "hot, then cold": 2.80136893697737,
+      "hot, then hot": 2.8430015850295853
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.7814875441156586,
+      "cold, then hot": 2.8208450351303647,
+      "hot, then cold": 2.7455939582970728,
+      "hot, then hot": 2.7847641754708126
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.562263381838252,
+      "cold, then hot": 2.5995657147448936,
+      "hot, then cold": 2.5643225412364585,
+      "hot, then hot": 2.600954245232831
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.8892199013012365,
+      "cold, then hot": 2.921575605356238,
+      "hot, then cold": 2.891927191283782,
+      "hot, then hot": 2.92440490113807
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 2.8519017025259723,
+      "cold, then hot": 2.799899972521567,
+      "hot, then cold": 2.856674764123893,
+      "hot, then hot": 2.8046772135711664
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 26.678479285677977,
+      "cold, then hot": 25.26612767336263,
+      "hot, then cold": 26.678479285677977,
+      "hot, then hot": 25.26612767336263
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 25.557195220949136,
+      "cold, then hot": 24.429432300100647,
+      "hot, then cold": 25.82179475777119,
+      "hot, then hot": 24.686579838789587
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 10.913298783783583,
+      "cold, then hot": 9.754503210092112,
+      "hot, then cold": 13.647845796279814,
+      "hot, then hot": 12.235924610212999
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.146240958772591,
+      "cold, then hot": 3.2506944705279177,
+      "hot, then cold": 5.8757774567028145,
+      "hot, then hot": 4.258394533016394
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.6590646368277113,
+      "cold, then hot": 3.3851778889586748,
+      "hot, then cold": 6.088648985163425,
+      "hot, then hot": 4.576841804336296
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.5105611719838348,
+      "cold, then hot": 4.992824056214547,
+      "hot, then cold": 3.755272623864535,
+      "hot, then hot": 5.019148388116641
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 7.1375851258951855,
+      "cold, then hot": 6.097912231275515,
+      "hot, then cold": 9.342279674897801,
+      "hot, then hot": 7.840365362311598
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 25.27464246972912,
+      "cold, then hot": 25.21276309750736,
+      "hot, then cold": 25.27464246972912,
+      "hot, then hot": 25.21276309750736
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 22.69945636260851,
+      "cold, then hot": 22.70695967990503,
+      "hot, then cold": 22.79140331570156,
+      "hot, then hot": 22.79948078058289
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 8.835431945433664,
+      "cold, then hot": 8.77384772995345,
+      "hot, then cold": 8.839024545601978,
+      "hot, then hot": 8.777338369148518
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.817697394062269,
+      "cold, then hot": 2.7817840752848877,
+      "hot, then cold": 2.782791583076882,
+      "hot, then hot": 2.7463155846089826
+     },
+     "5. full dipper": {
+      "cold, then cold": 4.413351941636726,
+      "cold, then hot": 4.357839291466943,
+      "hot, then cold": 4.376313740259663,
+      "hot, then hot": 4.320537533185173
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 4.30130785924887,
+      "cold, then hot": 4.255929834534187,
+      "hot, then cold": 4.256231160861251,
+      "hot, then hot": 4.21091935702623
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 7.91187702256793,
+      "cold, then hot": 7.8465155349926965,
+      "hot, then cold": 7.86890130714358,
+      "hot, then hot": 7.803404044767667
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 4.748547989511704,
+      "cold, then hot": 2.8498057652884325,
+      "hot, then cold": 4.748547989511704,
+      "hot, then hot": 2.8498057652884325
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 5.7203365236104275,
+      "cold, then hot": 3.542353160697849,
+      "hot, then cold": 5.963911444746427,
+      "hot, then hot": 3.778843543066432
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 3.1515297145199552,
+      "cold, then hot": 2.8951547107521454,
+      "hot, then cold": 5.32542197816788,
+      "hot, then hot": 3.3436293216800106
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.22430884556049,
+      "cold, then hot": 3.963674356674816,
+      "hot, then cold": 4.287260041126876,
+      "hot, then hot": 2.541371962890118
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.0537285562815186,
+      "cold, then hot": 3.485386685261383,
+      "hot, then cold": 4.31890351808814,
+      "hot, then hot": 2.5725327299294714
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.114493481701897,
+      "cold, then hot": 2.737251667340153,
+      "hot, then cold": 3.146647128819557,
+      "hot, then hot": 2.783023234244524
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.454680601778591,
+      "cold, then hot": 3.5475633429617175,
+      "hot, then cold": 6.253588483297317,
+      "hot, then hot": 4.421885971463254
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 2.656661648535671,
+      "cold, then hot": 2.609260138893198,
+      "hot, then cold": 2.656661648535671,
+      "hot, then hot": 2.609260138893198
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 2.3471509521295393,
+      "cold, then hot": 2.2911891201119934,
+      "hot, then cold": 2.340608514979769,
+      "hot, then hot": 2.285976321944992
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 2.748434453842073,
+      "cold, then hot": 2.778628402859308,
+      "hot, then cold": 2.725423654169952,
+      "hot, then hot": 2.7560199830769236
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.2164247712221377,
+      "cold, then hot": 3.2611395071852836,
+      "hot, then cold": 3.1787968699658826,
+      "hot, then hot": 3.2234466320743986
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.50832311855578,
+      "cold, then hot": 2.540378936033674,
+      "hot, then cold": 2.5100594657322373,
+      "hot, then hot": 2.5414914770550268
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.5780081156008725,
+      "cold, then hot": 2.6108930132179884,
+      "hot, then cold": 2.5815436641138536,
+      "hot, then hot": 2.6145510167659958
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 2.825049801875038,
+      "cold, then hot": 2.7689664166740364,
+      "hot, then cold": 2.830158171407477,
+      "hot, then hot": 2.774105798741133
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 36.76733968975813,
+      "cold, then hot": 35.530621476648356,
+      "hot, then cold": 36.76733968975813,
+      "hot, then hot": 35.530621476648356
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 24.2883937639061,
+      "cold, then hot": 22.76107408962681,
+      "hot, then cold": 24.441044555484776,
+      "hot, then hot": 22.906188273927246
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 10.865665281452522,
+      "cold, then hot": 9.595700715614699,
+      "hot, then cold": 13.555904235183347,
+      "hot, then hot": 12.05790829103936
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.4239178450052696,
+      "cold, then hot": 4.363479496542904,
+      "hot, then cold": 4.237509202628592,
+      "hot, then hot": 2.592127121357618
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.271987401416456,
+      "cold, then hot": 2.9702404872227097,
+      "hot, then cold": 5.51829670713824,
+      "hot, then hot": 3.708411415594671
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.173872256845233,
+      "cold, then hot": 3.995611028337048,
+      "hot, then cold": 3.3411031746752875,
+      "hot, then hot": 4.122483183641348
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.602220288365197,
+      "cold, then hot": 4.4467452835830485,
+      "hot, then cold": 7.9581273240676795,
+      "hot, then hot": 6.220101392997226
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 34.472251092521084,
+      "cold, then hot": 34.45944254970975,
+      "hot, then cold": 34.472251092521084,
+      "hot, then hot": 34.45944254970975
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 21.168595841427727,
+      "cold, then hot": 21.13956722264005,
+      "hot, then cold": 21.24644944114869,
+      "hot, then hot": 21.2179717797074
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 8.742147567386931,
+      "cold, then hot": 8.679103847754748,
+      "hot, then cold": 8.74702563776251,
+      "hot, then hot": 8.68389212423802
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.834689704916653,
+      "cold, then hot": 2.8743023088686375,
+      "hot, then cold": 2.8191326971032846,
+      "hot, then hot": 2.8592176880260824
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.4288863398897167,
+      "cold, then hot": 3.3742961710620474,
+      "hot, then cold": 3.396053644395882,
+      "hot, then hot": 3.3412404534044975
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.381550277957697,
+      "cold, then hot": 3.3375410348509016,
+      "hot, then cold": 3.340693135982264,
+      "hot, then hot": 3.2969132895732995
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 6.151478789076339,
+      "cold, then hot": 6.085516426692592,
+      "hot, then cold": 6.105705322027981,
+      "hot, then hot": 6.039572854579836
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 4.34005242191783,
+      "cold, then hot": 3.6282984022213247,
+      "hot, then cold": 4.34005242191783,
+      "hot, then hot": 3.6282984022213247
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 4.2629170645370245,
+      "cold, then hot": 5.373333879479412,
+      "hot, then cold": 4.095569005750302,
+      "hot, then hot": 5.139666024070932
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 3.9735922947998694,
+      "cold, then hot": 5.262120039543912,
+      "hot, then cold": 3.74282151970659,
+      "hot, then hot": 3.142129018763869
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.01228377214774,
+      "cold, then hot": 3.4604229051570594,
+      "hot, then cold": 4.889887207367375,
+      "hot, then hot": 3.141307030733886
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.03920379483428,
+      "cold, then hot": 3.4672896549650862,
+      "hot, then cold": 4.3516782393495355,
+      "hot, then hot": 2.8599648135109317
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.038502015883737,
+      "cold, then hot": 3.3305327962624696,
+      "hot, then cold": 3.0792463868891673,
+      "hot, then hot": 3.129544114700243
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.92465389965601,
+      "cold, then hot": 4.197741344008889,
+      "hot, then cold": 6.83659564739297,
+      "hot, then hot": 5.2312896123555825
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 3.8352934836473214,
+      "cold, then hot": 3.8009226384434354,
+      "hot, then cold": 3.8352934836473214,
+      "hot, then hot": 3.8009226384434354
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 7.514133458953944,
+      "cold, then hot": 7.587222282657918,
+      "hot, then cold": 7.495808848022327,
+      "hot, then hot": 7.5694900673046845
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 5.8233064701408965,
+      "cold, then hot": 5.894697184741338,
+      "hot, then cold": 5.799110093075232,
+      "hot, then hot": 5.870856950281575
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.1436908469651095,
+      "cold, then hot": 2.1689160314292595,
+      "hot, then cold": 2.124724618510781,
+      "hot, then hot": 2.1493799405797076
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.0900218597345632,
+      "cold, then hot": 2.122885108822758,
+      "hot, then cold": 2.0932681693191664,
+      "hot, then hot": 2.125293851615713
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.060814261697381,
+      "cold, then hot": 2.093719767670259,
+      "hot, then cold": 2.066409614205566,
+      "hot, then hot": 2.0994147104623795
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 3.6982276341060394,
+      "cold, then hot": 3.6491337288278873,
+      "hot, then cold": 3.70494486386632,
+      "hot, then hot": 3.655862107663209
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 50.29057186141749,
+      "cold, then hot": 49.179077896239676,
+      "hot, then cold": 50.29057186141749,
+      "hot, then hot": 49.179077896239676
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 16.154857608709435,
+      "cold, then hot": 17.964993605074408,
+      "hot, then cold": 15.885718769949397,
+      "hot, then hot": 17.69386822094485
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 12.77903017560524,
+      "cold, then hot": 14.515578439887861,
+      "hot, then cold": 9.775254313913145,
+      "hot, then hot": 10.890673282973047
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.2449007973114776,
+      "cold, then hot": 4.043822022517548,
+      "hot, then cold": 4.540741380034057,
+      "hot, then hot": 2.814208210455386
+     },
+     "5. full dipper": {
+      "cold, then cold": 4.5383777304909,
+      "cold, then hot": 5.776801725042873,
+      "hot, then cold": 3.808694172262982,
+      "hot, then hot": 3.202840907495534
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 4.669168155059199,
+      "cold, then hot": 2.952648912104109,
+      "hot, then cold": 4.487854154732108,
+      "hot, then hot": 2.9498414875743424
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.171053194764308,
+      "cold, then hot": 4.350840116893681,
+      "hot, then cold": 5.242401848983526,
+      "hot, then hot": 3.7261149349401745
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 49.10397001225909,
+      "cold, then hot": 49.088706825880614,
+      "hot, then cold": 49.10397001225909,
+      "hot, then hot": 49.088706825880614
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 20.819144061043954,
+      "cold, then hot": 20.91126708632359,
+      "hot, then cold": 20.805761278271866,
+      "hot, then hot": 20.898111830959586
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 15.423700671490284,
+      "cold, then hot": 15.51160734663839,
+      "hot, then cold": 15.403605034172603,
+      "hot, then hot": 15.491541383413306
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.196038334458348,
+      "cold, then hot": 2.2380183516352394,
+      "hot, then cold": 2.2009148108400844,
+      "hot, then hot": 2.2431837265657153
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.8760253885390523,
+      "cold, then hot": 2.9416041289725054,
+      "hot, then cold": 2.919383984258216,
+      "hot, then hot": 2.984535466093397
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.8601150702113003,
+      "cold, then hot": 2.9172314804395088,
+      "hot, then cold": 2.9105764293323304,
+      "hot, then hot": 2.9679075938483686
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 3.2788242725008567,
+      "cold, then hot": 3.253382669911122,
+      "hot, then cold": 3.261468888891784,
+      "hot, then hot": 3.23666967499188
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 4.549346939909532,
+      "cold, then hot": 3.673203632018853,
+      "hot, then cold": 4.549346939909532,
+      "hot, then hot": 3.673203632018853
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 5.489434903663036,
+      "cold, then hot": 6.723828023836114,
+      "hot, then cold": 5.308087987107845,
+      "hot, then hot": 6.493818760811681
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 4.374586817462994,
+      "cold, then hot": 5.629353803862208,
+      "hot, then cold": 3.762633735051049,
+      "hot, then hot": 3.176184222959301
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.2388627148850953,
+      "cold, then hot": 4.046064517862393,
+      "hot, then cold": 4.179644584575002,
+      "hot, then hot": 2.5111305567770894
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.0843433882023628,
+      "cold, then hot": 3.584597812943988,
+      "hot, then cold": 4.193544819225557,
+      "hot, then hot": 2.525316185522737
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.167030789399923,
+      "cold, then hot": 2.6909278991850116,
+      "hot, then cold": 3.2197610777212557,
+      "hot, then hot": 2.659175078606936
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.497343969471673,
+      "cold, then hot": 3.7486695108444628,
+      "hot, then cold": 6.266379044127497,
+      "hot, then hot": 4.510598826293443
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 3.49996824083346,
+      "cold, then hot": 3.568633263165937,
+      "hot, then cold": 3.49996824083346,
+      "hot, then hot": 3.568633263165937
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 3.101791775027177,
+      "cold, then hot": 3.0838868898165592,
+      "hot, then cold": 3.132691677436812,
+      "hot, then hot": 3.115838276625761
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 2.2889104894994743,
+      "cold, then hot": 2.2774511559343336,
+      "hot, then cold": 2.2712188792552523,
+      "hot, then hot": 2.2597804797433554
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.387530598580101,
+      "cold, then hot": 2.393765166174203,
+      "hot, then cold": 2.3657659305332466,
+      "hot, then hot": 2.371397375598381
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.4040788629950893,
+      "cold, then hot": 2.4121772172121347,
+      "hot, then cold": 2.400676404016219,
+      "hot, then hot": 2.4082429674420758
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.3870382681074873,
+      "cold, then hot": 2.394576326210609,
+      "hot, then cold": 2.387533265741906,
+      "hot, then hot": 2.3951718710539285
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.07521139547305,
+      "cold, then hot": 5.135320076968827,
+      "hot, then cold": 5.0674316479054005,
+      "hot, then hot": 5.12761471539768
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 41.39519321406066,
+      "cold, then hot": 39.95249022721993,
+      "hot, then cold": 41.39519321406066,
+      "hot, then hot": 39.95249022721993
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 16.935045856036975,
+      "cold, then hot": 18.35981221302006,
+      "hot, then cold": 16.611522471229346,
+      "hot, then hot": 18.032068112680165
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 13.292098366407338,
+      "cold, then hot": 15.018691218368751,
+      "hot, then cold": 10.253749739000623,
+      "hot, then hot": 11.392547663993575
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.62311156639218,
+      "cold, then hot": 4.6073326576347595,
+      "hot, then cold": 4.068663672266542,
+      "hot, then hot": 2.468387165758702
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.112880406772096,
+      "cold, then hot": 3.138669285051391,
+      "hot, then cold": 4.74468677355593,
+      "hot, then hot": 2.8871641267380057
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.012655391549996,
+      "cold, then hot": 3.278648053357504,
+      "hot, then cold": 3.058447945783307,
+      "hot, then hot": 3.173858736484605
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 6.172635718879147,
+      "cold, then hot": 5.091729508665475,
+      "hot, then cold": 8.229776992897875,
+      "hot, then hot": 6.53107473712869
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 40.96615632629699,
+      "cold, then hot": 41.03493990946088,
+      "hot, then cold": 40.96615632629699,
+      "hot, then hot": 41.03493990946088
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 14.696762746908556,
+      "cold, then hot": 14.628122644137111,
+      "hot, then cold": 14.673184968445833,
+      "hot, then hot": 14.604853732815302
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 9.003955649377815,
+      "cold, then hot": 8.920221702474908,
+      "hot, then cold": 9.007118503098221,
+      "hot, then hot": 8.923286450730052
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.291928299232043,
+      "cold, then hot": 2.2896480575286122,
+      "hot, then cold": 2.2766037116142126,
+      "hot, then hot": 2.2743759100973677
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.296890641878853,
+      "cold, then hot": 2.298278372270401,
+      "hot, then cold": 2.3115383217517445,
+      "hot, then hot": 2.3140755403539686
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.2691229434981732,
+      "cold, then hot": 2.272096492186054,
+      "hot, then cold": 2.287265681569077,
+      "hot, then hot": 2.29184487536808
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.964651954585509,
+      "cold, then hot": 6.024968146980339,
+      "hot, then cold": 6.0048355876551245,
+      "hot, then hot": 6.065291257068838
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 3.669373125941285,
+      "cold, then hot": 4.272410846257749,
+      "hot, then cold": 3.669373125941285,
+      "hot, then hot": 4.272410846257749
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 3.72506648098344,
+      "cold, then hot": 3.1694078792539386,
+      "hot, then cold": 3.8585851385122183,
+      "hot, then hot": 3.1776751715079055
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 3.756970755671153,
+      "cold, then hot": 2.954280822853396,
+      "hot, then cold": 6.0932285074424275,
+      "hot, then hot": 4.028259072646807
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.4317140609324928,
+      "cold, then hot": 3.0303806075979094,
+      "hot, then cold": 5.610870594191167,
+      "hot, then hot": 3.5213962403670322
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.809758219129413,
+      "cold, then hot": 2.9388487468404696,
+      "hot, then cold": 5.89875525181209,
+      "hot, then hot": 3.846980654349323
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.51378575772552,
+      "cold, then hot": 4.377868000961183,
+      "hot, then cold": 3.5093337275811414,
+      "hot, then hot": 4.358876556724778
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 6.343706275628741,
+      "cold, then hot": 5.113241988622297,
+      "hot, then cold": 8.332761816809597,
+      "hot, then hot": 6.581137764410174
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 5.287698947259809,
+      "cold, then hot": 5.182587289422923,
+      "hot, then cold": 5.287698947259809,
+      "hot, then hot": 5.182587289422923
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 4.706588073425139,
+      "cold, then hot": 4.7261611265692185,
+      "hot, then cold": 4.68721838996704,
+      "hot, then hot": 4.707537941456167
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 5.816322017679891,
+      "cold, then hot": 5.865861530296134,
+      "hot, then cold": 5.795630587533373,
+      "hot, then hot": 5.845445371932106
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.2290571614129364,
+      "cold, then hot": 3.2559887698142744,
+      "hot, then cold": 3.1908854898792436,
+      "hot, then hot": 3.2176753717633413
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.159283781155467,
+      "cold, then hot": 3.1886417327105434,
+      "hot, then cold": 3.153135844360629,
+      "hot, then hot": 3.1821523169819677
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.3236536467376765,
+      "cold, then hot": 3.346895664806793,
+      "hot, then cold": 3.3212669190970203,
+      "hot, then hot": 3.344643665869549
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.962491854361733,
+      "cold, then hot": 6.0209628706571605,
+      "hot, then cold": 5.953815188949407,
+      "hot, then hot": 6.012358594959467
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 29.1768324282223,
+      "cold, then hot": 28.579323212406074,
+      "hot, then cold": 29.1768324282223,
+      "hot, then hot": 28.579323212406074
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 11.052314937400018,
+      "cold, then hot": 10.169829397941468,
+      "hot, then cold": 11.252812230560028,
+      "hot, then hot": 10.356948104879766
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 11.932471108135209,
+      "cold, then hot": 10.599410126792204,
+      "hot, then cold": 14.650895557705491,
+      "hot, then hot": 13.123090729589606
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.547445587017724,
+      "cold, then hot": 3.927241029492007,
+      "hot, then cold": 4.719968191625839,
+      "hot, then hot": 2.573115021041317
+     },
+     "5. full dipper": {
+      "cold, then cold": 4.013866584755957,
+      "cold, then hot": 3.048426799945816,
+      "hot, then cold": 6.257224049335478,
+      "hot, then hot": 4.198783058583858
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.6723507099669983,
+      "cold, then hot": 4.627038949086782,
+      "hot, then cold": 3.7084474068359654,
+      "hot, then hot": 4.677064433220011
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 6.649627997883022,
+      "cold, then hot": 5.395344493228235,
+      "hot, then cold": 8.924720742131734,
+      "hot, then hot": 7.178144697870559
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 28.448570428105665,
+      "cold, then hot": 28.395578635207023,
+      "hot, then cold": 28.448570428105665,
+      "hot, then hot": 28.395578635207023
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 12.62524651677839,
+      "cold, then hot": 12.6605085123137,
+      "hot, then cold": 12.632144680977595,
+      "hot, then hot": 12.667560508864693
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 14.80009270705279,
+      "cold, then hot": 14.85740461493127,
+      "hot, then cold": 14.784372770067396,
+      "hot, then hot": 14.841705141773133
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.930730026793375,
+      "cold, then hot": 2.9496602661233253,
+      "hot, then cold": 2.907997233548478,
+      "hot, then hot": 2.9272758703204156
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.9281219037698922,
+      "cold, then hot": 2.9557171869060834,
+      "hot, then cold": 2.963296576420058,
+      "hot, then hot": 2.9913286356414854
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.1019848032772646,
+      "cold, then hot": 3.1207072126841227,
+      "hot, then cold": 3.137767658359183,
+      "hot, then hot": 3.157414519121861
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.866976406863412,
+      "cold, then hot": 5.924754222156421,
+      "hot, then cold": 5.910978268327739,
+      "hot, then hot": 5.968827661456791
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 3.513426230747933,
+      "cold, then hot": 4.454242181903981,
+      "hot, then cold": 3.513426230747933,
+      "hot, then hot": 4.454242181903981
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 3.9175681399112396,
+      "cold, then hot": 4.538116184202865,
+      "hot, then cold": 3.945107037557012,
+      "hot, then hot": 4.449329007808567
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 3.1908360540442504,
+      "cold, then hot": 3.185380835466108,
+      "hot, then cold": 5.32026804714619,
+      "hot, then hot": 3.547125349476704
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.055732509515892,
+      "cold, then hot": 3.696255063270734,
+      "hot, then cold": 4.6747545160477175,
+      "hot, then hot": 3.0197846914556314
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.0164114396509007,
+      "cold, then hot": 3.2753325002516034,
+      "hot, then cold": 4.739292259712495,
+      "hot, then hot": 3.0754371799877775
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.997987210593543,
+      "cold, then hot": 3.3473269700557,
+      "hot, then cold": 3.1134789232572757,
+      "hot, then hot": 3.3930891889391366
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.967575112308691,
+      "cold, then hot": 4.112525801626478,
+      "hot, then cold": 6.855209860088731,
+      "hot, then hot": 5.206795945001488
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 4.251873626975437,
+      "cold, then hot": 4.3091249637374,
+      "hot, then cold": 4.251873626975437,
+      "hot, then hot": 4.3091249637374
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 6.310332711681808,
+      "cold, then hot": 6.364348610363524,
+      "hot, then cold": 6.265580370663748,
+      "hot, then hot": 6.320479850847101
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 3.3639199173522036,
+      "cold, then hot": 3.418132779649966,
+      "hot, then cold": 3.331606343354642,
+      "hot, then hot": 3.386415231221443
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.9051545863120074,
+      "cold, then hot": 2.9491967461183686,
+      "hot, then cold": 2.8708108399074908,
+      "hot, then hot": 2.9147690884599395
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.518605980639547,
+      "cold, then hot": 2.5497629907211308,
+      "hot, then cold": 2.5217254837932623,
+      "hot, then hot": 2.552207589915942
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.5851425169501923,
+      "cold, then hot": 2.6047949089861504,
+      "hot, then cold": 2.5873185435969446,
+      "hot, then hot": 2.6070988176507437
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 3.7709181384208508,
+      "cold, then hot": 3.7290845318917785,
+      "hot, then cold": 3.7754548083123893,
+      "hot, then hot": 3.733590746069621
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 50.46044263084464,
+      "cold, then hot": 52.621640448587996,
+      "hot, then cold": 50.46044263084464,
+      "hot, then hot": 52.621640448587996
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 10.459837079619778,
+      "cold, then hot": 9.897137606789356,
+      "hot, then cold": 10.65216031858196,
+      "hot, then hot": 10.066997918938183
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 11.182265065237852,
+      "cold, then hot": 9.974524602412497,
+      "hot, then cold": 13.856836298299328,
+      "hot, then hot": 12.412198586988325
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.28614073696112,
+      "cold, then hot": 4.274623454616613,
+      "hot, then cold": 4.3395997192145215,
+      "hot, then hot": 2.8175447956602655
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.204372726561644,
+      "cold, then hot": 3.1429421076006423,
+      "hot, then cold": 5.323467588082463,
+      "hot, then hot": 3.630921043862469
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.1041642893187578,
+      "cold, then hot": 3.931769875301792,
+      "hot, then cold": 3.200027521719872,
+      "hot, then hot": 3.922999731429942
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.4966258837621895,
+      "cold, then hot": 4.512801514494014,
+      "hot, then cold": 7.739765481222456,
+      "hot, then hot": 6.123838992844254
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 52.220256971589286,
+      "cold, then hot": 52.31588654760514,
+      "hot, then cold": 52.220256971589286,
+      "hot, then hot": 52.31588654760514
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 8.839975972766686,
+      "cold, then hot": 8.791806295822717,
+      "hot, then cold": 8.79626795366003,
+      "hot, then hot": 8.748111376556325
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 8.860892808120623,
+      "cold, then hot": 8.80666475281238,
+      "hot, then cold": 8.8639800040697,
+      "hot, then hot": 8.809634286975637
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.893677092985036,
+      "cold, then hot": 2.942070479741382,
+      "hot, then cold": 2.8700615039787256,
+      "hot, then hot": 2.91938039501752
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.5069777868281293,
+      "cold, then hot": 3.4806061528529826,
+      "hot, then cold": 3.4741409475407834,
+      "hot, then hot": 3.4479137239534663
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.5595872277801126,
+      "cold, then hot": 3.537104570531319,
+      "hot, then cold": 3.5182148959918975,
+      "hot, then hot": 3.4963441623386697
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 6.046212985663208,
+      "cold, then hot": 5.994152042880635,
+      "hot, then cold": 6.00449842419564,
+      "hot, then hot": 5.95239664640817
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 10.227518952710724,
+      "cold, then hot": 8.465743953823281,
+      "hot, then cold": 10.227518952710724,
+      "hot, then hot": 8.465743953823281
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 4.324515005578483,
+      "cold, then hot": 3.771903866335437,
+      "hot, then cold": 4.327819618440531,
+      "hot, then hot": 3.591500513821792
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 4.528775681065068,
+      "cold, then hot": 5.803232419595584,
+      "hot, then cold": 3.8028312905646215,
+      "hot, then hot": 3.233333606761423
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.18756995315024,
+      "cold, then hot": 3.6624769670642245,
+      "hot, then cold": 4.548928963781535,
+      "hot, then hot": 2.8817495774735895
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.2241278967953346,
+      "cold, then hot": 3.583861107360916,
+      "hot, then cold": 4.2874947864791455,
+      "hot, then hot": 2.780580315006768
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.236125811135591,
+      "cold, then hot": 3.0023884672209253,
+      "hot, then cold": 3.532730973855084,
+      "hot, then hot": 2.948047232472856
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.548487031988528,
+      "cold, then hot": 3.8961558090114057,
+      "hot, then cold": 6.243945311888581,
+      "hot, then hot": 4.577927466345041
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 10.698168996707746,
+      "cold, then hot": 10.746613849778901,
+      "hot, then cold": 10.698168996707746,
+      "hot, then hot": 10.746613849778901
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 4.298251683945013,
+      "cold, then hot": 4.302176172026535,
+      "hot, then cold": 4.246202546847625,
+      "hot, then hot": 4.251070807597961
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 1.9488905021899834,
+      "cold, then hot": 1.935254436366698,
+      "hot, then cold": 1.940218001491773,
+      "hot, then hot": 1.9266289433912103
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.6581657295276577,
+      "cold, then hot": 2.6980804616803846,
+      "hot, then cold": 2.6356191327222405,
+      "hot, then hot": 2.675276195908523
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.247115029800964,
+      "cold, then hot": 2.268018407404598,
+      "hot, then cold": 2.243708517757363,
+      "hot, then hot": 2.2640427561531715
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.2469490683330116,
+      "cold, then hot": 2.2620379191510986,
+      "hot, then cold": 2.2487585706248576,
+      "hot, then hot": 2.2639549904262837
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.824892650158927,
+      "cold, then hot": 4.893267823517511,
+      "hot, then cold": 4.817832869525658,
+      "hot, then hot": 4.886277442578677
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 64.56325677665617,
+      "cold, then hot": 63.61589847200415,
+      "hot, then cold": 64.56325677665617,
+      "hot, then hot": 63.61589847200415
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 16.16851246928443,
+      "cold, then hot": 16.07394146519059,
+      "hot, then cold": 16.0457105656164,
+      "hot, then hot": 15.88692747989368
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 13.50320066065501,
+      "cold, then hot": 15.248974247838122,
+      "hot, then cold": 10.486117161792146,
+      "hot, then hot": 11.68436978664668
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.5501012847499003,
+      "cold, then hot": 4.453815548144713,
+      "hot, then cold": 4.2957792928232905,
+      "hot, then hot": 2.754553409243462
+     },
+     "5. full dipper": {
+      "cold, then cold": 4.360982546223088,
+      "cold, then hot": 5.4818833279426915,
+      "hot, then cold": 3.847567474924724,
+      "hot, then hot": 3.1869048097665873
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 4.6399486439852256,
+      "cold, then hot": 2.7659984415388164,
+      "hot, then cold": 4.71280622921473,
+      "hot, then hot": 2.946047571849612
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 3.8768716663953264,
+      "cold, then hot": 3.9827236701394297,
+      "hot, then cold": 5.07351766203611,
+      "hot, then hot": 3.440049680270679
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 65.3128212523404,
+      "cold, then hot": 65.3198762034294,
+      "hot, then cold": 65.3128212523404,
+      "hot, then hot": 65.3198762034294
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 15.74671069014006,
+      "cold, then hot": 15.67671009841959,
+      "hot, then cold": 15.641361563061405,
+      "hot, then hot": 15.571643407195282
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 9.456686090147132,
+      "cold, then hot": 9.372287746608173,
+      "hot, then cold": 9.46795431161219,
+      "hot, then hot": 9.383523182799893
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.050520190980927,
+      "cold, then hot": 2.0662223902954517,
+      "hot, then cold": 2.0516159023470295,
+      "hot, then hot": 2.0677224732200568
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.70951419111606,
+      "cold, then hot": 3.632804353891109,
+      "hot, then cold": 3.6651692556022275,
+      "hot, then hot": 3.5881483256171385
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.7285903513980028,
+      "cold, then hot": 3.6575853821887008,
+      "hot, then cold": 3.678123427984075,
+      "hot, then hot": 3.607161720699752
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 2.687106607300353,
+      "cold, then hot": 2.7028105408589873,
+      "hot, then cold": 2.689777771548989,
+      "hot, then hot": 2.706652259479946
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 3.800991583591829,
+      "cold, then hot": 4.285259285129902,
+      "hot, then cold": 3.800991583591829,
+      "hot, then hot": 4.285259285129902
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 5.533920740700119,
+      "cold, then hot": 6.767927115831032,
+      "hot, then cold": 5.29573161585149,
+      "hot, then hot": 6.4847901452734
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 4.770649917565113,
+      "cold, then hot": 5.859883029852246,
+      "hot, then cold": 4.027862360294116,
+      "hot, then hot": 3.1342708279576934
+     },
+     "4. steel weight": {
+      "cold, then cold": 4.044153278260427,
+      "cold, then hot": 4.878125410706976,
+      "hot, then cold": 4.136136349838865,
+      "hot, then hot": 2.489356109960895
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.7687027749083417,
+      "cold, then hot": 4.358302163156358,
+      "hot, then cold": 4.121116255953765,
+      "hot, then hot": 2.437477493069111
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.9279765317076643,
+      "cold, then hot": 2.4195672581106185,
+      "hot, then cold": 3.8600368441281674,
+      "hot, then hot": 2.4393998663231113
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.213901259290852,
+      "cold, then hot": 3.6582859002075967,
+      "hot, then cold": 5.504211435689748,
+      "hot, then hot": 3.579990121209373
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 5.584847943032496,
+      "cold, then hot": 5.6511082866245,
+      "hot, then cold": 5.584847943032496,
+      "hot, then hot": 5.6511082866245
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 9.567312297889792,
+      "cold, then hot": 9.654503530784638,
+      "hot, then cold": 9.546112762433484,
+      "hot, then hot": 9.633961696732975
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 6.774926363070646,
+      "cold, then hot": 6.862303371537371,
+      "hot, then cold": 6.754045809840722,
+      "hot, then hot": 6.841745691988255
+     },
+     "4. steel weight": {
+      "cold, then cold": 4.197038989122261,
+      "cold, then hot": 4.280420582970783,
+      "hot, then cold": 4.164271251812751,
+      "hot, then hot": 4.247842469309014
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.4368062079188104,
+      "cold, then hot": 3.5208998124328192,
+      "hot, then cold": 3.43298363161969,
+      "hot, then hot": 3.516678557411754
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.6034097172637147,
+      "cold, then hot": 3.671651048484435,
+      "hot, then cold": 3.6066486435905936,
+      "hot, then hot": 3.6749898485111734
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 2.7083301434972293,
+      "cold, then hot": 2.727850690976223,
+      "hot, then cold": 2.709603017503547,
+      "hot, then hot": 2.7290301982679117
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 50.469505841291294,
+      "cold, then hot": 49.42905608533763,
+      "hot, then cold": 50.469505841291294,
+      "hot, then hot": 49.42905608533763
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 18.61833945266665,
+      "cold, then hot": 20.154428528363074,
+      "hot, then cold": 18.331190829553726,
+      "hot, then hot": 19.85302294336828
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 13.682316290550595,
+      "cold, then hot": 15.34188399076411,
+      "hot, then cold": 10.632988039213883,
+      "hot, then hot": 11.682727019110185
+     },
+     "4. steel weight": {
+      "cold, then cold": 4.096649323332423,
+      "cold, then hot": 4.933673503881411,
+      "hot, then cold": 4.245551379162445,
+      "hot, then hot": 2.476476333333745
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.323343014044528,
+      "cold, then hot": 3.0931693130260074,
+      "hot, then cold": 5.074859041887375,
+      "hot, then hot": 2.938038035330142
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.1634106974606526,
+      "cold, then hot": 3.146888973835037,
+      "hot, then cold": 3.1647573830818727,
+      "hot, then hot": 3.2284661570780213
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.247477492666348,
+      "cold, then hot": 4.09066784726406,
+      "hot, then cold": 7.4018033417428875,
+      "hot, then hot": 5.511827856509677
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 48.27532990429684,
+      "cold, then hot": 48.27715087557591,
+      "hot, then cold": 48.27532990429684,
+      "hot, then hot": 48.27715087557591
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 22.973394276047326,
+      "cold, then hot": 23.089976877717714,
+      "hot, then cold": 22.99540088793004,
+      "hot, then hot": 23.112428184572217
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 16.480749073293836,
+      "cold, then hot": 16.57324985072586,
+      "hot, then cold": 16.458229901057848,
+      "hot, then hot": 16.550771108393704
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.340346252092713,
+      "cold, then hot": 3.416965277813181,
+      "hot, then cold": 3.3464552699052494,
+      "hot, then hot": 3.4232249760665985
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.620560328837537,
+      "cold, then hot": 2.5963830074647483,
+      "hot, then cold": 2.591005736463249,
+      "hot, then hot": 2.567031068624212
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.5476632923364924,
+      "cold, then hot": 2.52934509759558,
+      "hot, then cold": 2.51486188885126,
+      "hot, then hot": 2.49749796643497
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.463132285175038,
+      "cold, then hot": 5.409564529659585,
+      "hot, then cold": 5.420046717544705,
+      "hot, then hot": 5.366443439310923
+     }
+    }
+   }
+  },
+  {
+   "good": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 4.562753623310047,
+      "cold, then hot": 3.0404180597370605,
+      "hot, then cold": 4.562753623310047,
+      "hot, then hot": 3.0404180597370605
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 7.876727759272165,
+      "cold, then hot": 5.834363490242016,
+      "hot, then cold": 8.130068024879359,
+      "hot, then hot": 6.0863544249752435
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 3.879384623723493,
+      "cold, then hot": 2.8713404552562163,
+      "hot, then cold": 6.345815998305727,
+      "hot, then hot": 4.277305786671059
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.1986620766438354,
+      "cold, then hot": 3.42046171736682,
+      "hot, then cold": 4.867210174916509,
+      "hot, then hot": 2.8359047932028423
+     },
+     "5. full dipper": {
+      "cold, then cold": 3.23710252887375,
+      "cold, then hot": 3.2976946017550444,
+      "hot, then cold": 4.6704238527542845,
+      "hot, then hot": 2.7243274014149597
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.1646589175538877,
+      "cold, then hot": 3.1617300215048707,
+      "hot, then cold": 3.091810052646565,
+      "hot, then hot": 3.1252398325223014
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 5.169672679479369,
+      "cold, then hot": 4.197881417255284,
+      "hot, then cold": 6.996296698777768,
+      "hot, then hot": 5.208940437212971
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 3.655129163455977,
+      "cold, then hot": 3.6001317474979317,
+      "hot, then cold": 3.655129163455977,
+      "hot, then hot": 3.6001317474979317
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 3.284510081453641,
+      "cold, then hot": 3.1933307250550134,
+      "hot, then cold": 3.324291176148457,
+      "hot, then hot": 3.2354413688871984
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 2.170878169689706,
+      "cold, then hot": 2.141260146347569,
+      "hot, then cold": 2.152867164630355,
+      "hot, then hot": 2.1231511057479957
+     },
+     "4. steel weight": {
+      "cold, then cold": 2.631352330919095,
+      "cold, then hot": 2.632929359067197,
+      "hot, then cold": 2.603082132175498,
+      "hot, then hot": 2.604057754883199
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.405842624993107,
+      "cold, then hot": 2.4008116493736527,
+      "hot, then cold": 2.4027338381940826,
+      "hot, then hot": 2.3970085481798575
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 2.532258898114155,
+      "cold, then hot": 2.538906344049152,
+      "hot, then cold": 2.5331720019277477,
+      "hot, then hot": 2.5399908207688506
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 3.2618811927101334,
+      "cold, then hot": 3.180287738967526,
+      "hot, then cold": 3.2664640564923446,
+      "hot, then hot": 3.18488749979209
+     }
+    }
+   },
+   "rough": {
+    "electric power": {
+     "1. none": {
+      "cold, then cold": 35.942296775887776,
+      "cold, then hot": 34.69350837795956,
+      "hot, then cold": 35.942296775887776,
+      "hot, then hot": 34.69350837795956
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 26.51475677738041,
+      "cold, then hot": 25.04202780939301,
+      "hot, then cold": 26.65875401623419,
+      "hot, then hot": 25.179268983694506
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 12.116864238838277,
+      "cold, then hot": 10.764008421356582,
+      "hot, then cold": 14.73452995431913,
+      "hot, then hot": 13.194538940403449
+     },
+     "4. steel weight": {
+      "cold, then cold": 4.526961148167597,
+      "cold, then hot": 5.506213319592381,
+      "hot, then cold": 4.244059600030125,
+      "hot, then hot": 2.866563082365895
+     },
+     "5. full dipper": {
+      "cold, then cold": 4.788997085989251,
+      "cold, then hot": 5.797534269628591,
+      "hot, then cold": 4.068925548573833,
+      "hot, then hot": 3.2007666686936798
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 4.866308741540218,
+      "cold, then hot": 3.0107621929729236,
+      "hot, then cold": 4.6799998076207245,
+      "hot, then hot": 2.994394650050317
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 4.687321768104123,
+      "cold, then hot": 4.604038376783072,
+      "hot, then cold": 5.59711186788408,
+      "hot, then hot": 3.913390539469201
+     }
+    },
+    "torque value, drive corrects for heat": {
+     "1. none": {
+      "cold, then cold": 33.34090692866526,
+      "cold, then hot": 33.32598630364972,
+      "hot, then cold": 33.34090692866526,
+      "hot, then hot": 33.32598630364972
+     },
+     "2. empty dipper, simple": {
+      "cold, then cold": 22.95190841926839,
+      "cold, then hot": 22.92221354603002,
+      "hot, then cold": 23.030510514997218,
+      "hot, then hot": 23.001348917394026
+     },
+     "3. empty dipper, full": {
+      "cold, then cold": 9.359374873996076,
+      "cold, then hot": 9.286670755968949,
+      "hot, then cold": 9.371254780410956,
+      "hot, then hot": 9.298554628425544
+     },
+     "4. steel weight": {
+      "cold, then cold": 3.7532903871354497,
+      "cold, then hot": 3.7852946063690234,
+      "hot, then cold": 3.7714382304994922,
+      "hot, then hot": 3.8036282408832007
+     },
+     "5. full dipper": {
+      "cold, then cold": 2.933652170441824,
+      "cold, then hot": 2.9506536390229443,
+      "hot, then cold": 2.985128540426724,
+      "hot, then hot": 3.002565556290513
+     },
+     "6. full dipper and a daily check": {
+      "cold, then cold": 3.104915600638479,
+      "cold, then hot": 3.1259324373756754,
+      "hot, then cold": 3.1646776558718286,
+      "hot, then hot": 3.1865783034595956
+     },
+     "number 5 with the simple textbook model": {
+      "cold, then cold": 3.2786215179171974,
+      "cold, then hot": 3.2122289470411443,
+      "hot, then cold": 3.261236514072464,
+      "hot, then hot": 3.195267735208591
+     }
+    }
+   }
+  }
+ ]
+}
