@@ -1,0 +1,4 @@
+PASS  drive forces, 20 tilted shovels with 20 t in the dipper: largest difference 0.006 N
+PASS  digging force, 20 tilted shovels: largest difference 0.001 N
+PASS  tilt 0 gives the audited equations: difference 0
+PASS  perfect signals, rough machine data, gear factors 20 % wrong, full dipper: error of the digging force 1.04, 0.28, 0.56, 1.84, 0.48 %

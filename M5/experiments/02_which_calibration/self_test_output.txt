@@ -1,0 +1,10 @@
+  PASS  outcomes in the middle of the predictions are all counted as predicted
+  PASS  nobody passes: ('none', [])
+  PASS  one motor signal is not enough: ('none', [])
+  PASS  372 of 400 with both signals: ('4. steel weight', [])
+  PASS  371 of 400: ('none', [])
+  PASS  one Simscape case at 10.1 %: ('not settled', ['4. steel weight'])
+  PASS  a later one is enough: ('6. full dipper and a daily check', ['4. steel weight'])
+  PASS  tilt at 371, friction at 372: ('MUST be controlled', 'not critical')
+  PASS  two planted misses: ['rough | torque value, drive corrects for heat | 2. empty dipper, simple', 'Simscape rough | electric power | 3. empty dipper, full']
+SELF-TEST: PASS
