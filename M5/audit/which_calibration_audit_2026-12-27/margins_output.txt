@@ -1,0 +1,117 @@
+1. Test and earlier trial side by side. Shovels that pass with electric power / torque value; both draws together, weaker signal; chance that a new draw of 400 reaches 372 with the weaker signal, if the share of both draws together were the true one
+  good
+     1 none                   test 343 / 345   trial 343 / 348   together 686 of 800 = 85.8 % (83.2 to 88.0)   chance of 372:   0 %
+     2 empty, simple          test 372 / 368   trial 379 / 361   together 729 of 800 = 91.1 % (89.0 to 92.9)   chance of 372:  11 %
+     3 empty, full            test 371 / 381   trial 386 / 377   together 757 of 800 = 94.6 % (92.8 to 96.0)   chance of 372:  93 %   <- the two draws give different answers
+     4 steel weight           test 376 / 394   trial 388 / 394   together 764 of 800 = 95.5 % (93.8 to 96.7)   chance of 372:  99 %
+     5 full dipper            test 375 / 395   trial 389 / 395   together 764 of 800 = 95.5 % (93.8 to 96.7)   chance of 372:  99 %
+     6 full + daily           test 382 / 400   trial 394 / 400   together 776 of 800 = 97.0 % (95.6 to 98.0)   chance of 372: 100 %
+     5 with textbook model    test 371 / 392   trial 385 / 395   together 756 of 800 = 94.5 % (92.7 to 95.9)   chance of 372:  92 %   <- the two draws give different answers
+  rough
+     1 none                   test  22 /  22   trial  18 /  16   together 38 of 800 =  4.8 % (3.5 to 6.5)   chance of 372:   0 %
+     2 empty, simple          test 120 / 128   trial 107 / 111   together 227 of 800 = 28.4 % (25.4 to 31.6)   chance of 372:   0 %
+     3 empty, full            test 196 / 214   trial 204 / 209   together 400 of 800 = 50.0 % (46.5 to 53.5)   chance of 372:   0 %
+     4 steel weight           test 374 / 393   trial 389 / 394   together 763 of 800 = 95.4 % (93.7 to 96.6)   chance of 372:  99 %
+     5 full dipper            test 374 / 397   trial 383 / 393   together 757 of 800 = 94.6 % (92.8 to 96.0)   chance of 372:  93 %
+     6 full + daily           test 380 / 399   trial 391 / 398   together 771 of 800 = 96.4 % (94.8 to 97.5)   chance of 372: 100 %
+     5 with textbook model    test 365 / 391   trial 381 / 391   together 746 of 800 = 93.2 % (91.3 to 94.8)   chance of 372:  63 %   <- the two draws give different answers
+  good, tilt 1 degree
+     1 none                   test 334 / 336   trial 329 / 337   together 663 of 800 = 82.9 % (80.1 to 85.3)   chance of 372:   0 %
+     2 empty, simple          test 358 / 349   trial 368 / 338   together 687 of 800 = 85.9 % (83.3 to 88.1)   chance of 372:   0 %
+     3 empty, full            test 333 / 334   trial 353 / 334   together 668 of 800 = 83.5 % (80.8 to 85.9)   chance of 372:   0 %
+     4 steel weight           test 348 / 352   trial 367 / 362   together 714 of 800 = 89.2 % (86.9 to 91.2)   chance of 372:   1 %
+     5 full dipper            test 351 / 365   trial 365 / 365   together 716 of 800 = 89.5 % (87.2 to 91.4)   chance of 372:   1 %
+     6 full + daily           test 361 / 368   trial 370 / 370   together 731 of 800 = 91.4 % (89.2 to 93.1)   chance of 372:  14 %
+     5 with textbook model    test 341 / 360   trial 358 / 366   together 699 of 800 = 87.4 % (84.9 to 89.5)   chance of 372:   0 %
+  rough, tilt 1 degree
+     1 none                   test  17 /  23   trial  18 /  16   together 35 of 800 =  4.4 % (3.2 to 6.0)   chance of 372:   0 %
+     2 empty, simple          test 108 / 121   trial 103 / 107   together 211 of 800 = 26.4 % (23.4 to 29.5)   chance of 372:   0 %
+     3 empty, full            test 172 / 177   trial 179 / 177   together 351 of 800 = 43.9 % (40.5 to 47.3)   chance of 372:   0 %
+     4 steel weight           test 348 / 354   trial 361 / 355   together 709 of 800 = 88.6 % (86.2 to 90.6)   chance of 372:   0 %
+     5 full dipper            test 346 / 358   trial 353 / 357   together 699 of 800 = 87.4 % (84.9 to 89.5)   chance of 372:   0 %
+     6 full + daily           test 357 / 368   trial 366 / 365   together 723 of 800 = 90.4 % (88.1 to 92.2)   chance of 372:   4 %
+     5 with textbook model    test 329 / 354   trial 352 / 364   together 681 of 800 = 85.1 % (82.5 to 87.4)   chance of 372:   0 %
+  good, friction 20 %
+     1 none                   test 326 / 330   trial 332 / 333   together 658 of 800 = 82.2 % (79.4 to 84.7)   chance of 372:   0 %
+     2 empty, simple          test 354 / 345   trial 357 / 339   together 684 of 800 = 85.5 % (82.9 to 87.8)   chance of 372:   0 %
+     3 empty, full            test 347 / 344   trial 357 / 338   together 682 of 800 = 85.2 % (82.6 to 87.5)   chance of 372:   0 %
+     4 steel weight           test 352 / 354   trial 361 / 359   together 713 of 800 = 89.1 % (86.8 to 91.1)   chance of 372:   1 %
+     5 full dipper            test 349 / 356   trial 362 / 362   together 711 of 800 = 88.9 % (86.5 to 90.9)   chance of 372:   0 %
+     6 full + daily           test 383 / 400   trial 393 / 400   together 776 of 800 = 97.0 % (95.6 to 98.0)   chance of 372: 100 %
+     5 with textbook model    test 346 / 365   trial 358 / 365   together 704 of 800 = 88.0 % (85.6 to 90.1)   chance of 372:   0 %
+  rough, friction 20 %
+     1 none                   test  23 /  21   trial  17 /  17   together 38 of 800 =  4.8 % (3.5 to 6.5)   chance of 372:   0 %
+     2 empty, simple          test 111 / 121   trial 106 / 104   together 217 of 800 = 27.1 % (24.2 to 30.3)   chance of 372:   0 %
+     3 empty, full            test 182 / 190   trial 192 / 187   together 374 of 800 = 46.8 % (43.3 to 50.2)   chance of 372:   0 %
+     4 steel weight           test 349 / 360   trial 357 / 359   together 706 of 800 = 88.2 % (85.8 to 90.3)   chance of 372:   0 %
+     5 full dipper            test 338 / 359   trial 354 / 363   together 692 of 800 = 86.5 % (84.0 to 88.7)   chance of 372:   0 %
+     6 full + daily           test 382 / 399   trial 390 / 398   together 772 of 800 = 96.5 % (95.0 to 97.6)   chance of 372: 100 %
+     5 with textbook model    test 331 / 355   trial 347 / 357   together 678 of 800 = 84.8 % (82.1 to 87.1)   chance of 372:   0 %
+  good, distances twice as bad
+     1 none                   test 333 / 335   trial 334 / 338   together 667 of 800 = 83.4 % (80.6 to 85.8)   chance of 372:   0 %
+     2 empty, simple          test 361 / 346   trial 367 / 342   together 688 of 800 = 86.0 % (83.4 to 88.2)   chance of 372:   0 %
+     3 empty, full            test 370 / 382   trial 383 / 378   together 753 of 800 = 94.1 % (92.3 to 95.6)   chance of 372:  86 %   <- the two draws give different answers
+     4 steel weight           test 375 / 394   trial 387 / 395   together 762 of 800 = 95.2 % (93.5 to 96.5)   chance of 372:  98 %
+     5 full dipper            test 372 / 396   trial 388 / 397   together 760 of 800 = 95.0 % (93.3 to 96.3)   chance of 372:  97 %
+     6 full + daily           test 379 / 400   trial 393 / 400   together 772 of 800 = 96.5 % (95.0 to 97.6)   chance of 372: 100 %
+     5 with textbook model    test 374 / 394   trial 387 / 394   together 761 of 800 = 95.1 % (93.4 to 96.4)   chance of 372:  98 %
+  rough, distances twice as bad
+     1 none                   test  21 /  21   trial  18 /  18   together 39 of 800 =  4.9 % (3.6 to 6.6)   chance of 372:   0 %
+     2 empty, simple          test 114 / 119   trial 103 / 107   together 217 of 800 = 27.1 % (24.2 to 30.3)   chance of 372:   0 %
+     3 empty, full            test 194 / 215   trial 202 / 208   together 396 of 800 = 49.5 % (46.0 to 53.0)   chance of 372:   0 %
+     4 steel weight           test 375 / 393   trial 385 / 394   together 760 of 800 = 95.0 % (93.3 to 96.3)   chance of 372:  97 %
+     5 full dipper            test 373 / 396   trial 379 / 394   together 752 of 800 = 94.0 % (92.1 to 95.4)   chance of 372:  83 %
+     6 full + daily           test 379 / 399   trial 390 / 398   together 769 of 800 = 96.1 % (94.6 to 97.3)   chance of 372: 100 %
+     5 with textbook model    test 369 / 394   trial 380 / 390   together 749 of 800 = 93.6 % (91.7 to 95.1)   chance of 372:  74 %   <- the two draws give different answers
+
+2. How the count moves with the limit (test, weaker signal)
+     limit [%]                    8.0    9.0    9.5   10.0   10.5   11.0   12.0
+     good  1 none                      304    326    336    343    349    353    363
+     good  2 empty, simple             324    345    357    368    374    376    381
+     good  3 empty, full               346    364    369    371    374    376    379
+     good  4 steel weight              371    373    373    376    376    377    382
+     good  5 full dipper               363    369    370    375    378    378    382
+     good  6 full + daily              377    379    381    382    382    382    384
+     good  5 with textbook model       350    362    364    371    376    379    384
+     rough 1 none                       10     14     19     22     23     26     34
+     rough 2 empty, simple              79     99    110    120    133    139    163
+     rough 3 empty, full               151    177    188    196    211    219    238
+     rough 4 steel weight              370    371    373    374    376    377    382
+     rough 5 full dipper               355    364    370    374    375    378    383
+     rough 6 full + daily              376    378    380    380    382    382    385
+     rough 5 with textbook model       335    352    358    365    371    372    381
+
+3. The same shovels compared in pairs (test): how many pass only with the first, only with the second; p = chance of such a split if both were equally good
+     good  4 steel weight     against 3 empty, full           electric power     5    0   p = 0.062
+     good  4 steel weight     against 3 empty, full           torque value      13    0   p = 0.000
+     good  3 empty, full      against 2 empty, simple         electric power     6    7   p = 1.000
+     good  3 empty, full      against 2 empty, simple         torque value      21    8   p = 0.024
+     rough 4 steel weight     against 3 empty, full           electric power   178    0   p = 0.000
+     rough 4 steel weight     against 3 empty, full           torque value     180    1   p = 0.000
+     rough 4 steel weight     against 5 full dipper           electric power     2    2   p = 1.000
+     rough 4 steel weight     against 5 full dipper           torque value       1    5   p = 0.219
+     rough 6 full + daily     against 4 steel weight          electric power     7    1   p = 0.070
+     rough 6 full + daily     against 4 steel weight          torque value       6    0   p = 0.031
+     good  5 full dipper      against 5 with textbook model   electric power     6    2   p = 0.289
+     good  5 full dipper      against 5 with textbook model   torque value       4    1   p = 0.375
+     rough 5 full dipper      against 5 with textbook model   electric power    10    1   p = 0.012
+     rough 5 full dipper      against 5 with textbook model   torque value       7    1   p = 0.070
+
+4. Shovels close to the limit with number 4, rough data: errors between 9 and 11 %
+     electric power: 9.11, 9.47, 9.75, 10.17, 10.26, 10.84
+     torque value: 9.05, 9.08, 9.44, 9.51, 9.51, 9.79, 10.13, 10.24, 10.60, 10.62
+
+5. What the rule "at least 372 of 400" does: chance to be called enough, for a given true share of shovels that pass
+     true share 88 %:   0.1 %
+     true share 90 %:   2.3 %
+     true share 91 %:   9.2 %
+     true share 92 %:  26.4 %
+     true share 93 %:  55.0 %
+     true share 94 %:  82.9 %
+     true share 95 %:  96.9 %
+     true share 96 %:  99.8 %
+     true share 97 %: 100.0 %
+
+6. Why shovels fail with electric power (number 4, rough data; hoist speeds from diagnostics.py): time below 1 Hz while digging, shovels, how many fail with electric power, with the torque value
+     up to a tenth      359 shovels, 3 fail with electric power, 7 with the torque value
+     more than a tenth   41 shovels, 23 fail with electric power, 0 with the torque value

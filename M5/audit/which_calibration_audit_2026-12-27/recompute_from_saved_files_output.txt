@@ -1,0 +1,44 @@
+A. Lock and files
+  PASS  locked files unchanged  21 files, today
+  PASS  the same files in the lock commit  5e2a893
+  lock commit 2026-12-27 15:11:58 +0000 | result commit 2026-12-27 15:44:15 +0000
+  PASS  results unchanged since their commit  
+  PASS  results/random_shovels_log.txt  Started 2026-12-27 15:12:04 UTC; Finished 2026-12-27 15:23:56 UTC
+  PASS  results/simscape_shovel_log.txt  Started 2026-12-27 15:12:17 UTC; Finished 2026-12-27 15:14:00 UTC
+B. Random shovels
+  PASS  size of the table  (400, 8, 2, 7)
+  PASS  112 counts, intervals, middles, 90 % values  largest difference 0.0e+00
+  PASS  372 is the smallest count whose interval starts at 90 %  90.07 and 89.78 %
+C. Answers by the rule
+  good   1: 343, 4.61 %; 2: 368, 4.19 %; 3: 371, 5.74 %; 4: 376, 5.91 %; 5: 375, 5.86 %; 6: 382, 5.12 %; n: 371, 4.57 %
+  PASS  answer for good data  4. steel weight
+         tilt 1 degree: 1: 334, 2: 349, 3: 333, 4: 348, 5: 351, 6: 361, n: 341
+         friction 20 %: 1: 326, 2: 345, 3: 344, 4: 352, 5: 349, 6: 383, n: 346
+         distances twice as bad: 1: 333, 2: 346, 3: 370, 4: 375, 5: 372, 6: 379, n: 374
+  rough  1: 22, 20.84 %; 2: 120, 14.16 %; 3: 196, 15.21 %; 4: 374, 6.09 %; 5: 374, 6.53 %; 6: 380, 5.66 %; n: 365, 4.30 %
+  PASS  answer for rough data  4. steel weight
+         tilt 1 degree: 1: 17, 2: 108, 3: 172, 4: 348, 5: 346, 6: 357, n: 329
+         friction 20 %: 1: 21, 2: 111, 3: 182, 4: 349, 5: 338, 6: 382, n: 331
+         distances twice as bad: 1: 21, 2: 114, 3: 194, 4: 375, 5: 373, 6: 379, n: 369
+D. Predictions
+  missed: [('good', 'electric power', '6. full dipper and a daily check', 382, 383, 400), ('good, distances twice as bad', 'electric power', '6. full dipper and a daily check', 379, 381, 400)]
+  PASS  two missed, both without influence on an answer  
+  Simscape against its prediction: largest difference 0.0007 % (allowed 1 %). Prediction and result come from the same runs, solved twice: no test of a prediction
+E. Numbers typed in results.md
+  PASS  first table  
+  PASS  third section: Nothing  [374, 380, 376, 382]
+  PASS  third section: House tilted  [348, 357, 348, 361]
+  PASS  third section: Friction changes  [349, 382, 352, 383]
+  PASS  third section: Distances measured  [375, 379, 375, 379]
+F. The other numbers in results.md
+  PASS  middle error without a calibration, rough data: 33 %  33
+  PASS  steel weight against empty dipper, electric power: 178 and 0  [178   0]
+  PASS  force left over: 8 kN after number 4, 73 kN without  [ 8 73]
+  PASS  second weight 4.8 % wrong  4.8
+  PASS  rank correlations 0.39 and 0.07  [0.39 0.07]
+  PASS  weight right within 3 %, force wrong: 6 of 257  [  6 257]
+  PASS  16 other patterns: numbers 4 to 6 below 6.3 %  16 patterns, at most 6.26 %
+  PASS  perfect shovel model 380 and 394, 20 of 26  
+  PASS  separate code: 28 counts, 26 equal, 2 differ by one  
+  PASS  claims.md: twelve counts  
+ALL PASS

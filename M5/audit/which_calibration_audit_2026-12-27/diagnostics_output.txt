@@ -1,0 +1,35 @@
+Same shovels as in the test: largest difference to the saved errors 1.8e-15, 3.6e-15, 3.6e-15 %
+
+Shovels that pass, of 400: electric power / torque value; middle and 90 % value of the error with electric power [%]
+  as in the test: rough, number 4                              374 / 393     3.7   7.0   at least 372
+  as in the test: good, number 3                               371 / 381     4.0   7.6   below 372
+  as in the test: rough, number 6                              380 / 399     3.4   6.5   at least 372
+  steel weight and a daily check                               380 / 398     3.0   5.5   at least 372
+  steel weight and a daily check, friction 20 %                382 / 398     3.0   5.5   at least 372
+  daily check with cold motors (number 6)                      377 / 399     4.3   8.0   at least 372
+  daily check with cold motors, friction 20 % (number 6)       379 / 399     4.4   7.9   at least 372
+  tilt 0.25 degrees, number 4                                  374 / 391     4.0   7.3   at least 372
+  tilt 0.5 degrees, number 4                                   372 / 383     4.4   7.9   at least 372
+  friction 15 %, number 4                                      370 / 384     4.1   8.8   below 372
+  zero of the handle angle wrong by 0.25 degrees               375 / 393     3.7   6.8   at least 372
+  zero of the handle angle wrong by 0.5 degrees                374 / 395     3.7   6.9   at least 372
+  zero of the handle angle wrong by 1 degree                   374 / 394     3.8   7.2   at least 372
+  zero of the bail distance wrong by 5 cm                      374 / 394     3.7   6.9   at least 372
+  motor and handle clocks 0.1 s apart                          374 / 391     4.9   7.6   at least 372
+  rope and rack speed from the calibrated geometry             375 / 393     3.7   7.0   at least 372
+  fit is told half the true error sizes                        373 / 391     3.8   7.2   at least 372
+  fit is told twice the true error sizes                       375 / 393     3.8   7.3   at least 372
+  hoist factor wrong by 2 or by 1/2 (rope parts)               375 / 392     3.7   7.5   at least 372
+  the same, and the fit may move the hoist factor freely       375 / 392     3.7   7.4   at least 372
+  steel weight 20 % heavier than believed                       32 /  29    12.9  16.0   below 372
+
+The limit is an average while digging. Number 4, rough data, shovels that pass: largest error at one moment, and average error against the average force (not the largest force)
+  electric power: largest moment: middle 10.0 %, 90 % below 18.0 %, worst 46.2 %; against the average force: middle 4.5 %, 90 % below 7.9 %, worst 12.3 %
+  torque value: largest moment: middle 7.8 %, 90 % below 13.2 %, worst 21.0 %; against the average force: middle 4.5 %, 90 % below 8.2 %, worst 12.3 %
+
+Hoist motor while digging, 26 shovels that fail with number 4 and electric power against the others (middle values)
+  lowest speed / rated speed: 0.00 against 0.02
+  highest speed / rated speed: 0.45 against 0.67
+  share of the time below 1 Hz: 0.17 against 0.01
+  highest speed above the rated one: 0 of 26 against 79 of 374
+519 s

@@ -1,0 +1,8 @@
+Same shovels as in the test: largest difference to the saved errors 1.8e-15 %
+
+Shovels that pass, of 400: electric power / torque value; middle and 90 % value of the error with electric power [%]
+  as in the test: rough, number 4                              374 / 393     3.7   7.0   at least 372
+  steel weight 3 % heavier than believed                       374 / 391     4.1   7.8   at least 372
+  steel weight 5 % heavier than believed                       374 / 389     4.9   8.9   at least 372
+  house tilted by about 1 degree, the same on both days        375 / 382     4.1   7.9   at least 372
+  steel weight and daily check, many errors at once            372 / 398     5.3   8.5   at least 372
