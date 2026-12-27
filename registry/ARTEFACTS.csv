@@ -784,6 +784,16 @@ M4/scripts/run_MS04P06_HeldOutValidation.py,M4,MS04P06,script,13196,49d7f2a96969
 M4/scripts/run_MS04_IND1_noise_on_P08B.m,M4,MS04-IND1,script,13003,08c105f029de83806ce9f1eb9544dd7c0179f547,,1afd1e3,2026-11-18
 M4_README.md,(root),,document,14894,ba80ed40a5f9cd8ba94079de408ee49c83ef1255,,6d3f1e3,2026-11-17
 M5/00_design/MS05_SPECIFICATION.md,M5,MS05-SUITE,document,8973,d248f6d93e2076c8401d7654575c67e971de17e7,,d5d4c7a,2026-11-16
+M5/audit/which_calibration_audit_2026-12-27/AUDIT.md,M5,MS05-SUITE,audit-record,16039,8cf6dd660530c3f45e62cb626374a9eb01395301,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/diagnostics.npz,M5,MS05-SUITE,other,395449,a74b17226afc5a2c2be7a50cfa486dba5d6df642,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/diagnostics.py,M5,MS05-SUITE,script,10524,3d975966cc954e29be77d300148cfbd7b6831106,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/diagnostics_more.npz,M5,MS05-SUITE,other,104470,8ebdcc46b6415af5b037d1f54735441c7475d0bc,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/diagnostics_more_output.txt,M5,MS05-SUITE,log,706,7bff7b296d65f056c7dd45b5ad6d20cdb6295759,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/diagnostics_output.txt,M5,MS05-SUITE,log,3163,f965c1cbf5245c07ed64e66c9a3474f51c740a58,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/margins.py,M5,MS05-SUITE,script,4136,3222ed16d08861f0dc8a444c11e7b02ff193519f,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/margins_output.txt,M5,MS05-SUITE,log,11884,2ae137f75035d2b3e8dd660f5d6770a0b5d22b61,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/recompute_from_saved_files.py,M5,MS05-SUITE,script,8008,135de1ed45205c63dcef5cb1ee61985393a32f8f,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/recompute_from_saved_files_output.txt,M5,MS05-SUITE,log,2897,d83b912cc2e4e530caa9af4f147deb2a868a3dcc,,00848e9,2026-12-27
 M5/audit/which_motor_signals_audit_2026-12-24/AUDIT.md,M5,MS05-SUITE,audit-record,13795,8f69e9be6bb750a7667bdda5fd0289a352f8c4ba,,41c4215,2026-12-24
 M5/audit/which_motor_signals_audit_2026-12-24/diagnostics.py,M5,MS05-SUITE,script,10117,66775b8fe32980dd245ce17227c40e7f89be8627,,41c4215,2026-12-24
 M5/audit/which_motor_signals_audit_2026-12-24/diagnostics_output.txt,M5,MS05-SUITE,log,7900,6c3308de748323e5c6371eb57c0171dfc023f765,,41c4215,2026-12-24
