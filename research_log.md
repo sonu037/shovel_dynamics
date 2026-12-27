@@ -3313,6 +3313,23 @@ not deleted, with the supersession recorded in place.
 **Next step:** add the four points when the team answers the email of 24 December.
 
 ---
+## 2026-12-27 (Phase 3, M5) — Which calibration does the shovel model need?
+
+**What was done:**
+- Plan with fixed limits, approved by Suhail (card, 14:41 UTC), locked in `5e2a893` before the first calculation. The lock is a local commit and a copy with checksums; it was not on GitHub.
+- 400 random shovels in Python, calibrated in six ways and then digging, with good and with rough machine data, both motor signals, and three things that can go wrong. Eight saved Simscape runs read again. Each once, no new MATLAB run.
+- Judged by the locked script: all checks pass, 138 of 140 rows of predictions hold. Separate code gives the same answers.
+
+**Key result:** (simulation, `M5/experiments/02_which_calibration/results.md`)
+- A known steel weight in the dipper is enough (374 of 400 with rough machine data, 372 needed). An empty dipper alone is not (196).
+- The tilt of the house must be measured, and the friction must be watched. A daily check of 1.5 minutes repairs the friction.
+- What limits the reading after the calibration is the motor signal: with electric power 20 shovels fail even with a perfect shovel model.
+
+**Decisions & why:** with good machine data the empty dipper misses by one shovel and stays "not enough", because the limit was fixed before. The commits stay local for now.
+
+**Next step:** audit of the horizontal load test (Milestone 2), as agreed on 27 December. The page for the mine is ready.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

@@ -85,6 +85,8 @@ FIG_RULES = [
      "Picture of the Simulink model, printed from MATLAB."),
     ("M5/experiments/01_which_motor_signals/results/", "M5/experiments/01_which_motor_signals/draw_results.py", "unverified",
      "Drawn from the run files (not in git, checksums in the folder) and the table of random shovels; no log of plotted values."),
+    ("M5/experiments/02_which_calibration/results/", "M5/experiments/02_which_calibration/draw_results.py", "from-data",
+     "Drawn from random_shovels_start202612271441.json and simscape_shovel.json in the same folder."),
     ("papers/paper2_electromechanical_drive/figures/", "M5/scripts/generate_paper2_figures.m", "unverified", "M5 is a frozen draft model."),
 ]
 
