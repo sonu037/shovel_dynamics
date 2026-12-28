@@ -1,0 +1,92 @@
+1. FILES
+ok   MS02_HLOAD_results.mat: 58d800bec67b8722051128591fe11614
+ok   MS02_HLOAD_log.txt: 5823a1cb4c3d431ba09309c5057322d1
+ok   console/build_console_20261221.txt: c9f1de2ca4cd31f6154e1a4695ab5b6e
+ok   console/smoke_console_20261221.txt: eaf1450158f66a733c4c77e79d22c76b
+
+2. MODEL FILE AGAINST THE VERTICAL-ONLY MODEL (read as text)
+   new blocks: ['Force Mux', 'Fz zero', 'Sine Wave Fx', 'outF Mux'] | removed blocks: []
+   changed: Solver Configuration {'CanonicalOrdering': (None, 'UNORDERED'), 'MulticoreSolverChoice': (None, 'BACKWARD_EULER'), 'OptimizeIntermediates': (None, 'UNOPTIMIZED')}
+   changed: External Force and Torque {'EnableForce': ('off', 'on'), 'EnableForceY': ('on', 'off')}
+   connections removed: [('65#out:1', '66#in:1'), ('65#out:1', '67#in:1')]
+   connections added  : [('102#out:1', '104#in:1'), ('102#out:1', '105#in:1'), ('103#out:1', '104#in:3'), ('104#in:2', '65#out:1'), ('104#out:1', '66#in:1'), ('105#in:2', '65#out:1'), ('105#out:1', '67#in:1')]
+   note: "outF" (105) and the force block (104) are fed by the same sine blocks (65, 102): the logged force is the
+         command, not a force measured in the mechanism. What the mechanism feels is checked in sections 4 and 5.
+
+3. ERROR TABLES (kN, average / RMS / largest); new code against the stored tables and the printed log
+ok   log holds 6 x 5 rows
+ok   samples in the window: 18001, 5.0000 to 65.0000 s
+   E0_V  none saddle only Fy   -0.0000 /   0.0000 /   0.0000 | two channels Fy   -0.0000 /   0.0000 /   0.0000 | Fx  -0.0000 /  0.0000 /  0.0000
+   E0_V  Md   saddle only Fy  +19.1275 /  19.1404 /  19.8480 | two channels Fy  +22.6678 /  22.7136 /  24.4062 | Fx  +3.4905 /  3.5324 /  4.2864
+   E0_V  Izz  saddle only Fy   -0.0041 /   0.0781 /   0.1217 | two channels Fy   +0.0119 /   0.0405 /   0.0783 | Fx  +0.0018 /  0.0351 /  0.0527
+   E0_V  c    saddle only Fy   +2.6417 /   2.6849 /   3.3347 | two channels Fy   +1.4001 /   1.5728 /   2.5013 | Fx  -1.2382 /  1.2587 /  1.4599
+   E0_V  all  saddle only Fy  +21.8971 /  21.8997 /  22.3709 | two channels Fy  +24.1498 /  24.1587 /  24.8902 | Fx  +2.1922 /  2.2129 /  2.7251
+   E0_XY none saddle only Fy  +31.1093 /  85.4950 / 173.2755 | two channels Fy   -0.0000 /   0.0000 /   0.0000 | Fx  -0.0000 /  0.0000 /  0.0000
+   E0_XY Md   saddle only Fy  +50.2367 /  94.5517 / 192.7520 | two channels Fy  +22.6678 /  22.7136 /  24.4066 | Fx  +3.4904 /  3.5323 /  4.2866
+   E0_XY Izz  saddle only Fy  +31.1052 /  85.4329 / 173.1539 | two channels Fy   +0.0119 /   0.0405 /   0.0783 | Fx  +0.0018 /  0.0351 /  0.0527
+   E0_XY c    saddle only Fy  +33.7510 /  86.1260 / 175.2319 | two channels Fy   +1.4001 /   1.5728 /   2.5012 | Fx  -1.2382 /  1.2586 /  1.4601
+   E0_XY all  saddle only Fy  +53.0064 /  95.6493 / 194.6845 | two channels Fy  +24.1498 /  24.1587 /  24.8903 | Fx  +2.1922 /  2.2129 /  2.7253
+   E0_X  none saddle only Fy  -11.3210 /  76.6042 / 170.5801 | two channels Fy   -0.0000 /   0.0000 /   0.0000 | Fx  -0.0000 /  0.0000 /  0.0000
+   E0_X  Md   saddle only Fy   +7.8065 /  75.9900 / 151.1014 | two channels Fy  +22.6679 /  22.7137 /  24.4053 | Fx  +3.4903 /  3.5322 /  4.2859
+   E0_X  Izz  saddle only Fy  -11.3251 /  76.6294 / 170.7014 | two channels Fy   +0.0119 /   0.0405 /   0.0781 | Fx  +0.0018 /  0.0351 /  0.0527
+   E0_X  c    saddle only Fy   -8.6793 /  76.4108 / 168.6229 | two channels Fy   +1.4001 /   1.5728 /   2.5006 | Fx  -1.2382 /  1.2586 /  1.4599
+   E0_X  all  saddle only Fy  +10.5761 /  76.5045 / 149.1677 | two channels Fy  +24.1499 /  24.1588 /  24.8885 | Fx  +2.1921 /  2.2128 /  2.7247
+   E1_V  none saddle only Fy   -0.0000 /   0.0000 /   0.0000 | two channels Fy   -0.0000 /   0.0000 /   0.0000 | Fx  -0.0000 /  0.0000 /  0.0000
+   E1_V  Md   saddle only Fy  +18.1326 /  18.1332 /  18.3022 | two channels Fy  +18.5948 /  18.6012 /  19.3106 | Fx  -1.7476 /  1.8786 /  2.6294
+   E1_V  Izz  saddle only Fy   +0.0074 /   0.0974 /   0.1477 | two channels Fy   +0.0026 /   0.0909 /   0.1296 | Fx  +0.0111 /  0.0239 /  0.0495
+   E1_V  c    saddle only Fy   +3.0290 /   3.0341 /   3.2742 | two channels Fy   +2.8543 /   2.8546 /   2.9038 | Fx  +0.6193 /  0.7047 /  1.0961
+   E1_V  all  saddle only Fy  +21.3204 /  21.3247 /  21.8877 | two channels Fy  +21.5944 /  21.6030 /  22.4343 | Fx  -1.0861 /  1.1336 /  1.4293
+   E1_XY none saddle only Fy   -2.5158 /  17.5145 /  38.2850 | two channels Fy   -0.0000 /   0.0000 /   0.0000 | Fx  -0.0000 /  0.0000 /  0.0000
+   E1_XY Md   saddle only Fy  +15.6168 /  23.3170 /  51.6820 | two channels Fy  +18.5948 /  18.6011 /  19.3104 | Fx  -1.7476 /  1.8786 /  2.6298
+   E1_XY Izz  saddle only Fy   -2.5084 /  17.5003 /  38.1384 | two channels Fy   +0.0026 /   0.0909 /   0.1296 | Fx  +0.0111 /  0.0239 /  0.0495
+   E1_XY c    saddle only Fy   +0.5132 /  17.3169 /  36.6340 | two channels Fy   +2.8543 /   2.8546 /   2.9040 | Fx  +0.6194 /  0.7047 /  1.0963
+   E1_XY all  saddle only Fy  +18.8046 /  25.5385 /  55.2053 | two channels Fy  +21.5944 /  21.6030 /  22.4344 | Fx  -1.0861 /  1.1336 /  1.4294
+   E1_X  none saddle only Fy   +1.9975 /  17.5325 /  38.3838 | two channels Fy   -0.0000 /   0.0000 /   0.0000 | Fx  -0.0000 /  0.0000 /  0.0000
+   E1_X  Md   saddle only Fy  +20.1302 /  26.6339 /  56.6830 | two channels Fy  +18.5948 /  18.6012 /  19.3071 | Fx  -1.7477 /  1.8786 /  2.6276
+   E1_X  Izz  saddle only Fy   +2.0050 /  17.5478 /  38.5309 | two channels Fy   +0.0027 /   0.0909 /   0.1291 | Fx  +0.0111 /  0.0239 /  0.0493
+   E1_X  c    saddle only Fy   +5.0265 /  18.1548 /  41.6574 | two channels Fy   +2.8543 /   2.8546 /   2.9038 | Fx  +0.6194 /  0.7048 /  1.0955
+   E1_X  all  saddle only Fy  +23.3180 /  29.1458 /  60.2675 | two channels Fy  +21.5945 /  21.6031 /  22.4307 | Fx  -1.0862 /  1.1336 /  1.4282
+ok   stored MATLAB tables: largest difference 1.5e-13 kN
+ok   printed log (4 decimals): largest difference 5.0e-05 kN
+ok   predictions written before the run (limit 0.005 kN): largest difference 5.0e-07 kN
+
+4. THE FIVE PREDICTIONS AND THE GATES
+ok   P1 saddle-only error = -Fx tan(q3), limit 1 N: 2.773e-07 N
+ok   P2 two channels give both forces, limit 0.1 N: Fy 2.167e-07 N, Fx 1.385e-07 N
+     the rest of P2 is the rounded damping in the model file: with the rounded value it falls to 3.3e-10 N
+ok   P4 E0 two-channel errors same for the three loads, limit 0.002 kN: 0.00017 kN
+ok   P4 E1 two-channel errors same for the three loads, limit 0.002 kN: 0.00007 kN
+ok   E0_V motion and wiring: angle +45.001 +/- 15.008 deg, stroke 8.7504 +/- 2.0008 m, tracking error 0.0122 deg, 1.69 mm, wiring 0.0e+00
+ok   E0_XY motion and wiring: angle +45.001 +/- 15.010 deg, stroke 8.7507 +/- 2.0005 m, tracking error 0.0175 deg, 2.20 mm, wiring 0.0e+00
+ok   E0_X motion and wiring: angle +45.003 +/- 15.005 deg, stroke 8.7501 +/- 1.9998 m, tracking error 0.0100 deg, 1.00 mm, wiring 0.0e+00
+ok   E1_V motion and wiring: angle -11.999 +/- 9.017 deg, stroke 7.3248 +/- 0.2752 m, tracking error 0.0206 deg, 1.20 mm, wiring 0.0e+00
+ok   E1_XY motion and wiring: angle -12.000 +/- 9.019 deg, stroke 7.3250 +/- 0.2755 m, tracking error 0.0225 deg, 1.92 mm, wiring 0.0e+00
+ok   E1_X motion and wiring: angle -12.001 +/- 9.002 deg, stroke 7.3249 +/- 0.2755 m, tracking error 0.0058 deg, 1.61 mm, wiring 0.0e+00
+
+5. CHECKS THAT THE TEST DID NOT MAKE
+   a) load V against the vertical-only runs saved on 19 December (separate file, separate session)
+ok   A/new_run/cases/E0/signals: 8 of 8 signals compared, largest relative difference 0.0e+00
+ok   A/new_run/cases/E1/signals: 8 of 8 signals compared, largest relative difference 0.0e+00
+   b) energy balance over 60 s: work of drives, friction, load = change of kinetic and potential energy
+      (uses only speeds, positions and the efforts, not the equations of motion and not the accelerations)
+      E0_V  largest gap  0.0004 J | if the load acted 0.1 m further out   1.38 kJ | if Fx had the other sign   0.00 kJ
+      E0_XY largest gap  0.0006 J | if the load acted 0.1 m further out   8.07 kJ | if Fx had the other sign 428.49 kJ
+      E0_X  largest gap  0.0005 J | if the load acted 0.1 m further out  12.57 kJ | if Fx had the other sign 568.66 kJ
+      E1_V  largest gap  0.0000 J | if the load acted 0.1 m further out   3.85 kJ | if Fx had the other sign   0.00 kJ
+      E1_XY largest gap  0.0001 J | if the load acted 0.1 m further out   4.01 kJ | if Fx had the other sign 283.60 kJ
+      E1_X  largest gap  0.0000 J | if the load acted 0.1 m further out   1.10 kJ | if Fx had the other sign 359.55 kJ
+   c) saved speeds and accelerations against differences of the saved positions
+      E0_V  99 of 100 samples agree within 2.7e-08 of the peak
+      E0_XY 99 of 100 samples agree within 9.4e-09 of the peak
+      E0_X  99 of 100 samples agree within 3.0e-08 of the peak
+      E1_V  99 of 100 samples agree within 3.0e-06 of the peak
+      E1_XY 99 of 100 samples agree within 1.5e-07 of the peak
+      E1_X  99 of 100 samples agree within 3.0e-06 of the peak
+
+6. SENTENCES IN results.md THAT HOLD A COMPARISON
+   E0_XY: RMS of the horizontal force itself 71.82 kN, RMS error of the saddle-only estimate 85.49 kN = 1.190 of it; tan(q3) from +0.577 to +1.733
+   E0_X: RMS of the horizontal force itself 69.58 kN, RMS error of the saddle-only estimate 76.60 kN = 1.101 of it; tan(q3) from +0.577 to +1.733
+   E1_XY: RMS of the horizontal force itself 71.82 kN, RMS error of the saddle-only estimate 17.51 kN = 0.244 of it; tan(q3) from -0.384 to -0.052
+   E1_X: RMS of the horizontal force itself 69.58 kN, RMS error of the saddle-only estimate 17.53 kN = 0.252 of it; tan(q3) from -0.384 to -0.052
+
+ALL CHECKS OK

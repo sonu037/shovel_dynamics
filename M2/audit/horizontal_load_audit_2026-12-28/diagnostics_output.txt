@@ -1,0 +1,61 @@
+1. Is the two-channel estimate better or worse? RMS error in kN, all three wrong values together
+   vector = both components together; the saddle-only estimate gives no Fx, so its Fx error is the whole Fx
+   E0_V  Fy: saddle only  21.90, two channels  24.16 | vector: saddle only  21.90, two channels  24.26
+   E0_XY Fy: saddle only  95.65, two channels  24.16 | vector: saddle only 119.61, two channels  24.26
+   E0_X  Fy: saddle only  76.50, two channels  24.16 | vector: saddle only 103.42, two channels  24.26
+   E1_V  Fy: saddle only  21.32, two channels  21.60 | vector: saddle only  21.32, two channels  21.63
+   E1_XY Fy: saddle only  25.54, two channels  21.60 | vector: saddle only  76.23, two channels  21.63
+   E1_X  Fy: saddle only  29.15, two channels  21.60 | vector: saddle only  75.44, two channels  21.63
+   single wrong values, load V (Fx = 0, the best case for the saddle-only estimate):
+   E0_V  mass +5 %                  Fy: saddle only 19.140, two channels 22.714 | two channels, Fy and Fx together 22.987
+   E0_V  inertia +10 %              Fy: saddle only  0.078, two channels  0.041 | two channels, Fy and Fx together  0.054
+   E0_V  centre of gravity +0.05 m  Fy: saddle only  2.685, two channels  1.573 | two channels, Fy and Fx together  2.014
+   E1_V  mass +5 %                  Fy: saddle only 18.133, two channels 18.601 | two channels, Fy and Fx together 18.696
+   E1_V  inertia +10 %              Fy: saddle only  0.097, two channels  0.091 | two channels, Fy and Fx together  0.094
+   E1_V  centre of gravity +0.05 m  Fy: saddle only  3.034, two channels  2.855 | two channels, Fy and Fx together  2.940
+
+2. From which horizontal force on is the two-channel Fy better (all three values wrong)?
+   E0_XY               : from an amplitude of   5.8 kN
+   E0_XY (Fx reversed) : from an amplitude of  24.4 kN
+   E0_X               : from an amplitude of  18.2 kN
+   E0_X (Fx reversed) : from an amplitude of   9.8 kN
+   E1_XY               : from an amplitude of  44.4 kN
+   E1_XY (Fx reversed) : from an amplitude of   8.8 kN
+   E1_X               : from an amplitude of  10.1 kN
+   E1_X (Fx reversed) : from an amplitude of  38.5 kN
+
+3. The size of the saddle-only error depends on the window. The two loads XY and X have the same Fx, only shifted in time
+   E0: printed RMS 85.5 (XY) and 76.6 (X) kN; over ten hours 81.2 and 81.2 kN; in a 60 s window, by the time shift of Fx, 75.1 to 86.8 kN
+   E1: printed RMS 17.5 (XY) and 17.5 (X) kN; over ten hours 17.3 and 17.3 kN; in a 60 s window, by the time shift of Fx, 17.2 to 17.9 kN
+
+4. Other signs of the wrong values (mass +/-5 %, centre of gravity +/-0.05 m), average two-channel error in kN, load XY
+   E0_XY mass +5 %, centre +5 cm: Fy  +24.14, Fx  +2.19
+   E0_XY mass +5 %, centre -5 cm: Fy  +21.20, Fx  +4.79
+   E0_XY mass -5 %, centre +5 cm: Fy  -21.34, Fx  -4.67
+   E0_XY mass -5 %, centre -5 cm: Fy  -24.00, Fx  -2.31
+   E1_XY mass +5 %, centre +5 cm: Fy  +21.59, Fx  -1.10
+   E1_XY mass +5 %, centre -5 cm: Fy  +15.60, Fx  -2.40
+   E1_XY mass -5 %, centre +5 cm: Fy  -15.88, Fx  +2.34
+   E1_XY mass -5 %, centre -5 cm: Fy  -21.31, Fx  +1.16
+
+5. How constant is the two-channel error during the motion? (kN, smallest to largest)
+   E0_XY mass +5 % : Fy  +20.27 to  +24.41, Fx  +2.82 to  +4.29
+   E0_XY all three : Fy  +22.97 to  +24.89, Fx  +1.88 to  +2.73
+   E1_XY mass +5 % : Fy  +17.92 to  +19.31, Fx  -2.63 to  -0.62
+   E1_XY all three : Fy  +20.70 to  +22.43, Fx  -1.43 to  -0.48
+
+6. Friction, which the test kept exactly right. RMS error in kN
+   E0_XY: friction in the model at most 0.65 kN m (saddle) and 1.41 kN (crowd), crowd drive force up to 575 kN; friction left out completely: two channels Fy 0.82, Fx 0.75; saddle only 0.08
+      crowd drive loss of 5% that the model does not know: two channels Fy  14.95, Fx  12.36; saddle only 0
+      crowd drive loss of 10% that the model does not know: two channels Fy  29.91, Fx  24.72; saddle only 0
+   E1_XY: friction in the model at most 0.65 kN m (saddle) and 0.69 kN (crowd), crowd drive force up to 295 kN; friction left out completely: two channels Fy 0.09, Fx 0.61; saddle only 0.06
+      crowd drive loss of 5% that the model does not know: two channels Fy   1.90, Fx   6.45; saddle only 0
+      crowd drive loss of 10% that the model does not know: two channels Fy   3.79, Fx  12.90; saddle only 0
+
+7. Can a rope drive the motion with these loads? (least saddle torque; below zero the rope would have to push)
+   E0_V  saddle torque +1.78 to +3.53 MN m
+   E0_XY saddle torque +0.94 to +3.90 MN m
+   E0_X  saddle torque +1.70 to +3.61 MN m
+   E1_V  saddle torque +2.16 to +4.15 MN m
+   E1_XY saddle torque +1.97 to +4.15 MN m
+   E1_X  saddle torque +2.63 to +3.32 MN m
