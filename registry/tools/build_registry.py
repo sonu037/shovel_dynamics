@@ -76,6 +76,8 @@ FIG_RULES = [
      "Design calculations of the plan, drawn before the test; not results."),
     ("M4/experiments/sensor_comparison_test/results/", "M4/experiments/sensor_comparison_test/draw_result_figures.py", "from-data",
      "Drawn from the result files in the folder only; plotted values in results/figures_output.txt."),
+    ("M4/experiments/sensor_and_filter_choice/results/", "M4/experiments/sensor_and_filter_choice/draw_results.py", "from-data",
+     "Drawn from random_shovels.npz and matlab_against_python.npz in the same folder; figure 3 calculates one shovel again."),
     ("M4/00_design/", "", "unverified", "Design document PDF."),
     ("M4/reports/", "", "unverified", "Report PDF."),
     ("M6/reports/figures/", "M6/scripts/generate_paper3_figures.m", "unverified", "M6 is a frozen draft model."),

@@ -12,6 +12,9 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17 / 2026-11-18):
 >
 > **Update 2026-12-22, second audit (`M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md`, accepted by Suhail).** MS04-NOISE and MS04-EIV have been run and are **Audited, with limits**; only section 6 of that report may be quoted.
 > "Calibration is the largest error" holds only for a parameter change that nobody corrected. After a calibration, sensor noise is larger (simulation, assumed noise levels without a source).
+>
+> **Update 2026-12-28 (test of the sensors and filters, `M4/experiments/sensor_and_filter_choice/results.md`; recorded, not audited yet).** The choice for Milestone 4: **the motors alone are enough**, with an average that waits half a second. If the force is needed at once, a low-pass
+> replaces the observer of Milestone 3, and with rough signals a gyro on the handle is needed too. 1,000 random shovels in Python, 59 of them again in Simscape (largest difference 0.05 % of the largest digging force).
 
 - **Classification:** **Code check (model-matched simulation)** across all 6 protocols. In current test harnesses, measured signals are synthesized from the model's analytical equations under simulated noise, rather than independent Simscape multibody plant runs. Unified simulation validation under model mismatch is planned for Phase 3.
 

@@ -3393,6 +3393,25 @@ not deleted, with the supersession recorded in place.
 **Next step:** close Milestone 4 (choice of sensor and filter), as agreed on 27 December.
 
 ---
+## 2026-12-28 (Phase 3, M4) — Which sensors and which filter read the digging force?
+
+**What was done:**
+- Plan with a rule fixed before the run, approved by Suhail (card, 07:07 UTC) with 59 MATLAB runs. Locked in `5e3e638` and public on GitHub before the first calculation.
+- 1,000 random shovels in Python, three sensor sets, five filters, quiet and rough signals, both motor signals. The first 59 again in Simscape. The saved digging run read again.
+- Judged by the locked script: all checks pass, 40 of 40 rows of predictions hold. Separate code gives the same numbers.
+
+**Key result:** (simulation, `M4/experiments/sensor_and_filter_choice/results.md`)
+- The motors alone are enough, for quiet signals always, for rough ones if the force may come half a second late (970 of 1,000, 919 needed). With rough signals and the force at once a gyro on the handle is needed (929).
+- The observer of Milestone 3 loses against a simple low-pass when the signals are rough (773 against 878).
+- MATLAB and Python differ by at most 0.05 % of the largest digging force (1 % allowed).
+
+**Decisions & why:** the low-pass stays in front of the Kalman filter, because 23 more shovels are less than the 50 that the rule asks for a more complicated filter.
+
+**Limits:** the noise is not measured on our machine; the scatter of the hoist motor is a worst-case guess and decides the rough case. Shovel and model have the same parts.
+
+**Next step:** audit of this test, then close Milestone 4.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
