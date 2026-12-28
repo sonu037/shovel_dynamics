@@ -15,6 +15,10 @@ STATUS DEFINITIONS AND MILESTONE STATE (AUDITED 2026-11-17 / 2026-11-18):
 >
 > **Update 2026-12-28 (test of the sensors and filters, `M4/experiments/sensor_and_filter_choice/results.md`; recorded, not audited yet).** The choice for Milestone 4: **the motors alone are enough**, with an average that waits half a second. If the force is needed at once, a low-pass
 > replaces the observer of Milestone 3, and with rough signals a gyro on the handle is needed too. 1,000 random shovels in Python, 59 of them again in Simscape (largest difference 0.05 % of the largest digging force).
+>
+> **Update 2026-12-28, 12:58 UTC (audit, `M4/audit/sensor_and_filter_audit_2026-12-28/AUDIT.md`, accepted by Suhail). Milestone 4 is closed.** The test is Audited with limits; only section 5 of that report may be quoted.
+> The choice stands: **speeds and forces of the two motors, with the average that waits half a second** (969 of 1,000 shovels with quiet signals, 970 with rough ones, 919 needed). At once: only with quiet signals, and there the observer of Milestone 3 stays.
+> Withdrawn as general sentences: "a low-pass replaces the observer" and "with rough signals a gyro on the handle makes it enough". Both hold only for scatter that is new at every reading, and the only real record is not like that.
 
 - **Classification:** **Code check (model-matched simulation)** across all 6 protocols. In current test harnesses, measured signals are synthesized from the model's analytical equations under simulated noise, rather than independent Simscape multibody plant runs. Unified simulation validation under model mismatch is planned for Phase 3.
 

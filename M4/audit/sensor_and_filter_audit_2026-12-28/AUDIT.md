@@ -1,6 +1,6 @@
 # Audit of the sensor and filter test (which sensors and which filter read the digging force?)
 
-**Waiting for Suhail's decision (section 6).** Written on 28 December 2026. Tree audited: `1df93f1`.
+**Accepted by Suhail on 28 December 2026, 12:58 UTC (section 6).** Written on the same day. Tree audited: `1df93f1`.
 Reading and recalculation only. No new shovel was drawn, no MATLAB run was made, no limit was changed.
 
 Experiment: `M4/experiments/sensor_and_filter_choice/` (registry id SENSOR-AND-FILTER). Calculations that go beyond a recomputation are marked *diagnostic*.
@@ -101,7 +101,7 @@ Severity: **critical** = a published statement would be wrong or mislead; **majo
 |---|---|---|
 | 16 | Minor | **Nothing here is new as a method.** Waiting for later readings to estimate a force is known: [Maes et al. 2017](https://consensus.app/papers/details/w:30140b33-cba7-4522-8c9e-16ab428eb5d6/?utm_source=claude_desktop), [Lagerblad et al. 2020](https://consensus.app/papers/details/w:6bd601ca-2ccc-44ae-a511-f0dc9976c519/?utm_source=claude_desktop). Digging force from observers or Kalman filters on excavators: [Palomba 2019](https://consensus.app/papers/details/w:ab6d5415-7f27-46f5-b299-e3e934ac7bda/?utm_source=claude_desktop), [Shen et al. 2024](https://consensus.app/papers/details/w:a6ba599d-46a5-49a0-bff8-3815cbc76637/?utm_source=claude_desktop), Werner et al. 2025. The searches found no paper that compares sensor sets and filters for the digging force of a rope shovel on many random machines. That is a lead, not a claim. |
 
-## 4. Lines to correct (dated notes after the decision, nothing deleted, locked files not edited)
+## 4. Lines corrected (added as dated notes after the decision, nothing deleted, locked files not edited)
 
 | Where | Printed | Note | Finding |
 |---|---|---|---|
@@ -138,7 +138,8 @@ All in simulation, for 1,000 random rope and rack shovels of about the size of a
 
 ## 6. Decision
 
-Open. If Suhail accepts, the notes of section 4 are added, the experiment gets the status **Audited with limits**, and Milestone 4 is closed.
+Suhail chose "Yes, accept and close" on a card in the project thread on 28 December 2026, 12:58:59 UTC ("Accept the audit with its corrections and close Milestone 4?"). The experiment is **Audited with limits**, and **Milestone 4 is closed**.
+The corrections of section 4 were added on the same day.
 
 ## 7. Follow-up (nothing starts without Suhail)
 

@@ -3412,6 +3412,24 @@ not deleted, with the supersession recorded in place.
 **Next step:** audit of this test, then close Milestone 4.
 
 ---
+## 2026-12-28 (Phase 3, M4) — Audit of the sensor and filter test, Milestone 4 closed
+
+**What was done:**
+- New code counted every number again from the saved files; all are right, two small slips in the wording. The close answers were tested with the earlier trial and with other limits, and about 30 assumptions were changed for the same 1,000 shovels (diagnostic only). No new shovel drawn, no MATLAB run, no limit changed.
+- Audit in `M4/audit/sensor_and_filter_audit_2026-12-28/AUDIT.md`. Suhail accepted it and closed Milestone 4 (card, 28 December, 12:58 UTC). Corrections added as dated notes, nothing deleted.
+
+**Key result:**
+- The motors alone with the average that waits half a second are firm: 969 and 970 of 1,000. At once they are enough with quiet signals, and there the observer stays.
+- Two sentences were too strong: the gyro with rough signals at once (929), and the low-pass instead of the observer. Both hold only for scatter that is new at every reading. The WK-35 record swings about twice a second instead.
+- Speeds and forces of the drives must have the same delay and smoothing. Raw values on one clock are a must.
+
+**Decisions & why:** the experiment is Audited with limits (section 5 of the audit). Milestone 4 is closed, because the open case (rough signals at once) matters only for a control that has to react at once.
+
+**Limits:** the same author (Claude) designed, ran and audited the experiment. Shovel and model have the same parts. The scatter of our own machine is not measured.
+
+**Next step:** Milestone 5, as agreed on 27 December. Plan first; any run needs Suhail's yes.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
