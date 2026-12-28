@@ -3330,6 +3330,24 @@ not deleted, with the supersession recorded in place.
 **Next step:** audit of the horizontal load test (Milestone 2), as agreed on 27 December. The page for the mine is ready.
 
 ---
+## 2026-12-28 (Phase 3, M5) — Audit of the calibration test
+
+**What was done:**
+- New code counted every number again from the saved table; all are equal. The narrow margins were tested with the earlier trial, and 22 assumptions were changed for the same 400 shovels (diagnostic only). No new shovel drawn, no MATLAB run, no limit changed.
+- Audit in `M5/audit/which_calibration_audit_2026-12-27/AUDIT.md`. Suhail accepted it (card, 28 December, 06:05 UTC). Corrections added as dated notes, nothing deleted.
+
+**Key result:**
+- With roughly known sizes an empty dipper is not enough and a known weight is. This stands. Steel weight and weighed full dipper are equally good.
+- 374 against 372 is a firm yes, because 372 already contains the safety margin. A no just below 372 is not firm: the empty dipper with good data and the textbook model are undecided.
+- The 10 % is an average while digging. The tilt that harms is a change between the two days.
+
+**Decisions & why:** the experiment is Audited with limits (section 5 of the audit). The commits stay local, because the sharing question is open.
+
+**Limits:** the same author (Claude) designed, ran and audited the experiment. Shovel and model have the same parts.
+
+**Next step:** audit of the horizontal load test (Milestone 2), as agreed on 27 December.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

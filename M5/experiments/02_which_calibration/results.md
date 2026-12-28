@@ -4,6 +4,8 @@
 
 **Answer by the rule fixed before the run: number 4, a known steel weight in the dipper.** The same answer for good and for rough machine data. Our WK-20 is the rough case today, because its two sets of hoist data do not agree.
 
+*[Audit note 2026-12-28, finding 3: read "a known weight". Steel weight and weighed full dipper are equally good; the steel weight comes first only because it is less work.]*
+
 | Calibration | Rough data: shovels that pass, of 400 (needed: 372 with both signals) | Rough data: largest error of the Simscape shovel (limit: 10 %) | Good data: shovels that pass | Good data: largest error of the Simscape shovel | Enough? rough / good |
 | --- | --- | --- | --- | --- | --- |
 | 1. None | 22 and 22 | 20.8 % | 343 and 345 | 4.6 % | no / no |
@@ -15,9 +17,16 @@
 
 Two numbers: read from the electric power, and from the torque value of a drive that corrects for heat.
 
+*[Audit note 2026-12-28, finding 2: number 3 with good data is **undecided**, not "no". It misses by one shovel here and reached 372 in the earlier trial.]*
+
+*[Audit note 2026-12-28, finding 4: "within 10 %" is an average (RMS) while the shovel digs, in % of the largest digging force. Single moments can be more wrong.]*
+
 **What must be controlled:** the tilt of the house and the friction. The distances on the machine are not critical.
 
-**Status: Recorded, not audited, not quotable.** Plan: `test_plan.md`, approved on 27 December 2026, locked in commit `5e2a893` before the first calculation. The lock is a commit and a copy with checksums
+**Status since 28 December 2026: Audited with limits. Quote only what section 5 of the audit allows (`M5/audit/which_calibration_audit_2026-12-27/AUDIT.md`).** The corrections are
+the dated notes in this file; nothing was deleted, and no limit was changed.
+
+Status before the audit: Recorded, not audited, not quotable. Plan: `test_plan.md`, approved on 27 December 2026, locked in commit `5e2a893` before the first calculation. The lock is a commit and a copy with checksums
 in the project folder; it was not on GitHub before the run. Everything ran once (`run_record.md`). Judged by the locked script `compare_with_predictions.py`; full output in `comparison_output.txt`.
 
 This is a simulation. It says which calibration to do, not how good the reading on a real WK-20 will be.
@@ -37,6 +46,7 @@ errors of the Simscape shovel are there.
 - **Steel weight or full dipper makes no difference** (374 and 374 with rough data).
 - **With good data numbers 3 and 4 are nearly equal.** Number 3 misses the limit by one shovel. The rule says no, but nobody should read much into one shovel.
 - **Number 5 with the simple textbook model** (looked at, not in the list) gets 365 with rough and 371 with good data: close, but not enough. The full geometry of the shovel is worth keeping.
+  *[Audit note 2026-12-28, finding 2: **undecided**. It reached 372 in the earlier trial. The gain of the full geometry is small.]*
 
 ![The Simscape shovel](results/figure_3_the_simscape_shovel.png)
 
@@ -57,6 +67,7 @@ Shovels that pass, weaker of the two motor signals. Bold: below 372.
 | Distances measured twice as badly | 375 | 379 | 375 | 379 | not critical |
 
 - **Tilt:** no calibration survives it, the daily check neither. In the test the tilt was known to 0.1 degrees on both days. Values between 0.1 and 1 degree were not tested.
+  *[Audit note 2026-12-28, finding 5: in the test the tilt of the two days differs. "No calibration survives it" holds for a tilt that changes between the calibration and the digging.]*
 - **Friction:** the main case assumes a change of 10 % from day to day. There is no field number for it. If it is 20 %, only the daily check with the empty dipper (two movements, 1.5 minutes) keeps the reading good.
 - The daily check was calculated together with the full dipper only. "Steel weight and a daily check" was not tested.
 
@@ -70,6 +81,7 @@ Shovels that pass, weaker of the two motor signals. Bold: below 372.
 | Torque value of a drive that corrects for heat | 394 | 393 | 399 |
 
 - **With electric power 20 shovels fail even with a perfect shovel model.** They are 20 of the 26 that fail with number 4. A better calibration of the shovel can hardly gain more; a better motor signal can.
+  *[Audit note 2026-12-28, finding 6: the cause is a hoist motor that turns too slowly (below 1 Hz) for the electric power. Prefer the torque value of a drive that corrects for heat.]*
 - With the torque value, some calibrations do better than the perfect model (399 against 394), because the fit also takes up a part of the error of the motor.
 
 ## 5. Can the calibration be checked on a real machine? (looked at only)
@@ -114,7 +126,9 @@ Shovels that pass, weaker of the two motor signals. Bold: below 372.
 
 2. Record torque value, electric power and speed of the hoist and the crowd drive, 10 or more values per second, not smoothed, and the position of the handle, all on one clock.
 3. Measure the tilt of the house to 0.1 degrees, at the calibration and on every day of digging.
+   *[Audit note 2026-12-28, finding 5: what matters is the change between the two days. Do not set the zero of the angle sensor again in between.]*
 4. On every day of digging, movements A and B with the empty dipper. This is needed only if the friction changes by more than about 10 %, but nobody knows that yet, and the daily check is also the way to find out.
+   *[Audit note 2026-12-28, finding 8: do it when the motors are warm.]*
 
 The random shovels each had their own movements: 24 to 40 degrees and 1.0 to 1.5 m wide, 1 to 3 cycles of the handle and 2 to 5 of the crowd in 48 s. So the exact movement is not important.
 
@@ -123,6 +137,7 @@ The random shovels each had their own movements: 24 to 40 degrees and 1.0 to 1.5
 - Simulation only. Random shovels and model have the same parts, only with other sizes. A real shovel also bends and has play.
 - All error ranges and the daily change of friction are assumptions. The counts belong to them, not to real fleets.
 - **The margins are small:** number 4 passes by two shovels with rough and by four with good data. A new draw could move each count by about ten shovels.
+  *[Audit note 2026-12-28, findings 1 and 2: a "yes" at 374 is firm all the same, because 372 already contains the safety margin (90 % would be 360). A "no" just below 372 is not firm.]*
 - The fit is told how large the errors of the known sizes usually are. On a real machine this must be guessed.
 - In the Simscape runs the machine is the same on both days, so they say nothing about the use of the daily check. The full dipper weighs 35 t there and 30 t in the random shovels.
 - The digging motion is smooth, the swing of the house is left out, and the position of the dipper is taken as exact.

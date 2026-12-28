@@ -1,6 +1,6 @@
 # Audit of the calibration test (which calibration does the shovel model need?)
 
-**Draft of 27 December 2026. Not yet accepted (section 6).** Tree audited: `ee36833`.
+**Accepted by Suhail on 28 December 2026, 06:05 UTC (section 6).** Written on 27 December. Tree audited: `ee36833`.
 Reading and recalculation only. No new shovel was drawn, no MATLAB run was made, no limit was changed. Nothing is on GitHub.
 
 Experiment: `M5/experiments/02_which_calibration/` (registry id WHICH-CALIBRATION). Calculations that go beyond a recomputation are marked *diagnostic*.
@@ -107,7 +107,7 @@ Severity: **critical** = a published statement would be wrong; **major** = chang
 |---|---|---|
 | 12 | Minor | **Nothing here is new as a method.** An empty run and a run with a known weight to fix the drive factors: [Gautier et al. 2012](https://consensus.app/papers/details/w:4cb280c2-8da8-43ae-b7cb-2a7b952a07e4/?utm_source=claude_desktop) for robot arms, [Werner et al. 2025](https://consensus.app/papers/details/w:36031db6-b061-4817-9e63-0640e42722a3/?utm_source=claude_desktop) for an excavator, Rasuli 2012 and 2014 for a rope shovel. Not named in this test yet: [Slob 2007](https://consensus.app/papers/details/w:7cd009df-d022-426d-9584-d0c6c23f56b8/?utm_source=claude_desktop), payload of an electric mining shovel, where friction limits the reading from motor currents, and [Bi et al. 2019](https://consensus.app/papers/details/w:ba67ad77-2a70-4692-b0df-bbe41a1d9e49/?utm_source=claude_desktop), payload of a cable shovel on a small model. The two searches found no paper that compares how much calibration a rope shovel needs for its **digging force**. That is a lead, not a claim. |
 
-## 4. Lines to correct (after the decision, as dated notes; nothing deleted, locked files not edited)
+## 4. Lines corrected (added as dated notes after the decision, nothing deleted, locked files not edited)
 
 | Where | Printed | Note | Finding |
 |---|---|---|---|
@@ -147,7 +147,8 @@ All in simulation, for a rope and rack shovel whose sizes we know only roughly (
 
 ## 6. Decision
 
-Open. Suhail is asked to accept the audit with its corrections. Until then the experiment stays "Recorded, not audited".
+Suhail chose "Yes, accept it", with the corrections, on a card in the project thread on 28 December 2026, 06:05:29 UTC. The experiment is **Audited with limits**.
+The corrections of section 4 were added on the same day. Nothing is on GitHub; that needs a separate yes.
 
 ## 7. Follow-up (nothing starts without Suhail)
 
