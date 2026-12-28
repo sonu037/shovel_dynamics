@@ -118,7 +118,7 @@ M2/audit/MS02P05_audit_2026-12-20/compare_readback.py,M2,,script,881,2f418860d90
 M2/audit/MS02P05_audit_2026-12-20/recompute_part1.py,M2,,script,2818,4ae35792b21f5b406d88abefd66ecc83b11fea89,,3fd2067,2026-12-21
 M2/audit/MS02P05_audit_2026-12-20/recompute_spots.py,M2,,script,1545,796e709471f967bc0d50fcf35fab2f8021d99f63,,3fd2067,2026-12-21
 M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md,M2,AUD-MS02P06P08,audit-record,22409,1c9207acc4e998d97c927e35bec662af608c187f,,3079903,2026-12-03
-M2/audit/horizontal_load_audit_2026-12-28/AUDIT.md,M2,,audit-record,17042,690824dda4b981db95db43c18ea110652c58e057,,8a9a1c5,2026-12-28
+M2/audit/horizontal_load_audit_2026-12-28/AUDIT.md,M2,,audit-record,17171,39193e21f2e176e083b55c86d998f477fe4b93e6,,8a9a1c5,2026-12-28
 M2/audit/horizontal_load_audit_2026-12-28/diagnostics.py,M2,,script,6593,63137a771985046fed9036eeef46ad0b7fddf4ca,,8a9a1c5,2026-12-28
 M2/audit/horizontal_load_audit_2026-12-28/diagnostics_output.txt,M2,,log,4726,3b372e307bd59a5e15aebe206685f823eb6bf312,,8a9a1c5,2026-12-28
 M2/audit/horizontal_load_audit_2026-12-28/recompute_from_saved_signals.py,M2,,script,13297,ca16de10de4c3f38b6db2c9be5d85141920f1e57,,8a9a1c5,2026-12-28
@@ -789,7 +789,7 @@ M4/scripts/run_MS04P06_HeldOutValidation.py,M4,MS04P06,script,13196,49d7f2a96969
 M4/scripts/run_MS04_IND1_noise_on_P08B.m,M4,MS04-IND1,script,13003,08c105f029de83806ce9f1eb9544dd7c0179f547,,1afd1e3,2026-11-18
 M4_README.md,(root),,document,14894,ba80ed40a5f9cd8ba94079de408ee49c83ef1255,,6d3f1e3,2026-11-17
 M5/00_design/MS05_SPECIFICATION.md,M5,MS05-SUITE,document,8973,d248f6d93e2076c8401d7654575c67e971de17e7,,d5d4c7a,2026-11-16
-M5/audit/which_calibration_audit_2026-12-27/AUDIT.md,M5,MS05-SUITE,audit-record,16221,192420c752e8441d9fd8af996bb33c028c07818e,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/AUDIT.md,M5,MS05-SUITE,audit-record,16364,46a16da3154803a005acb556c8889625f5cb0fe3,,00848e9,2026-12-27
 M5/audit/which_calibration_audit_2026-12-27/diagnostics.npz,M5,MS05-SUITE,other,395449,a74b17226afc5a2c2be7a50cfa486dba5d6df642,,00848e9,2026-12-27
 M5/audit/which_calibration_audit_2026-12-27/diagnostics.py,M5,MS05-SUITE,script,10524,3d975966cc954e29be77d300148cfbd7b6831106,,00848e9,2026-12-27
 M5/audit/which_calibration_audit_2026-12-27/diagnostics_more.npz,M5,MS05-SUITE,other,104470,8ebdcc46b6415af5b037d1f54735441c7475d0bc,,00848e9,2026-12-27
@@ -1618,7 +1618,7 @@ reproduction/R0_2026b_M3M4/out/MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND
 reproduction/R0_2026b_M3M4/out/MS04-IND1/MS04-IND1_console.txt,reproduction,R0-M3M4-26b,other,1068,825e5f12edc4089ba362f34a8a79f7d92ff445ce,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/out/R0_batch_run_log.txt,reproduction,R0-M3M4-26b,log,5436,f81934f65a201a79e6990a9ced078cb2a9f14c93,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,253569,d2c9d9cb68ccb1252032223d4dcbe7e56a7a5b71,,67680e6,2026-07-08
+research_log.md,(root),,document,254220,f3ab7db85d25ee97e1ee1763509ea91709784ca4,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14
