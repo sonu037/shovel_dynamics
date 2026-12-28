@@ -1,0 +1,94 @@
+A. Checks of section 7
+  PASS  locked files             39 files, changed: none
+  PASS  saved Simscape runs      8 files, not the right ones: none
+  PASS  random shovels           1000 drawn, 1000 different ones, 0 failed
+  PASS  order of the table       (1000, 2, 2, 4, 5, 14), [np.str_('quiet'), np.str_('rough')]
+  PASS  calculations             0 of 1120000 without a number; they would count as not passed
+  PASS  saved Simscape cases     160 cases
+  PASS  shovels in MATLAB        59 shovels
+  PASS  the same Python errors   largest difference 3.6e-06
+  PASS  machine checks, MATLAB   59 of 59
+
+B. Predictions of section 6: shovels that pass (prediction), electric power and torque value
+  holds   quiet motors only                          observer                964 (933 to 995)   989 (970 to 1000)   Simscape at most 6.6 %, 0.07 from the prediction
+  holds   quiet motors only                          low-pass                958 (933 to 995)   988 (966 to 1000)   Simscape at most 6.6 %, 0.09 from the prediction
+  holds   quiet motors only                          Kalman, steady load     960 (936 to 996)   988 (970 to 1000)   Simscape at most 6.5 %, 0.09 from the prediction
+  holds   quiet motors only                          Kalman, steady slope    944 (909 to 984)   977 (970 to 1000)   Simscape at most 6.8 %, 0.10 from the prediction
+  holds   quiet motors only                          average that waits      969 (945 to 1000)   992 (985 to 1000)   Simscape at most 6.0 %, 0.12 from the prediction
+  holds   quiet motors and a gyro on the handle      observer                972 (942 to 999)   992 (973 to 1000)   Simscape at most 6.4 %, 0.07 from the prediction
+  holds   quiet motors and a gyro on the handle      low-pass                973 (942 to 999)   993 (973 to 1000)   Simscape at most 6.3 %, 0.07 from the prediction
+  holds   quiet motors and a gyro on the handle      Kalman, steady load     972 (942 to 999)   995 (973 to 1000)   Simscape at most 6.2 %, 0.13 from the prediction
+  holds   quiet motors and a gyro on the handle      Kalman, steady slope    971 (939 to 997)   994 (973 to 1000)   Simscape at most 6.3 %, 0.15 from the prediction
+  holds   quiet motors and a gyro on the handle      average that waits      978 (948 to 1000)   997 (981 to 1000)   Simscape at most 5.7 %, 0.07 from the prediction
+  holds   quiet gyro and laser on the handle         observer                573 (484 to 648)   602 (519 to 681)   Simscape at most 10.3 %, 0.07 from the prediction
+  holds   quiet gyro and laser on the handle         low-pass                822 (757 to 884)   860 (822 to 931)   Simscape at most 8.9 %, 0.06 from the prediction
+  holds   quiet gyro and laser on the handle         Kalman, steady load     845 (785 to 905)   883 (846 to 947)   Simscape at most 8.3 %, 0.06 from the prediction
+  holds   quiet gyro and laser on the handle         Kalman, steady slope    852 (778 to 900)   900 (863 to 958)   Simscape at most 8.4 %, 0.11 from the prediction
+  holds   quiet gyro and laser on the handle         average that waits      960 (922 to 990)   986 (954 to 1000)   Simscape at most 6.8 %, 0.12 from the prediction
+  holds   quiet motors only, rope stretch corrected  observer                969 (936 to 996)   990 (970 to 1000)   Simscape at most 6.5 %, 0.04 from the prediction
+  holds   quiet motors only, rope stretch corrected  low-pass                959 (928 to 993)   986 (973 to 1000)   Simscape at most 6.7 %, 0.05 from the prediction
+  holds   quiet motors only, rope stretch corrected  Kalman, steady load     966 (936 to 996)   990 (973 to 1000)   Simscape at most 6.2 %, 0.05 from the prediction
+  holds   quiet motors only, rope stretch corrected  Kalman, steady slope    948 (922 to 990)   986 (963 to 1000)   Simscape at most 6.6 %, 0.06 from the prediction
+  holds   quiet motors only, rope stretch corrected  average that waits      974 (948 to 1000)   995 (981 to 1000)   Simscape at most 5.7 %, 0.03 from the prediction
+  holds   rough motors only                          observer                773 (701 to 840)   789 (753 to 881)   Simscape at most 8.7 %, 0.15 from the prediction
+  holds   rough motors only                          low-pass                878 (794 to 911)   903 (856 to 953)   Simscape at most 8.2 %, 0.11 from the prediction
+  holds   rough motors only                          Kalman, steady load     901 (827 to 934)   930 (878 to 967)   Simscape at most 8.4 %, 0.12 from the prediction
+  holds   rough motors only                          Kalman, steady slope    832 (741 to 872)   872 (803 to 918)   Simscape at most 7.9 %, 0.15 from the prediction
+  holds   rough motors only                          average that waits      970 (942 to 999)   990 (981 to 1000)   Simscape at most 6.3 %, 0.21 from the prediction
+  holds   rough motors and a gyro on the handle      observer                816 (746 to 876)   831 (803 to 918)   Simscape at most 8.4 %, 0.06 from the prediction
+  holds   rough motors and a gyro on the handle      low-pass                911 (846 to 947)   932 (901 to 980)   Simscape at most 7.8 %, 0.07 from the prediction
+  holds   rough motors and a gyro on the handle      Kalman, steady load     929 (848 to 949)   952 (925 to 992)   Simscape at most 8.0 %, 0.08 from the prediction
+  holds   rough motors and a gyro on the handle      Kalman, steady slope    883 (803 to 918)   919 (875 to 965)   Simscape at most 7.6 %, 0.24 from the prediction
+  holds   rough motors and a gyro on the handle      average that waits      970 (942 to 999)   991 (977 to 1000)   Simscape at most 5.9 %, 0.15 from the prediction
+  holds   rough gyro and laser on the handle         observer                495 (396 to 561)   521 (429 to 595)   Simscape at most 10.4 %, 0.05 from the prediction
+  holds   rough gyro and laser on the handle         low-pass                786 (697 to 837)   809 (769 to 893)   Simscape at most 8.9 %, 0.09 from the prediction
+  holds   rough gyro and laser on the handle         Kalman, steady load     821 (750 to 879)   843 (803 to 918)   Simscape at most 8.4 %, 0.09 from the prediction
+  holds   rough gyro and laser on the handle         Kalman, steady slope    808 (721 to 856)   858 (822 to 931)   Simscape at most 8.5 %, 0.17 from the prediction
+  holds   rough gyro and laser on the handle         average that waits      956 (911 to 985)   979 (950 to 1000)   Simscape at most 6.8 %, 0.18 from the prediction
+  holds   rough motors only, rope stretch corrected  observer                788 (719 to 855)   799 (773 to 896)   Simscape at most 8.5 %, 0.12 from the prediction
+  holds   rough motors only, rope stretch corrected  low-pass                895 (815 to 926)   920 (873 to 964)   Simscape at most 7.9 %, 0.08 from the prediction
+  holds   rough motors only, rope stretch corrected  Kalman, steady load     915 (848 to 949)   943 (901 to 980)   Simscape at most 8.1 %, 0.10 from the prediction
+  holds   rough motors only, rope stretch corrected  Kalman, steady slope    851 (769 to 893)   894 (848 to 949)   Simscape at most 8.0 %, 0.13 from the prediction
+  holds   rough motors only, rope stretch corrected  average that waits      974 (942 to 999)   992 (981 to 1000)   Simscape at most 6.0 %, 0.18 from the prediction
+  -> missed: none
+
+C. ANSWERS BY THE RULE OF SECTION 5
+
+SENSORS, by the rule
+   quiet signals, force half a second later: MOTORS ONLY   motors only: enough; motors and a gyro on the handle: enough; gyro and laser on the handle: enough
+   quiet signals, force at once: MOTORS ONLY   motors only: enough; motors and a gyro on the handle: enough; gyro and laser on the handle: not enough
+   rough signals, force half a second later: MOTORS ONLY   motors only: enough; motors and a gyro on the handle: enough; gyro and laser on the handle: enough
+   rough signals, force at once: MOTORS AND A GYRO ON THE HANDLE   (undecided before it: motors only)   motors only: undecided; motors and a gyro on the handle: enough; gyro and laser on the handle: not enough
+
+FILTER for the force at once, motors only, by the rule
+   quiet signals: OBSERVER
+   rough signals: LOW-PASS
+        observer is clearly worse than low-pass (rough), Kalman, steady load (rough)
+   BOTH TOGETHER: LOW-PASS
+        observer is clearly worse than low-pass (rough), Kalman, steady load (rough)
+        quiet observer               to low-pass              :    -6 of 1,000 (-11 to -1) |    -1 of 1,000 (-3 to +1)
+        quiet observer               to Kalman, steady load   :    -4 of 1,000 (-8 to -0) |    -1 of 1,000 (-3 to +1)
+        quiet observer               to Kalman, steady slope  :   -20 of 1,000 (-29 to -11) |   -12 of 1,000 (-19 to -5)
+        quiet low-pass               to Kalman, steady load   :    +2 of 1,000 (-1 to +5) |    +0 of 1,000 (+0 to +0)
+        quiet low-pass               to Kalman, steady slope  :   -14 of 1,000 (-21 to -7) |   -11 of 1,000 (-17 to -5)
+        quiet Kalman, steady load    to Kalman, steady slope  :   -16 of 1,000 (-24 to -8) |   -11 of 1,000 (-17 to -5)
+        rough observer               to low-pass              :  +105 of 1,000 (+85 to +125) |  +114 of 1,000 (+94 to +134)
+        rough observer               to Kalman, steady load   :  +128 of 1,000 (+107 to +149) |  +141 of 1,000 (+119 to +163)
+        rough observer               to Kalman, steady slope  :   +59 of 1,000 (+37 to +81) |   +83 of 1,000 (+60 to +106)
+        rough low-pass               to Kalman, steady load   :   +23 of 1,000 (+13 to +33) |   +27 of 1,000 (+17 to +37)
+        rough low-pass               to Kalman, steady slope  :   -46 of 1,000 (-60 to -32) |   -31 of 1,000 (-45 to -17)
+        rough Kalman, steady load    to Kalman, steady slope  :   -69 of 1,000 (-85 to -53) |   -58 of 1,000 (-74 to -42)
+
+CHECK with the saved Simscape run, motors only, largest of all heat cases and both motor signals
+   average that waits: quiet 6.0 %, rough 6.3 %   within the limit
+   observer: quiet 6.6 %, rough 8.7 %   within the limit
+   low-pass: quiet 6.6 %, rough 8.2 %   within the limit
+
+MATLAB, 59 new runs: largest difference to Python of the error, both motor signals (allowed 1, expected below 0.1 % of the largest digging force)
+   quiet motors only                          average that waits      0.002   shovels that pass: Python 57 and 59, MATLAB 57 and 59
+   quiet motors only                          observer                0.005   shovels that pass: Python 57 and 59, MATLAB 57 and 59
+   quiet motors only                          low-pass                0.008   shovels that pass: Python 56 and 59, MATLAB 56 and 59
+   rough motors only                          average that waits      0.052   shovels that pass: Python 57 and 59, MATLAB 57 and 59
+   rough motors and a gyro on the handle      Kalman, steady load     0.039   shovels that pass: Python 56 and 57, MATLAB 56 and 57
+   rough motors only                          low-pass                0.041   shovels that pass: Python 56 and 55, MATLAB 56 and 55
+   ANSWER CONFIRMED BY MATLAB

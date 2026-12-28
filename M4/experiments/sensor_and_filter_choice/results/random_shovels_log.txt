@@ -1,0 +1,8 @@
+2026-12-28T07:18:11Z
+5e3e638359dd08c6316300b32e9f2f3f55bc302c
+stopped without a result: the cloud computer was switched off while the run was going (seen 07:29 UTC). Started again, nothing changed:
+2026-12-28T07:29:17Z
+5e3e638359dd08c6316300b32e9f2f3f55bc302c
+start 202612280707: 1000 shovels, 1000 different ones, failed 0 [], 714 s
+exit 0
+2026-12-28T07:41:15Z

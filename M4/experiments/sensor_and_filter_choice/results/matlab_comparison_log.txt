@@ -1,0 +1,2 @@
+59 shovels with start 202612280707. Largest difference of the signals: handle angle [degree] 3.4e-05, crowd travel [mm] 0.0028, rope force [N] 35, hoist drive force [N] 24, crowd drive force [N] 11
+Largest difference of the error, all sensors and filters: 0.0653 % of the largest digging force; 75 s

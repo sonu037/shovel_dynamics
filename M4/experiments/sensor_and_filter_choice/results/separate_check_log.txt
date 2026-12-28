@@ -1,0 +1,10 @@
+2026-12-28T07:46:49Z
+1000 shovels, 80000 errors: largest difference 0.0000, 99 % below 0.0000 (errors in % of the largest digging force)
+  observer               largest difference 0.0000, shovels that pass differ by at most 0
+  low-pass               largest difference 0.0000, shovels that pass differ by at most 0
+  Kalman, steady load    largest difference 0.0000, shovels that pass differ by at most 0
+  Kalman, steady slope   largest difference 0.0000, shovels that pass differ by at most 0
+  average that waits     largest difference 0.0000, shovels that pass differ by at most 0
+PASS   655 s
+exit 0
+2026-12-28T07:57:48Z
