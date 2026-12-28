@@ -51,6 +51,7 @@ Candidate journals: IEEE Transactions on Industrial Electronics; ISA Transaction
 | Inverter harmonics | MS04P04 | Design note from formulas; not quotable as a result |
 | Observer equations are implemented as derived | MS03-SUITE | Audited 22 Dec, code check only (VER-MM) |
 | Friction-law smoothing mismatch | MS03-TEST9 | Audit done: not quotable; may become one case of MS04-NOISE |
+| Which sensors to use: with an old gyro and a laser on the handle, encoders on the motors read the force better (7.2 instead of 11.7 kN, geometry only) | SENSOR-COMPARISON | Audited 23 Dec with limits (two named sensor sets, right rope geometry, loads of 100 kN; not "encoders are better" in general; the basic comparison is not new) |
 | Comparison with Rasuli inverse dynamics, GMO, KF-GMO, filtered inverse dynamics on the same data | G2 | Planned |
 | Holds on a rope/rack-driven plant with Monte Carlo intervals | G1, G3 | G1: shovel model run and audited 23 Dec with limits (no noise; calibration part held back). G3: planned |
 
@@ -58,6 +59,7 @@ Not for paper B: MS04P01 (superseded by MS04-IND1), MS04P02 and MS04P05 (Kalman 
 instrument; replaced by MS04-EIV, which may also serve A), MS04P06 (withdrawn), MS03-TEST1 (M7 scope). Status of 22 Dec 2026, after the M3 and M4 audits and the audit of MS04-EIV and MS04-NOISE.
 
 Open for the error budget (22 Dec 2026, `M4/audit/MS04_new_experiments_audit_2026-12-22/AUDIT.md`): the levels of speed and torque noise need a source (data sheet or field record) before a paper can say which error is largest.
+*[23 Dec 2026: the sensor comparison test uses two sensor sets with sources instead; its audit names the noise of a working shovel as still missing.]*
 
 ## Paper C: drive-side model, motor current to rope force (M5)
 

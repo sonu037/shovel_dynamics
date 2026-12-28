@@ -1,0 +1,21 @@
+PASS  load function, 660 times: size 0 against the audited load 0.0e+00 N, size 50 kN against the Python shovel 4.1e-10 N and N m
+      rope       drum travel error 1.78e-15 m, pull direction error 2.98e-14 deg -> PASS
+      rack       crowd travel error 0.00e+00 m -> PASS
+      energy     largest error 7.05e-07 of the swing of stored energy -> PASS
+      range      rope force 136.2 to 664.8 kN, bail station 8.4834 to 10.0147 m -> PASS
+      load       force error 5.39e-10 N, contact point error 1.33e-15 m, moment error 2.33e-10 N m -> PASS
+PASS  checks of the run script, start A5, changes 0 kN, planted mistake in none: failed checks []
+PASS  checks of the run script, start A5, changes 50 kN, planted mistake in none: failed checks []
+PASS  checks of the run script, start B5, changes 50 kN, planted mistake in none: failed checks []
+PASS  checks of the run script, start A5, changes 50 kN, planted mistake in load: failed checks ['load']
+PASS  checks of the run script, start A5, changes 0 kN, planted mistake in load: failed checks ['load']
+PASS  checks of the run script, start A5, changes 50 kN, planted mistake in same: failed checks ['same']
+PASS  checks of the run script, start A5, changes 50 kN, planted mistake in load: failed checks ['load']
+PASS  checks of the run script, start A5, changes 50 kN, planted mistake in load: failed checks ['energy', 'load', 'same']
+PASS  checks of the run script, start A5, changes 50 kN, planted mistake in rope_path: failed checks ['rope_path']
+PASS  checks of the run script, start B5, changes 50 kN, planted mistake in rack_path: failed checks ['rack_path']
+PASS  checks of the run script, start B5, changes 50 kN, planted mistake in energy: failed checks ['energy', 'same']
+PASS  checks of the run script, start A5, changes 50 kN, planted mistake in pull_and_range: failed checks ['rope_path', 'pull_and_range', 'same']
+PASS  checks of the run script, start A5, changes 50 kN, planted mistake in same: failed checks ['rope_path', 'load', 'same']
+PASS  checks of the run script, start B5, changes 50 kN, planted mistake in same: failed checks ['energy', 'same']
+CODE TEST: PASS

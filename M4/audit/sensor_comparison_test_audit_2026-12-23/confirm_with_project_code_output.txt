@@ -1,0 +1,22 @@
+geometry only: Simscape run with sudden changes (handle, motors, handle/motors)
+  as in the plan                                                                           11.6    7.2   1.62
+  force calculation with the wheel as a point at its centre                                49.2   51.6   0.95
+  force calculation with the point 60 deg up on the rim                                    19.7   18.9   1.04
+  force calculation with the point at the outer edge                                       11.7    7.5   1.57
+  gyro 5.5 mrad/s and laser, drive inertia from the motor encoders, Kalman 15              11.5    7.2   1.60
+  gyro 0.77 mrad/s, crowd motor encoder, drive inertia from the motor encoders, Kalman 30    5.8    7.2   0.80
+  the same against encoders with a faster filter (observer 40)                              5.8    5.7   1.01
+  Python shovel of the test instead of Simscape:
+  shovel and calculation both with 9.21 m reaching the rim at 60 deg                       11.7    7.3   1.61
+  loads of the plan three times larger (rope force down to -286 kN)                        26.9   21.3   1.26
+with drives: Simscape run with sudden changes (handle, motors, handle/motors)
+  as in the plan                                                                           17.5    8.7   2.01
+  force calculation with the wheel as a point at its centre                                50.7   51.9   0.98
+  force calculation with the point 60 deg up on the rim                                    23.4   19.5   1.20
+  force calculation with the point at the outer edge                                       17.6    9.0   1.96
+  gyro 5.5 mrad/s and laser, drive inertia from the motor encoders, Kalman 15              11.9    8.7   1.36
+  gyro 0.77 mrad/s, crowd motor encoder, drive inertia from the motor encoders, Kalman 30    6.1    8.7   0.70
+  the same against encoders with a faster filter (observer 40)                              6.1    8.5   0.72
+  Python shovel of the test instead of Simscape:
+  shovel and calculation both with 9.21 m reaching the rim at 60 deg                       17.9    8.8   2.03
+  loads of the plan three times larger (rope force down to -297 kN)                        45.5   25.6   1.77

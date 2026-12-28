@@ -1,0 +1,78 @@
+Sudden load changes. 2026-12-23 11:02:20 UTC, MATLAB 26.2.0.3468271 (R2026b) Update 2
+Commit 596ecdb33e326eca632775f10ce6638e82748dae, clean 1, control only 0
+33accd2bb7cc75db37bc8d9516f39967  M4/experiments/sensor_comparison_test/test_plan.md  PASS
+5984c3aa186cec798d119374e5c7167b  M4/experiments/sensor_comparison_test/matlab/load_with_sudden_changes.m  PASS
+c8c8e14a76ef2a79fb1b093045d2275f  M4/experiments/sensor_comparison_test/matlab/run_sudden_changes.m  PASS
+972a404cb70cb69183f6726b22a08187  M4/experiments/sensor_comparison_test/check_new_runs.py  PASS
+cecc4652008862f887e26eb2f5f1a63a  M4/experiments/sensor_comparison_test/code_tests/test_matlab_functions.py  PASS
+66ed8d27f06e850e5cd63daf14160241  M4/experiments/sensor_comparison_test/code_tests/test_matlab_functions_output.txt  PASS
+a8a64a1785f41e540876b11751f17302  M2/model/rope_rack_shovel.slx  PASS
+b34e26460e0f4ac303c62288ccbaabcc  M2/scripts/rope_rack_shovel/drive_references.m  PASS
+b10a16e4b5a7d9a68ad57815bf7008f6  M2/scripts/rope_rack_shovel/load_at_contact_point.m  PASS
+0aba2e10b668cb2e9add5e2284bdcf0f  M2/scripts/rope_rack_shovel/rope_geometry.m  PASS
+f15c1fdf13b070f2f9f294bba031b12d  M2/scripts/rope_rack_shovel/rope_rack_case_settings.m  PASS
+468443e9176db0f4a7951c954c195e12  M2/experiments/09_rope_rack_plant/rev1/results/run_A5_load_in_x_and_y_at_the_tooth_tip.mat  PASS
+f6ed2cd38d909798b94d6defc907a7bf  M2/experiments/09_rope_rack_plant/rev1/results/run_B5_load_in_x_and_y_at_the_tooth_tip.mat  PASS
+Locked files: 13 listed -> PASS
+   G0 A5 gravity [m/s^2]                        [0 -9.80665 0]                   -> PASS
+   G0 A5 handle and dipper mass [kg]            54300                            -> PASS
+   G0 A5 centre of mass [m]                     [0 0.304 -1.32]                  -> PASS
+   G0 A5 inertia [kg m^2]                       [287900 287900 287900]           -> PASS
+   G0 A5 saddle damping [N m s/rad]             3800                             -> PASS
+   G0 A5 crowd damping [N s/m]                  1473                             -> PASS
+   G0 A5 saddle friction [N m]                  -340                             -> PASS
+   G0 A5 crowd friction [N]                     -480                             -> PASS
+   G0 A5 saddle friction speed scale            1000                             -> PASS
+   G0 A5 crowd friction speed scale             1000                             -> PASS
+   G0 A5 sheave centre [m]                      [6.5124535 6.5124535 0]          -> PASS
+   G0 A5 sheave radius [m]                      1.085                            -> PASS
+   G0 A5 pinion radius [m]                      0.34                             -> PASS
+   G0 A5 rack line above the shaft [m]          [0 0.34 -6.8005409]              -> PASS
+   G0 A5 bail [m]                               [0 0.639 1.5]                    -> PASS
+   G0 A5 hoist drive inertia [kg m^2]           [970.225 970.225 970.225]        -> PASS
+   G0 A5 crowd drive inertia [kg m^2]           [115.6 115.6 115.6]              -> PASS
+   G0 A5 hoist losses                           0                                -> PASS
+   G0 A5 crowd losses                           0                                -> PASS
+   G0 A5 drum radius on the cable [m]           0.985                            -> PASS
+   G0 A5 force to drum torque [m]               0.985                            -> PASS
+   G0 A5 force to pinion torque [m]             -0.34                            -> PASS
+   G0 A5 start angle [rad]                      -0.34906585                      -> PASS
+   G0 A5 start crowd position [m]               7.75                             -> PASS
+   G0 A5 rope stiffness on the drum [N m/rad]   11036259                         -> PASS
+   G0 A5 tooth tip, function text, solver, empty model workspace -> PASS
+Values in the model equal the audited experiment -> PASS
+The load block holds the sudden changes, in memory -> PASS
+
+=== Run control: geometry only; held-out motion; load in x and y at the tooth tip; sudden changes of 0 kN ===
+   simulated 12 s in 43 s
+   rope       drum travel error 1.35e-13 m, pull direction error 3.19e-07 deg -> PASS
+   rack       crowd travel error 3.94e-15 m -> PASS
+   energy     largest error 5.47e-07 of the swing of stored energy -> PASS
+   range      rope force 235.4 to 476.8 kN, bail station 8.5556 to 9.6256 m -> PASS
+   load       force error 9.37e-11 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   same as the saved run for 12 s: angle 0.00e+00 deg, positions 0.00e+00 m, forces 0.00e+00 N -> PASS
+
+=== Run geometry_only_sudden_changes: geometry only; held-out motion; load in x and y at the tooth tip; sudden changes of 50 kN ===
+   simulated 72 s in 314 s
+   rope       drum travel error 1.41e-13 m, pull direction error 5.79e-07 deg -> PASS
+   rack       crowd travel error 5.33e-15 m -> PASS
+   energy     largest error 7.82e-07 of the swing of stored energy -> PASS
+   range      rope force 138.5 to 664.1 kN, bail station 8.4141 to 10.0811 m -> PASS
+   load       force error 5.39e-10 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   same as the saved run for 26 s: angle 0.00e+00 deg, positions 0.00e+00 m, forces 0.00e+00 N -> PASS
+   saved /tmp/sensor_test_repo/M4/experiments/sensor_comparison_test/results/run_geometry_only_sudden_changes.mat
+
+=== Run with_drives_sudden_changes: with drive inertia and losses (placeholders); held-out motion; load in x and y at the tooth tip; sudden changes of 50 kN ===
+   simulated 72 s in 236 s
+   rope       drum travel error 1.40e-13 m, pull direction error 5.28e-07 deg -> PASS
+   rack       crowd travel error 4.66e-15 m -> PASS
+   energy     largest error 8.63e-07 of the swing of stored energy -> PASS
+   range      rope force 136.2 to 664.8 kN, bail station 8.4834 to 10.0147 m -> PASS
+   load       force error 5.39e-10 N, contact point error 0.00e+00 m, moment error 0.00e+00 N m -> PASS
+   same as the saved run for 26 s: angle 0.00e+00 deg, positions 0.00e+00 m, forces 0.00e+00 N -> PASS
+   saved /tmp/sensor_test_repo/M4/experiments/sensor_comparison_test/results/run_with_drives_sudden_changes.mat
+
+The model file on disk is unchanged -> PASS
+MACHINE CHECKS: PASS
+b1568e7dfe6065d97731b3c2d7f6ad8f  run_geometry_only_sudden_changes.mat
+c5673bee93dc03c8335c61ab9127bb39  run_with_drives_sudden_changes.mat

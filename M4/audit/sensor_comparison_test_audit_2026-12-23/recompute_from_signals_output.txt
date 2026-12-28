@@ -1,0 +1,200 @@
+1. Files, locks, order
+  ok     locked_files_md5.txt: 14 files unchanged
+  ok     the same files are identical to commit 15be66b
+  ok     locked_files_md5_part_b.txt: 13 files unchanged
+  ok     the same files are identical to commit 596ecdb
+  ok     MD5 of run_geometry_only_sudden_changes.mat stands in the log of MATLAB Online
+  ok     MD5 of run_with_drives_sudden_changes.mat stands in the log of MATLAB Online
+         4006b99 2026-12-23T10:07:54+00:00 Sensor comparison test: plan for approval, design scripts and predictions
+         15be66b 2026-12-23T10:12:00+00:00 Sensor comparison test: lock the approved plan and the Python scripts
+         596ecdb 2026-12-23T10:16:08+00:00 Sensor comparison test: MATLAB script for the two sudden-change runs, locked
+         ccae748 2026-12-23T10:25:28+00:00 Sensor comparison test: results of Part A (slow load) and Part C (random shovels)
+         6d0ed70 2026-12-23T11:18:02+00:00 Sensor comparison test: sudden-change runs, answers, figures and run record
+         a8a3e1d 2026-12-23T11:18:32+00:00 Register the sensor comparison test (Recorded) with its claims row
+         48d8a7c 2026-12-23T11:18:43+00:00 Registry: file list after the sensor comparison test
+
+2. Every number of the comparison, from the saved Simscape signals (kN, middle of 200 records)
+  geometry only, slow load
+  ok     own simulation against Simscape: rope 0.0 N, crowd position 0.0000 mm, handle angle 2.1e-06 deg
+    agrees  handle, whole window                                           own    7.96   saved    7.93
+    agrees  motors, whole window                                           own    3.99   saved    3.99
+    agrees  share of records with motors better, whole window [%]          own  100.00   saved  100.00
+    agrees  handle, first second after a change                            own    8.06   saved    7.91
+    agrees  motors, first second after a change                            own    3.99   saved    3.99
+    agrees  share of records with motors better, first second after a change [%] own  100.00   saved  100.00
+    agrees  handle, filters exchanged                                      own   25.16   saved   25.06
+    agrees  motors, filters exchanged                                      own    1.93   saved    1.93
+    agrees  handle, observer at 20 rad/s                                   own   25.16   saved   25.06
+    agrees  motors, observer at 20 rad/s                                   own    3.99   saved    3.99
+    agrees  handle, low-pass at 20 rad/s                                   own   11.58   saved   11.55
+    agrees  motors, low-pass at 20 rad/s                                   own    6.50   saved    6.50
+    agrees  handle, Kalman at 20 rad/s                                     own   11.92   saved   11.88
+    agrees  motors, Kalman at 20 rad/s                                     own    1.57   saved    1.57
+    agrees  handle: perfect sensors                                        own    1.27   saved    1.27
+    agrees  handle: speed noise 5.5 mrad/s only                            own    7.30   saved    7.30
+    agrees  handle: laser steps of 1 mm only                               own    2.69   saved    2.69
+    agrees  handle: angle error 0.5 deg only                               own    2.12   saved    2.10
+    agrees  handle: all three (main case)                                  own    7.96   saved    7.93
+    agrees  handle: all, speed noise 3.4 mrad/s                            own    5.46   saved    5.49
+    agrees  handle: all, speed noise 6.9 mrad/s                            own    9.68   saved    9.60
+    agrees  handle: all, but no speed noise                                own    3.05   saved    3.15
+    agrees  handle: all, angle error 2 deg                                 own   10.53   saved   10.20
+    agrees  motors: perfect sensors                                        own    3.76   saved    3.76
+    agrees  motors: rope stretch only, zero set with the empty dipper      own    3.76   saved    3.76
+    agrees  motors: rope stretch only, zero set on a slack rope            own    3.98   saved    3.98
+    agrees  motors: the same with 4096 steps (main case)                   own    3.99   saved    3.99
+    agrees  motors: main case with 1024 steps                              own    4.19   saved    4.19
+    agrees  motors: main case with 256 steps                               own    6.58   saved    6.59
+    agrees  motors: main case, zero 100 mm further off                     own    6.29   saved    6.29
+    agrees  motors: main case, zero 300 mm further off                     own   13.05   saved   13.05
+    agrees  motors: main case, stretch corrected                           own    3.75   saved    3.75
+    agrees  motors: corrected, stiffness 30 % too low                      own    3.80   saved    3.80
+    agrees  motors: corrected, stiffness 30 % too high                     own    3.76   saved    3.76
+    agrees  1 kN of noise in both drive forces, handle                     own    0.70   saved    0.70
+    agrees  1 kN of noise in both drive forces, motors                     own    0.66   saved    0.66
+    36 of 36 agree
+  with drives, slow load
+  ok     own simulation against Simscape: rope 0.7 N, crowd position 0.0000 mm, handle angle 1.2e-06 deg
+    agrees  handle, whole window                                           own   11.49   saved   11.46
+    agrees  motors, whole window                                           own    4.26   saved    4.26
+    agrees  share of records with motors better, whole window [%]          own  100.00   saved  100.00
+    agrees  handle, first second after a change                            own   11.45   saved   11.39
+    agrees  motors, first second after a change                            own    4.42   saved    4.41
+    agrees  share of records with motors better, first second after a change [%] own  100.00   saved  100.00
+    agrees  handle, filters exchanged                                      own  107.14   saved  107.05
+    agrees  motors, filters exchanged                                      own    5.92   saved    5.92
+    agrees  handle, observer at 20 rad/s                                   own  107.14   saved  107.05
+    agrees  motors, observer at 20 rad/s                                   own    4.26   saved    4.26
+    agrees  handle, low-pass at 20 rad/s                                   own   33.83   saved   33.78
+    agrees  motors, low-pass at 20 rad/s                                   own    6.58   saved    6.58
+    agrees  handle, Kalman at 20 rad/s                                     own   43.37   saved   43.28
+    agrees  motors, Kalman at 20 rad/s                                     own    1.90   saved    1.90
+    agrees  handle: perfect sensors                                        own    5.64   saved    5.64
+    agrees  handle: speed noise 5.5 mrad/s only                            own   10.41   saved   10.33
+    agrees  handle: laser steps of 1 mm only                               own    7.24   saved    7.26
+    agrees  handle: angle error 0.5 deg only                               own    6.28   saved    6.23
+    agrees  handle: all three (main case)                                  own   11.49   saved   11.46
+    agrees  handle: all, speed noise 3.4 mrad/s                            own    9.30   saved    9.28
+    agrees  handle: all, speed noise 6.9 mrad/s                            own   13.03   saved   13.08
+    agrees  handle: all, but no speed noise                                own    7.55   saved    7.55
+    agrees  handle: all, angle error 2 deg                                 own   13.11   saved   13.21
+    agrees  motors: perfect sensors                                        own    3.76   saved    3.76
+    agrees  motors: rope stretch only, zero set with the empty dipper      own    3.87   saved    3.87
+    agrees  motors: rope stretch only, zero set on a slack rope            own    4.08   saved    4.08
+    agrees  motors: the same with 4096 steps (main case)                   own    4.26   saved    4.26
+    agrees  motors: main case with 1024 steps                              own    6.34   saved    6.34
+    agrees  motors: main case with 256 steps                               own   19.44   saved   19.39
+    agrees  motors: main case, zero 100 mm further off                     own    6.47   saved    6.47
+    agrees  motors: main case, zero 300 mm further off                     own   13.16   saved   13.16
+    agrees  motors: main case, stretch corrected                           own    4.73   saved    4.67
+    agrees  motors: corrected, stiffness 30 % too low                      own    5.29   saved    5.30
+    agrees  motors: corrected, stiffness 30 % too high                     own    4.41   saved    4.43
+    agrees  1 kN of noise in both drive forces, handle                     own    0.51   saved    0.51
+    agrees  1 kN of noise in both drive forces, motors                     own    0.67   saved    0.67
+    36 of 36 agree
+  geometry only, slow load and sudden changes
+  ok     own simulation against Simscape: rope 4.3 N, crowd position 0.0002 mm, handle angle 1.0e-05 deg
+    agrees  handle, whole window                                           own   11.64   saved   11.66
+    agrees  motors, whole window                                           own    7.19   saved    7.19
+    agrees  share of records with motors better, whole window [%]          own  100.00   saved  100.00
+    agrees  handle, first second after a change                            own   18.78   saved   18.75
+    agrees  motors, first second after a change                            own   12.57   saved   12.57
+    agrees  share of records with motors better, first second after a change [%] own  100.00   saved  100.00
+    agrees  handle, filters exchanged                                      own   25.45   saved   25.52
+    agrees  motors, filters exchanged                                      own   10.75   saved   10.75
+    agrees  handle, observer at 20 rad/s                                   own   25.45   saved   25.52
+    agrees  motors, observer at 20 rad/s                                   own    7.19   saved    7.19
+    agrees  handle, low-pass at 20 rad/s                                   own   13.54   saved   13.61
+    agrees  motors, low-pass at 20 rad/s                                   own   10.69   saved   10.69
+    agrees  handle, Kalman at 20 rad/s                                     own   13.68   saved   13.75
+    agrees  motors, Kalman at 20 rad/s                                     own    9.13   saved    9.13
+    agrees  handle: perfect sensors                                        own    8.31   saved    8.31
+    agrees  handle: speed noise 5.5 mrad/s only                            own   11.00   saved   10.99
+    agrees  handle: laser steps of 1 mm only                               own    8.89   saved    8.89
+    agrees  handle: angle error 0.5 deg only                               own    8.43   saved    8.47
+    agrees  handle: all three (main case)                                  own   11.64   saved   11.66
+    agrees  handle: all, speed noise 3.4 mrad/s                            own   10.14   saved   10.15
+    agrees  handle: all, speed noise 6.9 mrad/s                            own   12.91   saved   12.85
+    agrees  handle: all, but no speed noise                                own    9.08   saved    9.12
+    agrees  handle: all, angle error 2 deg                                 own   13.35   saved   13.78
+    agrees  motors: perfect sensors                                        own    5.51   saved    5.51
+    agrees  motors: rope stretch only, zero set with the empty dipper      own    7.03   saved    7.03
+    agrees  motors: rope stretch only, zero set on a slack rope            own    7.18   saved    7.18
+    agrees  motors: the same with 4096 steps (main case)                   own    7.19   saved    7.19
+    agrees  motors: main case with 1024 steps                              own    7.30   saved    7.30
+    agrees  motors: main case with 256 steps                               own    8.90   saved    8.89
+    agrees  motors: main case, zero 100 mm further off                     own    8.80   saved    8.80
+    agrees  motors: main case, zero 300 mm further off                     own   14.68   saved   14.69
+    agrees  motors: main case, stretch corrected                           own    6.17   saved    6.17
+    agrees  motors: corrected, stiffness 30 % too low                      own    5.91   saved    5.91
+    agrees  motors: corrected, stiffness 30 % too high                     own    6.35   saved    6.35
+    agrees  1 kN of noise in both drive forces, handle                     own    0.69   saved    0.70
+    agrees  1 kN of noise in both drive forces, motors                     own    0.66   saved    0.66
+    36 of 36 agree
+  with drives, slow load and sudden changes
+  ok     own simulation against Simscape: rope 4.9 N, crowd position 0.0000 mm, handle angle 3.3e-06 deg
+    agrees  handle, whole window                                           own   17.63   saved   17.61
+    agrees  motors, whole window                                           own    8.72   saved    8.73
+    agrees  share of records with motors better, whole window [%]          own  100.00   saved  100.00
+    agrees  handle, first second after a change                            own   27.94   saved   27.92
+    agrees  motors, first second after a change                            own   15.76   saved   15.77
+    agrees  share of records with motors better, first second after a change [%] own  100.00   saved  100.00
+    agrees  handle, filters exchanged                                      own  107.50   saved  107.87
+    agrees  motors, filters exchanged                                      own   16.61   saved   16.61
+    agrees  handle, observer at 20 rad/s                                   own  107.50   saved  107.87
+    agrees  motors, observer at 20 rad/s                                   own    8.72   saved    8.73
+    agrees  handle, low-pass at 20 rad/s                                   own   34.95   saved   35.23
+    agrees  motors, low-pass at 20 rad/s                                   own   11.73   saved   11.73
+    agrees  handle, Kalman at 20 rad/s                                     own   44.13   saved   44.48
+    agrees  motors, Kalman at 20 rad/s                                     own   11.07   saved   11.07
+    agrees  handle: perfect sensors                                        own   15.18   saved   15.18
+    agrees  handle: speed noise 5.5 mrad/s only                            own   16.72   saved   16.75
+    agrees  handle: laser steps of 1 mm only                               own   15.17   saved   15.16
+    agrees  handle: angle error 0.5 deg only                               own   14.49   saved   14.45
+    agrees  handle: all three (main case)                                  own   17.63   saved   17.61
+    agrees  handle: all, speed noise 3.4 mrad/s                            own   16.22   saved   16.28
+    agrees  handle: all, speed noise 6.9 mrad/s                            own   18.76   saved   18.75
+    agrees  handle: all, but no speed noise                                own   15.28   saved   15.25
+    agrees  handle: all, angle error 2 deg                                 own   18.95   saved   18.70
+    agrees  motors: perfect sensors                                        own    5.51   saved    5.51
+    agrees  motors: rope stretch only, zero set with the empty dipper      own    8.51   saved    8.51
+    agrees  motors: rope stretch only, zero set on a slack rope            own    8.64   saved    8.64
+    agrees  motors: the same with 4096 steps (main case)                   own    8.72   saved    8.73
+    agrees  motors: main case with 1024 steps                              own    9.96   saved    9.96
+    agrees  motors: main case with 256 steps                               own   20.98   saved   21.00
+    agrees  motors: main case, zero 100 mm further off                     own   10.10   saved   10.10
+    agrees  motors: main case, zero 300 mm further off                     own   15.51   saved   15.51
+    agrees  motors: main case, stretch corrected                           own    8.24   saved    8.25
+    agrees  motors: corrected, stiffness 30 % too low                      own    8.70   saved    8.67
+    agrees  motors: corrected, stiffness 30 % too high                     own    8.18   saved    8.17
+    agrees  1 kN of noise in both drive forces, handle                     own    0.51   saved    0.51
+    agrees  1 kN of noise in both drive forces, motors                     own    0.67   saved    0.67
+    36 of 36 agree
+
+3. Random shovels: 400 in the saved table; every one simulated and read again with own code
+  geometry only
+  ok     rope stiffness equal; smallest rope force 72 kN
+  ok     handle_window        middle  11.83 (table  11.86) kN; differences per shovel: middle +0.05 %, largest 3.2 %
+  ok     motors_window        middle   7.67 (table   7.67) kN; differences per shovel: middle -0.00 %, largest 0.2 %
+  ok     handle_after_change  middle  19.31 (table  19.31) kN; differences per shovel: middle -0.06 %, largest 3.6 %
+  ok     motors_after_change  middle  13.23 (table  13.22) kN; differences per shovel: middle +0.00 %, largest 0.4 %
+  ok     handle_swapped       middle  24.37 (table  24.29) kN; differences per shovel: middle -0.02 %, largest 1.6 %
+  ok     motors_swapped       middle  11.28 (table  11.28) kN; differences per shovel: middle -0.00 %, largest 0.1 %
+  ok     window: motors lower on 200 of 200 (from 98.2 %), handle/motors middle 1.51 (table 1.52), smallest 1.05 (1.05)
+  ok     after_change: motors lower on 200 of 200 (from 98.2 %), handle/motors middle 1.48 (table 1.47), smallest 1.08 (1.08)
+  ok     each sensor best with its own filter: 200 (table 200)
+  with drives
+  ok     rope stiffness equal; smallest rope force 68 kN
+  ok     handle_window        middle  23.37 (table  23.38) kN; differences per shovel: middle +0.01 %, largest 3.5 %
+  ok     motors_window        middle  10.74 (table  10.75) kN; differences per shovel: middle +0.00 %, largest 0.7 %
+  ok     handle_after_change  middle  35.36 (table  35.15) kN; differences per shovel: middle +0.01 %, largest 3.8 %
+  ok     motors_after_change  middle  17.70 (table  17.70) kN; differences per shovel: middle +0.00 %, largest 1.2 %
+  ok     handle_swapped       middle 100.70 (table 101.07) kN; differences per shovel: middle +0.02 %, largest 1.6 %
+  ok     motors_swapped       middle  17.50 (table  17.50) kN; differences per shovel: middle +0.00 %, largest 0.4 %
+  ok     window: motors lower on 200 of 200 (from 98.2 %), handle/motors middle 2.23 (table 2.23), smallest 1.41 (1.42)
+  ok     after_change: motors lower on 200 of 200 (from 98.2 %), handle/motors middle 2.05 (table 2.04), smallest 1.27 (1.27)
+  ok     each sensor best with its own filter: 191 (table 191)
+  NOTE    200 of 200 shovels with drives have the same sizes, motion, load and sensors as the shovel of the same number without drives: 200 different shovels, not 400
+  ok     drawn values lie inside and follow the ranges of the plan (smallest p-value of 11 tests 0.008, times 11 = 0.08)
+
+RESULT: everything agrees

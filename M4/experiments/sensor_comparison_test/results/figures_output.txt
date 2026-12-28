@@ -1,0 +1,18 @@
+Figure 1
+   Geometry only, slow load                       handle    7.93   motors    3.99
+   Geometry only, sudden changes                  handle   11.66   motors    7.19
+   With drives, slow load                         handle   11.46   motors    4.26
+   With drives, sudden changes                    handle   17.61   motors    8.73
+   Geometry only                                  handle   18.75   motors   12.57
+   With drives                                    handle   27.92   motors   15.77
+   -> figure_1_force_error.png
+Figure 2
+   own filter                                     handle   11.66   motors    7.19
+   filter of the, other sensor                    handle   25.52   motors   10.75
+   own filter                                     handle   17.61   motors    8.73
+   filter of the, other sensor                    handle  107.87   motors   16.61
+   -> figure_2_filter_exchanged.png
+Figure 3
+   geometry only  200 shovels, encoders better on 200, times better: middle 1.52, smallest 1.05, largest 2.18
+   with drives    200 shovels, encoders better on 200, times better: middle 2.23, smallest 1.42, largest 7.26
+   -> figure_3_random_shovels.png

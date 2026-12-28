@@ -1,0 +1,24 @@
+Force error, RMS length over 24 to 72 s, kN: median of 200 noise records (seed 1).
+Python shovel, calibration motion, slow load with six sudden changes at the tooth tip.
+
+Shovel: geometry only
+  filter setting [rad/s]                   2.5     5.0     7.5    10.0    15.0    20.0    30.0    40.0
+  sensors on the handle   observer       33.79   19.82   16.62   16.86   20.65   25.37   34.20   41.49
+  sensors on the handle   low-pass       52.45   28.57   20.66   16.82   13.80   13.74   17.43   23.05
+  sensors on the handle   Kalman         68.70   23.31   15.91   12.91   11.62   13.65   21.97   32.57
+  -> best for sensors on the handle: Kalman at 15 rad/s, 11.62 kN
+  encoders on the motors  observer       33.69   18.87   13.64   11.04    8.51    7.31    6.21    5.72
+  encoders on the motors  low-pass       52.51   28.78   20.93   16.96   12.95   10.92    8.82    7.71
+  encoders on the motors  Kalman         68.88   23.87   16.87   13.80   10.76    9.09    7.29    6.31
+  -> best for encoders on the motors: observer at 40 rad/s, 5.72 kN
+
+Shovel: with drives
+  filter setting [rad/s]                   2.5     5.0     7.5    10.0    15.0    20.0    30.0    40.0
+  sensors on the handle   observer       36.64   34.59   45.13   57.62   82.77  106.31  147.66  181.06
+  sensors on the handle   low-pass       52.45   28.95   22.26   20.91   26.05   35.75   59.73   87.11
+  sensors on the handle   Kalman         69.08   24.23   18.52   19.12   29.02   44.49   84.28  131.46
+  -> best for sensors on the handle: Kalman at 7.5 rad/s, 18.52 kN
+  encoders on the motors  observer       33.69   18.95   13.88   11.51    9.51    8.80    8.43    8.40
+  encoders on the motors  low-pass       52.50   28.78   20.98   17.13   13.52   11.96   10.56    9.82
+  encoders on the motors  Kalman         68.83   23.81   16.83   13.99   11.76   11.17   11.31   10.98
+  -> best for encoders on the motors: observer at 40 rad/s, 8.40 kN
