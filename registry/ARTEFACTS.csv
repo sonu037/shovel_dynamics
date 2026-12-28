@@ -784,7 +784,7 @@ M4/scripts/run_MS04P06_HeldOutValidation.py,M4,MS04P06,script,13196,49d7f2a96969
 M4/scripts/run_MS04_IND1_noise_on_P08B.m,M4,MS04-IND1,script,13003,08c105f029de83806ce9f1eb9544dd7c0179f547,,1afd1e3,2026-11-18
 M4_README.md,(root),,document,14894,ba80ed40a5f9cd8ba94079de408ee49c83ef1255,,6d3f1e3,2026-11-17
 M5/00_design/MS05_SPECIFICATION.md,M5,MS05-SUITE,document,8973,d248f6d93e2076c8401d7654575c67e971de17e7,,d5d4c7a,2026-11-16
-M5/audit/which_calibration_audit_2026-12-27/AUDIT.md,M5,MS05-SUITE,audit-record,16039,8cf6dd660530c3f45e62cb626374a9eb01395301,,00848e9,2026-12-27
+M5/audit/which_calibration_audit_2026-12-27/AUDIT.md,M5,MS05-SUITE,audit-record,16221,192420c752e8441d9fd8af996bb33c028c07818e,,00848e9,2026-12-27
 M5/audit/which_calibration_audit_2026-12-27/diagnostics.npz,M5,MS05-SUITE,other,395449,a74b17226afc5a2c2be7a50cfa486dba5d6df642,,00848e9,2026-12-27
 M5/audit/which_calibration_audit_2026-12-27/diagnostics.py,M5,MS05-SUITE,script,10524,3d975966cc954e29be77d300148cfbd7b6831106,,00848e9,2026-12-27
 M5/audit/which_calibration_audit_2026-12-27/diagnostics_more.npz,M5,MS05-SUITE,other,104470,8ebdcc46b6415af5b037d1f54735441c7475d0bc,,00848e9,2026-12-27
@@ -848,7 +848,7 @@ M5/experiments/02_which_calibration/look_at_checks.py,M5,WHICH-CALIBRATION,scrip
 M5/experiments/02_which_calibration/look_at_checks_output.txt,M5,WHICH-CALIBRATION,log,2584,8fb9639c5065eec8d703635f3724fbfbe83d5abd,,70da3dc,2026-12-27
 M5/experiments/02_which_calibration/look_at_failing_shovels.py,M5,WHICH-CALIBRATION,script,3382,555c83d19a4f5b4918328c046a7b7b16ba416192,,70da3dc,2026-12-27
 M5/experiments/02_which_calibration/look_at_failing_shovels_output.txt,M5,WHICH-CALIBRATION,log,4043,26830f5f88159841b36e3be982c584fabaa7a313,,70da3dc,2026-12-27
-M5/experiments/02_which_calibration/results.md,M5,WHICH-CALIBRATION,results-md,11300,2ff5404027f2c2840cb82a0649b83a0615341a14,,70da3dc,2026-12-27
+M5/experiments/02_which_calibration/results.md,M5,WHICH-CALIBRATION,results-md,12981,4b78a7e6d00a0ad9aa04df70cdc8160061424fe7,,70da3dc,2026-12-27
 M5/experiments/02_which_calibration/results/figure_1_which_calibration_is_enough.png,M5,WHICH-CALIBRATION,figure,188845,d356aac91d57c772d745acae3f4b8c5c54c27750,,70da3dc,2026-12-27
 M5/experiments/02_which_calibration/results/figure_2_what_can_spoil_a_calibration.png,M5,WHICH-CALIBRATION,figure,222374,7c341e17243df817941b9b306948f997f61b6d58,,70da3dc,2026-12-27
 M5/experiments/02_which_calibration/results/figure_3_the_simscape_shovel.png,M5,WHICH-CALIBRATION,figure,186805,ce249c16bcf234c4bb4e3af55287baeccf69093b,,70da3dc,2026-12-27
@@ -914,7 +914,7 @@ assets/README.md,assets,,document,540,4fc6c8ff33f59cee9f744127e78dc12174ad0e41,,
 assets/logos/iitkharagpurlogo.png,assets,,other,55112,0aa5e3ddff212ac1b70415f00567b81a8a254078,,fdc6bb6,2026-07-30
 assets/logos/material_dynamics_lab_logo.png,assets,,other,19237,4ee54ee638dd5e0f7bb8d761a194b9802bdc1021,,fdc6bb6,2026-07-30
 audit_verify_readonly.m,(root),,script,23753,3cb11e356f1c7fc468d700ae93a452c9b7f615ca,,b830d54,2026-11-18
-claims.md,(root),,document,123347,6421bcccf2eadb2b5f8466c5b91612275acecaa7,,67680e6,2026-07-08
+claims.md,(root),,document,123887,f1817ce2e2d13d90fa02e3821bd80334490d5b27,,67680e6,2026-07-08
 deck/README.md,deck,PAPER1,document,3294,00b35aa9e438668883a6ba0beb24242caee5a623,,9fe1c3b,2026-12-02
 deck/build_deck.py,deck,PAPER1,script,31947,a205493a78e2a81d527d0adffcb0d47eb3399c30,,9fe1c3b,2026-12-02
 deck/figures/equations/M1_0.png,deck,PAPER1,figure,43301,f099d16834f74bd8a476da6bc8245b2c0ac04137,,7ef3f04,2026-12-02
@@ -1613,7 +1613,7 @@ reproduction/R0_2026b_M3M4/out/MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND
 reproduction/R0_2026b_M3M4/out/MS04-IND1/MS04-IND1_console.txt,reproduction,R0-M3M4-26b,other,1068,825e5f12edc4089ba362f34a8a79f7d92ff445ce,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/out/R0_batch_run_log.txt,reproduction,R0-M3M4-26b,log,5436,f81934f65a201a79e6990a9ced078cb2a9f14c93,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,250537,7914391e18b44bee4723408c7a573aee591dcf88,,67680e6,2026-07-08
+research_log.md,(root),,document,251853,7ea31384d33936259da2c037352ded1c157e163a,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14
