@@ -1,0 +1,58 @@
+1. Files and time
+  PASS  39 locked files unchanged by checksum
+  PASS  the same files in the lock commit and today
+  PASS  no result in the lock commit
+     lock commit made 2026-12-28T07:15:27+00:00   times in the log of the Python run ['07:18:11', '07:29:17', '07:41:15']
+2. The 1,000 shovels
+  PASS  1,000 different shovels, none failed, all errors are numbers
+  PASS  the fixed settings give the saved list of errors
+  PASS  all 80 counts of answers.txt
+  PASS  all 80 counts inside the predicted ranges
+  PASS  largest force between 200 and 600 kN, no slack rope
+3. The rule
+  PASS  919 is the first count whose exact 95 % range lies above 90 %, 880 the last one below   ends 0.8992, 0.9003 and 0.8995, 0.9004
+  PASS  quiet signals, force at once: ['enough', 'enough', 'not enough']
+  PASS  quiet signals, force half a second later: ['enough', 'enough', 'enough']
+  PASS  rough signals, force at once: ['undecided', 'enough', 'not enough']
+  PASS  rough signals, force half a second later: ['enough', 'enough', 'enough']
+     rough observer              to low-pass             +105 (+85 to +125) | +114 (+94 to +134)
+     rough observer              to Kalman, steady load  +128 (+107 to +149) | +141 (+119 to +163)
+     rough observer              to Kalman, steady slope  +59 (+37 to +81) |  +83 (+60 to +106)
+     rough low-pass              to Kalman, steady load   +23 (+13 to +33) |  +27 (+17 to +37)
+     rough low-pass              to Kalman, steady slope  -46 (-60 to -32) |  -31 (-45 to -17)
+     rough Kalman, steady load   to Kalman, steady slope  -69 (-85 to -53) |  -58 (-74 to -42)
+  PASS  the twelve differences between the filters
+  PASS  only the observer is clearly worse, only with rough signals   {('rough', 'observer'): ['low-pass', 'Kalman, steady load']}
+4. MATLAB
+  PASS  shovels 0 to 58, start number of the approval
+  PASS  checksums of the 59 raw files
+  PASS  five machine checks in each of 59 runs, no FAIL
+  PASS  the Python side is the same as in the test
+     quiet motors only                     observer              largest difference 0.005 %
+     quiet motors only                     low-pass              largest difference 0.008 %
+     quiet motors only                     average that waits    largest difference 0.002 %
+     rough motors only                     low-pass              largest difference 0.041 %
+     rough motors and a gyro on the handle Kalman, steady load   largest difference 0.039 %
+     rough motors only                     average that waits    largest difference 0.052 %
+  PASS  largest difference 0.052 % for the chosen ones, 0.07 % for all, no pass changes
+  PASS  MATLAB is a calculation of its own: no signal is equal   smallest of the largest differences 3.2e-06, 4.8e-04, 2.3e+00, 2.0e+00, 8.0e-01
+     signals in the file: ['t', 'q', 'qd', 'd', 'dd', 'xh', 'vh', 'T', 'Fh', 'Fm', 'Fx', 'Fy', 'xc', 'vc'] (2221, 14, 59)
+5. Numbers typed in results.md
+  PASS  first table   7 pieces of text
+  PASS  section 2   4 pieces of text
+  PASS  852/900 and 821/843 are the best of the four filters
+  PASS  section 3, observer at 20 rad/s   1 pieces of text
+  PASS  section 4, Observer   1 pieces of text
+  PASS  section 4, Low-pass   1 pieces of text
+  PASS  section 4, Kalman, steady load   1 pieces of text
+  PASS  section 4, Kalman, steady slope   1 pieces of text
+  PASS  section 4, Average that waits   1 pieces of text
+  PASS  section 4, without noise   1 pieces of text
+  PASS  section 6, other noise, digits cut off   3 pieces of text
+     DIFFERS (finding 10): the shares are cut off, not rounded. Rounded: 90 94 93 91 97 ; 93 92 92 88 97 ; 52 58 65 45 95   shovels of 300: [[271, 281, 280, 272, 291], [279, 276, 276, 264, 291], [155, 173, 195, 135, 284]]
+  PASS  the other noise was added to the same shovels
+  PASS  section 5, saved digging run, middle of 20 noise draws   1 pieces of text
+     DIFFERS (finding 11): "at most" is the middle of 20 noise draws. Largest single draw, quiet and rough: average that waits 6.5 and 7.1 %, low-pass 7.1 and 8.9 %, observer 7.1 and 9.4 %
+  PASS  also the largest single draw stays within 10 %
+
+35 of 35 checks pass

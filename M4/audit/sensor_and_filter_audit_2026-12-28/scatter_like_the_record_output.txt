@@ -1,0 +1,55 @@
+1. The record: 134 readings, 0.1 s apart. How alike are neighbours (0.1 s apart) once a smooth curve of 0.7 s is taken away?
+     scatter new at every reading would give -0.49, in 999 of 1,000 records below -0.33; measured: crowd speed -0.11, handle speed -0.18, hoist force -0.26, crowd force -0.17
+     crowd speed        closest: rhythm of 1.5 Hz that forgets itself in 0.2 s (misfit 0.09; scatter new at every reading: misfit 0.24)
+     handle speed       closest: rhythm of 2 Hz that forgets itself in 0.2 s (misfit 0.09; scatter new at every reading: misfit 0.24)
+     hoist force        closest: rhythm of 1.5 Hz that forgets itself in 0.2 s (misfit 0.06; scatter new at every reading: misfit 0.24)
+     crowd force        closest: rhythm of 2.5 Hz that forgets itself in 0.3 s (misfit 0.10; scatter new at every reading: misfit 0.31)
+     all four together  closest: rhythm of 2 Hz that forgets itself in 0.2 s (misfit 0.06; scatter new at every reading: misfit 0.25)
+     does the record fit? Share of 1,000 made-up records of each kind that lie at least as far from their own expected values as the measured one (small = does not fit)
+       new at every reading  crowd speed 0.000, handle speed 0.000, hoist force 0.000, crowd force 0.000
+       slow, 0.1 s           crowd speed 0.050, handle speed 0.050, hoist force 0.061, crowd force 0.001
+       slow, 0.2 s           crowd speed 0.126, handle speed 0.124, hoist force 0.167, crowd force 0.004
+       slow, 0.3 s           crowd speed 0.169, handle speed 0.166, hoist force 0.252, crowd force 0.004
+       slow, 1 s             crowd speed 0.181, handle speed 0.181, hoist force 0.266, crowd force 0.008
+       rhythm 1 Hz, 0.2 s    crowd speed 0.280, handle speed 0.241, hoist force 0.455, crowd force 0.011
+       rhythm 1.5 Hz, 0.2 s  crowd speed 0.327, handle speed 0.284, hoist force 0.684, crowd force 0.026
+       rhythm 2 Hz, 0.2 s    crowd speed 0.186, handle speed 0.343, hoist force 0.541, crowd force 0.170
+       rhythm 2.5 Hz, 0.2 s  crowd speed 0.010, handle speed 0.053, hoist force 0.030, crowd force 0.069
+     the size of the scatter (2.2 mrad/s) was read with a smooth curve through 1 s; for a rhythm of 2 Hz that reading is 1.06 times the true size, for 1.5 Hz 0.96 times
+
+2. Rough signals, same size of the scatter, but swinging with a rhythm that forgets itself in 0.2 s. Shovels that pass, of 1000, electric power / torque value
+  motors only
+                                      observer              low-pass   Kalman, steady load  Kalman, steady slope average, waits 0.47 s average, waits 0.57 s average, waits 0.77 s average, waits 0.93 s
+     no rhythm, only slow            626 /  646            525 /  555            570 /  606            348 /  372            885 /  920            917 /  946            937 /  965            942 /  972
+     1 Hz                           682 /  704            538 /  575            617 /  650            361 /  390            927 /  959            950 /  975            958 /  981            959 /  982
+     1.5 Hz                         712 /  742            585 /  614            685 /  713            454 /  478            952 /  974            961 /  982            966 /  987            969 /  987
+     2 Hz                           742 /  768            653 /  664            763 /  796            577 /  613            963 /  985            967 /  990            969 /  991            969 /  989
+     2.5 Hz                         757 /  779            710 /  739            817 /  841            679 /  713            968 /  987            971 /  991            972 /  993            972 /  992
+     3 Hz                           770 /  793            761 /  792            859 /  872            757 /  802            970 /  992            970 /  993            971 /  992            971 /  992
+  motors and a gyro on the handle
+                                      observer              low-pass   Kalman, steady load  Kalman, steady slope average, waits 0.47 s average, waits 0.57 s average, waits 0.77 s average, waits 0.93 s
+     no rhythm, only slow            664 /  682            593 /  612            625 /  639            415 /  431            892 /  924            920 /  947            940 /  965            948 /  968
+     1 Hz                           728 /  741            604 /  630            673 /  695            431 /  453            939 /  959            953 /  972            959 /  979            959 /  982
+     1.5 Hz                         768 /  788            653 /  663            748 /  765            532 /  539            958 /  974            962 /  979            965 /  984            965 /  984
+     2 Hz                           792 /  808            713 /  729            815 /  833            662 /  685            964 /  983            970 /  988            970 /  989            969 /  988
+     2.5 Hz                         806 /  821            771 /  785            853 /  882            767 /  792            969 /  987            970 /  989            970 /  989            970 /  989
+     3 Hz                           808 /  827            812 /  844            884 /  905            826 /  856            970 /  989            971 /  990            971 /  990            970 /  989
+
+3. The same, but the filter at once may get a new setting for this scatter (best of 3, 4, 5, 6, 7.5, 10, 12.5, 15, 20 rad/s, chosen afterwards): weaker signal
+     motors only                       low-pass             no rhythm: 534 (12.5), 1 Hz: 538 (10), 1.5 Hz: 586 (7.5), 2 Hz: 674 (7.5), 2.5 Hz: 732 (7.5), 3 Hz: 776 (7.5)
+     motors only                       Kalman, steady load  no rhythm: 598 (10), 1 Hz: 617 (7.5), 1.5 Hz: 685 (7.5), 2 Hz: 763 (7.5), 2.5 Hz: 817 (7.5), 3 Hz: 859 (7.5)
+     motors and a gyro on the handle   low-pass             no rhythm: 597 (12.5), 1 Hz: 604 (10), 1.5 Hz: 658 (7.5), 2 Hz: 738 (7.5), 2.5 Hz: 800 (7.5), 3 Hz: 844 (7.5)
+     motors and a gyro on the handle   Kalman, steady load  no rhythm: 657 (10), 1 Hz: 673 (7.5), 1.5 Hz: 748 (7.5), 2 Hz: 815 (7.5), 2.5 Hz: 853 (7.5), 3 Hz: 884 (7.5)
+
+4. Rhythm of 2 Hz, other sizes of the scatter, settings of the test
+                                                                        observer              low-pass   Kalman, steady load  Kalman, steady slope    average that waits
+  motors only
+     as rough as in the test                                          742 /  768            653 /  664            763 /  796            577 /  613            963 /  985
+     hoist motor scatter 0.5 instead of 2.2 mrad/s                    893 /  920            839 /  873            880 /  912            736 /  795            969 /  992
+     everything half as rough                                         909 /  935            889 /  922            916 /  943            864 /  906            971 /  994
+     everything quiet                                                 962 /  988            955 /  986            958 /  987            944 /  975            970 /  993
+  motors and a gyro on the handle
+     as rough as in the test                                          792 /  808            713 /  729            815 /  833            662 /  685            964 /  983
+     hoist motor scatter 0.5 instead of 2.2 mrad/s                    915 /  933            870 /  891            908 /  927            803 /  839            968 /  990
+     everything half as rough                                         931 /  948            921 /  946            936 /  961            907 /  944            971 /  991
+     everything quiet                                                 972 /  992            973 /  993            972 /  994            967 /  991            979 /  997

@@ -1,0 +1,11 @@
+Shovels that pass, of the first 300, electric power / torque value; motors only, rough signals
+                                                                              low-pass     Kalman, steady load      average that waits
+     drive smooths 0.10 s: drive smooths, speeds as before                        194 /  204              184 /  190              290 /  295
+     drive smooths 0.10 s: speeds smoothed in the same way                        205 /  210              188 /  199              291 /  295
+     drive smooths 0.10 s: the same, force given later by that time               282 /  289              282 /  290              292 /  296
+     drive smooths 0.25 s: drive smooths, speeds as before                         33 /   40               33 /   40              237 /  242
+     drive smooths 0.25 s: speeds smoothed in the same way                         41 /   45               36 /   38              264 /  268
+     drive smooths 0.25 s: the same, force given later by that time               286 /  290              286 /  290              290 /  296
+     drive smooths 0.50 s: drive smooths, speeds as before                          4 /    3                3 /    2               24 /   25
+     drive smooths 0.50 s: speeds smoothed in the same way                          7 /    5                6 /    5               29 /   33
+     drive smooths 0.50 s: the same, force given later by that time               272 /  279              272 /  278              277 /  283

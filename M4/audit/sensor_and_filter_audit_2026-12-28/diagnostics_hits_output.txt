@@ -1,0 +1,14 @@
+Shovels that pass, of the first 300, electric power / torque value. Size of the hits: share of the smooth part of the digging force
+                                                                                 observer                low-pass     Kalman, steady load    Kalman, steady slope      average that waits
+  quiet motors only                       hits (0.0, 0.0)                      286 /  294              286 /  295              286 /  295              285 /  295              288 /  295
+  quiet motors only                       hits (0.1, 0.5)                      287 /  296              284 /  296              285 /  296              282 /  290              290 /  298
+  quiet motors only                       hits (0.5, 1.0)                      279 /  291              255 /  266              267 /  280              216 /  243              293 /  298
+  quiet motors and a gyro on the handle   hits (0.0, 0.0)                      289 /  295              289 /  295              289 /  295              288 /  295              291 /  296
+  quiet motors and a gyro on the handle   hits (0.1, 0.5)                      289 /  297              290 /  298              289 /  299              289 /  299              293 /  300
+  quiet motors and a gyro on the handle   hits (0.5, 1.0)                      289 /  298              290 /  298              292 /  300              291 /  300              293 /  300
+  rough motors only                       hits (0.0, 0.0)                      240 /  239              274 /  275              278 /  281              276 /  281              290 /  294
+  rough motors only                       hits (0.1, 0.5)                      234 /  238              265 /  267              270 /  277              247 /  260              291 /  297
+  rough motors only                       hits (0.5, 1.0)                      169 /  188              165 /  185              168 /  185               97 /  111              292 /  298
+  rough motors and a gyro on the handle   hits (0.0, 0.0)                      249 /  249              276 /  282              280 /  284              275 /  286              289 /  295
+  rough motors and a gyro on the handle   hits (0.1, 0.5)                      248 /  253              274 /  281              277 /  286              263 /  275              291 /  295
+  rough motors and a gyro on the handle   hits (0.5, 1.0)                      202 /  216              215 /  230              206 /  228              158 /  183              289 /  297

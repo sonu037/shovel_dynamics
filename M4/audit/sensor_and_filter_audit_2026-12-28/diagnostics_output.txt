@@ -1,0 +1,60 @@
+the test again, quiet: largest difference 9.4e-07 %
+the test again, rough: largest difference 9.5e-07 %
+
+1. Shovels that pass, of 1,000, electric power / torque value
+                                                                      observer                low-pass     Kalman, steady load    Kalman, steady slope      average that waits
+  motors only
+     as in the test, quiet                                          964 /  989              958 /  988              960 /  988              944 /  977              969 /  992
+     as in the test, rough                                          773 /  789              878 /  903              901 /  930              832 /  872              970 /  990
+     hoist scatter 0 instead of 2.2 mrad/s                          933 /  964              929 /  963              928 /  961              898 /  947              970 /  995
+     hoist scatter 0.5 instead of 2.2 mrad/s                        930 /  956              930 /  960              931 /  958              895 /  940              972 /  994
+     hoist scatter 1 instead of 2.2 mrad/s                          911 /  934              925 /  954              932 /  953              883 /  934              971 /  993
+     hoist scatter 1.5 instead of 2.2 mrad/s                        865 /  876              911 /  941              921 /  946              861 /  911              970 /  991
+     gyro as in its data sheet (0.77 mrad/s)                        773 /  789              878 /  903              901 /  930              832 /  872              970 /  990
+     drive forces quiet, speeds rough                               799 /  811              901 /  932              914 /  947              880 /  919              972 /  993
+     speeds quiet, drive forces rough                               934 /  964              929 /  963              929 /  961              897 /  947              970 /  995
+     scatter changes slowly, 0.1 s                                  692 /  717              602 /  644              672 /  703              434 /  473              939 /  969
+     scatter changes slowly, 0.3 s                                  590 /  612              495 /  526              523 /  551              330 /  356              846 /  868
+     quiet, scatter changes slowly, 0.1 s                           964 /  987              956 /  987              959 /  987              942 /  977              969 /  993
+     force signals 0.1 s later than the speeds                      345 /  372              499 /  554              459 /  502              760 /  801              963 /  983
+     drive smooths its signals, 0.1 s                               449 /  484              639 /  677              593 /  638              826 /  860              966 /  986
+     drive smooths its signals, 0.25 s                               92 /   98              129 /  142              122 /  141              422 /  462              793 /  801
+     drive smooths its signals, 0.5 s                                 9 /   10               15 /   20               14 /   17               52 /   51               93 /   96
+  motors and a gyro on the handle
+     as in the test, quiet                                          972 /  992              973 /  993              972 /  995              971 /  994              978 /  997
+     as in the test, rough                                          816 /  831              911 /  932              929 /  952              883 /  919              970 /  991
+     hoist scatter 0 instead of 2.2 mrad/s                          943 /  968              945 /  976              943 /  975              932 /  970              970 /  993
+     hoist scatter 0.5 instead of 2.2 mrad/s                        939 /  965              945 /  974              943 /  972              929 /  967              972 /  992
+     hoist scatter 1 instead of 2.2 mrad/s                          928 /  942              944 /  968              944 /  967              923 /  958              972 /  992
+     hoist scatter 1.5 instead of 2.2 mrad/s                        889 /  899              939 /  963              939 /  964              914 /  947              973 /  991
+     gyro as in its data sheet (0.77 mrad/s)                        821 /  832              911 /  933              929 /  951              884 /  919              971 /  991
+     drive forces quiet, speeds rough                               839 /  852              927 /  951              939 /  963              924 /  949              973 /  993
+     speeds quiet, drive forces rough                               944 /  974              945 /  977              943 /  975              933 /  971              970 /  993
+     scatter changes slowly, 0.1 s                                  741 /  754              680 /  687              728 /  752              514 /  545              948 /  966
+     scatter changes slowly, 0.3 s                                  633 /  644              568 /  590              580 /  599              392 /  416              851 /  873
+     quiet, scatter changes slowly, 0.1 s                           970 /  992              971 /  993              971 /  993              969 /  993              978 /  997
+     force signals 0.1 s later than the speeds                      380 /  403              563 /  598              504 /  540              826 /  853              964 /  984
+     drive smooths its signals, 0.1 s                               495 /  520              709 /  739              657 /  690              868 /  898              967 /  988
+     drive smooths its signals, 0.25 s                               97 /  106              146 /  157              137 /  148              477 /  492              803 /  810
+     drive smooths its signals, 0.5 s                                11 /   12               19 /   21               17 /   22               56 /   55               94 /   89
+
+2. Is it the waiting or the kind of filter? Rough signals, motors only. A filter at once may give its force later too: shovels that pass (weaker signal) with the best setting for each delay [s]
+                                  0.00        0.07        0.13        0.20        0.27        0.33        0.40        0.47
+     observer               773 (   5)  865 (   4)  905 (   3)  932 (   3)  942 (   3)  934 (   3)  917 (   3)  861 (   3)
+     low-pass               878 (  10)  933 ( 7.5)  957 ( 7.5)  965 (   6)  964 (   5)  964 (   4)  963 (   4)  959 (   3)
+     Kalman, steady load    901 ( 7.5)  938 ( 7.5)  962 (   6)  965 (   6)  964 (   4)  964 (   4)  959 (   3)  959 (   3)
+     average that waits, by its waiting time: 0.47 s: 970, 0.40 s: 969, 0.33 s: 967, 0.23 s: 954, 0.20 s: 916, 0.17 s: 870, 0.13 s: 771, 0.10 s: 641
+
+3. Single moments, rough signals, motors only, shovels that pass: largest error at one moment, % of the largest force (middle, 90 % below, worst); average error in % of the average force (middle)
+     electric power                          low-pass               24.2  32.6  41.6    11.7
+     electric power                          Kalman, steady load    23.7  31.9  40.3    11.8
+     electric power                          average that waits     12.8  19.7  37.4     6.7
+     torque value, drive corrects for heat   low-pass               23.9  32.7  41.3    11.4
+     torque value, drive corrects for heat   Kalman, steady load    23.7  32.0  40.0    11.5
+     torque value, drive corrects for heat   average that waits     12.0  16.6  28.0     6.3
+
+4. Why shovels fail: hoist motor below 1 Hz for more than a tenth of the digging time (rough, motors only)
+     low-pass             electric power                           fail: 34 of 142 slow ones, 88 of 858 others
+     low-pass             torque value, drive corrects for heat    fail: 14 of 142 slow ones, 83 of 858 others
+     average that waits   electric power                           fail: 19 of 142 slow ones, 11 of 858 others
+     average that waits   torque value, drive corrects for heat    fail: 4 of 142 slow ones, 6 of 858 others

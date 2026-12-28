@@ -1,0 +1,82 @@
+1. Test and earlier trial side by side, weaker motor signal. Both draws together with the 95 % range; chance that a new draw of 1,000 reaches 919, if the share of both draws together were the true one
+     quiet motors only                     observer              test  96.4 %   trial  96.6 %   together  96.5 % (95.4 to 97.3)   chance of 919: 100 %   chance of 880 or fewer:   0 %   test says enough
+     quiet motors only                     low-pass              test  95.8 %   trial  96.6 %   together  96.1 % (95.0 to 97.0)   chance of 919: 100 %   chance of 880 or fewer:   0 %   test says enough
+     quiet motors only                     average that waits    test  96.9 %   trial  97.4 %   together  97.1 % (96.1 to 97.9)   chance of 919: 100 %   chance of 880 or fewer:   0 %   test says enough
+     rough motors only                     observer              test  77.3 %   trial  77.2 %   together  77.3 % (75.1 to 79.4)   chance of 919:   0 %   chance of 880 or fewer: 100 %   test says not enough
+     rough motors only                     low-pass              test  87.8 %   trial  85.4 %   together  87.0 % (85.2 to 88.7)   chance of 919:   0 %   chance of 880 or fewer:  84 %   test says not enough
+     rough motors only                     Kalman, steady load   test  90.1 %   trial  88.2 %   together  89.5 % (87.8 to 91.0)   chance of 919:   1 %   chance of 880 or fewer:   7 %   test says undecided
+     rough motors only                     average that waits    test  97.0 %   trial  97.2 %   together  97.1 % (96.1 to 97.9)   chance of 919: 100 %   chance of 880 or fewer:   0 %   test says enough
+     rough motors and a gyro on the handle low-pass              test  91.1 %   trial  89.8 %   together  90.7 % (89.1 to 92.1)   chance of 919:  10 %   chance of 880 or fewer:   0 %   test says undecided
+     rough motors and a gyro on the handle Kalman, steady load   test  92.9 %   trial  90.0 %   together  91.9 % (90.4 to 93.3)   chance of 919:  54 %   chance of 880 or fewer:   0 %   test says enough
+     rough motors and a gyro on the handle Kalman, steady slope  test  88.3 %   trial  86.2 %   together  87.6 % (85.8 to 89.2)   chance of 919:   0 %   chance of 880 or fewer:  66 %   test says undecided
+     rough motors and a gyro on the handle average that waits    test  97.0 %   trial  97.2 %   together  97.1 % (96.1 to 97.9)   chance of 919: 100 %   chance of 880 or fewer:   0 %   test says enough
+     quiet gyro and laser on the handle    Kalman, steady slope  test  85.2 %   trial  84.0 %   together  84.8 % (82.9 to 86.6)   chance of 919:   0 %   chance of 880 or fewer: 100 %   test says not enough
+     rough gyro and laser on the handle    Kalman, steady load   test  82.1 %   trial  81.6 %   together  81.9 % (79.9 to 83.8)   chance of 919:   0 %   chance of 880 or fewer: 100 %   test says not enough
+     quiet gyro and laser on the handle    average that waits    test  96.0 %   trial  95.8 %   together  95.9 % (94.8 to 96.9)   chance of 919: 100 %   chance of 880 or fewer:   0 %   test says enough
+     rough gyro and laser on the handle    average that waits    test  95.6 %   trial  95.0 %   together  95.4 % (94.2 to 96.4)   chance of 919: 100 %   chance of 880 or fewer:   0 %   test says enough
+
+2. How the count moves with the limit (test, weaker signal)
+     limit [%]                                                   8.0    9.0    9.5   10.0   10.5   11.0   12.0
+     quiet motors only                     observer                 914    947    954    964    970    974    983
+     quiet motors only                     low-pass                 891    942    949    958    967    971    980
+     quiet motors only                     average that waits       947    959    966    969    976    980    987
+     rough motors only                     observer                 449    649    721    773    821    845    888
+     rough motors only                     low-pass                 555    765    827    878    907    929    953
+     rough motors only                     Kalman, steady load      569    789    859    901    926    943    962
+     rough motors only                     average that waits       931    960    966    970    975    978    983
+     rough motors and a gyro on the handle low-pass                 670    838    876    911    931    942    965
+     rough motors and a gyro on the handle Kalman, steady load      659    852    893    929    945    952    971
+     rough motors and a gyro on the handle average that waits       943    960    966    970    975    981    986
+
+3. The same shovels in pairs, rough signals: how many pass only with the first, only with the second; p = chance of such a split if both were equally good
+     motors and a gyro on the handle Kalman, steady load   against motors only                     Kalman, steady load  electric power   30    2   p = 2.5e-07
+     motors and a gyro on the handle Kalman, steady load   against motors only                     Kalman, steady load  torque value     28    6   p = 2.0e-04
+     motors and a gyro on the handle Kalman, steady load   against motors only                     low-pass             electric power   54    3   p = 4.3e-13
+     motors and a gyro on the handle Kalman, steady load   against motors only                     low-pass             torque value     54    5   p = 1.9e-11
+     motors and a gyro on the handle Kalman, steady load   against motors and a gyro on the handle low-pass             electric power   20    2   p = 1.2e-04
+     motors and a gyro on the handle Kalman, steady load   against motors and a gyro on the handle low-pass             torque value     22    2   p = 3.6e-05
+     motors only                     Kalman, steady load   against motors only                     low-pass             electric power   26    3   p = 1.5e-05
+     motors only                     Kalman, steady load   against motors only                     low-pass             torque value     28    1   p = 1.1e-07
+     motors only                     low-pass              against motors only                     observer             electric power  109    4   p = 1.3e-27
+     motors only                     low-pass              against motors only                     observer             torque value    117    3   p = 4.3e-31
+     motors only                     average that waits    against motors only                     Kalman, steady load  electric power   69    0   p = 3.4e-21
+     motors only                     average that waits    against motors only                     Kalman, steady load  torque value     60    0   p = 1.7e-18
+     motors only                     average that waits    against motors and a gyro on the handle Kalman, steady load  electric power   41    0   p = 9.1e-13
+     motors only                     average that waits    against motors and a gyro on the handle Kalman, steady load  torque value     38    0   p = 7.3e-12
+     motors and a gyro on the handle average that waits    against motors only                     average that waits   electric power    3    3   p = 1.0e+00
+     motors and a gyro on the handle average that waits    against motors only                     average that waits   torque value      3    2   p = 1.0e+00
+
+4. Was a filter treated badly by its fixed setting? Shovels that pass in the test (weaker signal) at the fixed setting and at the best one, seen afterwards
+     quiet motors only                     observer              fixed 12.5 rad/s:  964   best 12.5 rad/s:  964
+     quiet motors only                     low-pass              fixed   25 rad/s:  958   best   30 rad/s:  959
+     quiet motors only                     Kalman, steady load   fixed   20 rad/s:  960   best   15 rad/s:  960
+     quiet motors only                     Kalman, steady slope  fixed   15 rad/s:  944   best 12.5 rad/s:  944
+     quiet motors only                     average that waits    fixed    5 rad/s:  969   best    3 rad/s:  970
+     quiet motors and a gyro on the handle observer              fixed 12.5 rad/s:  972   best 12.5 rad/s:  972
+     quiet motors and a gyro on the handle low-pass              fixed   30 rad/s:  973   best   30 rad/s:  973
+     quiet motors and a gyro on the handle Kalman, steady load   fixed   25 rad/s:  972   best   20 rad/s:  973
+     quiet motors and a gyro on the handle Kalman, steady slope  fixed   30 rad/s:  971   best   30 rad/s:  971
+     quiet motors and a gyro on the handle average that waits    fixed    5 rad/s:  978   best  7.5 rad/s:  979
+     rough motors only                     observer              fixed    5 rad/s:  773   best    5 rad/s:  773
+     rough motors only                     low-pass              fixed   10 rad/s:  878   best   10 rad/s:  878
+     rough motors only                     Kalman, steady load   fixed  7.5 rad/s:  901   best  7.5 rad/s:  901
+     rough motors only                     Kalman, steady slope  fixed   10 rad/s:  832   best   10 rad/s:  832
+     rough motors only                     average that waits    fixed    5 rad/s:  970   best    3 rad/s:  971
+     rough motors and a gyro on the handle observer              fixed    5 rad/s:  816   best    5 rad/s:  816
+     rough motors and a gyro on the handle low-pass              fixed   10 rad/s:  911   best   10 rad/s:  911
+     rough motors and a gyro on the handle Kalman, steady load   fixed  7.5 rad/s:  929   best  7.5 rad/s:  929
+     rough motors and a gyro on the handle Kalman, steady slope  fixed   10 rad/s:  883   best   10 rad/s:  883
+     rough motors and a gyro on the handle average that waits    fixed    5 rad/s:  970   best    4 rad/s:  972
+
+5. One setting for both noise cases, motors only: smallest count of quiet and rough at the best common setting
+     observer                 5 rad/s: quiet 942, rough 773
+     low-pass                10 rad/s: quiet 943, rough 878
+     Kalman, steady load    7.5 rad/s: quiet 940, rough 901
+     Kalman, steady slope    10 rad/s: quiet 929, rough 832
+     average that waits       3 rad/s: quiet 970, rough 971
+
+6. The rule asks for "at least one of four filters". Does that make a wrong yes likely? Every filter gets the limit at which exactly 90 % of the 1,000 shovels pass; then 1,000 are drawn from them again, 20,000 times
+     rough motors only                      one filter reaches 919: 2.3 %   at least one of the four: 5.8 %
+     rough motors and a gyro on the handle  one filter reaches 919: 2.4 %   at least one of the four: 5.6 %
+
+7. 59 MATLAB runs that all agree speak for a share of at least 95.0 % with 95 % certainty; 58 runs for 95.0 %
