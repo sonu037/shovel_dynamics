@@ -700,6 +700,21 @@ M4/audit/MS04_new_experiments_audit_2026-12-22/audit_EIV.py,M4,,script,17900,1d1
 M4/audit/MS04_new_experiments_audit_2026-12-22/audit_NOISE.py,M4,,script,15436,ad49fafb94443dca1675e2322b23dbde67a8905e,,23a3069,2026-12-22
 M4/audit/MS04_new_experiments_audit_2026-12-22/output_EIV.txt,M4,,log,5135,0d05f7265ab211aff62887384965d968154b800f,,23a3069,2026-12-22
 M4/audit/MS04_new_experiments_audit_2026-12-22/output_NOISE.txt,M4,,log,4760,69616ac76b451b347c57f5bbe89a0c039ca9fc2f,,23a3069,2026-12-22
+M4/audit/sensor_and_filter_audit_2026-12-28/AUDIT.md,M4,,audit-record,18721,857f5311d96ac4b9f5feedbb5d138111c70fa86d,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/diagnostics.npz,M4,,other,4687468,1bda621c85278c6a96b01e104f28e2f98ead84d0,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/diagnostics.py,M4,,script,8973,c183354955273159b27fdcac0cd1d753d8e7cc6b,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/diagnostics_hits.npz,M4,,other,127481,4c70e0d7a7458db238a75a643f00d91e9a048e44,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/diagnostics_hits_output.txt,M4,,log,2550,aefc83c30dc375e4b258eca5520334991968a78c,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/diagnostics_output.txt,M4,,log,8131,50287c145d7b70a5642533ec846dba8b3b84dc39,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/margins.py,M4,,script,5239,b43c18b3cc86ffbe0c42d54feabaccfa5e7e1115,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/margins_output.txt,M4,,log,10621,f24d87d974363a52a89e222d8a8867f4e1731621,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/recompute_from_saved_files.py,M4,,script,11181,892dab3cc26bea8632ff4dbd8d27148afac4d656,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/recompute_from_saved_files_output.txt,M4,,log,4139,2f31f9f5ce9a2975367331cde91a872473ceb060,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/scatter_like_the_record.npz,M4,,other,2386070,e51ffe7960baa0ffae953a0718940950745eb7aa,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/scatter_like_the_record.py,M4,,script,8118,08d2e0d705b679bcaeee0aef59c5636aa8afbd19,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/scatter_like_the_record_output.txt,M4,,log,7759,85d5a61c74eab49dfac17d55a802c8c6b519e606,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/smooth_the_speeds_too.py,M4,,script,2177,d809535c7c91e0c31ea9479e46bbe769fc844942,,4e73625,2026-12-28
+M4/audit/sensor_and_filter_audit_2026-12-28/smooth_the_speeds_too_output.txt,M4,,log,1499,b6b2b60539634122e16ee842457195e4dbffeb20,,4e73625,2026-12-28
 M4/audit/sensor_comparison_test_audit_2026-12-23/AUDIT.md,M4,,audit-record,15218,660b5f95305213aa2fee0ef27ae0ac0a0d1d6cc1,,0eea809,2026-12-23
 M4/audit/sensor_comparison_test_audit_2026-12-23/confirm_with_project_code.py,M4,,script,3924,ff48423f5c0ffdbd676a8894704966c0f69f3a77,,0eea809,2026-12-23
 M4/audit/sensor_comparison_test_audit_2026-12-23/confirm_with_project_code_output.txt,M4,,log,2238,e9fef42358b2a9b403c46d0dd35605bae5c5ffaa,,0eea809,2026-12-23
@@ -796,7 +811,7 @@ M4/experiments/sensor_and_filter_choice/matlab/random_shovel_settings.m,M4,SENSO
 M4/experiments/sensor_and_filter_choice/matlab/run_random_shovels.m,M4,SENSOR-AND-FILTER,script,20704,d92ff930e968e24c23aa4772bc59395eafa7cd9e,,5e3e638,2026-12-28
 M4/experiments/sensor_and_filter_choice/matlab/shovels_for_matlab.mat,M4,SENSOR-AND-FILTER,result-mat,1028822,07444d55d441f5c1ff687c98112553091a7f74ab,v5/v7,5e3e638,2026-12-28
 M4/experiments/sensor_and_filter_choice/matlab/write_shovels_for_matlab.py,M4,SENSOR-AND-FILTER,script,2699,c20ffdab957df7cfc5e6ca3d6d834e9c30d80829,,5e3e638,2026-12-28
-M4/experiments/sensor_and_filter_choice/results.md,M4,SENSOR-AND-FILTER,results-md,10010,7e29fc5953885c02339b0d4e6b7bfc4be60ae9f5,,f4e8a87,2026-12-28
+M4/experiments/sensor_and_filter_choice/results.md,M4,SENSOR-AND-FILTER,results-md,12388,023c24effbd1c457e76e62c835d30410663fbd06,,f4e8a87,2026-12-28
 M4/experiments/sensor_and_filter_choice/results/answers.txt,M4,SENSOR-AND-FILTER,other,11042,8cb54fac4be2b9afd5e1fca2ad7778d37a7a83ba,,f4e8a87,2026-12-28
 M4/experiments/sensor_and_filter_choice/results/answers_python_part.txt,M4,SENSOR-AND-FILTER,other,9975,7365169e02e7ad3c17f525e55f1faaa0a8fdf75f,,f4e8a87,2026-12-28
 M4/experiments/sensor_and_filter_choice/results/figure_1_which_filter.png,M4,SENSOR-AND-FILTER,figure,190048,b54bda8dece133a5e9c618af512b4ed0b46e6510,,f4e8a87,2026-12-28
@@ -888,7 +903,7 @@ M4/scripts/run_MS04P05_LeadInvestigation.py,M4,MS04P05,script,12559,fad32265ad68
 M4/scripts/run_MS04P06_HeldOutValidation.m,M4,MS04P06,script,19906,786b0ac4cbdbf977893993cb04d829efd6dbdf8b,,cdb6b2e,2026-11-10
 M4/scripts/run_MS04P06_HeldOutValidation.py,M4,MS04P06,script,13196,49d7f2a96969de8b1346a2fe55f2969efbe87490,,202ce39,2026-11-18
 M4/scripts/run_MS04_IND1_noise_on_P08B.m,M4,MS04-IND1,script,13003,08c105f029de83806ce9f1eb9544dd7c0179f547,,1afd1e3,2026-11-18
-M4_README.md,(root),,document,15400,5003b695a8fb2494adebf53a9d65fc2231d9e8ab,,6d3f1e3,2026-11-17
+M4_README.md,(root),,document,16114,4d58b02be90f756f7f92413aba56faa86c91f7a2,,6d3f1e3,2026-11-17
 M5/00_design/MS05_SPECIFICATION.md,M5,MS05-SUITE,document,8973,d248f6d93e2076c8401d7654575c67e971de17e7,,d5d4c7a,2026-11-16
 M5/audit/which_calibration_audit_2026-12-27/AUDIT.md,M5,MS05-SUITE,audit-record,16364,46a16da3154803a005acb556c8889625f5cb0fe3,,00848e9,2026-12-27
 M5/audit/which_calibration_audit_2026-12-27/diagnostics.npz,M5,MS05-SUITE,other,395449,a74b17226afc5a2c2be7a50cfa486dba5d6df642,,00848e9,2026-12-27
@@ -1020,7 +1035,7 @@ assets/README.md,assets,,document,540,4fc6c8ff33f59cee9f744127e78dc12174ad0e41,,
 assets/logos/iitkharagpurlogo.png,assets,,other,55112,0aa5e3ddff212ac1b70415f00567b81a8a254078,,fdc6bb6,2026-07-30
 assets/logos/material_dynamics_lab_logo.png,assets,,other,19237,4ee54ee638dd5e0f7bb8d761a194b9802bdc1021,,fdc6bb6,2026-07-30
 audit_verify_readonly.m,(root),,script,23753,3cb11e356f1c7fc468d700ae93a452c9b7f615ca,,b830d54,2026-11-18
-claims.md,(root),,document,129342,fd68910b1f2de7142d7271e11d6068faae7b8f3a,,67680e6,2026-07-08
+claims.md,(root),,document,130438,499d0e4bcd7ad68a92ad108c74c1b6b6c13cf55c,,67680e6,2026-07-08
 deck/README.md,deck,PAPER1,document,3294,00b35aa9e438668883a6ba0beb24242caee5a623,,9fe1c3b,2026-12-02
 deck/build_deck.py,deck,PAPER1,script,31947,a205493a78e2a81d527d0adffcb0d47eb3399c30,,9fe1c3b,2026-12-02
 deck/figures/equations/M1_0.png,deck,PAPER1,figure,43301,f099d16834f74bd8a476da6bc8245b2c0ac04137,,7ef3f04,2026-12-02
@@ -1719,7 +1734,7 @@ reproduction/R0_2026b_M3M4/out/MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND
 reproduction/R0_2026b_M3M4/out/MS04-IND1/MS04-IND1_console.txt,reproduction,R0-M3M4-26b,other,1068,825e5f12edc4089ba362f34a8a79f7d92ff445ce,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/out/R0_batch_run_log.txt,reproduction,R0-M3M4-26b,log,5436,f81934f65a201a79e6990a9ced078cb2a9f14c93,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,257268,a8a5bb582d3cbecb55a37f85ee0d4d745854f98c,,67680e6,2026-07-08
+research_log.md,(root),,document,258887,38108bdfdbedff1df0d432c9be9535b2c834bae5,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14
