@@ -118,6 +118,11 @@ M2/audit/MS02P05_audit_2026-12-20/compare_readback.py,M2,,script,881,2f418860d90
 M2/audit/MS02P05_audit_2026-12-20/recompute_part1.py,M2,,script,2818,4ae35792b21f5b406d88abefd66ecc83b11fea89,,3fd2067,2026-12-21
 M2/audit/MS02P05_audit_2026-12-20/recompute_spots.py,M2,,script,1545,796e709471f967bc0d50fcf35fab2f8021d99f63,,3fd2067,2026-12-21
 M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md,M2,AUD-MS02P06P08,audit-record,22122,080e05cbdbab85b22a252df7a3a9d497c20b07c5,,3079903,2026-12-03
+M2/audit/horizontal_load_audit_2026-12-28/AUDIT.md,M2,,audit-record,16884,7d7e7e92a263ffdf4c481dee3a571ce32cb134e8,,8a9a1c5,2026-12-28
+M2/audit/horizontal_load_audit_2026-12-28/diagnostics.py,M2,,script,6593,63137a771985046fed9036eeef46ad0b7fddf4ca,,8a9a1c5,2026-12-28
+M2/audit/horizontal_load_audit_2026-12-28/diagnostics_output.txt,M2,,log,4726,3b372e307bd59a5e15aebe206685f823eb6bf312,,8a9a1c5,2026-12-28
+M2/audit/horizontal_load_audit_2026-12-28/recompute_from_saved_signals.py,M2,,script,13297,ca16de10de4c3f38b6db2c9be5d85141920f1e57,,8a9a1c5,2026-12-28
+M2/audit/horizontal_load_audit_2026-12-28/recompute_from_saved_signals_output.txt,M2,,log,9603,5801c320ad6e7dcf045fe23414d6f5648546a522,,8a9a1c5,2026-12-28
 M2/audit/load_or_machine_condition_audit_2026-12-24/AUDIT.md,M2,,audit-record,14711,5e1bc57e733e2fb8cf86b41a4e7e71d012e9cbe8,,b2c06a4,2026-12-24
 M2/audit/load_or_machine_condition_audit_2026-12-24/confirm_on_simscape_runs.py,M2,,script,2135,e71a40ca9aa3b592fa460593e4836ee0eeff2744,,b2c06a4,2026-12-24
 M2/audit/load_or_machine_condition_audit_2026-12-24/confirm_on_simscape_runs_output.txt,M2,,log,875,c8d1cac9c0fa4998d3a4145201d283e719cd3919,,b2c06a4,2026-12-24
