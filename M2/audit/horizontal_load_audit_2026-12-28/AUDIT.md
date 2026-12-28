@@ -1,7 +1,7 @@
 # Audit of the horizontal load test (can the shovel model tell a horizontal digging force from a vertical one?)
 
 **Accepted by Suhail on 28 December 2026, 06:15 UTC (section 6).** Tree audited: `333540e` (the test) in `870bc97`.
-Reading and recalculation only. No simulation was made, no limit was changed. Nothing of this audit is on GitHub.
+Reading and recalculation only. No simulation was made, no limit was changed. On GitHub since 28 December 2026, after Suhail's yes of 06:19 UTC (branch `claude/project-thread-jallkh`).
 
 Experiment: `M2/experiments/08_held_out/hload/` (registry id MS02-HLOAD). Calculations that go beyond a recomputation are marked *diagnostic*.
 They were made after the run and were not planned. They show how far a saved number can be trusted, and may not be quoted.
@@ -153,7 +153,7 @@ All in simulation, for the simplified shovel of Rasuli's machine (two drives act
 ## 6. Decision
 
 Suhail chose "Yes, accept it", with the corrections, on a card in the project thread on 28 December 2026, 06:15:41 UTC. The experiment is **Audited with limits**.
-The corrections of section 4 were added on the same day. Nothing is on GitHub; that needs a separate yes.
+The corrections of section 4 were added on the same day. On GitHub since 28 December 2026, after Suhail's yes of 06:19 UTC (branch `claude/project-thread-jallkh`).
 
 ## 7. Follow-up (nothing starts without a plan approved by Suhail)
 

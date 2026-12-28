@@ -1,7 +1,7 @@
 # Audit of the calibration test (which calibration does the shovel model need?)
 
 **Accepted by Suhail on 28 December 2026, 06:05 UTC (section 6).** Written on 27 December. Tree audited: `ee36833`.
-Reading and recalculation only. No new shovel was drawn, no MATLAB run was made, no limit was changed. Nothing is on GitHub.
+Reading and recalculation only. No new shovel was drawn, no MATLAB run was made, no limit was changed. On GitHub since 28 December 2026, after Suhail's yes of 06:19 UTC (branch `claude/project-thread-jallkh`).
 
 Experiment: `M5/experiments/02_which_calibration/` (registry id WHICH-CALIBRATION). Calculations that go beyond a recomputation are marked *diagnostic*.
 They were made after the run and were not planned. They show how far a saved number can be trusted, and may not be quoted.
@@ -148,7 +148,7 @@ All in simulation, for a rope and rack shovel whose sizes we know only roughly (
 ## 6. Decision
 
 Suhail chose "Yes, accept it", with the corrections, on a card in the project thread on 28 December 2026, 06:05:29 UTC. The experiment is **Audited with limits**.
-The corrections of section 4 were added on the same day. Nothing is on GitHub; that needs a separate yes.
+The corrections of section 4 were added on the same day. On GitHub since 28 December 2026, after Suhail's yes of 06:19 UTC (branch `claude/project-thread-jallkh`).
 
 ## 7. Follow-up (nothing starts without Suhail)
 

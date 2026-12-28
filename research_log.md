@@ -3367,6 +3367,15 @@ not deleted, with the supersession recorded in place.
 **Next step:** close Milestone 4 (choice of sensor and filter), as agreed on 27 December.
 
 ---
+## 2026-12-28 (Phase 3, M2 and M5) — Calibration test and horizontal load audit on GitHub
+
+**What was done:**
+- Suhail gave the yes for uploading (project chat, 28 December, 06:19 UTC). The commits of the calibration test, its audit and the audit of the horizontal load test went on GitHub, branch `claude/project-thread-jallkh`. The main branch is unchanged, and there is no pull request.
+- This replaces "the commits stay local" in the three entries above. The lock of the calibration test (`5e2a893`) was not public before its run; that limit stays.
+
+**Next step:** close Milestone 4 (choice of sensor and filter), as agreed on 27 December.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>
