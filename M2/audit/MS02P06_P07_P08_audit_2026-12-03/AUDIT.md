@@ -152,6 +152,9 @@ recovered in Simscape with Fx ≠ 0 (`M2_LoadInjection_Fxy.slx`, `M2_LoadInjecti
 P03 rev2, P04 rev2), and P03 rev2 showed a horizontal load stays separable from a dipper-mass error even
 at q3 = 0. The open limit is that P06–P08B were not re-run with Fx.
 
+*[Closed 2026-12-28: P06 and P07 were repeated with a horizontal force on 18 December (P06 rev2, P07 rev2). MS02-HLOAD does it for P08B (run of 21 December, audited with limits,
+`M2/audit/horizontal_load_audit_2026-12-28/AUDIT.md`). P08 Part A only checks old files and needs no run.]*
+
 ---
 
 ## 4. Agreed next steps (agreed with the user; not done yet)

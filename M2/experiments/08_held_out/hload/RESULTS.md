@@ -8,7 +8,12 @@ experiment), evidence class VER-IND, paper A. Spec `SPEC.md` (draft `13a0bdc`, l
 `HLOAD_TRANSFER_MD5.txt`. "Log line n" below is a line of `MS02_HLOAD_log.txt`; `R.…` is a field of the results
 file. Numbers are in kN as bias / RMS / max|e| over the window t ≥ 5 s (18,001 samples at 300 Hz), unless stated.
 
+**Status since 28 December 2026: Audited with limits. Quote only what section 5 of the audit allows (`M2/audit/horizontal_load_audit_2026-12-28/AUDIT.md`).** All numbers were reproduced.
+The corrections are the dated notes in this file; nothing was deleted, and no limit was changed.
+
 ## 1. Answers
+
+*[Audit note 2026-12-28, finding 3: E0 is not a motion of a rope shovel, because the rope would have to push for 44 % of the cycle. All E0 numbers in this file are checks of the equations, not errors of a shovel. For a shovel use E1 only.]*
 
 **Q1. Saddle-only estimate under a horizontal force, true values.** The P08B estimator S is wrong by exactly
 −F_x tan q3: the largest difference from −F_x tan q3 at any sample of the six runs is 2.773e-07 N (bound 1 N;
@@ -23,6 +28,13 @@ In E0 the RMS error (76.6 to 85.5 kN) is larger than the RMS of the 100 kN sine 
 to 1.73); in E1 it is about a quarter of it (17.5 kN; tan q3 from −0.38 to −0.05). The bias depends on the window (60 s is not a whole number of periods of F_x tan q3); RMS and
 maximum are the robust numbers (SPEC section 9, P1).
 
+*[Audit note 2026-12-28, finding 5: XY and X have the same F_x, only shifted in time. The difference between 76.6 and 85.5 kN comes from the 60 s window, so the RMS of E0 is not a robust number and the two values are not a range of loads.
+The RMS of E1 and the rule −F_x tan q3 are robust.]*
+
+*[Audit note 2026-12-28, finding 9: in the window the RMS of F_x is 71.8 kN (XY) and 69.6 kN (X), not 70.7 kN. The comparison does not change.]*
+
+*[Audit note 2026-12-28, finding 4: "exactly" here and "largest error 2e-07 N" in Q2 say that model and code agree. Plant and estimator have the same equations, so this is not an accuracy.]*
+
 **Q2. Two-channel estimate, true values.** Yes. The estimator T (saddle and crowd channels) recovers both force
 components from the closed-loop Simscape signals: largest error at any sample 2.167e-07 N in F_y and 1.385e-07 N in
 F_x over all six runs (bound 0.1 N; log lines 39, 57, 73, 89, 107, 123; `R.runs.<id>.err.none.Ty`, `.Tx`).
@@ -30,6 +42,9 @@ F_x over all six runs (bound 0.1 N; log lines 39, 57, 73, 89, 107, 123; `R.runs.
 **Q3. Wrong estimator values (M_d +5 %, I_zz +10 %, c +0.05 m).** T's errors do **not** depend on the load (largest
 spread of any bias or RMS over V, XY and X: 0.00017 kN in E0, 0.00007 kN in E1; log lines 132, 133;
 `R.loadfree.maxspread`), but they are **not smaller** than S's:
+
+*[Audit note 2026-12-28, finding 1: **"not smaller" is withdrawn as a general sentence.** The table compares without a horizontal force. There T's F_y error is larger for a wrong mass and smaller for a wrong centre of gravity.
+With a horizontal force and all three wrong values T is better in all four runs. RMS of F_y, T against S: E1 21.6 against 25.5 kN (XY) and 29.1 kN (X); E0 24.2 against 95.6 and 76.5 kN.]*
 
 | Wrong value | Motion | S, F_y, load V | T, F_y | T, F_x | Source |
 |---|---|---|---|---|---|
@@ -53,6 +68,8 @@ It does not reduce the effect of a wrong dipper mass: for M_d +5 %, T's F_y erro
 adds an F_x error of 3.49 kN (E0) or −1.75 kN (E1). So M_d and c must be calibrated before either estimate is used;
 on these slow motions I_zz matters less than 0.1 kN in bias. These statements hold for the conditions of
 SPEC section 12 only (section 6 below).
+
+*[Audit note 2026-12-28, finding 6: "fixed offset" means that the error does not depend on the load. It does change with the position of the handle.]*
 
 ## 2. Gates (SPEC section 8)
 
@@ -139,6 +156,13 @@ May not be claimed:
 - That P3 is an independent check of the numbers (section 4).
 - That the copy equals the P08B plant with F_x ≠ 0 beyond what G1 to G4, P1 and P2 show: H1 compares them with
   load V only.
+
+*[Audit note 2026-12-28, further limits:]*
+- *Finding 2: the crowd friction was known exactly and was tiny (at most 1.4 kN). An error of the crowd force goes directly into the two-channel reading. So "two channels are better" is not shown for a real crowd drive.*
+- *Finding 7: each wrong value had one size and one sign. Errors of opposite sign can hide each other.*
+- *Finding 8: gate G1 (logged force = commanded force) compares two copies of the same sine and cannot fail. Gate G4 and the energy balance of the audit show that the force acts as intended.*
+- *Finding 10: P1 to P5 follow almost completely from the equations or from earlier runs. "All predictions hold" is no proof.*
+- *Finding 13: reading both parts of the digging force from the drives is known (Hu 2013, Palomba 2019, Madau 2021, Werner 2025). This test is a supporting check for paper A, not a contribution of its own.*
 
 ## 7. Records
 

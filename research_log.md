@@ -2972,6 +2972,7 @@ not deleted, with the supersession recorded in place.
   are not smaller: M_d +5 % gives F_y +22.67 / +18.59 kN (saddle-only +19.13 / +18.13) and F_x +3.49 / −1.75 kN;
   c +0.05 m gives F_y +1.40 / +2.85 and F_x −1.24 / +0.62 kN; I_zz under 0.1 kN (E0 / E1). For paper A: the
   second channel separates F_x from F_y; mass and COG must be calibrated first.
+  *[Correction 2026-12-28, audit finding 1: "not smaller" is withdrawn as a general sentence; it holds only for a wrong mass without a horizontal force. See the entry of 28 December.]*
 
 **Problems:**
 - P3 (tables within ±0.005 kN of the Python prediction) agreed to 5e-07 kN, the rounding of the stored predictions.
@@ -3346,6 +3347,24 @@ not deleted, with the supersession recorded in place.
 **Limits:** the same author (Claude) designed, ran and audited the experiment. Shovel and model have the same parts.
 
 **Next step:** audit of the horizontal load test (Milestone 2), as agreed on 27 December.
+
+---
+## 2026-12-28 (Phase 3, M2) — Audit of the horizontal load test
+
+**What was done:**
+- New code calculated all 90 table numbers again from the saved signals; all are equal. The model copy was compared block by block, and an energy balance was added. No simulation, no limit changed.
+- Audit in `M2/audit/horizontal_load_audit_2026-12-28/AUDIT.md`. Suhail accepted it (card, 28 December, 06:15 UTC). Corrections added as dated notes, nothing deleted.
+
+**Key result:**
+- The main answer stands in simulation: the hoist side alone reads a horizontal force as a vertical one (error = horizontal force times the tangent of the handle angle). Hoist and crowd together read both parts.
+- Withdrawn: "the two-channel errors are not smaller". With a horizontal force and all three wrong values they are smaller: 21.6 kN against 25.5 and 29.1 kN in the lifting motion.
+- The numbers of the steep motion (76.6 and 85.5 kN) only check the equations, because a rope shovel cannot make this motion.
+
+**Decisions & why:** the experiment is Audited with limits (section 5 of the audit). Finding 12 of the audit of 3 December is closed. No new run is needed. The commits stay local, because the sharing question is open.
+
+**Limits:** the same author (Claude) wrote plan, model copy, test and audit. Shovel and reading use the same equations. An unknown loss in the crowd drive was not tested. The method is known; it is not a contribution of its own.
+
+**Next step:** close Milestone 4 (choice of sensor and filter), as agreed on 27 December.
 
 ---
 ## TEMPLATE — copy for each new session

@@ -32,7 +32,7 @@ and the draft mixes in observer results that belong to paper B; it is rebuilt fr
 | Load column vs nuisance columns: angle and conditioning; the crowd channel helps | MS02P06-rev2 | Audited; 36 values not checkable (job 138 log lost) |
 | A wrong COG lever arm c shifts identified I_zz with trajectory-dependent size and biases the load | MS02P07-rev2 | Audited |
 | Under parameter mismatch the load bias is about +21.9 kN on an independent Simscape plant, almost all from the mass error | MS02P08B-rev2, MS02P08B-ADD | Audited |
-| The same with a horizontal load | MS02-HLOAD | Recorded 21 Dec (gates pass, P1 to P5 hold); not yet audited |
+| With a horizontal load the hoist side alone reads it as a vertical load; hoist and crowd together read both *[wording corrected 28 Dec 2026; was: The same with a horizontal load]* (supporting check, known method; quote E1 only) | MS02-HLOAD | Audited 28 Dec with limits |
 | Holds on a rope/rack-driven plant, with intervals, on Machine B | G1, G3, G4 | Planned |
 
 Not for paper A: MS02-TEST2 and MS02-TEST2-rev2 (consistency check only), MS02P08-TD (code check), all superseded rows.

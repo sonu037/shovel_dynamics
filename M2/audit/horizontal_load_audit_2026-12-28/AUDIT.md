@@ -1,6 +1,6 @@
 # Audit of the horizontal load test (can the shovel model tell a horizontal digging force from a vertical one?)
 
-**Draft of 28 December 2026. Not yet accepted (section 6).** Tree audited: `333540e` (the test) in `870bc97`.
+**Accepted by Suhail on 28 December 2026, 06:15 UTC (section 6).** Tree audited: `333540e` (the test) in `870bc97`.
 Reading and recalculation only. No simulation was made, no limit was changed. Nothing of this audit is on GitHub.
 
 Experiment: `M2/experiments/08_held_out/hload/` (registry id MS02-HLOAD). Calculations that go beyond a recomputation are marked *diagnostic*.
@@ -112,7 +112,7 @@ The saddle-only reading also says nothing about the horizontal force itself; the
 |---|---|---|
 | 13 | Major | **Reading both parts of the digging force from the drive forces is known.** For excavators: [Hu et al. 2013](https://consensus.app/papers/details/w:1ae437e7-a799-415e-bf73-83138fcf377b/?utm_source=claude_desktop) (both parts of the digging resistance from two cylinder forces), [Palomba et al. 2019](https://consensus.app/papers/details/w:ab6d5415-7f27-46f5-b299-e3e934ac7bda/?utm_source=claude_desktop) (digging force and payload, with model errors, in simulation), [Werner et al. 2025](https://consensus.app/papers/details/w:36031db6-b061-4817-9e63-0640e42722a3/?utm_source=claude_desktop) (force in two directions on a real 25 t machine). For a wheel loader: [Madau et al. 2021](https://consensus.app/papers/details/w:355618ca-a03b-469c-bfaa-a7ea75f759bb/?utm_source=claude_desktop) (vertical and horizontal). That wrong model values go straight into the force is stated for robot arms by [Pyrhönen et al. 2024](https://consensus.app/papers/details/w:36167be7-7095-4b15-b027-b4dd8b28a5a8/?utm_source=claude_desktop). That one signal cannot give two unknown forces is plain algebra. So this test is a supporting check for paper A, not a contribution of its own. The searches found no paper that gives these error sizes for a rope shovel; that is a lead, not a claim. |
 
-## 4. Lines to correct (after the decision, as dated notes; nothing deleted, the locked plan is not edited)
+## 4. Lines corrected (added as dated notes after the decision, nothing deleted, the locked plan is not edited)
 
 | Where | Printed | Note | Finding |
 |---|---|---|---|
@@ -152,7 +152,8 @@ All in simulation, for the simplified shovel of Rasuli's machine (two drives act
 
 ## 6. Decision
 
-Open. Suhail is asked to accept the audit with its corrections. Until then the experiment stays "Recorded, not audited".
+Suhail chose "Yes, accept it", with the corrections, on a card in the project thread on 28 December 2026, 06:15:41 UTC. The experiment is **Audited with limits**.
+The corrections of section 4 were added on the same day. Nothing is on GitHub; that needs a separate yes.
 
 ## 7. Follow-up (nothing starts without a plan approved by Suhail)
 
