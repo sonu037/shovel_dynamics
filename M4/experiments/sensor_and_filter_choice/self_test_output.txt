@@ -1,0 +1,20 @@
+  PASS  outcomes in the middle of the predictions are counted as predicted: []
+  PASS  919, 918, 881, 880 shovels: ['enough', 'undecided', 'undecided', 'not enough']
+  PASS  nobody passes: ('none', [])
+  PASS  one motor signal is not enough: ('none', [])
+  PASS  one filter that is enough is sufficient: ('motors only', [])
+  PASS  the average does not count for "at once": ('none', [])
+  PASS  an undecided set before the answer is named: ('motors and a gyro on the handle', ['motors only'])
+  PASS  the corrected rope stretch cannot be the answer: ('none', [])
+  PASS  the other noise case does not count: ('none', [])
+  PASS  60 more shovels are not clearly more, 70 are: ['observer', 'low-pass']
+  PASS  70 more with one motor signal only: observer
+  PASS  the simplest of two that beat the observer: low-pass
+  PASS  a later one beats all before it: Kalman, steady load
+  PASS  beaten in one of two noise cases: low-pass
+  PASS  two planted misses: ['quiet | gyro and laser on the handle | low-pass', 'rough | motors only | observer']
+  PASS  missing shovels have not passed, 10.1 % has not passed: (239, False, True, False)
+  PASS  what MATLAB has to confirm: [('quiet', 'motors only', 'average that waits'), ('quiet', 'motors and a gyro on the handle', 'Kalman, steady load'), ('quiet', 'motors only', 'observer'), ('quiet', 'motors only', 'low-pass'), ('rough', 'motors only', 'average that waits'), ('rough', 'motors only', 'low-pass')]
+  PASS  0.9 % is confirmed, a set that was not chosen does not count, one run with 1.1 % is not confirmed: [True, True, False]
+  PASS  58 runs do not confirm: False
+SELF-TEST: PASS

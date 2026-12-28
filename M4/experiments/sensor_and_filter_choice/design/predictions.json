@@ -1,0 +1,505 @@
+{
+ "trial shovels": 500,
+ "shovels that pass, of 1000": {
+  "quiet": {
+   "motors only": {
+    "observer": {
+     "electric power": {
+      "low": 933,
+      "high": 995,
+      "middle": 5.14
+     },
+     "torque value, drive corrects for heat": {
+      "low": 970,
+      "high": 1000,
+      "middle": 4.75
+     }
+    },
+    "low-pass": {
+     "electric power": {
+      "low": 933,
+      "high": 995,
+      "middle": 5.41
+     },
+     "torque value, drive corrects for heat": {
+      "low": 966,
+      "high": 1000,
+      "middle": 4.97
+     }
+    },
+    "Kalman, steady load": {
+     "electric power": {
+      "low": 936,
+      "high": 996,
+      "middle": 5.1
+     },
+     "torque value, drive corrects for heat": {
+      "low": 970,
+      "high": 1000,
+      "middle": 4.63
+     }
+    },
+    "Kalman, steady slope": {
+     "electric power": {
+      "low": 909,
+      "high": 984,
+      "middle": 5.79
+     },
+     "torque value, drive corrects for heat": {
+      "low": 970,
+      "high": 1000,
+      "middle": 5.36
+     }
+    },
+    "average that waits": {
+     "electric power": {
+      "low": 945,
+      "high": 1000,
+      "middle": 3.99
+     },
+     "torque value, drive corrects for heat": {
+      "low": 985,
+      "high": 1000,
+      "middle": 3.49
+     }
+    }
+   },
+   "motors and a gyro on the handle": {
+    "observer": {
+     "electric power": {
+      "low": 942,
+      "high": 999,
+      "middle": 4.73
+     },
+     "torque value, drive corrects for heat": {
+      "low": 973,
+      "high": 1000,
+      "middle": 4.33
+     }
+    },
+    "low-pass": {
+     "electric power": {
+      "low": 942,
+      "high": 999,
+      "middle": 4.6
+     },
+     "torque value, drive corrects for heat": {
+      "low": 973,
+      "high": 1000,
+      "middle": 4.11
+     }
+    },
+    "Kalman, steady load": {
+     "electric power": {
+      "low": 942,
+      "high": 999,
+      "middle": 4.43
+     },
+     "torque value, drive corrects for heat": {
+      "low": 973,
+      "high": 1000,
+      "middle": 3.89
+     }
+    },
+    "Kalman, steady slope": {
+     "electric power": {
+      "low": 939,
+      "high": 997,
+      "middle": 4.48
+     },
+     "torque value, drive corrects for heat": {
+      "low": 973,
+      "high": 1000,
+      "middle": 3.9
+     }
+    },
+    "average that waits": {
+     "electric power": {
+      "low": 948,
+      "high": 1000,
+      "middle": 3.92
+     },
+     "torque value, drive corrects for heat": {
+      "low": 981,
+      "high": 1000,
+      "middle": 3.52
+     }
+    }
+   },
+   "gyro and laser on the handle": {
+    "observer": {
+     "electric power": {
+      "low": 484,
+      "high": 648,
+      "middle": 9.66
+     },
+     "torque value, drive corrects for heat": {
+      "low": 519,
+      "high": 681,
+      "middle": 9.37
+     }
+    },
+    "low-pass": {
+     "electric power": {
+      "low": 757,
+      "high": 884,
+      "middle": 8.15
+     },
+     "torque value, drive corrects for heat": {
+      "low": 822,
+      "high": 931,
+      "middle": 7.89
+     }
+    },
+    "Kalman, steady load": {
+     "electric power": {
+      "low": 785,
+      "high": 905,
+      "middle": 7.53
+     },
+     "torque value, drive corrects for heat": {
+      "low": 846,
+      "high": 947,
+      "middle": 7.23
+     }
+    },
+    "Kalman, steady slope": {
+     "electric power": {
+      "low": 778,
+      "high": 900,
+      "middle": 7.31
+     },
+     "torque value, drive corrects for heat": {
+      "low": 863,
+      "high": 958,
+      "middle": 6.87
+     }
+    },
+    "average that waits": {
+     "electric power": {
+      "low": 922,
+      "high": 990,
+      "middle": 4.69
+     },
+     "torque value, drive corrects for heat": {
+      "low": 954,
+      "high": 1000,
+      "middle": 4.33
+     }
+    }
+   },
+   "motors only, rope stretch corrected": {
+    "observer": {
+     "electric power": {
+      "low": 936,
+      "high": 996,
+      "middle": 5.16
+     },
+     "torque value, drive corrects for heat": {
+      "low": 970,
+      "high": 1000,
+      "middle": 4.9
+     }
+    },
+    "low-pass": {
+     "electric power": {
+      "low": 928,
+      "high": 993,
+      "middle": 5.75
+     },
+     "torque value, drive corrects for heat": {
+      "low": 973,
+      "high": 1000,
+      "middle": 5.43
+     }
+    },
+    "Kalman, steady load": {
+     "electric power": {
+      "low": 936,
+      "high": 996,
+      "middle": 4.96
+     },
+     "torque value, drive corrects for heat": {
+      "low": 973,
+      "high": 1000,
+      "middle": 4.62
+     }
+    },
+    "Kalman, steady slope": {
+     "electric power": {
+      "low": 922,
+      "high": 990,
+      "middle": 5.76
+     },
+     "torque value, drive corrects for heat": {
+      "low": 963,
+      "high": 1000,
+      "middle": 5.39
+     }
+    },
+    "average that waits": {
+     "electric power": {
+      "low": 948,
+      "high": 1000,
+      "middle": 3.77
+     },
+     "torque value, drive corrects for heat": {
+      "low": 981,
+      "high": 1000,
+      "middle": 3.4
+     }
+    }
+   }
+  },
+  "rough": {
+   "motors only": {
+    "observer": {
+     "electric power": {
+      "low": 701,
+      "high": 840,
+      "middle": 8.3
+     },
+     "torque value, drive corrects for heat": {
+      "low": 753,
+      "high": 881,
+      "middle": 8.15
+     }
+    },
+    "low-pass": {
+     "electric power": {
+      "low": 794,
+      "high": 911,
+      "middle": 7.83
+     },
+     "torque value, drive corrects for heat": {
+      "low": 856,
+      "high": 953,
+      "middle": 7.6
+     }
+    },
+    "Kalman, steady load": {
+     "electric power": {
+      "low": 827,
+      "high": 934,
+      "middle": 7.85
+     },
+     "torque value, drive corrects for heat": {
+      "low": 878,
+      "high": 967,
+      "middle": 7.6
+     }
+    },
+    "Kalman, steady slope": {
+     "electric power": {
+      "low": 741,
+      "high": 872,
+      "middle": 7.81
+     },
+     "torque value, drive corrects for heat": {
+      "low": 803,
+      "high": 918,
+      "middle": 7.55
+     }
+    },
+    "average that waits": {
+     "electric power": {
+      "low": 942,
+      "high": 999,
+      "middle": 4.58
+     },
+     "torque value, drive corrects for heat": {
+      "low": 981,
+      "high": 1000,
+      "middle": 4.25
+     }
+    }
+   },
+   "motors and a gyro on the handle": {
+    "observer": {
+     "electric power": {
+      "low": 746,
+      "high": 876,
+      "middle": 8.0
+     },
+     "torque value, drive corrects for heat": {
+      "low": 803,
+      "high": 918,
+      "middle": 7.84
+     }
+    },
+    "low-pass": {
+     "electric power": {
+      "low": 846,
+      "high": 947,
+      "middle": 7.49
+     },
+     "torque value, drive corrects for heat": {
+      "low": 901,
+      "high": 980,
+      "middle": 7.27
+     }
+    },
+    "Kalman, steady load": {
+     "electric power": {
+      "low": 848,
+      "high": 949,
+      "middle": 7.6
+     },
+     "torque value, drive corrects for heat": {
+      "low": 925,
+      "high": 992,
+      "middle": 7.32
+     }
+    },
+    "Kalman, steady slope": {
+     "electric power": {
+      "low": 803,
+      "high": 918,
+      "middle": 7.32
+     },
+     "torque value, drive corrects for heat": {
+      "low": 875,
+      "high": 965,
+      "middle": 7.01
+     }
+    },
+    "average that waits": {
+     "electric power": {
+      "low": 942,
+      "high": 999,
+      "middle": 4.47
+     },
+     "torque value, drive corrects for heat": {
+      "low": 977,
+      "high": 1000,
+      "middle": 4.09
+     }
+    }
+   },
+   "gyro and laser on the handle": {
+    "observer": {
+     "electric power": {
+      "low": 396,
+      "high": 561,
+      "middle": 10.14
+     },
+     "torque value, drive corrects for heat": {
+      "low": 429,
+      "high": 595,
+      "middle": 9.89
+     }
+    },
+    "low-pass": {
+     "electric power": {
+      "low": 697,
+      "high": 837,
+      "middle": 8.6
+     },
+     "torque value, drive corrects for heat": {
+      "low": 769,
+      "high": 893,
+      "middle": 8.31
+     }
+    },
+    "Kalman, steady load": {
+     "electric power": {
+      "low": 750,
+      "high": 879,
+      "middle": 8.06
+     },
+     "torque value, drive corrects for heat": {
+      "low": 803,
+      "high": 918,
+      "middle": 7.69
+     }
+    },
+    "Kalman, steady slope": {
+     "electric power": {
+      "low": 721,
+      "high": 856,
+      "middle": 8.01
+     },
+     "torque value, drive corrects for heat": {
+      "low": 822,
+      "high": 931,
+      "middle": 7.67
+     }
+    },
+    "average that waits": {
+     "electric power": {
+      "low": 911,
+      "high": 985,
+      "middle": 5.08
+     },
+     "torque value, drive corrects for heat": {
+      "low": 950,
+      "high": 1000,
+      "middle": 4.74
+     }
+    }
+   },
+   "motors only, rope stretch corrected": {
+    "observer": {
+     "electric power": {
+      "low": 719,
+      "high": 855,
+      "middle": 8.18
+     },
+     "torque value, drive corrects for heat": {
+      "low": 773,
+      "high": 896,
+      "middle": 8.09
+     }
+    },
+    "low-pass": {
+     "electric power": {
+      "low": 815,
+      "high": 926,
+      "middle": 7.63
+     },
+     "torque value, drive corrects for heat": {
+      "low": 873,
+      "high": 964,
+      "middle": 7.46
+     }
+    },
+    "Kalman, steady load": {
+     "electric power": {
+      "low": 848,
+      "high": 949,
+      "middle": 7.65
+     },
+     "torque value, drive corrects for heat": {
+      "low": 901,
+      "high": 980,
+      "middle": 7.45
+     }
+    },
+    "Kalman, steady slope": {
+     "electric power": {
+      "low": 769,
+      "high": 893,
+      "middle": 7.89
+     },
+     "torque value, drive corrects for heat": {
+      "low": 848,
+      "high": 949,
+      "middle": 7.53
+     }
+    },
+    "average that waits": {
+     "electric power": {
+      "low": 942,
+      "high": 999,
+      "middle": 4.37
+     },
+     "torque value, drive corrects for heat": {
+      "low": 981,
+      "high": 1000,
+      "middle": 4.13
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1722 @@
+{
+ "judged": {
+  "quiet": {
+   "motors only": {
+    "observer": {
+     "cold, then cold": {
+      "middle": [
+       5.272,
+       3.193
+      ],
+      "largest": [
+       5.727,
+       3.633
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.591,
+       3.181
+      ],
+      "largest": [
+       7.192,
+       3.62
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.166,
+       3.196
+      ],
+      "largest": [
+       4.359,
+       3.653
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.762,
+       3.186
+      ],
+      "largest": [
+       4.351,
+       3.64
+      ]
+     }
+    },
+    "low-pass": {
+     "cold, then cold": {
+      "middle": [
+       5.246,
+       3.027
+      ],
+      "largest": [
+       5.722,
+       3.483
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.58,
+       3.003
+      ],
+      "largest": [
+       7.18,
+       3.46
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.19,
+       3.021
+      ],
+      "largest": [
+       4.386,
+       3.502
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.663,
+       3.003
+      ],
+      "largest": [
+       4.262,
+       3.479
+      ]
+     }
+    },
+    "Kalman, steady load": {
+     "cold, then cold": {
+      "middle": [
+       5.087,
+       2.824
+      ],
+      "largest": [
+       5.575,
+       3.312
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.478,
+       2.793
+      ],
+      "largest": [
+       7.087,
+       3.279
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.0,
+       2.818
+      ],
+      "largest": [
+       4.198,
+       3.33
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.504,
+       2.789
+      ],
+      "largest": [
+       4.127,
+       3.298
+      ]
+     }
+    },
+    "Kalman, steady slope": {
+     "cold, then cold": {
+      "middle": [
+       5.372,
+       2.736
+      ],
+      "largest": [
+       5.865,
+       3.252
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.807,
+       2.629
+      ],
+      "largest": [
+       7.381,
+       3.157
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.432,
+       2.718
+      ],
+      "largest": [
+       4.634,
+       3.259
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.625,
+       2.613
+      ],
+      "largest": [
+       4.215,
+       3.165
+      ]
+     }
+    },
+    "average that waits": {
+     "cold, then cold": {
+      "middle": [
+       4.252,
+       2.207
+      ],
+      "largest": [
+       4.849,
+       2.779
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       5.927,
+       2.117
+      ],
+      "largest": [
+       6.597,
+       2.704
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       3.012,
+       2.195
+      ],
+      "largest": [
+       3.291,
+       2.797
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       2.939,
+       2.106
+      ],
+      "largest": [
+       3.681,
+       2.723
+      ]
+     }
+    }
+   },
+   "motors and a gyro on the handle": {
+    "observer": {
+     "cold, then cold": {
+      "middle": [
+       5.135,
+       3.221
+      ],
+      "largest": [
+       5.551,
+       3.596
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.303,
+       3.225
+      ],
+      "largest": [
+       6.922,
+       3.605
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.252,
+       3.204
+      ],
+      "largest": [
+       4.659,
+       3.56
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.612,
+       3.207
+      ],
+      "largest": [
+       4.004,
+       3.57
+      ]
+     }
+    },
+    "low-pass": {
+     "cold, then cold": {
+      "middle": [
+       5.013,
+       2.935
+      ],
+      "largest": [
+       5.447,
+       3.35
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.223,
+       2.921
+      ],
+      "largest": [
+       6.865,
+       3.343
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.148,
+       2.915
+      ],
+      "largest": [
+       4.571,
+       3.309
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.419,
+       2.901
+      ],
+      "largest": [
+       3.849,
+       3.302
+      ]
+     }
+    },
+    "Kalman, steady load": {
+     "cold, then cold": {
+      "middle": [
+       4.853,
+       2.777
+      ],
+      "largest": [
+       5.294,
+       3.18
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.132,
+       2.749
+      ],
+      "largest": [
+       6.768,
+       3.161
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       3.991,
+       2.75
+      ],
+      "largest": [
+       4.413,
+       3.135
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.267,
+       2.723
+      ],
+      "largest": [
+       3.701,
+       3.117
+      ]
+     }
+    },
+    "Kalman, steady slope": {
+     "cold, then cold": {
+      "middle": [
+       4.964,
+       2.842
+      ],
+      "largest": [
+       5.392,
+       3.214
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.277,
+       2.771
+      ],
+      "largest": [
+       6.907,
+       3.158
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.259,
+       2.812
+      ],
+      "largest": [
+       4.628,
+       3.163
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.457,
+       2.741
+      ],
+      "largest": [
+       3.862,
+       3.106
+      ]
+     }
+    },
+    "average that waits": {
+     "cold, then cold": {
+      "middle": [
+       4.043,
+       2.195
+      ],
+      "largest": [
+       4.568,
+       2.765
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       5.63,
+       2.126
+      ],
+      "largest": [
+       6.293,
+       2.716
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       3.057,
+       2.159
+      ],
+      "largest": [
+       3.621,
+       2.71
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       2.729,
+       2.09
+      ],
+      "largest": [
+       3.249,
+       2.661
+      ]
+     }
+    }
+   },
+   "gyro and laser on the handle": {
+    "observer": {
+     "cold, then cold": {
+      "middle": [
+       9.34,
+       8.612
+      ],
+      "largest": [
+       9.877,
+       8.926
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       10.229,
+       8.643
+      ],
+      "largest": [
+       10.847,
+       8.951
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       8.881,
+       8.61
+      ],
+      "largest": [
+       9.105,
+       8.939
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       8.886,
+       8.642
+      ],
+      "largest": [
+       9.345,
+       8.964
+      ]
+     }
+    },
+    "low-pass": {
+     "cold, then cold": {
+      "middle": [
+       7.688,
+       6.556
+      ],
+      "largest": [
+       8.021,
+       6.684
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.81,
+       6.589
+      ],
+      "largest": [
+       9.319,
+       6.71
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.89,
+       6.552
+      ],
+      "largest": [
+       7.124,
+       6.696
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       7.073,
+       6.585
+      ],
+      "largest": [
+       7.365,
+       6.721
+      ]
+     }
+    },
+    "Kalman, steady load": {
+     "cold, then cold": {
+      "middle": [
+       7.044,
+       5.879
+      ],
+      "largest": [
+       7.405,
+       6.033
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.287,
+       5.906
+      ],
+      "largest": [
+       8.834,
+       6.052
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.235,
+       5.873
+      ],
+      "largest": [
+       6.481,
+       6.045
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       6.485,
+       5.9
+      ],
+      "largest": [
+       6.81,
+       6.064
+      ]
+     }
+    },
+    "Kalman, steady slope": {
+     "cold, then cold": {
+      "middle": [
+       6.1,
+       4.674
+      ],
+      "largest": [
+       6.549,
+       4.89
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.418,
+       4.56
+      ],
+      "largest": [
+       8.97,
+       4.778
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.634,
+       4.637
+      ],
+      "largest": [
+       5.047,
+       4.877
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       5.885,
+       4.522
+      ],
+      "largest": [
+       6.302,
+       4.765
+      ]
+     }
+    },
+    "average that waits": {
+     "cold, then cold": {
+      "middle": [
+       5.137,
+       4.193
+      ],
+      "largest": [
+       5.882,
+       4.674
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.819,
+       4.162
+      ],
+      "largest": [
+       7.741,
+       4.606
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.497,
+       4.178
+      ],
+      "largest": [
+       4.986,
+       4.657
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       5.062,
+       4.147
+      ],
+      "largest": [
+       5.566,
+       4.589
+      ]
+     }
+    }
+   },
+   "motors only, rope stretch corrected": {
+    "observer": {
+     "cold, then cold": {
+      "middle": [
+       5.381,
+       3.594
+      ],
+      "largest": [
+       5.598,
+       4.362
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.527,
+       3.602
+      ],
+      "largest": [
+       6.899,
+       4.385
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.521,
+       3.6
+      ],
+      "largest": [
+       5.213,
+       4.325
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.91,
+       3.607
+      ],
+      "largest": [
+       4.308,
+       4.348
+      ]
+     }
+    },
+    "low-pass": {
+     "cold, then cold": {
+      "middle": [
+       5.649,
+       3.847
+      ],
+      "largest": [
+       5.905,
+       4.514
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.768,
+       3.856
+      ],
+      "largest": [
+       7.103,
+       4.537
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.835,
+       3.841
+      ],
+      "largest": [
+       5.436,
+       4.478
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       4.157,
+       3.855
+      ],
+      "largest": [
+       4.474,
+       4.502
+      ]
+     }
+    },
+    "Kalman, steady load": {
+     "cold, then cold": {
+      "middle": [
+       4.901,
+       2.849
+      ],
+      "largest": [
+       5.156,
+       3.766
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.216,
+       2.82
+      ],
+      "largest": [
+       6.614,
+       3.762
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.056,
+       2.83
+      ],
+      "largest": [
+       4.795,
+       3.717
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.327,
+       2.807
+      ],
+      "largest": [
+       3.762,
+       3.714
+      ]
+     }
+    },
+    "Kalman, steady slope": {
+     "cold, then cold": {
+      "middle": [
+       5.285,
+       2.811
+      ],
+      "largest": [
+       5.582,
+       3.63
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.643,
+       2.706
+      ],
+      "largest": [
+       7.031,
+       3.562
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.459,
+       2.775
+      ],
+      "largest": [
+       4.982,
+       3.568
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.432,
+       2.667
+      ],
+      "largest": [
+       3.766,
+       3.499
+      ]
+     }
+    },
+    "average that waits": {
+     "cold, then cold": {
+      "middle": [
+       4.057,
+       2.273
+      ],
+      "largest": [
+       4.365,
+       3.289
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       5.661,
+       2.192
+      ],
+      "largest": [
+       6.081,
+       3.254
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       3.095,
+       2.237
+      ],
+      "largest": [
+       4.008,
+       3.23
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       2.74,
+       2.16
+      ],
+      "largest": [
+       3.275,
+       3.195
+      ]
+     }
+    }
+   }
+  },
+  "rough": {
+   "motors only": {
+    "observer": {
+     "cold, then cold": {
+      "middle": [
+       7.705,
+       6.509
+      ],
+      "largest": [
+       7.999,
+       6.714
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.597,
+       6.539
+      ],
+      "largest": [
+       9.034,
+       6.75
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.892,
+       6.516
+      ],
+      "largest": [
+       7.146,
+       6.728
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       6.767,
+       6.546
+      ],
+      "largest": [
+       7.007,
+       6.764
+      ]
+     }
+    },
+    "low-pass": {
+     "cold, then cold": {
+      "middle": [
+       6.932,
+       5.485
+      ],
+      "largest": [
+       7.256,
+       5.739
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.081,
+       5.496
+      ],
+      "largest": [
+       8.538,
+       5.754
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       5.952,
+       5.48
+      ],
+      "largest": [
+       6.226,
+       5.748
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       5.867,
+       5.49
+      ],
+      "largest": [
+       6.148,
+       5.762
+      ]
+     }
+    },
+    "Kalman, steady load": {
+     "cold, then cold": {
+      "middle": [
+       7.206,
+       5.79
+      ],
+      "largest": [
+       7.52,
+       6.034
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.277,
+       5.817
+      ],
+      "largest": [
+       8.724,
+       6.055
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.23,
+       5.791
+      ],
+      "largest": [
+       6.489,
+       6.047
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       6.127,
+       5.818
+      ],
+      "largest": [
+       6.385,
+       6.068
+      ]
+     }
+    },
+    "Kalman, steady slope": {
+     "cold, then cold": {
+      "middle": [
+       6.098,
+       4.144
+      ],
+      "largest": [
+       6.488,
+       4.605
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       7.807,
+       4.044
+      ],
+      "largest": [
+       8.379,
+       4.513
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.695,
+       4.138
+      ],
+      "largest": [
+       5.296,
+       4.594
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       4.843,
+       4.033
+      ],
+      "largest": [
+       5.63,
+       4.502
+      ]
+     }
+    },
+    "average that waits": {
+     "cold, then cold": {
+      "middle": [
+       4.42,
+       2.712
+      ],
+      "largest": [
+       4.892,
+       2.991
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.135,
+       2.652
+      ],
+      "largest": [
+       6.778,
+       2.913
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       3.204,
+       2.706
+      ],
+      "largest": [
+       3.493,
+       2.997
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.458,
+       2.645
+      ],
+      "largest": [
+       3.909,
+       2.92
+      ]
+     }
+    }
+   },
+   "motors and a gyro on the handle": {
+    "observer": {
+     "cold, then cold": {
+      "middle": [
+       7.584,
+       6.444
+      ],
+      "largest": [
+       7.981,
+       7.283
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.29,
+       6.501
+      ],
+      "largest": [
+       8.668,
+       7.333
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.917,
+       6.437
+      ],
+      "largest": [
+       7.901,
+       7.249
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       6.568,
+       6.494
+      ],
+      "largest": [
+       7.045,
+       7.299
+      ]
+     }
+    },
+    "low-pass": {
+     "cold, then cold": {
+      "middle": [
+       6.817,
+       5.462
+      ],
+      "largest": [
+       7.344,
+       6.515
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       7.753,
+       5.503
+      ],
+      "largest": [
+       8.163,
+       6.548
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.006,
+       5.456
+      ],
+      "largest": [
+       7.229,
+       6.473
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       5.642,
+       5.495
+      ],
+      "largest": [
+       6.302,
+       6.506
+      ]
+     }
+    },
+    "Kalman, steady load": {
+     "cold, then cold": {
+      "middle": [
+       7.126,
+       5.806
+      ],
+      "largest": [
+       7.584,
+       6.755
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       7.967,
+       5.853
+      ],
+      "largest": [
+       8.36,
+       6.792
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.292,
+       5.799
+      ],
+      "largest": [
+       7.424,
+       6.715
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       5.935,
+       5.844
+      ],
+      "largest": [
+       6.514,
+       6.753
+      ]
+     }
+    },
+    "Kalman, steady slope": {
+     "cold, then cold": {
+      "middle": [
+       5.837,
+       3.93
+      ],
+      "largest": [
+       6.743,
+       5.692
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       7.435,
+       3.844
+      ],
+      "largest": [
+       8.167,
+       5.635
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.69,
+       3.893
+      ],
+      "largest": [
+       6.558,
+       5.625
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       4.49,
+       3.814
+      ],
+      "largest": [
+       5.622,
+       5.568
+      ]
+     }
+    },
+    "average that waits": {
+     "cold, then cold": {
+      "middle": [
+       4.192,
+       2.694
+      ],
+      "largest": [
+       5.367,
+       4.915
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       5.801,
+       2.636
+      ],
+      "largest": [
+       6.312,
+       4.889
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       3.247,
+       2.658
+      ],
+      "largest": [
+       5.547,
+       4.85
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.204,
+       2.607
+      ],
+      "largest": [
+       4.631,
+       4.823
+      ]
+     }
+    }
+   },
+   "gyro and laser on the handle": {
+    "observer": {
+     "cold, then cold": {
+      "middle": [
+       9.609,
+       8.847
+      ],
+      "largest": [
+       9.998,
+       9.537
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       10.39,
+       8.872
+      ],
+      "largest": [
+       10.776,
+       9.572
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       9.064,
+       8.848
+      ],
+      "largest": [
+       9.909,
+       9.516
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       9.119,
+       8.872
+      ],
+      "largest": [
+       9.466,
+       9.552
+      ]
+     }
+    },
+    "low-pass": {
+     "cold, then cold": {
+      "middle": [
+       7.848,
+       6.705
+      ],
+      "largest": [
+       8.023,
+       7.307
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.849,
+       6.741
+      ],
+      "largest": [
+       9.342,
+       7.345
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       7.04,
+       6.701
+      ],
+      "largest": [
+       7.815,
+       7.275
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       7.21,
+       6.733
+      ],
+      "largest": [
+       7.525,
+       7.313
+      ]
+     }
+    },
+    "Kalman, steady load": {
+     "cold, then cold": {
+      "middle": [
+       7.23,
+       6.055
+      ],
+      "largest": [
+       7.482,
+       6.798
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.344,
+       6.088
+      ],
+      "largest": [
+       8.868,
+       6.83
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.391,
+       6.048
+      ],
+      "largest": [
+       7.325,
+       6.763
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       6.639,
+       6.083
+      ],
+      "largest": [
+       6.985,
+       6.795
+      ]
+     }
+    },
+    "Kalman, steady slope": {
+     "cold, then cold": {
+      "middle": [
+       6.299,
+       5.014
+      ],
+      "largest": [
+       6.936,
+       5.989
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.499,
+       4.929
+      ],
+      "largest": [
+       9.152,
+       5.911
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.77,
+       4.981
+      ],
+      "largest": [
+       6.401,
+       5.925
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       6.063,
+       4.895
+      ],
+      "largest": [
+       6.565,
+       5.846
+      ]
+     }
+    },
+    "average that waits": {
+     "cold, then cold": {
+      "middle": [
+       5.07,
+       4.277
+      ],
+      "largest": [
+       6.162,
+       5.645
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       6.662,
+       4.253
+      ],
+      "largest": [
+       7.377,
+       5.635
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.462,
+       4.253
+      ],
+      "largest": [
+       6.132,
+       5.594
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       4.96,
+       4.23
+      ],
+      "largest": [
+       5.809,
+       5.584
+      ]
+     }
+    }
+   },
+   "motors only, rope stretch corrected": {
+    "observer": {
+     "cold, then cold": {
+      "middle": [
+       7.643,
+       6.498
+      ],
+      "largest": [
+       7.806,
+       6.742
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.378,
+       6.553
+      ],
+      "largest": [
+       8.681,
+       6.806
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.945,
+       6.498
+      ],
+      "largest": [
+       7.275,
+       6.736
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       6.63,
+       6.554
+      ],
+      "largest": [
+       6.851,
+       6.8
+      ]
+     }
+    },
+    "low-pass": {
+     "cold, then cold": {
+      "middle": [
+       6.831,
+       5.458
+      ],
+      "largest": [
+       7.013,
+       5.725
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       7.809,
+       5.48
+      ],
+      "largest": [
+       8.141,
+       5.736
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.006,
+       5.453
+      ],
+      "largest": [
+       6.355,
+       5.706
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       5.641,
+       5.478
+      ],
+      "largest": [
+       6.047,
+       5.718
+      ]
+     }
+    },
+    "Kalman, steady load": {
+     "cold, then cold": {
+      "middle": [
+       7.117,
+       5.774
+      ],
+      "largest": [
+       7.295,
+       6.003
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       8.014,
+       5.801
+      ],
+      "largest": [
+       8.34,
+       6.057
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       6.259,
+       5.773
+      ],
+      "largest": [
+       6.617,
+       5.995
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       5.923,
+       5.801
+      ],
+      "largest": [
+       6.249,
+       6.049
+      ]
+     }
+    },
+    "Kalman, steady slope": {
+     "cold, then cold": {
+      "middle": [
+       6.272,
+       4.398
+      ],
+      "largest": [
+       6.64,
+       4.808
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       7.87,
+       4.279
+      ],
+      "largest": [
+       8.392,
+       4.685
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       4.75,
+       4.359
+      ],
+      "largest": [
+       5.226,
+       4.762
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       4.688,
+       4.238
+      ],
+      "largest": [
+       5.366,
+       4.638
+      ]
+     }
+    },
+    "average that waits": {
+     "cold, then cold": {
+      "middle": [
+       4.151,
+       2.672
+      ],
+      "largest": [
+       4.456,
+       3.31
+      ]
+     },
+     "cold, then hot": {
+      "middle": [
+       5.79,
+       2.597
+      ],
+      "largest": [
+       6.27,
+       3.224
+      ]
+     },
+     "hot, then cold": {
+      "middle": [
+       3.311,
+       2.658
+      ],
+      "largest": [
+       3.734,
+       3.266
+      ]
+     },
+     "hot, then hot": {
+      "middle": [
+       3.252,
+       2.583
+      ],
+      "largest": [
+       3.768,
+       3.179
+      ]
+     }
+    }
+   }
+  }
+ },
+ "best_possible": {
+  "cold, then cold": [
+   4.547277234274453,
+   2.1915252598845645
+  ],
+  "cold, then hot": [
+   5.943599349177423,
+   2.0975164652210916
+  ],
+  "hot, then cold": [
+   3.582564680980869,
+   2.151910648371785
+  ],
+  "hot, then hot": [
+   2.693687267802845,
+   2.0569337656396507
+  ]
+ }
+}

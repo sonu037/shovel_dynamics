@@ -1,0 +1,1 @@
+59 shovels, MATLAB functions against Python: settings 4.9e-13, wanted motion 3.6e-15 m or m/s, digging force 5.4e-14 of the largest -> PASS

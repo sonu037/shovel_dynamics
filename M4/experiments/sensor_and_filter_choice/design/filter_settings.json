@@ -1,0 +1,62 @@
+{
+ "quiet": {
+  "motors only": {
+   "observer": 12.5,
+   "low-pass": 25.0,
+   "Kalman, steady load": 20.0,
+   "Kalman, steady slope": 15.0,
+   "average that waits": 5.0
+  },
+  "motors and a gyro on the handle": {
+   "observer": 12.5,
+   "low-pass": 30.0,
+   "Kalman, steady load": 25.0,
+   "Kalman, steady slope": 30.0,
+   "average that waits": 5.0
+  },
+  "gyro and laser on the handle": {
+   "observer": 5.0,
+   "low-pass": 7.5,
+   "Kalman, steady load": 7.5,
+   "Kalman, steady slope": 7.5,
+   "average that waits": 5.0
+  },
+  "motors only, rope stretch corrected": {
+   "observer": 10.0,
+   "low-pass": 15.0,
+   "Kalman, steady load": 20.0,
+   "Kalman, steady slope": 12.5,
+   "average that waits": 5.0
+  }
+ },
+ "rough": {
+  "motors only": {
+   "observer": 5.0,
+   "low-pass": 10.0,
+   "Kalman, steady load": 7.5,
+   "Kalman, steady slope": 10.0,
+   "average that waits": 5.0
+  },
+  "motors and a gyro on the handle": {
+   "observer": 5.0,
+   "low-pass": 10.0,
+   "Kalman, steady load": 7.5,
+   "Kalman, steady slope": 10.0,
+   "average that waits": 5.0
+  },
+  "gyro and laser on the handle": {
+   "observer": 5.0,
+   "low-pass": 7.5,
+   "Kalman, steady load": 7.5,
+   "Kalman, steady slope": 7.5,
+   "average that waits": 5.0
+  },
+  "motors only, rope stretch corrected": {
+   "observer": 5.0,
+   "low-pass": 10.0,
+   "Kalman, steady load": 7.5,
+   "Kalman, steady slope": 7.5,
+   "average that waits": 5.0
+  }
+ }
+}

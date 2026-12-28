@@ -1,0 +1,9 @@
+PASS  settings of the filters: share shown of a load at the setting is 0.7071, largest difference 4.4e-05
+PASS  constant load: largest difference 6.8e-12 of 3
+PASS  shovel 0, exact signals and exact model: error 0.09 %
+PASS  shovel 0, hits: largest force 236 kN (drawn 236), fastest change 0.18 s from the start or end of a hit
+PASS  shovel 1, exact signals and exact model: error 0.22 %
+PASS  shovel 1, hits: largest force 396 kN (drawn 396), fastest change 0.01 s from the start or end of a hit
+PASS  shovel 2, exact signals and exact model: error 0.17 %
+PASS  shovel 2, hits: largest force 340 kN (drawn 340), fastest change 0.03 s from the start or end of a hit
+CODE CHECK: PASS
