@@ -117,8 +117,8 @@ M2/audit/MS02P05_audit_2026-12-20/AUDIT.md,M2,,audit-record,17679,e0c923765329bb
 M2/audit/MS02P05_audit_2026-12-20/compare_readback.py,M2,,script,881,2f418860d906514eeff6ba7f32015bb08cac640a,,3fd2067,2026-12-21
 M2/audit/MS02P05_audit_2026-12-20/recompute_part1.py,M2,,script,2818,4ae35792b21f5b406d88abefd66ecc83b11fea89,,3fd2067,2026-12-21
 M2/audit/MS02P05_audit_2026-12-20/recompute_spots.py,M2,,script,1545,796e709471f967bc0d50fcf35fab2f8021d99f63,,3fd2067,2026-12-21
-M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md,M2,AUD-MS02P06P08,audit-record,22122,080e05cbdbab85b22a252df7a3a9d497c20b07c5,,3079903,2026-12-03
-M2/audit/horizontal_load_audit_2026-12-28/AUDIT.md,M2,,audit-record,16884,7d7e7e92a263ffdf4c481dee3a571ce32cb134e8,,8a9a1c5,2026-12-28
+M2/audit/MS02P06_P07_P08_audit_2026-12-03/AUDIT.md,M2,AUD-MS02P06P08,audit-record,22409,1c9207acc4e998d97c927e35bec662af608c187f,,3079903,2026-12-03
+M2/audit/horizontal_load_audit_2026-12-28/AUDIT.md,M2,,audit-record,17042,690824dda4b981db95db43c18ea110652c58e057,,8a9a1c5,2026-12-28
 M2/audit/horizontal_load_audit_2026-12-28/diagnostics.py,M2,,script,6593,63137a771985046fed9036eeef46ad0b7fddf4ca,,8a9a1c5,2026-12-28
 M2/audit/horizontal_load_audit_2026-12-28/diagnostics_output.txt,M2,,log,4726,3b372e307bd59a5e15aebe206685f823eb6bf312,,8a9a1c5,2026-12-28
 M2/audit/horizontal_load_audit_2026-12-28/recompute_from_saved_signals.py,M2,,script,13297,ca16de10de4c3f38b6db2c9be5d85141920f1e57,,8a9a1c5,2026-12-28
@@ -371,7 +371,7 @@ M2/experiments/08_held_out/M2_p08_wk20_torque_driven_results.mat,M2,MS02P08-TD,r
 M2/experiments/08_held_out/hload/HLOAD_TRANSFER_MD5.txt,M2,MS02-HLOAD,other,279,375578d9e773fc5be21bdfac6c26eb9568796c22,,97a02b1,2026-12-22
 M2/experiments/08_held_out/hload/MS02_HLOAD_log.txt,M2,MS02-HLOAD,log,11864,c688ca79506b94b7e56ec551c2b74134cb3c1c2e,,97a02b1,2026-12-22
 M2/experiments/08_held_out/hload/MS02_HLOAD_results.mat,M2,MS02-HLOAD,result-mat,11541223,04e2df2a0e8a068709138453bc6ded11fc3a6fa1,v7.3-hdf5,97a02b1,2026-12-22
-M2/experiments/08_held_out/hload/RESULTS.md,M2,MS02-HLOAD,results-md,12536,044cb7a0ef7bf5f92829467a7c38fc7205c5934e,,9afd9b1,2026-12-22
+M2/experiments/08_held_out/hload/RESULTS.md,M2,MS02-HLOAD,results-md,15159,579b20d837b39b7052bb6637e67609abd5d05f0c,,9afd9b1,2026-12-22
 M2/experiments/08_held_out/hload/RUN_RECORD.md,M2,MS02-HLOAD,document,10983,167de46388227e95880dfa77f0f29c509e295d8a,,9afd9b1,2026-12-22
 M2/experiments/08_held_out/hload/SPEC.md,M2,MS02-HLOAD,spec,20112,456ba3f52563a7e5187bd221ecb713d13287caa9,,13a0bdc,2026-12-21
 M2/experiments/08_held_out/hload/check_HLOAD_tables.py,M2,MS02-HLOAD,script,5695,9d00b96446bcfc8e08b1a37a688ed66ff17679b7,,9afd9b1,2026-12-22
@@ -637,7 +637,7 @@ M2/scripts/run_MS02P08B_simscape.m,M2,MS02P08B-rev2,script,17394,1808bdc0cc37b5b
 M2/scripts/run_MS02_HLOAD.m,M2,MS02-HLOAD,script,25558,c2c379cbc816fcded1f8ad333ef4621dfaa67203,,13a0bdc,2026-12-21
 M2/scripts/run_Test2_simscape_calibration.m,M2,MS02-TEST2,script,19268,b49c6550cce7958ac92b2f9472b31a64ca0be51f,,202ce39,2026-11-18
 M2/scripts/sensitivity_diagnostic.m,M2,MS02P06,script,4969,42524cef73880a4e992602170b9bb62bd1210b11,,5b01568,2026-08-29
-M2_README.md,(root),M2-MODEL,document,20389,b339e513675fff048834169438e93cbf35d29381,,267acb2,2026-08-21
+M2_README.md,(root),M2-MODEL,document,21020,de79568ecd196c1cfe4af57da18fe3a0658128eb,,267acb2,2026-08-21
 M3/06_RESULTS_MAT/M3_discrete_30Hz_verification.mat,M3,MS03-SUITE,result-mat,261320,e95d5fc20d2ff183ae46d6fb9b9bcf3ae8416a45,v5/v7,cdb6b2e,2026-11-10
 M3/06_RESULTS_MAT/Test1_payload_log_20261118_220040.txt,M3,MS03-TEST1,log,7312,2692fe503361413af2a03dba8175b0abe5ae2af5,,202ce39,2026-11-18
 M3/06_RESULTS_MAT/Test1_payload_log_20261118_220652.txt,M3,MS03-TEST1,log,7312,493a2fb14815761c7d2319deefc3e0b532829017,,202ce39,2026-11-18
@@ -919,7 +919,7 @@ assets/README.md,assets,,document,540,4fc6c8ff33f59cee9f744127e78dc12174ad0e41,,
 assets/logos/iitkharagpurlogo.png,assets,,other,55112,0aa5e3ddff212ac1b70415f00567b81a8a254078,,fdc6bb6,2026-07-30
 assets/logos/material_dynamics_lab_logo.png,assets,,other,19237,4ee54ee638dd5e0f7bb8d761a194b9802bdc1021,,fdc6bb6,2026-07-30
 audit_verify_readonly.m,(root),,script,23753,3cb11e356f1c7fc468d700ae93a452c9b7f615ca,,b830d54,2026-11-18
-claims.md,(root),,document,123887,f1817ce2e2d13d90fa02e3821bd80334490d5b27,,67680e6,2026-07-08
+claims.md,(root),,document,125562,06fb7f073e42092825716033319bb54938d19a9d,,67680e6,2026-07-08
 deck/README.md,deck,PAPER1,document,3294,00b35aa9e438668883a6ba0beb24242caee5a623,,9fe1c3b,2026-12-02
 deck/build_deck.py,deck,PAPER1,script,31947,a205493a78e2a81d527d0adffcb0d47eb3399c30,,9fe1c3b,2026-12-02
 deck/figures/equations/M1_0.png,deck,PAPER1,figure,43301,f099d16834f74bd8a476da6bc8245b2c0ac04137,,7ef3f04,2026-12-02
@@ -1618,7 +1618,7 @@ reproduction/R0_2026b_M3M4/out/MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND
 reproduction/R0_2026b_M3M4/out/MS04-IND1/MS04-IND1_console.txt,reproduction,R0-M3M4-26b,other,1068,825e5f12edc4089ba362f34a8a79f7d92ff445ce,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/out/R0_batch_run_log.txt,reproduction,R0-M3M4-26b,log,5436,f81934f65a201a79e6990a9ced078cb2a9f14c93,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,251853,7ea31384d33936259da2c037352ded1c157e163a,,67680e6,2026-07-08
+research_log.md,(root),,document,253569,d2c9d9cb68ccb1252032223d4dcbe7e56a7a5b71,,67680e6,2026-07-08
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,7e892f3,2026-11-14
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,7e892f3,2026-11-14
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,7e892f3,2026-11-14
