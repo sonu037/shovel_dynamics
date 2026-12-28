@@ -1,0 +1,1 @@
+Octave 8.4, 28 December 2026, trial shovels with start number 87: 12 shovels, MATLAB functions against Python: settings 8.0e-14, speed control 1.4e-13, motor currents and fields 5.6e-15, forces 5.2e-15 of the largest -> PASS

@@ -1,0 +1,376 @@
+{
+ "trial shovels": 250,
+ "start number": 89,
+ "shovels that pass, of 1000": {
+  "smooth": {
+   "electric power": {
+    "quiet": {
+     "low": 899,
+     "high": 997,
+     "middle": 4.25
+    },
+    "rough": {
+     "low": 905,
+     "high": 999,
+     "middle": 4.69
+    }
+   },
+   "plain torque value": {
+    "quiet": {
+     "low": 296,
+     "high": 504,
+     "middle": 10.99
+    },
+    "rough": {
+     "low": 284,
+     "high": 492,
+     "middle": 11.13
+    }
+   },
+   "torque value, drive corrects for heat": {
+    "quiet": {
+     "low": 977,
+     "high": 1000,
+     "middle": 3.74
+    },
+    "rough": {
+     "low": 977,
+     "high": 1000,
+     "middle": 4.34
+    }
+   },
+   "torque value and power together": {
+    "quiet": {
+     "low": 941,
+     "high": 1000,
+     "middle": 3.54
+    },
+    "rough": {
+     "low": 941,
+     "high": 1000,
+     "middle": 4.2
+    }
+   },
+   "exact motor forces": {
+    "quiet": {
+     "low": 977,
+     "high": 1000,
+     "middle": 2.97
+    },
+    "rough": {
+     "low": 968,
+     "high": 1000,
+     "middle": 3.69
+    }
+   },
+   "together, field curve not known": {
+    "quiet": {
+     "low": 941,
+     "high": 1000,
+     "middle": 3.54
+    },
+    "rough": {
+     "low": 941,
+     "high": 1000,
+     "middle": 4.2
+    }
+   }
+  },
+  "hard": {
+   "electric power": {
+    "quiet": {
+     "low": 678,
+     "high": 858,
+     "middle": 6.79
+    },
+    "rough": {
+     "low": 678,
+     "high": 858,
+     "middle": 6.78
+    }
+   },
+   "plain torque value": {
+    "quiet": {
+     "low": 422,
+     "high": 634,
+     "middle": 9.63
+    },
+    "rough": {
+     "low": 405,
+     "high": 619,
+     "middle": 9.78
+    }
+   },
+   "torque value, drive corrects for heat": {
+    "quiet": {
+     "low": 977,
+     "high": 1000,
+     "middle": 4.38
+    },
+    "rough": {
+     "low": 977,
+     "high": 1000,
+     "middle": 4.55
+    }
+   },
+   "torque value and power together": {
+    "quiet": {
+     "low": 968,
+     "high": 1000,
+     "middle": 4.31
+    },
+    "rough": {
+     "low": 968,
+     "high": 1000,
+     "middle": 4.67
+    }
+   },
+   "exact motor forces": {
+    "quiet": {
+     "low": 986,
+     "high": 1000,
+     "middle": 3.96
+    },
+    "rough": {
+     "low": 986,
+     "high": 1000,
+     "middle": 4.12
+    }
+   },
+   "together, field curve not known": {
+    "quiet": {
+     "low": 968,
+     "high": 1000,
+     "middle": 4.31
+    },
+    "rough": {
+     "low": 968,
+     "high": 1000,
+     "middle": 4.67
+    }
+   }
+  },
+  "smooth_october": {
+   "electric power": {
+    "quiet": {
+     "low": 899,
+     "high": 997,
+     "middle": 4.21
+    },
+    "rough": {
+     "low": 905,
+     "high": 999,
+     "middle": 4.68
+    }
+   },
+   "plain torque value": {
+    "quiet": {
+     "low": 261,
+     "high": 467,
+     "middle": 11.8
+    },
+    "rough": {
+     "low": 258,
+     "high": 462,
+     "middle": 12.09
+    }
+   },
+   "torque value, drive corrects for heat": {
+    "quiet": {
+     "low": 961,
+     "high": 1000,
+     "middle": 3.72
+    },
+    "rough": {
+     "low": 961,
+     "high": 1000,
+     "middle": 4.28
+    }
+   },
+   "torque value and power together": {
+    "quiet": {
+     "low": 977,
+     "high": 1000,
+     "middle": 3.4
+    },
+    "rough": {
+     "low": 954,
+     "high": 1000,
+     "middle": 4.21
+    }
+   },
+   "exact motor forces": {
+    "quiet": {
+     "low": 977,
+     "high": 1000,
+     "middle": 2.96
+    },
+    "rough": {
+     "low": 968,
+     "high": 1000,
+     "middle": 3.67
+    }
+   },
+   "together, field curve not known": {
+    "quiet": {
+     "low": 292,
+     "high": 500,
+     "middle": 11.39
+    },
+    "rough": {
+     "low": 284,
+     "high": 492,
+     "middle": 11.64
+    }
+   }
+  },
+  "hard_october": {
+   "electric power": {
+    "quiet": {
+     "low": 682,
+     "high": 862,
+     "middle": 6.97
+    },
+    "rough": {
+     "low": 687,
+     "high": 865,
+     "middle": 6.93
+    }
+   },
+   "plain torque value": {
+    "quiet": {
+     "low": 572,
+     "high": 772,
+     "middle": 8.4
+    },
+    "rough": {
+     "low": 555,
+     "high": 757,
+     "middle": 8.57
+    }
+   },
+   "torque value, drive corrects for heat": {
+    "quiet": {
+     "low": 977,
+     "high": 1000,
+     "middle": 4.42
+    },
+    "rough": {
+     "low": 977,
+     "high": 1000,
+     "middle": 4.54
+    }
+   },
+   "torque value and power together": {
+    "quiet": {
+     "low": 986,
+     "high": 1000,
+     "middle": 4.15
+    },
+    "rough": {
+     "low": 986,
+     "high": 1000,
+     "middle": 4.39
+    }
+   },
+   "exact motor forces": {
+    "quiet": {
+     "low": 986,
+     "high": 1000,
+     "middle": 3.92
+    },
+    "rough": {
+     "low": 986,
+     "high": 1000,
+     "middle": 4.1
+    }
+   },
+   "together, field curve not known": {
+    "quiet": {
+     "low": 525,
+     "high": 731,
+     "middle": 8.39
+    },
+    "rough": {
+     "low": 508,
+     "high": 716,
+     "middle": 8.47
+    }
+   }
+  },
+  "stuck": {
+   "electric power": {
+    "quiet": {
+     "low": 521,
+     "high": 727,
+     "middle": 8.05
+    },
+    "rough": {
+     "low": 471,
+     "high": 681,
+     "middle": 9.03
+    }
+   },
+   "plain torque value": {
+    "quiet": {
+     "low": 696,
+     "high": 872,
+     "middle": 6.93
+    },
+    "rough": {
+     "low": 664,
+     "high": 848,
+     "middle": 7.17
+    }
+   },
+   "torque value, drive corrects for heat": {
+    "quiet": {
+     "low": 986,
+     "high": 1000,
+     "middle": 4.16
+    },
+    "rough": {
+     "low": 928,
+     "high": 1000,
+     "middle": 5.04
+    }
+   },
+   "torque value and power together": {
+    "quiet": {
+     "low": 986,
+     "high": 1000,
+     "middle": 4.17
+    },
+    "rough": {
+     "low": 934,
+     "high": 1000,
+     "middle": 4.98
+    }
+   },
+   "exact motor forces": {
+    "quiet": {
+     "low": 986,
+     "high": 1000,
+     "middle": 3.8
+    },
+    "rough": {
+     "low": 947,
+     "high": 1000,
+     "middle": 4.73
+    }
+   },
+   "together, field curve not known": {
+    "quiet": {
+     "low": 986,
+     "high": 1000,
+     "middle": 4.17
+    },
+    "rough": {
+     "low": 934,
+     "high": 1000,
+     "middle": 4.98
+    }
+   }
+  }
+ }
+}

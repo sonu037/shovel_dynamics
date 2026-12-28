@@ -1,0 +1,16 @@
+  PASS  outcomes in the middle of the predictions are counted as predicted: []
+  PASS  919, 918, 881, 880 shovels: ['enough', 'undecided', 'undecided', 'not enough']
+  PASS  all pass: ['enough', 'enough', 'enough', 'enough']
+  PASS  one bad case is enough to fail: ['not enough', 'enough', 'enough', 'enough']
+  PASS  the worst case is named: (900, ('smooth', 'quiet'), 'undecided')
+  PASS  a what-if case does not count: ['enough', 'enough', 'enough', 'enough']
+  PASS  the motor part alone does not count: ['enough', 'enough', 'enough', 'enough']
+  PASS  two planted misses: ['hard | torque value, drive corrects for heat', 'stuck | plain torque value']
+  PASS  a missing number has not passed: (910, 'undecided')
+  PASS  10 % passes, 10.001 % does not: 999
+  PASS  as hard as a real shovel: 14 and 27 %, 6.9 and 27 %, 14 and 13 %, 29 and 55 %: [[True, True], [False, True], [True, False], [False, False]]
+  PASS  0.9 % is confirmed: [True, True, True, True]
+  PASS  1.1 % in one run; the heat-correcting way does not count in runs with plain drives, looked-at ways never: [True, True, True, False]
+  PASS  58 runs do not confirm: [False, False, True, False]
+  PASS  no run with a drive that corrects for heat: False
+SELF-TEST: PASS

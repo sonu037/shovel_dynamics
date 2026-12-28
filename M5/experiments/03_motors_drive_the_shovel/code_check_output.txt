@@ -1,0 +1,8 @@
+PASS  three times shorter time steps change the digging force by [% of the largest, RMS]: smooth ground 1.5e-08, hard spots 2.4e-07, stuck for 10 seconds 0.015   (allowed 0.05)
+PASS  motor with a given torque, against the audited function [share of the rated values]: smooth ground 2.8e-16, hard spots 2.8e-16, stuck for 10 seconds 2.8e-16   (allowed 0.002)
+PASS  torque value and true heat against the true torque [% of the rated one, RMS]: smooth ground 0.0019, hard spots 0.0037, stuck for 10 seconds 0.0037   (allowed 0.5)
+PASS  the same with the field curve of the October recordings: smooth ground 0.0033, hard spots 0.0059, stuck for 10 seconds 0.0081   (allowed 0.5)
+PASS  exact motor forces and exact model, error of the digging force [%]: smooth ground 0.64, hard spots 1.6, stuck for 10 seconds 3.7   (allowed 4)
+PASS  the ground never pushes the tooth forward, the torque limit holds, the rope pulls, the handle stays inside its travel: 24 of 24 shovels
+PASS  the same start number gives the same numbers again
+CODE CHECK: PASS   38 s
