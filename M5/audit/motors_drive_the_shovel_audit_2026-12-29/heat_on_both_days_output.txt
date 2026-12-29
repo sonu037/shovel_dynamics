@@ -1,0 +1,12 @@
+smooth: rank correlation of the error of the plain torque value (rough signals) with, hoist / crowd: rotor wrong while digging +0.40 / +0.04, rotor wrong at the calibration +0.14 / +0.10, change between the two days +0.54 / +0.06
+   hoist rotor wrong while digging                     0 to 3 %: 61 % of 149 | 3 to 6 %: 60 % of 146 | 6 to 10 %: 51 % of 198 | 10 to 15 %: 28 % of 246 | 15 to 50 %: 25 % of 261
+   hoist rotor changed since the calibration           0 to 3 %: 70 % of 140 | 3 to 6 %: 65 % of 126 | 6 to 10 %: 60 % of 153 | 10 to 15 %: 39 % of 184 | 15 to 50 %: 18 % of 397
+   hoist and crowd rotor changed since the calibration 0 to 3 %: 73 % of 22 | 3 to 6 %: 72 % of 53 | 6 to 10 %: 69 % of 101 | 10 to 15 %: 51 % of 186 | 15 to 50 %: 31 % of 638
+   both rotors right to 5 % on both days: 0 of 0; both rotors the same to 5 % on both days, right or wrong: 34 of 48; hoist rotor right to 5 % on both days: 56 of 62
+   hoist rotor wrong by more than 10 % while digging, but the same (5 %) at the calibration: 51 of 97; hoist rotor right to 5 % while digging, but another one (more than 10 %) at the calibration: 47 of 126
+hard: rank correlation of the error of the plain torque value (rough signals) with, hoist / crowd: rotor wrong while digging +0.48 / +0.03, rotor wrong at the calibration +0.10 / +0.06, change between the two days +0.56 / -0.07
+   hoist rotor wrong while digging                     0 to 3 %: 75 % of 149 | 3 to 6 %: 71 % of 146 | 6 to 10 %: 60 % of 198 | 10 to 15 %: 36 % of 246 | 15 to 50 %: 22 % of 261
+   hoist rotor changed since the calibration           0 to 3 %: 78 % of 140 | 3 to 6 %: 70 % of 126 | 6 to 10 %: 71 % of 153 | 10 to 15 %: 52 % of 184 | 15 to 50 %: 20 % of 397
+   hoist and crowd rotor changed since the calibration 0 to 3 %: 82 % of 22 | 3 to 6 %: 70 % of 53 | 6 to 10 %: 72 % of 101 | 10 to 15 %: 56 % of 186 | 15 to 50 %: 39 % of 638
+   both rotors right to 5 % on both days: 0 of 0; both rotors the same to 5 % on both days, right or wrong: 38 of 48; hoist rotor right to 5 % on both days: 57 of 62
+   hoist rotor wrong by more than 10 % while digging, but the same (5 %) at the calibration: 61 of 97; hoist rotor right to 5 % while digging, but another one (more than 10 %) at the calibration: 73 of 126

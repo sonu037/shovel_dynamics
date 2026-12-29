@@ -1,0 +1,54 @@
+1. Share of shovels that pass in the worst case [%], exact 95 % range: test, trial (start number 89), both
+   drive corrects for heat  smooth, quiet: test 99.2 (98.4 to 99.7) | trial 99.6 (97.8 to 100.0) | both 99.3 (98.6 to 99.7)   chance that 1,000 new shovels reach 919: 1.0000
+   torque value and power   smooth, rough: test 98.6 (97.7 to 99.2) | trial 97.6 (94.8 to 99.1) | both 98.4 (97.5 to 99.0)   chance that 1,000 new shovels reach 919: 1.0000
+   electric power           hard, quiet: test 79.1 (76.4 to 81.6) | trial 76.8 (71.1 to 81.9) | both 78.6 (76.3 to 80.9)   chance that 1,000 new shovels reach 919: 0.0000
+   plain torque value       smooth, rough: test 42.2 (39.1 to 45.3) | trial 38.8 (32.7 to 45.1) | both 41.5 (38.8 to 44.3)   chance that 1,000 new shovels reach 919: 0.0000
+2. All four cases together: share of shovels that pass in every one of them
+   drive corrects for heat  98.7 (97.8 to 99.3)
+   torque value and power   97.6 (96.4 to 98.5)
+   electric power           74.9 (72.1 to 77.6)
+   plain torque value       34.7 (31.7 to 37.7)
+3. Another limit instead of 10 %: worst count of the four cases
+   drive corrects for heat  6 %: 842   7 %: 927   8 %: 963   9 %: 986   9.5 %: 990   10 %: 992   11 %: 996   12 %: 999   15 %: 999
+   torque value and power   6 %: 812   7 %: 912   8 %: 953   9 %: 973   9.5 %: 979   10 %: 986   11 %: 992   12 %: 995   15 %: 998
+   electric power           6 %: 412   7 %: 528   8 %: 648   9 %: 733   9.5 %: 767   10 %: 791   11 %: 838   12 %: 882   15 %: 932
+   plain torque value       6 %: 129   7 %: 198   8 %: 273   9 %: 351   9.5 %: 388   10 %: 422   11 %: 495   12 %: 550   15 %: 728
+4. Shovels whose motion was drawn again (slack rope, handle out of its travel). If all of them had failed with the first motion:
+   smooth  1 shovels, up to 2 motions. drive corrects for heat 991 instead of 992; torque value and power 985 instead of 986; electric power 954 instead of 955; plain torque value 422 instead of 422
+   hard    46 shovels, up to 3 motions. drive corrects for heat 949 instead of 994; torque value and power 941 instead of 987; electric power 754 instead of 791; plain torque value 454 instead of 482
+   stuck   150 shovels, up to 7 motions. drive corrects for heat 824 instead of 970; torque value and power 832 instead of 978; electric power 447 instead of 535; plain torque value 633 instead of 744
+5. Hard spots: does the answer hang on how hard the ground is? (shovels that pass with quiet and with rough signals)
+   all                                                                                          1000 shovels: drive corrects for heat 99 %, torque value and power 99 %, electric power 78 %, plain torque value 48 %
+   crowd motor below 1 Hz for 0 to 2 % of its loaded time                                         12 shovels: drive corrects for heat 100 %, torque value and power 100 %, electric power 100 %, plain torque value 17 %
+   crowd motor below 1 Hz for 2 to 5 % of its loaded time                                         43 shovels: drive corrects for heat 100 %, torque value and power 95 %, electric power 100 %, plain torque value 56 %
+   crowd motor below 1 Hz for 5 to 10 % of its loaded time                                        91 shovels: drive corrects for heat 100 %, torque value and power 99 %, electric power 98 %, plain torque value 48 %
+   crowd motor below 1 Hz for 10 to 20 % of its loaded time                                      106 shovels: drive corrects for heat 100 %, torque value and power 100 %, electric power 97 %, plain torque value 42 %
+   crowd motor below 1 Hz for 20 to 30 % of its loaded time                                       78 shovels: drive corrects for heat 100 %, torque value and power 100 %, electric power 94 %, plain torque value 55 %
+   crowd motor below 1 Hz for 30 to 50 % of its loaded time                                      180 shovels: drive corrects for heat 99 %, torque value and power 100 %, electric power 92 %, plain torque value 53 %
+   crowd motor below 1 Hz for 50 to 70 % of its loaded time                                      303 shovels: drive corrects for heat 99 %, torque value and power 99 %, electric power 71 %, plain torque value 47 %
+   crowd motor below 1 Hz for 70 to 101 % of its loaded time                                     187 shovels: drive corrects for heat 98 %, torque value and power 96 %, electric power 45 %, plain torque value 45 %
+   at the limit like the record or more (hoist 14 %, crowd 27 % of the time)                     119 shovels: drive corrects for heat 100 %, torque value and power 100 %, electric power 72 %, plain torque value 52 %
+   at the limit within half to double of the record, both motors                                 173 shovels: drive corrects for heat 100 %, torque value and power 99 %, electric power 82 %, plain torque value 60 %
+   the same, and the crowd motor slow for less than 10 % of its loaded time                       31 shovels: drive corrects for heat 100 %, torque value and power 97 %, electric power 97 %, plain torque value 58 %
+   the same, slow for less than 20 %                                                              50 shovels: drive corrects for heat 100 %, torque value and power 98 %, electric power 98 %, plain torque value 58 %
+   rank correlation with the error of the electric power (rough): hoist at the limit +0.04, crowd at the limit +0.09, hoist slow +0.19, crowd slow +0.64
+   10/50/90 % of the shovels: hoist at the limit 0/24/32 %, crowd at the limit 1/15/30 %, hoist below 1 Hz 0/4/13 %, crowd below 1 Hz 7/48/78 % of the loaded time (record: 14, 27, 6, 2 %, the last two below 40 rpm)
+6. How well must a drive know the rotor resistance? The plain torque value, by the larger error of the two motors (both errors are drawn between -20 and +20 %)
+   smooth 0 to 4 %: 27 of 42 | 4 to 7 %: 59 of 89 | 7 to 10 %: 62 of 110 | 10 to 13 %: 63 of 159 | 13 to 16 %: 83 of 225 | 16 to 20 %: 128 of 375   (rough signals)
+          by motor: hoist and crowd within 5 % 62 % of 69, hoist within 5 %, crowd beyond 10 % 60 % of 120, hoist beyond 10 %, crowd within 5 % 30 % of 116, both beyond 10 % 27 % of 261
+   hard   0 to 4 %: 30 of 42 | 4 to 7 %: 68 of 89 | 7 to 10 %: 74 of 110 | 10 to 13 %: 83 of 159 | 13 to 16 %: 99 of 225 | 16 to 20 %: 128 of 375   (rough signals)
+          by motor: hoist and crowd within 5 % 74 % of 69, hoist within 5 %, crowd beyond 10 % 71 % of 120, hoist beyond 10 %, crowd within 5 % 28 % of 116, both beyond 10 % 32 % of 261
+7. The heat that is worked out from torque value and power / the true one, hard spots, rough signals
+   hoist: 5, 50, 95 % 0.972, 1.002, 1.034; more than 10 % wrong in 0 shovels, of these pass 0; largest 7 %
+   crowd: 5, 50, 95 % 0.972, 1.021, 1.132; more than 10 % wrong in 93 shovels, of these pass 84; largest 40 %
+8. In pairs, hard spots, rough signals: shovels that pass only with the first way / only with the second
+   drive corrects for heat against torque value and power: 13 / 6
+   drive corrects for heat against electric power: 200 / 3
+   torque value and power against electric power: 197 / 7
+   electric power against plain torque value: 402 / 87
+9. The rule: chance of the answer "enough" when a way really passes this share of shovels in every one of the four cases (cases independent / always the same shovels)
+   88 %: 0.000 / 0.000; "not enough" 0.944 / 0.514
+   90 %: 0.000 / 0.023; "not enough" 0.085 / 0.022
+   92 %: 0.110 / 0.576; "not enough" 0.000 / 0.000
+   94 %: 0.988 / 0.997; "not enough" 0.000 / 0.000
+   96 %: 1.000 / 1.000; "not enough" 0.000 / 0.000

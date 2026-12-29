@@ -1,0 +1,29 @@
+59 shovels. As in the test: largest difference to the saved errors of the MATLAB runs 0.0e+00 % (610 errors); torque value of a heat-correcting drive worked out on the plain run instead of its own run: at most 0.998 % away (10 shovels)
+
+Shovels that pass, quiet / rough (middle error with rough signals)
+                                                                          corrects for heat*                together          electric power      plain torque value
+as in the test                                                               58 / 58 (4.7 %)         59 / 59 (4.8 %)         52 / 53 (6.7 %)         33 / 33 (9.0 %)   heat, hoist and crowd, worked out / true, middle 1.01 1.01
+iron loss 1 % of the rated power                                                           .         59 / 59 (5.1 %)         50 / 52 (6.8 %)                       .   heat, hoist and crowd, worked out / true, middle 1.02 1.01
+iron loss 2 %                                                                              .         59 / 59 (5.3 %)         48 / 48 (7.4 %)                       .   heat, hoist and crowd, worked out / true, middle 1.03 1.02
+stator cold when the rotor is hot, and the other way round                                 .         59 / 59 (5.0 %)         50 / 50 (6.4 %)                       .   heat, hoist and crowd, worked out / true, middle 1.01 1.01
+voltage and current three times as wrong (1.5 and 3 %)                                     .         53 / 51 (5.9 %)         52 / 50 (6.6 %)                       .   heat, hoist and crowd, worked out / true, middle 1.00 1.01
+power 0.033 s later than the torque value (one reading)                                    .         59 / 59 (4.9 %)         52 / 53 (6.6 %)                       .   heat, hoist and crowd, worked out / true, middle 1.01 1.00
+power 0.1 s later                                                                          .         55 / 55 (5.7 %)         48 / 48 (7.6 %)                       .   heat, hoist and crowd, worked out / true, middle 1.03 0.97
+power 0.25 s later                                                                         .         38 / 39 (7.9 %)        19 / 17 (11.0 %)                       .   heat, hoist and crowd, worked out / true, middle 1.05 0.84
+field current 5 % wrong                                                                    .         58 / 58 (4.9 %)                       .                       .   heat, hoist and crowd, worked out / true, middle 1.01 1.02
+field current 10 % wrong                                                                   .         57 / 57 (5.5 %)                       .                       .   heat, hoist and crowd, worked out / true, middle 1.01 1.02
+magnetising current of the settings 5 % wrong in our calculation                           .         59 / 59 (4.8 %)                       .                       .   heat, hoist and crowd, worked out / true, middle 1.01 1.02
+heat correction 6 % wrong instead of 3 %                                     55 / 54 (5.6 %)                       .                       .                       .
+heat correction 10 % wrong                                                   45 / 44 (6.7 %)                       .                       .                       .
+heat correction 15 % wrong                                                   35 / 34 (9.1 %)                       .                       .                       .
+true field curve as in October, the drive knows it                           58 / 57 (4.8 %)                       .                       .                       .
+true field curve as in October, the drive does not know it                   58 / 56 (5.6 %)                       .                       .                       .
+* on the motion of the plain run; ".": not touched by the change
+
+Error at the worst moment while digging, rough signals, % of the largest digging force (middle shovel; 9 of 10 stay below), and how much too low the largest force is read
+   torque value, drive corrects for heat      28 %,   47 %   largest force too low by  4.1 % (9 of 10 below 13.4 %)
+   torque value and power together            28 %,   47 %   largest force too low by  3.2 % (9 of 10 below 13.7 %)
+   electric power                             29 %,   48 %   largest force too low by  3.9 % (9 of 10 below 12.8 %)
+   plain torque value                         33 %,   48 %   largest force too low by  3.9 % (9 of 10 below 23.2 %)
+   exact motor forces                         29 %,   47 %   largest force too low by  3.4 % (9 of 10 below 12.1 %)
+290 s

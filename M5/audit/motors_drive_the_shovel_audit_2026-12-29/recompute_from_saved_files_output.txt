@@ -1,0 +1,38 @@
+1. Files and time
+  PASS  48 locked files unchanged by checksum
+  PASS  the same files in the lock commit and today
+  PASS  no result in the lock commit
+  PASS  the imported scripts and the Simscape model are the same as in the lock commit   20 files; 7 of them are also in the list of locked files
+     lock commit 2026-12-29T06:48:36+00:00 | first start in the log of the Python run 06:50:31
+2. The 1,000 shovels
+  PASS  smooth: 1,000 different shovels, none failed, all errors are numbers
+  PASS  hard: 1,000 different shovels, none failed, all errors are numbers
+  PASS  smooth_october: 1,000 different shovels, none failed, all errors are numbers
+  PASS  hard_october: 1,000 different shovels, none failed, all errors are numbers
+  PASS  stuck: 1,000 different shovels, none failed, all errors are numbers
+  PASS  the same shovels in all five cases (all sizes, heat and limits)
+  PASS  motions drawn again 1, 46, 2, 44, 150   {'smooth': 1, 'hard': 46, 'smooth_october': 2, 'hard_october': 44, 'stuck': 150}
+  PASS  all 60 counts of answers.txt
+  PASS  all 60 counts inside the predicted ranges
+3. The rule
+  PASS  919 is the first count whose exact 95 % range lies above 90 %, 880 the last one below
+  PASS  worst of the four cases and answers   {'torque value, drive corrects for heat': (992, 'enough'), 'torque value and power together': (986, 'enough'), 'electric power': (791, 'not enough'), 'plain torque value': (422, 'not enough')}
+  PASS  first table   4 pieces of text of results.md
+  PASS  table of the three extra cases   5 pieces of text of results.md
+4. Middle shovels, work of the motors, why
+  PASS  middle errors, rough signals   5 pieces of text of results.md
+  PASS  work of the motors   3 pieces of text of results.md
+     middle largest digging force 1099 kN
+  PASS  why the two ways fail   4 pieces of text of results.md
+     heat worked out / true - 1, 5 to 95 % of the shovels: [[[-2.7, 3.4], [-2.6, 3.8]], [[-2.8, 3.4], [-2.8, 13.2]]] [quiet, rough][hoist, crowd] %; largest [[6.5, 8.5], [6.5, 40.5]]
+5. MATLAB against Python
+  PASS  59 plain runs (0 to 58) and 10 with heat correction (0 to 9)
+  PASS  the Python errors are those of the 1,000 shovels
+  PASS  largest difference at most 1 % for every way   {'electric power': 0.0244, 'plain torque value': 0.0099, 'torque value, drive corrects for heat': 0.0059, 'torque value and power together': 0.0303, 'exact motor forces': 0.0312, 'together, field curve not known': 0.0303}
+  PASS  table of the MATLAB runs   4 pieces of text of results.md
+  PASS  the same shovels pass in both programs
+  PASS  69 raw files, checksums as in the comparison and in the list
+  PASS  largest digging force of the plain runs as in Python   at most 0.01 kN apart
+     smallest rope pull after 10 s 165.3 kN
+
+27 of 27 checks pass
