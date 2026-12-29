@@ -3430,6 +3430,25 @@ not deleted, with the supersession recorded in place.
 **Next step:** Milestone 5, as agreed on 27 December. Plan first; any run needs Suhail's yes.
 
 ---
+## 2026-12-29 (Phase 3, M5) — Can the digging force be read when the motors really drive the shovel?
+
+**What was done:**
+- Plan with a rule fixed before the run, approved by Suhail (card, 28 December, 16:26 UTC). Locked in `f9cc219` and public on GitHub before the first calculation.
+- For the first time the motors drive the shovel: stretching rope, speed control, torque and power limit, warm rotor, ground that pushes back, hard spots. 1,000 random shovels in Python in five cases, the first 59 again in Simscape with plain drives and 10 with drives that correct for heat.
+- Judged by the locked script: all checks pass, 30 of 30 rows of predictions hold. Separate code gives the same numbers.
+
+**Key result:** (simulation, `M5/experiments/03_motors_drive_the_shovel/results.md`)
+- The motor signal has to be corrected for the heat of the motor. Enough: the torque value of a drive that corrects for heat (992 of 1,000, 919 needed), and the torque value together with the electric power, from which the heat is worked out (986).
+- Not enough: the electric power alone (791, the crowd motor almost stands still in hard ground) and the plain torque value alone (422, heat).
+- MATLAB and Python differ by at most 0.03 % of the largest digging force (1 % allowed).
+
+**Decisions & why:** the October recordings are used only as a "what if", because they hold one current and no speed or torque. The way "together" needs the field curve of the real motor (448 with a wrong curve).
+
+**Limits:** the hard spots are assumed and adjusted to one published record of another machine; our crowd motor is slow far more often than in that record, which is hard on the electric power. No data sheet of our motors. Same author and same physics in both programs.
+
+**Next step:** audit of this test, then the question to Suhail about closing Milestone 5.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

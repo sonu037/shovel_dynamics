@@ -93,6 +93,10 @@ FIG_RULES = [
      "Drawn from the run files (not in git, checksums in the folder) and the table of random shovels; no log of plotted values."),
     ("M5/experiments/02_which_calibration/results/", "M5/experiments/02_which_calibration/draw_results.py", "from-data",
      "Drawn from random_shovels_start202612271441.json and simscape_shovel.json in the same folder."),
+    ("M5/experiments/03_motors_drive_the_shovel/results/figure_5", "M5/experiments/03_motors_drive_the_shovel/look_at_why.py", "from-data",
+     "Written after the lock, explains the result. Drawn from shovels_hard.npz in the same folder; tables in why_output.txt."),
+    ("M5/experiments/03_motors_drive_the_shovel/results/", "M5/experiments/03_motors_drive_the_shovel/draw_results.py", "from-data",
+     "Drawn from the shovels_*.npz files and matlab_against_python.npz in the same folder; figure 2 calculates one shovel again."),
     ("papers/paper2_electromechanical_drive/figures/", "M5/scripts/generate_paper2_figures.m", "unverified", "M5 is a frozen draft model."),
 ]
 
