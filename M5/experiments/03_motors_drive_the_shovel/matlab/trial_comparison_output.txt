@@ -1,0 +1,13 @@
+Trial before the lock, 29 December 2026: three trial shovels (start number 91) in MATLAB Online at commit 5ec50e9, three runs with plain drives and one with drives that correct for heat. Not part of the test.
+4 runs with start 91. Largest difference of the signals (RMS): handle angle [degree] 7.5e-05 (1.4e-05), crowd travel [mm] 0.0011 (0.00027), rope force [kN] 0.02 (0.0013), hoist motor force [kN] 0.017 (0.0019), crowd motor force [kN] 0.0057 (0.00054), digging force, x [kN] 0.021 (0.00047), digging force, y [kN] 0.038 (0.00076), slip of the hoist motor [%] 2.6e-05 (2.8e-06), slip of the crowd motor [%] 8.9e-06 (8.8e-07)
+   plain drives, 3 runs: electric power 0.0036 %, plain torque value 0.0004 %, torque value and power together 0.0026 %, exact motor forces 0.0009 %, together, field curve not known 0.0026 %
+   drives that correct for heat, 1 runs: torque value, drive corrects for heat 0.0000 %
+2 s
+   simulated 74 s in 137 s
+MACHINE CHECKS: PASS
+   simulated 74 s in 139 s
+MACHINE CHECKS: PASS
+   simulated 74 s in 139 s
+   simulated 74 s in 142 s
+MACHINE CHECKS: PASS
+4 runs (3 with plain drives), machine checks pass in 4. Saved /MATLAB Drive/motor_driven_trial/matlab_shovels_60_per_second.mat

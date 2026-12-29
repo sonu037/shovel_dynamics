@@ -60,9 +60,9 @@ function run_motor_driven_shovels(varargin)
     if ~same && isempty(trial), error('run:lock', 'The locked files do not match or are not listed.'); end
 
     if isempty(trial), shovels = load(fullfile(here, 'shovels_for_matlab.mat')); else, shovels = load(trial); end
+    if short, list = [1 2]; stop_time = 14; else, stop_time = shovels.end_time; end
     N = size(shovels.sizes, 1); assert((N == 59 || ~isempty(trial)) && all(ismember(list, 1:N)), 'run:list', 'Wrong list of shovels.');
     if p.Results.Collect, collect(outDir, commit, shovels, kinds); return; end
-    if short, list = [1 2]; stop_time = 14; else, stop_time = shovels.end_time; end
     if ~check_functions(shovels), error('run:shovels', 'MATLAB and Python do not have the same shovels.'); end
     model_md5 = file_md5(file);
 

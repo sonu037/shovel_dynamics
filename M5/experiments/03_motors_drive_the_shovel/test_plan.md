@@ -1,7 +1,7 @@
 # Test plan: can the digging force still be read when the motors really drive the shovel?
 
 Approved by Suhail on 28 December 2026, 16:26 UTC. The start number of the random draw is that minute: **202612281626**. This file is the approved plan
-(https://claude.ai/artifact/83bZfLihVEXQHrxe7GV9ER) together with what was fixed while the scripts were written. Everything here is locked before the first calculation of the test.
+(https://claude.ai/artifact/83bZfLihVEXQHrxe7GV9ER) together with what was fixed while the scripts were written. Everything here is locked before the first calculation of the test. Suhail allowed the scripts on public GitHub on 29 December 2026, 06:21 UTC.
 
 ## 1. Goal
 
@@ -83,7 +83,7 @@ and Python gives the same errors for them again; the machine checks in MATLAB pa
 
 `draw_results.py` draws the figures from the saved files; it changes no answer. `check_with_separate_code.py` (1) solves the digging run with its motors again, with another form of the equations and another solver, for the first 40 shovels on ground with hard spots, and the first 20 on the two others; allowed: 0.05 % of the largest force (RMS);
 (2) calculates every error of the four judged ways again, for all 1,000 shovels and for the MATLAB runs; allowed: 0.05 % for 99 % of the errors, and at most 2 shovels that pass more or fewer.
-`code_check.py` and `judge_answers.py --self-test` were run before the lock (`code_check_output.txt`, `self_test_output.txt`). `matlab/check_functions.m` compares the MATLAB functions with Python; tried in Octave before the lock (`matlab/check_functions_output.txt`). `matlab/trial_shovels_for_matlab.mat` holds three trial shovels (start number 91) for the trial in MATLAB before the lock; they are not part of the test.
+`code_check.py` and `judge_answers.py --self-test` were run before the lock (`code_check_output.txt`, `self_test_output.txt`). `matlab/check_functions.m` compares the MATLAB functions with Python; tried in Octave before the lock (`matlab/check_functions_output.txt`). `matlab/trial_shovels_for_matlab.mat` holds three trial shovels (start number 91) for the trial in MATLAB before the lock; they are not part of the test. Three plain runs and one with heat-correcting drives passed every machine check there, and the errors differed from Python by at most 0.004 % (`matlab/trial_comparison_output.txt`).
 
 The Python part may be judged before the MATLAB runs are finished (`--without-matlab`). It is then not confirmed.
 
