@@ -1,0 +1,6 @@
+2026-12-29 13:11:17 UTC: compare_matlab_with_python.py
+69 runs with start 202612281626. Largest difference of the signals (RMS): handle angle [degree] 0.00015 (3.1e-05), crowd travel [mm] 0.013 (0.0028), rope force [kN] 0.39 (0.027), hoist motor force [kN] 0.32 (0.025), crowd motor force [kN] 0.043 (0.0034), digging force, x [kN] 0.087 (0.0053), digging force, y [kN] 0.34 (0.022), slip of the hoist motor [%] 0.00034 (2.7e-05), slip of the crowd motor [%] 4.4e-05 (3.9e-06)
+   plain drives, 59 runs: electric power 0.0244 %, plain torque value 0.0099 %, torque value and power together 0.0303 %, exact motor forces 0.0312 %, together, field curve not known 0.0303 %
+   drives that correct for heat, 10 runs: torque value, drive corrects for heat 0.0059 %
+61 s
+exit 0, 13:12:27 UTC

@@ -1,0 +1,138 @@
+Motor-driven shovels in Simscape. 2026-12-29 09:24:38 UTC, MATLAB 26.2.0.3468271 (R2026b) Update 2
+Commit f9cc21901c02f18e8fffcf35b94abe04b3413f4b, clean 1, short trial 0
+Locked files: 48 listed -> PASS
+59 shovels, MATLAB functions against Python: settings 3.2e-13, speed control 2.3e-13, motor currents and fields 2.0e-14, forces 1.7e-14 of the largest -> PASS
+Function text, solver and empty model workspace -> PASS
+   shovel 1  gravity [m/s^2]                  [0 -9.80665 0]                       -> PASS
+   shovel 1  handle and dipper mass [kg]      55901.08                             -> PASS
+   shovel 1  centre of mass [m]               [0 0.049131899 -1.1394779]           -> PASS
+   shovel 1  inertia [kg m^2]                 [266817.9 266817.9 266817.9]         -> PASS
+   shovel 1  saddle damping [N m s/rad]       3464.7336                            -> PASS
+   shovel 1  crowd damping [N s/m]            1495.6162                            -> PASS
+   shovel 1  saddle friction [N m]            -403.24496                           -> PASS
+   shovel 1  crowd friction [N]               -453.9343                            -> PASS
+   shovel 1  saddle friction speed scale      1000                                 -> PASS
+   shovel 1  crowd friction speed scale       1000                                 -> PASS
+   shovel 1  sheave centre [m]                [6.5124535 6.5124535 0]              -> PASS
+   shovel 1  sheave radius [m]                0.80561712                           -> PASS
+   shovel 1  pinion radius [m]                0.30173425                           -> PASS
+   shovel 1  rack line above the shaft [m]    [0 0.30173425 -7.05367]              -> PASS
+   shovel 1  bail [m]                         [0 0.67642063 1.5]                   -> PASS
+   shovel 1  hoist drive inertia [kg m^2]     [52751.831 52751.831 52751.831]      -> PASS
+   shovel 1  crowd drive inertia [kg m^2]     [12337.312 12337.312 12337.312]      -> PASS
+   shovel 1  hoist losses                     0.071548953                          -> PASS
+   shovel 1  crowd losses                     0.092050748                          -> PASS
+   shovel 1  hoist control, position          2353275                              -> PASS
+   shovel 1  crowd control, position          4785276.9                            -> PASS
+   shovel 1  hoist control, speed             941310.02                            -> PASS
+   shovel 1  crowd control, speed             1914110.7                            -> PASS
+   shovel 1  hoist control, sum               2941593.8                            -> PASS
+   shovel 1  crowd control, sum               5981596.1                            -> PASS
+   shovel 1  drum radius on the cable [m]     0.985                                -> PASS
+   shovel 1  force to drum torque [m]         0.985                                -> PASS
+   shovel 1  force to pinion torque [m]       -0.30173425                          -> PASS
+   shovel 1  rope stiffness [N m/rad]         12976795                             -> PASS
+   shovel 1  rope damping [N m s/rad]         49527.079                            -> PASS
+   shovel 1  start angle [rad]                -0.3489714                           -> PASS
+   shovel 1  start crowd position [m]         7.8962995                            -> PASS
+Values in the model equal the drawn shovels, 10 shovels -> PASS
+rope_rack_shovel/Load at contact point holds its new function, in memory -> PASS
+rope_rack_shovel/Drive references holds its new function, in memory -> PASS
+rope_rack_shovel/Hoist drive/Motor and drive holds its new function, in memory -> PASS
+rope_rack_shovel/Hoist drive holds the motor and its drive, in memory -> PASS
+rope_rack_shovel/Crowd drive/Motor and drive holds its new function, in memory -> PASS
+rope_rack_shovel/Crowd drive holds the motor and its drive, in memory -> PASS
+Every port of the changed blocks is connected -> PASS
+
+=== Shovel 1 (number 0 of the Python test), corrected drives, largest digging force in Python 1232 kN ===
+   simulated 74 s in 141 s
+   rope       drum travel error 1.19e-13 m, pull direction error 4.01e-07 deg -> PASS
+   rack       crowd travel error 5.40e-15 m -> PASS
+   energy     largest error 1.45e-05 of the swing of stored energy -> PASS
+   range      rope force 296.0 to 1898.9 kN, bail station 8.8139 to 10.0167 m -> PASS
+   load       force error 7.12e-08 N, contact point error 0.00e+00 m, moment error 6.98e-10 N m -> PASS
+   saved /MATLAB Drive/motor_driven_runs/shovel_001_corrected.mat
+
+=== Shovel 2 (number 1 of the Python test), corrected drives, largest digging force in Python 883 kN ===
+   simulated 74 s in 144 s
+   rope       drum travel error 1.26e-13 m, pull direction error 4.43e-07 deg -> PASS
+   rack       crowd travel error 4.33e-15 m -> PASS
+   energy     largest error 2.03e-05 of the swing of stored energy -> PASS
+   range      rope force 266.3 to 1482.2 kN, bail station 8.6891 to 10.2294 m -> PASS
+   load       force error 7.42e-08 N, contact point error 0.00e+00 m, moment error 6.98e-10 N m -> PASS
+   saved /MATLAB Drive/motor_driven_runs/shovel_002_corrected.mat
+
+=== Shovel 3 (number 2 of the Python test), corrected drives, largest digging force in Python 609 kN ===
+   simulated 74 s in 137 s
+   rope       drum travel error 1.20e-13 m, pull direction error 5.82e-07 deg -> PASS
+   rack       crowd travel error 5.36e-15 m -> PASS
+   energy     largest error 6.88e-06 of the swing of stored energy -> PASS
+   range      rope force 223.2 to 1207.7 kN, bail station 8.5676 to 10.2917 m -> PASS
+   load       force error 2.99e-08 N, contact point error 0.00e+00 m, moment error 6.98e-10 N m -> PASS
+   saved /MATLAB Drive/motor_driven_runs/shovel_003_corrected.mat
+
+=== Shovel 4 (number 3 of the Python test), corrected drives, largest digging force in Python 1429 kN ===
+   simulated 74 s in 135 s
+   rope       drum travel error 1.39e-13 m, pull direction error 5.54e-07 deg -> PASS
+   rack       crowd travel error 4.22e-15 m -> PASS
+   energy     largest error 2.28e-05 of the swing of stored energy -> PASS
+   range      rope force 280.0 to 2436.8 kN, bail station 8.6554 to 10.3219 m -> PASS
+   load       force error 1.27e-07 N, contact point error 0.00e+00 m, moment error 1.40e-09 N m -> PASS
+   saved /MATLAB Drive/motor_driven_runs/shovel_004_corrected.mat
+
+=== Shovel 5 (number 4 of the Python test), corrected drives, largest digging force in Python 1090 kN ===
+   simulated 74 s in 145 s
+   rope       drum travel error 1.31e-13 m, pull direction error 5.09e-07 deg -> PASS
+   rack       crowd travel error 4.94e-15 m -> PASS
+   energy     largest error 2.53e-05 of the swing of stored energy -> PASS
+   range      rope force 208.3 to 1250.0 kN, bail station 8.6544 to 10.6078 m -> PASS
+   load       force error 9.07e-08 N, contact point error 0.00e+00 m, moment error 6.98e-10 N m -> PASS
+   saved /MATLAB Drive/motor_driven_runs/shovel_005_corrected.mat
+
+=== Shovel 6 (number 5 of the Python test), corrected drives, largest digging force in Python 663 kN ===
+   simulated 74 s in 143 s
+   rope       drum travel error 1.25e-13 m, pull direction error 7.37e-07 deg -> PASS
+   rack       crowd travel error 5.00e-15 m -> PASS
+   energy     largest error 6.29e-06 of the swing of stored energy -> PASS
+   range      rope force 295.0 to 1372.4 kN, bail station 8.5180 to 9.9848 m -> PASS
+   load       force error 5.47e-08 N, contact point error 0.00e+00 m, moment error 6.98e-10 N m -> PASS
+   saved /MATLAB Drive/motor_driven_runs/shovel_006_corrected.mat
+
+=== Shovel 7 (number 6 of the Python test), corrected drives, largest digging force in Python 935 kN ===
+   simulated 74 s in 160 s
+   rope       drum travel error 1.16e-13 m, pull direction error 5.16e-07 deg -> PASS
+   rack       crowd travel error 5.77e-15 m -> PASS
+   energy     largest error 7.98e-06 of the swing of stored energy -> PASS
+   range      rope force 266.2 to 1358.1 kN, bail station 8.7917 to 10.4374 m -> PASS
+   load       force error 9.37e-08 N, contact point error 0.00e+00 m, moment error 6.98e-10 N m -> PASS
+   saved /MATLAB Drive/motor_driven_runs/shovel_007_corrected.mat
+
+=== Shovel 8 (number 7 of the Python test), corrected drives, largest digging force in Python 1301 kN ===
+   simulated 74 s in 146 s
+   rope       drum travel error 1.28e-13 m, pull direction error 5.97e-07 deg -> PASS
+   rack       crowd travel error 5.33e-15 m -> PASS
+   energy     largest error 3.86e-05 of the swing of stored energy -> PASS
+   range      rope force 240.8 to 1857.6 kN, bail station 8.5532 to 10.2987 m -> PASS
+   load       force error 9.50e-08 N, contact point error 0.00e+00 m, moment error 9.31e-10 N m -> PASS
+   saved /MATLAB Drive/motor_driven_runs/shovel_008_corrected.mat
+
+=== Shovel 9 (number 8 of the Python test), corrected drives, largest digging force in Python 1175 kN ===
+   simulated 74 s in 146 s
+   rope       drum travel error 1.32e-13 m, pull direction error 4.66e-07 deg -> PASS
+   rack       crowd travel error 5.55e-15 m -> PASS
+   energy     largest error 8.62e-06 of the swing of stored energy -> PASS
+   range      rope force 325.2 to 1426.5 kN, bail station 8.9408 to 10.3362 m -> PASS
+   load       force error 6.22e-08 N, contact point error 0.00e+00 m, moment error 6.98e-10 N m -> PASS
+   saved /MATLAB Drive/motor_driven_runs/shovel_009_corrected.mat
+
+=== Shovel 10 (number 9 of the Python test), corrected drives, largest digging force in Python 1001 kN ===
+   simulated 74 s in 149 s
+   rope       drum travel error 1.25e-13 m, pull direction error 4.50e-07 deg -> PASS
+   rack       crowd travel error 5.44e-15 m -> PASS
+   energy     largest error 8.58e-06 of the swing of stored energy -> PASS
+   range      rope force 234.2 to 1296.5 kN, bail station 8.5491 to 9.9247 m -> PASS
+   load       force error 5.30e-08 N, contact point error 0.00e+00 m, moment error 6.98e-10 N m -> PASS
+   saved /MATLAB Drive/motor_driven_runs/shovel_010_corrected.mat
+
+The model file on disk is unchanged -> PASS
+MACHINE CHECKS: PASS

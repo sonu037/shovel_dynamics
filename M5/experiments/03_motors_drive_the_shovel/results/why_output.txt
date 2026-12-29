@@ -1,0 +1,24 @@
+smooth: crowd motor below 1 Hz, share of its loaded time. Shovels that pass with quiet and with rough signals [%]: electric power, plain torque value, torque value, drive corrects for heat, torque value and power together
+     0 to  10 %:  849 shovels    95.1   40.3   99.3   98.4
+    10 to  30 %:  133 shovels    96.2   45.1   98.5  100.0
+    30 to  50 %:   13 shovels    84.6   53.8  100.0  100.0
+    50 to  70 %:    3 shovels   100.0  100.0  100.0  100.0
+    70 to 100 %:    2 shovels   100.0   50.0  100.0  100.0
+smooth: hoist motor: rotor resistance away from the value that the drive uses. Shovels that pass with quiet and with rough signals [%]: electric power, plain torque value, torque value, drive corrects for heat, torque value and power together
+     0 to   3 %:  149 shovels    97.3   61.1   98.7   99.3
+     3 to   6 %:  146 shovels    97.9   59.6  100.0   97.9
+     6 to  10 %:  198 shovels    97.0   51.0  100.0   99.0
+    10 to  15 %:  246 shovels    93.9   28.0   99.2   98.4
+    15 to  21 %:  261 shovels    92.0   24.9   98.5   98.5
+hard: crowd motor below 1 Hz, share of its loaded time. Shovels that pass with quiet and with rough signals [%]: electric power, plain torque value, torque value, drive corrects for heat, torque value and power together
+     0 to  10 %:  146 shovels    98.6   47.9  100.0   97.9
+    10 to  30 %:  184 shovels    95.7   47.8  100.0  100.0
+    30 to  50 %:  180 shovels    91.7   52.8   99.4  100.0
+    50 to  70 %:  303 shovels    71.3   47.2   99.3   99.0
+    70 to 100 %:  187 shovels    44.9   44.9   98.4   96.3
+hard: hoist motor: rotor resistance away from the value that the drive uses. Shovels that pass with quiet and with rough signals [%]: electric power, plain torque value, torque value, drive corrects for heat, torque value and power together
+     0 to   3 %:  149 shovels    80.5   75.2  100.0  100.0
+     3 to   6 %:  146 shovels    80.8   70.5   99.3   98.6
+     6 to  10 %:  198 shovels    79.3   60.1  100.0   98.5
+    10 to  15 %:  246 shovels    76.0   36.2   98.8   98.4
+    15 to  21 %:  261 shovels    77.8   21.8   99.2   98.5

@@ -1,0 +1,5 @@
+Motor-driven shovels in Simscape. 2026-12-29 09:54:40 UTC, MATLAB 26.2.0.3468271 (R2026b) Update 2
+Commit f9cc21901c02f18e8fffcf35b94abe04b3413f4b, clean 1, short trial 0
+Locked files: 48 listed -> PASS
+69 runs (59 with plain drives), machine checks pass in 69. Saved /MATLAB Drive/motor_driven_runs/matlab_shovels_60_per_second.mat
+MD5 636aa9cee7dfd21a9741a1db17f88915

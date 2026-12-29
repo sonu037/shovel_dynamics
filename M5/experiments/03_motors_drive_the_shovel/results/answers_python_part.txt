@@ -1,0 +1,90 @@
+A. Checks of section 7
+  PASS  locked files               48 files, changed: none
+  PASS  shovels, smooth            1000 drawn, 1000 different ones, 0 failed
+  PASS  table, smooth              (1000, 6, 3, 2), 0 without a number
+  PASS  shovels, hard              1000 drawn, 1000 different ones, 0 failed
+  PASS  table, hard                (1000, 6, 3, 2), 0 without a number
+  PASS  shovels, smooth_october    1000 drawn, 1000 different ones, 0 failed
+  PASS  table, smooth_october      (1000, 6, 3, 2), 0 without a number
+  PASS  shovels, hard_october      1000 drawn, 1000 different ones, 0 failed
+  PASS  table, hard_october        (1000, 6, 3, 2), 0 without a number
+  PASS  shovels, stuck             1000 drawn, 1000 different ones, 0 failed
+  PASS  table, stuck               (1000, 6, 3, 2), 0 without a number
+  PASS  same shovels on both       1000 shovels, 16 sizes each
+
+B. Predictions of section 6: shovels that pass (prediction)
+  holds   smooth         electric power                         quiet   955 (899 to 997)   rough   956 (905 to 999)
+  holds   smooth         plain torque value                     quiet   438 (296 to 504)   rough   422 (284 to 492)
+  holds   smooth         torque value, drive corrects for heat  quiet   992 (977 to 1000)   rough   995 (977 to 1000)
+  holds   smooth         torque value and power together        quiet   991 (941 to 1000)   rough   986 (941 to 1000)
+  holds   smooth         exact motor forces                     quiet  1000 (977 to 1000)   rough   998 (968 to 1000)
+  holds   smooth         together, field curve not known        quiet   991 (941 to 1000)   rough   986 (941 to 1000)
+  holds   hard           electric power                         quiet   791 (678 to 858)   rough   797 (678 to 858)
+  holds   hard           plain torque value                     quiet   492 (422 to 634)   rough   482 (405 to 619)
+  holds   hard           torque value, drive corrects for heat  quiet   995 (977 to 1000)   rough   994 (977 to 1000)
+  holds   hard           torque value and power together        quiet   995 (968 to 1000)   rough   987 (968 to 1000)
+  holds   hard           exact motor forces                     quiet  1000 (986 to 1000)   rough  1000 (986 to 1000)
+  holds   hard           together, field curve not known        quiet   995 (968 to 1000)   rough   987 (968 to 1000)
+  holds   smooth_october electric power                         quiet   954 (899 to 997)   rough   955 (905 to 999)
+  holds   smooth_october plain torque value                     quiet   416 (261 to 467)   rough   388 (258 to 462)
+  holds   smooth_october torque value, drive corrects for heat  quiet   991 (961 to 1000)   rough   990 (961 to 1000)
+  holds   smooth_october torque value and power together        quiet  1000 (977 to 1000)   rough   998 (954 to 1000)
+  holds   smooth_october exact motor forces                     quiet  1000 (977 to 1000)   rough   998 (968 to 1000)
+  holds   smooth_october together, field curve not known        quiet   466 (292 to 500)   rough   448 (284 to 492)
+  holds   hard_october   electric power                         quiet   772 (682 to 862)   rough   764 (687 to 865)
+  holds   hard_october   plain torque value                     quiet   684 (572 to 772)   rough   673 (555 to 757)
+  holds   hard_october   torque value, drive corrects for heat  quiet   993 (977 to 1000)   rough   992 (977 to 1000)
+  holds   hard_october   torque value and power together        quiet   998 (986 to 1000)   rough   997 (986 to 1000)
+  holds   hard_october   exact motor forces                     quiet  1000 (986 to 1000)   rough  1000 (986 to 1000)
+  holds   hard_october   together, field curve not known        quiet   644 (525 to 731)   rough   639 (508 to 716)
+  holds   stuck          electric power                         quiet   571 (521 to 727)   rough   535 (471 to 681)
+  holds   stuck          plain torque value                     quiet   765 (696 to 872)   rough   744 (664 to 848)
+  holds   stuck          torque value, drive corrects for heat  quiet   996 (986 to 1000)   rough   970 (928 to 1000)
+  holds   stuck          torque value and power together        quiet   996 (986 to 1000)   rough   978 (934 to 1000)
+  holds   stuck          exact motor forces                     quiet   997 (986 to 1000)   rough   970 (947 to 1000)
+  holds   stuck          together, field curve not known        quiet   996 (986 to 1000)   rough   978 (934 to 1000)
+  -> missed: none
+
+C. ANSWERS BY THE RULE OF SECTION 5
+
+ANSWER FOR EVERY WAY, by the rule: the worst of four cases counts
+   electric power                         NOT ENOUGH  791 of 1,000 (hard spots, quiet signals)   MATLAB: open
+   plain torque value                     NOT ENOUGH  422 of 1,000 (smooth ground, rough signals)   MATLAB: open
+   torque value, drive corrects for heat  ENOUGH      992 of 1,000 (smooth ground, quiet signals)   MATLAB: open
+   torque value and power together        ENOUGH      986 of 1,000 (smooth ground, rough signals)   MATLAB: open
+
+REAL-SHOVEL CHECK, share of the time at the torque limit, middle shovel, hard spots
+   hoist: 23.5 % (allowed 7 to 28 %) -> PASS
+   crowd: 15.1 % (allowed 13.5 to 54 %) -> PASS
+
+MIDDLE ERROR, % of the largest digging force and kN (90 % of the shovels below), and what the motor part alone costs
+   smooth         electric power                         motor part  3.14 %   12.0 kN ( 6.49 %)   quiet  4.14 %   15.6 kN ( 7.36 %)   rough  4.64 %   17.4 kN ( 7.91 %)
+   smooth         plain torque value                     motor part  7.56 %   30.1 kN (17.62 %)   quiet 10.82 %   40.0 kN (21.50 %)   rough 11.07 %   41.1 kN (21.51 %)
+   smooth         torque value, drive corrects for heat  motor part  2.69 %   10.0 kN ( 5.69 %)   quiet  3.55 %   13.5 kN ( 5.99 %)   rough  4.23 %   15.8 kN ( 6.54 %)
+   smooth         torque value and power together        motor part  1.94 %    7.5 kN ( 3.98 %)   quiet  3.71 %   13.8 kN ( 6.25 %)   rough  4.44 %   16.2 kN ( 6.87 %)
+   smooth         exact motor forces                     motor part  0.39 %    1.5 kN ( 0.70 %)   quiet  2.99 %   11.5 kN ( 4.76 %)   rough  3.73 %   14.1 kN ( 5.61 %)
+   smooth         together, field curve not known        motor part  1.94 %    7.5 kN ( 3.98 %)   quiet  3.71 %   13.8 kN ( 6.25 %)   rough  4.44 %   16.2 kN ( 6.87 %)
+   hard           electric power                         motor part  5.00 %   53.0 kN (11.75 %)   quiet  6.65 %   71.3 kN (12.36 %)   rough  6.77 %   71.2 kN (12.54 %)
+   hard           plain torque value                     motor part  7.73 %   84.4 kN (15.50 %)   quiet 10.07 %  107.3 kN (18.21 %)   rough 10.27 %  108.4 kN (18.30 %)
+   hard           torque value, drive corrects for heat  motor part  2.33 %   25.2 kN ( 4.71 %)   quiet  4.30 %   46.3 kN ( 6.29 %)   rough  4.47 %   47.1 kN ( 6.51 %)
+   hard           torque value and power together        motor part  1.69 %   18.1 kN ( 3.06 %)   quiet  4.27 %   45.1 kN ( 6.30 %)   rough  4.56 %   48.3 kN ( 6.69 %)
+   hard           exact motor forces                     motor part  0.90 %    9.6 kN ( 1.62 %)   quiet  3.79 %   39.6 kN ( 5.40 %)   rough  4.02 %   41.2 kN ( 5.71 %)
+   hard           together, field curve not known        motor part  1.69 %   18.1 kN ( 3.06 %)   quiet  4.27 %   45.1 kN ( 6.30 %)   rough  4.56 %   48.3 kN ( 6.69 %)
+   smooth_october electric power                         motor part  3.13 %   12.0 kN ( 6.48 %)   quiet  4.14 %   15.5 kN ( 7.32 %)   rough  4.66 %   17.4 kN ( 7.91 %)
+   smooth_october plain torque value                     motor part  6.74 %   26.3 kN (15.41 %)   quiet 11.43 %   43.2 kN (22.58 %)   rough 11.60 %   44.3 kN (22.67 %)
+   smooth_october torque value, drive corrects for heat  motor part  2.58 %    9.9 kN ( 5.21 %)   quiet  3.53 %   13.4 kN ( 6.30 %)   rough  4.22 %   15.8 kN ( 6.85 %)
+   smooth_october torque value and power together        motor part  1.95 %    7.5 kN ( 4.23 %)   quiet  3.32 %   12.7 kN ( 5.36 %)   rough  4.17 %   15.5 kN ( 6.37 %)
+   smooth_october exact motor forces                     motor part  0.39 %    1.5 kN ( 0.69 %)   quiet  2.99 %   11.4 kN ( 4.75 %)   rough  3.72 %   14.1 kN ( 5.64 %)
+   smooth_october together, field curve not known        motor part  5.30 %   20.6 kN (11.46 %)   quiet 10.48 %   39.3 kN (23.31 %)   rough 10.87 %   39.9 kN (23.36 %)
+   hard_october   electric power                         motor part  5.41 %   56.6 kN (12.88 %)   quiet  6.93 %   74.2 kN (14.00 %)   rough  6.98 %   74.8 kN (14.01 %)
+   hard_october   plain torque value                     motor part  3.91 %   41.4 kN ( 9.57 %)   quiet  7.99 %   86.8 kN (14.86 %)   rough  8.05 %   87.4 kN (15.23 %)
+   hard_october   torque value, drive corrects for heat  motor part  1.87 %   20.4 kN ( 3.43 %)   quiet  4.38 %   46.6 kN ( 6.42 %)   rough  4.55 %   48.2 kN ( 6.62 %)
+   hard_october   torque value and power together        motor part  1.64 %   17.4 kN ( 2.79 %)   quiet  3.95 %   41.3 kN ( 5.68 %)   rough  4.22 %   43.8 kN ( 5.94 %)
+   hard_october   exact motor forces                     motor part  0.90 %    9.7 kN ( 1.62 %)   quiet  3.80 %   39.1 kN ( 5.39 %)   rough  4.01 %   40.7 kN ( 5.67 %)
+   hard_october   together, field curve not known        motor part  2.80 %   30.8 kN ( 6.43 %)   quiet  7.73 %   83.3 kN (16.62 %)   rough  7.91 %   83.8 kN (16.81 %)
+   stuck          electric power                         motor part  7.61 %  101.1 kN (22.32 %)   quiet  8.64 %  119.3 kN (22.44 %)   rough  9.21 %  130.6 kN (24.64 %)
+   stuck          plain torque value                     motor part  5.13 %   73.0 kN (10.83 %)   quiet  7.24 %  103.0 kN (13.61 %)   rough  7.33 %  105.8 kN (13.79 %)
+   stuck          torque value, drive corrects for heat  motor part  2.39 %   32.4 kN ( 3.87 %)   quiet  4.12 %   54.1 kN ( 5.87 %)   rough  4.70 %   64.7 kN ( 7.29 %)
+   stuck          torque value and power together        motor part  2.02 %   26.3 kN ( 3.10 %)   quiet  4.13 %   54.8 kN ( 5.72 %)   rough  4.75 %   65.0 kN ( 7.44 %)
+   stuck          exact motor forces                     motor part  1.62 %   21.0 kN ( 2.78 %)   quiet  3.87 %   49.5 kN ( 5.25 %)   rough  4.51 %   62.2 kN ( 6.87 %)
+   stuck          together, field curve not known        motor part  2.02 %   26.3 kN ( 3.10 %)   quiet  4.13 %   54.8 kN ( 5.72 %)   rough  4.75 %   65.0 kN ( 7.44 %)

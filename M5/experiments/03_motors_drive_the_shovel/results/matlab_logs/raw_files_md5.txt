@@ -1,0 +1,70 @@
+# MD5 of the 69 raw Simscape files in /MATLAB Drive/motor_driven_runs, as saved in matlab_shovels_60_per_second.mat (MD5 636aa9cee7dfd21a9741a1db17f88915). Shovels are counted from 0 as in Python; the MATLAB files count from 1.
+99a07206df0d4dc3600b92879fecfe4b  shovel  0, plain drives
+b3883fc728fb403410ad8363a5c5dbac  shovel  1, plain drives
+0af49c390b04011e182af523444b966e  shovel  2, plain drives
+8082ee4e9c4fabb7545672fa6402defb  shovel  3, plain drives
+02273b4bef3caf58f0931ec04f4111ea  shovel  4, plain drives
+e894838b7d41a57bb1a6077b96eda021  shovel  5, plain drives
+36c78d4fef567c011dfab1e122077b9b  shovel  6, plain drives
+190254c00d57fbe22d04dd7941fda12d  shovel  7, plain drives
+01f6cde1aa7ecbbc1ee9b551ca39de4d  shovel  8, plain drives
+c2baaa9db3020a373dd70d322cac68de  shovel  9, plain drives
+59086a3dc5f58d022fb19c840d0f0dfc  shovel 10, plain drives
+2089d6bec70a5a51a6e6680a4b69fb86  shovel 11, plain drives
+b804281c42a0b79a9ddbb98927d958f6  shovel 12, plain drives
+9fa64b126b07e94bc69aa4b0b5feb02e  shovel 13, plain drives
+955e76fc0b69678f3fe0a721ffeb0dd1  shovel 14, plain drives
+7011d17380204595d3825748175fe127  shovel 15, plain drives
+22b63729c2e87c9389d464b9b65dd454  shovel 16, plain drives
+2848d670bf7468868897761be63f4a47  shovel 17, plain drives
+40017c4f8faa49b85140fd5e6b2140a3  shovel 18, plain drives
+f2aee3ac90f60de56adaba524bcf393f  shovel 19, plain drives
+355658bc3631f330d38a361066a5b734  shovel 20, plain drives
+dde6c5f8cf4a0381bc1d6cb544901551  shovel 21, plain drives
+270590bfcc9c68df87f546296885fd31  shovel 22, plain drives
+694fcdd56410341d2968909f9e27b340  shovel 23, plain drives
+6a12c3e4d780a9b9a92cca529dbc7a53  shovel 24, plain drives
+af5ca8718423fcb2052a13e9c4203427  shovel 25, plain drives
+537ee331642be425f1c99dbb9ab6155d  shovel 26, plain drives
+d21af71c7e5b9966436d65107e316f00  shovel 27, plain drives
+c95a407bdbe8a5641d8227b8112f250b  shovel 28, plain drives
+3bd47aded5ff81e1322f9ea5a532adce  shovel 29, plain drives
+9ad8b8ea0ca1be21e7e76209749beab1  shovel 30, plain drives
+3182de3305714e31085ca3762849d5f4  shovel 31, plain drives
+f39f496c20b75a8830a12a2bee9e5b40  shovel 32, plain drives
+89d219a60f3dc9afb5c37e1fc049acd1  shovel 33, plain drives
+24d5f19e001d6fe4e6803f4b0138792d  shovel 34, plain drives
+9ddde248953aa7fa47c23cadaa263fda  shovel 35, plain drives
+946b6eb481008ee23f0be352adc4fd02  shovel 36, plain drives
+5bccdb36eda9121c200b1017e61f3aae  shovel 37, plain drives
+5e26e2d555ca5381126c5a95663d4e6e  shovel 38, plain drives
+76bcaadeeac159b9ed1a55c673ab71ea  shovel 39, plain drives
+a03804fc87d2489ee88e45421f13afae  shovel 40, plain drives
+fcc6d8b214d0ca81107fd269da319f98  shovel 41, plain drives
+94d6ded0b59d67f352ee756345778e3b  shovel 42, plain drives
+02a9ead0c6a5faff8289d9504618acc0  shovel 43, plain drives
+65b2862c7e9e3509752e7e90b2c3f15a  shovel 44, plain drives
+44a7bff19a1c09449503ad30aa4d913c  shovel 45, plain drives
+5d9c90aaffed5bb75ed63f19d5f01530  shovel 46, plain drives
+32fbf4173dd9649da4c348d4bb3d1d5b  shovel 47, plain drives
+024abf17734fac377769bcd6c4a06e55  shovel 48, plain drives
+723764201c19d8f5018ff07b966ae392  shovel 49, plain drives
+295271ce75559abb16c104276aa1b5b8  shovel 50, plain drives
+a8ea07c606232d8bc180c0b691baa485  shovel 51, plain drives
+209a8bce57ea0155e659c3298eb5134e  shovel 52, plain drives
+fb87841f793aa6a3d1e4f10815198407  shovel 53, plain drives
+e09d0675214abb4d98fa81bcb174f64f  shovel 54, plain drives
+5505499468c89341b47f64afcc5eae71  shovel 55, plain drives
+7b1abe2f1adebf8a1865c2fc8a8c9c5f  shovel 56, plain drives
+85e878afd92b6dace5c28353043f091c  shovel 57, plain drives
+ab35500b625a3ec5ea6672d23fb1bdd4  shovel 58, plain drives
+943116f0cce152cbf318784b350da839  shovel  0, drives that correct for heat
+7dc58027ce8054ec1e303fa680b56b48  shovel  1, drives that correct for heat
+d00859e9589502556f6bdda7e81b7434  shovel  2, drives that correct for heat
+a4e885e885be0230c3f94480bf65ad93  shovel  3, drives that correct for heat
+1e3159aa7cd716b1b6ecb8702c75657f  shovel  4, drives that correct for heat
+529b046a3eb3227b237a9ebc6bd45979  shovel  5, drives that correct for heat
+8bac33d659831f17207fc3b5b9d76a9b  shovel  6, drives that correct for heat
+c119c2b1336c389cc7f4c659130ecbdc  shovel  7, drives that correct for heat
+f6742517dffd7e603cc332a209314b99  shovel  8, drives that correct for heat
+1078181c7b38381a998d5a7ef9bf9fc7  shovel  9, drives that correct for heat

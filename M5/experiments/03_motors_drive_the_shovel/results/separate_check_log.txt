@@ -1,0 +1,33 @@
+2026-12-29 07:29:14 UTC: check_with_separate_code.py run 202612281626 0 40 hard spots
+hard spots: 40 shovels, both kinds of drive, solved again. Digging force: RMS difference at most 0.0019 % of the largest one; motor forces: at most 0.319 kN; torque value and currents: at most 2.4e-04
+PASS   37 s
+exit 0, 07:29:51 UTC
+
+2026-12-29 07:29:51 UTC: check_with_separate_code.py run 202612281626 0 20 smooth ground
+smooth ground: 20 shovels, both kinds of drive, solved again. Digging force: RMS difference at most 0.0000 % of the largest one; motor forces: at most 0.001 kN; torque value and currents: at most 7.7e-07
+PASS   14 s
+exit 0, 07:30:06 UTC
+
+2026-12-29 07:30:06 UTC: check_with_separate_code.py run 202612281626 0 20 stuck for 10 seconds
+stuck for 10 seconds: 20 shovels, both kinds of drive, solved again. Digging force: RMS difference at most 0.0189 % of the largest one; motor forces: at most 0.291 kN; torque value and currents: at most 2.0e-04
+PASS   17 s
+exit 0, 07:30:23 UTC
+
+2026-12-29 07:30:23 UTC: check_with_separate_code.py readings 202612281626 0 1000 results/shovels_hard.npz
+1000 runs, 8000 errors: largest difference 0.0002, 99 % below 0.0000 (in % of the largest digging force); shovels that pass differ by at most 0
+   electric power                          largest difference 0.0000
+   plain torque value                      largest difference 0.0000
+   torque value, drive corrects for heat   largest difference 0.0000
+   torque value and power together         largest difference 0.0002
+PASS   419 s
+exit 0, 07:37:23 UTC
+
+2026-12-29 07:37:23 UTC: check_with_separate_code.py readings 202612281626 0 1000 results/shovels_smooth.npz
+1000 runs, 8000 errors: largest difference 0.0000, 99 % below 0.0000 (in % of the largest digging force); shovels that pass differ by at most 0
+   electric power                          largest difference 0.0000
+   plain torque value                      largest difference 0.0000
+   torque value, drive corrects for heat   largest difference 0.0000
+   torque value and power together         largest difference 0.0000
+PASS   448 s
+exit 0, 07:44:53 UTC
+
