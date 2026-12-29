@@ -3449,6 +3449,24 @@ not deleted, with the supersession recorded in place.
 **Next step:** audit of this test, then the question to Suhail about closing Milestone 5.
 
 ---
+## 2026-12-29 (Phase 3, M5) — Audit of the test "the motors drive the shovel", Milestone 5 closed
+
+**What was done:**
+- New code counted every number again from the saved files; all are right (27 of 27 checks). The 69 saved MATLAB runs were read again with one assumption changed at a time (diagnostic only). No new shovel drawn, no MATLAB run, no limit changed.
+- Audit in `M5/audit/motors_drive_the_shovel_audit_2026-12-29/AUDIT.md`. Suhail accepted it and closed Milestone 5 (card, 29 December, 13:34 UTC). Corrections added as dated notes, nothing deleted.
+
+**Key result:**
+- The two good ways are firm: a drive that corrects its torque value for heat (992 of 1,000), and the torque value together with the electric power (986).
+- The electric power alone fails only where hard ground almost stops the crowd motor. The plain torque value fails because the motor has another temperature on the day of digging than on the day of the calibration.
+- The drive has to know the rotor resistance well, and torque value and power have to be recorded at the same moment.
+
+**Decisions & why:** the experiment is Audited with limits (section 5 of the audit). Milestone 5 is closed as a calculation result, because what is left needs data from the real machine.
+
+**Limits:** the same author (Claude) designed, ran and audited the experiment. The hard ground is assumed. Motor data sheet and gear drawings are still missing and stay on the list for the mine.
+
+**Next step:** Milestone 6, as agreed on 27 December. Plan first; any run needs Suhail's yes.
+
+---
 ## TEMPLATE — copy for each new session
 
 ## YYYY-MM-DD — <one-line title>

@@ -4,6 +4,8 @@
 
 **Answer by the rule fixed before the run (confirmed by 69 MATLAB runs).** Yes, if the motor signal is corrected for the heat of the motor. Two ways are enough: the torque value of a drive that corrects for heat, and the torque value together with the electric power, from which the heat is worked out. The electric power alone and the plain torque value alone are not enough.
 
+*[Audit note 2026-12-29, findings 1 and 2: the electric power fails where hard ground pushes the crowd motor almost to a standstill; on smooth ground 955 shovels pass. The drive that corrects for heat is assumed to know the resistance of its rotor to 3 %. For our motors nobody has checked that.]*
+
 | Way to read the force | Smooth ground, quiet / rough | Hard spots, quiet / rough | Worst case | Answer |
 | --- | --- | --- | --- | --- |
 | Torque value of a drive that corrects for heat | 992 / 995 | 995 / 994 | 992 | **enough** |
@@ -13,7 +15,7 @@
 
 Shovels that pass, of 1,000. A shovel passes when the average (RMS) error while it digs is at most 10 % of its largest digging force. The worst of the four cases counts: 919 or more enough, 881 to 918 undecided, 880 or fewer not enough.
 
-**Status: Recorded, not audited, not quotable.** Plan: `test_plan.md`, approved on 28 December 2026, locked in commit `f9cc219` and public on GitHub before the first calculation of the test. Judged by the locked script `judge_answers.py`.
+**Status: Audited with limits, 29 December 2026** (before: Recorded, not audited, not quotable). Quote only section 5 of `M5/audit/motors_drive_the_shovel_audit_2026-12-29/AUDIT.md`. Plan: `test_plan.md`, approved on 28 December 2026, locked in commit `f9cc219` and public on GitHub before the first calculation of the test. Judged by the locked script `judge_answers.py`.
 This is a simulation. It says which signals to ask for, not how good the reading on a real WK-20 will be.
 
 ## 1. Did the code work?
@@ -41,8 +43,10 @@ Middle shovel, rough signals, in % of the largest digging force and in kN; in br
 ![Why two ways fail](results/figure_5_why.png)
 
 - **Plain torque value: the heat of the hoist motor.** With hard spots, 75 % of the shovels pass when the rotor resistance is less than 3 % away from the value in the drive, 22 % when it is 15 % away or more.
+  *[Audit note 2026-12-29, finding 5: the change of the heat between the day of the calibration and the day of digging does most of the harm, not only the wrong resistance on the day of digging. With the wrong heat of the first day a wrong torque goes into the calibration.]*
 - **Electric power: the crowd motor almost stands still.** Shovels whose crowd motor turns below 1 Hz for less than 10 % of its loaded time pass in 99 % of the cases (146 shovels), above 70 % of the time in 45 % (187 shovels).
 - **Together:** the heat is worked out within about 3 % (crowd motor with rough signals up to 9 %). It passes at 96 to 100 % in every one of these groups, as does the drive that corrects for heat.
+  *[Audit note 2026-12-29, finding 10: 9 % is what nine of ten shovels stay below. The largest value is 40 %; the crowd motor with rough signals is more than 10 % wrong in 93 of 1,000 shovels, and 84 of these still pass.]*
 
 Tables: `results/why_output.txt`, made by `look_at_why.py`.
 
@@ -57,6 +61,8 @@ Tables: `results/why_output.txt`, made by `look_at_why.py`.
 
 The real-shovel check passes. **The last row does not fit the record**, whose shovel has a hydraulic crowd. It makes the test harder for the electric power. Where the crowd motor rarely stands still, the electric power may be enough.
 
+*[Audit note 2026-12-29, finding 6: the check looks at the middle shovel only. Both motors lie inside the allowed range in 173 of the 1,000 shovels; in that group the two good ways pass in about 99 % or more, the electric power in 82 %.]*
+
 ## 5. What if (reported, not judged)
 
 ![What if](results/figure_3_what_if.png)
@@ -70,6 +76,8 @@ The real-shovel check passes. **The last row does not fit the record**, whose sh
 | Plain torque value | 388 | 673 | 744 |
 
 **The way "together" needs the field curve of the real motor.** The October recordings do not prove this other curve; it is one way to read them.
+
+*[Audit note 2026-12-29, findings 7 and 12: the counts for the stuck dipper are only a hint, because 150 shovels got another motion. If all of them had failed, the two good ways would have 824 and 832. In the cases with the October curve the drive that corrects for heat was given the right field curve.]*
 
 ## 6. MATLAB Simscape
 
@@ -87,6 +95,7 @@ The real-shovel check passes. **The last row does not fit the record**, whose sh
 - The signals themselves differ by at most 0.4 kN in the rope force, 0.013 mm in the crowd travel and 0.0002 degrees in the handle angle; the digging force by at most 0.34 kN.
 - 59 random shovels that all agree speak for at least 95 % of all such shovels, 10 for at least 74 %, with 95 % certainty. This is about the agreement of the two programs, not about the share of shovels that pass.
 - MATLAB ran only the ground with hard spots. The smooth ground was not repeated in MATLAB.
+- *[Audit note 2026-12-29, finding 8: the worst case of the two good ways and of the plain torque value is on smooth ground. That ground was checked with separate Python code only, so "confirmed" means: on ground with hard spots, by the fixed rule. The motor with its drive follows the same equations in both programs.]*
 
 ## 7. Against the predictions
 
@@ -109,6 +118,7 @@ It shares the random numbers, the shovels and their calibration with the test.
 - No data sheet of our motors: the inner values are drawn around the nameplate. A drive that corrects for heat is assumed to know the rotor resistance within about 3 %.
 - Left out: losses in the motor iron, voltage limit of the drive, play in the gears, bending of the handle, swing of the house, slack rope. Shovels whose rope went slack or whose handle left its travel got another motion: 1 on smooth ground, 46 with hard spots, 150 of the stuck ones.
 - "Within 10 %" is an average (RMS) while the shovel digs. The first sharp peak of a hit is missed by every way, because the filter averages over a short time.
+- *[Audit note 2026-12-29, findings 3, 4 and 9: torque value and electric power have to be recorded at the same moment (better than 0.1 s), raw, and the power has to be accurate. Single moments are far more wrong than the average, even with exact motor forces.]*
 - Nothing is claimed as new. Finding the rotor heat from the electric power is known in motor control (for example Ray et al. 2024).
 
 ## 10. Files

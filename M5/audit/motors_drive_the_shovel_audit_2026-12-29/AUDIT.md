@@ -1,6 +1,6 @@
 # Audit of the test "the motors drive the shovel" (which motor signals give the digging force?)
 
-**Waits for Suhail's decision (section 6).** Written on 29 December 2026. Tree audited: `a616463`.
+**Accepted by Suhail on 29 December 2026, 13:34 UTC (section 6).** Written on the same day. Tree audited: `a616463`.
 Reading and recalculation only. No new shovel was drawn, no shovel dug again in Python or MATLAB, no limit was changed.
 
 Experiment: `M5/experiments/03_motors_drive_the_shovel/` (registry id MOTORS-DRIVE-SHOVEL). Calculations that go beyond a recomputation are marked *diagnostic*.
@@ -83,7 +83,7 @@ Severity: **critical** = a published statement would be wrong or mislead; **majo
 |---|---|---|
 | 15 | Minor | **Nothing here is new as a method.** Rotor resistance from the electric power: [Ray et al. 2024](https://consensus.app/papers/details/w:45542202-80ce-4b50-8ae3-e220a0258269/?utm_source=claude_desktop) and [2025](https://consensus.app/papers/details/w:4e319da7-7700-4986-b704-3662a27b12f2/?utm_source=claude_desktop), both measured on a small motor. Payload of an AC rope shovel from its drive signals, tried on a working shovel: [Valenzuela Guzman et al. 2016](https://consensus.app/papers/details/w:d4370e2c-4c62-4442-b4a0-04a771293ae4/?utm_source=claude_desktop). The searches found no paper that asks how the heat of the motors and a stalled crowd motor spoil the digging force of a rope shovel. That is a lead, not a claim. |
 
-## 4. Lines to correct (as dated notes after the decision, nothing deleted, locked files not edited)
+## 4. Lines corrected (added as dated notes after the decision, nothing deleted, locked files not edited)
 
 | Where | Printed | Note | Finding |
 |---|---|---|---|
@@ -97,7 +97,7 @@ Severity: **critical** = a published statement would be wrong or mislead; **majo
 | `results.md` section 9; results page, "Limits" | average while digging | single moments | 9 |
 | `claims.md`, `research_log.md`, registry | not audited | status, and the notes above | |
 
-## 5. What may be quoted (after the decision)
+## 5. What may be quoted
 
 All in simulation, for 1,000 random rope and rack shovels of about the size of a WK-20 whose motors really drive them, calibrated with a known weight, read half a second late. "Pass" means that the average (RMS) error of the digging force while digging is at most 10 % of the largest digging force.
 "Enough" was fixed before the run: at least 919 of 1,000 in every one of four cases (smooth ground and hard spots, quiet and rough signals).
@@ -122,7 +122,8 @@ All in simulation, for 1,000 random rope and rack shovels of about the size of a
 
 ## 6. Decision
 
-Open. Question to Suhail: accept the audit with its corrections and close Milestone 5 as a calculation result? The motor data sheet and the gear drawings, which Suhail named on 18 November as a condition for reopening the milestone, are still missing. They stay on the list for the mine.
+Suhail chose "Yes, accept and close" on a card in the project thread on 29 December 2026, 13:34:39 UTC ("Accept the audit with its corrections and close Milestone 5?"). The experiment is **Audited with limits**, and **Milestone 5 is closed as a calculation result**.
+The corrections of section 4 were added on the same day. The motor data sheet and the gear drawings, which Suhail named on 18 November as a condition for the milestone, are still missing. They stay on the list for the mine.
 
 ## 7. Follow-up (nothing starts without Suhail)
 
