@@ -905,6 +905,16 @@ M4/scripts/run_MS04P06_HeldOutValidation.py,M4,MS04P06,script,13196,49d7f2a96969
 M4/scripts/run_MS04_IND1_noise_on_P08B.m,M4,MS04-IND1,script,13003,08c105f029de83806ce9f1eb9544dd7c0179f547,,1afd1e3,2026-11-18
 M4_README.md,(root),,document,16114,4d58b02be90f756f7f92413aba56faa86c91f7a2,,6d3f1e3,2026-11-17
 M5/00_design/MS05_SPECIFICATION.md,M5,MS05-SUITE,document,8973,d248f6d93e2076c8401d7654575c67e971de17e7,,d5d4c7a,2026-11-16
+M5/audit/motors_drive_the_shovel_audit_2026-12-29/AUDIT.md,M5,MS05-SUITE,audit-record,17502,df98a997ae933d9f2a9fc39647cfabc7e2a67d81,,fb05917,2026-12-29
+M5/audit/motors_drive_the_shovel_audit_2026-12-29/heat_on_both_days.py,M5,MS05-SUITE,script,2897,b5e8eeb3ece3a13ad451da9a5002b18248131d54,,fb05917,2026-12-29
+M5/audit/motors_drive_the_shovel_audit_2026-12-29/heat_on_both_days_output.txt,M5,MS05-SUITE,log,2266,0290b74b482aa9432630643890bfb98410dd65dd,,fb05917,2026-12-29
+M5/audit/motors_drive_the_shovel_audit_2026-12-29/margins.py,M5,MS05-SUITE,script,6550,74cd9e76c355ac17c294578bf9824a5fb86918c8,,fb05917,2026-12-29
+M5/audit/motors_drive_the_shovel_audit_2026-12-29/margins_output.txt,M5,MS05-SUITE,log,7609,2ae8f411f27a729502d60e33d3194ac4c3dc5030,,fb05917,2026-12-29
+M5/audit/motors_drive_the_shovel_audit_2026-12-29/read_saved_runs_again.npz,M5,MS05-SUITE,other,118344,ceb6591e50563e84248f56799f166cf42323d326,,fb05917,2026-12-29
+M5/audit/motors_drive_the_shovel_audit_2026-12-29/read_saved_runs_again.py,M5,MS05-SUITE,script,12609,9da613f32891e0e3eab39dd0f6ca24d575094b0a,,fb05917,2026-12-29
+M5/audit/motors_drive_the_shovel_audit_2026-12-29/read_saved_runs_again_output.txt,M5,MS05-SUITE,log,4603,73084805cd967c34c5eda90b66c07b328ce28b5a,,fb05917,2026-12-29
+M5/audit/motors_drive_the_shovel_audit_2026-12-29/recompute_from_saved_files.py,M5,MS05-SUITE,script,9735,d3944e36ba4ba5f9544b80feda63440f21906c34,,fb05917,2026-12-29
+M5/audit/motors_drive_the_shovel_audit_2026-12-29/recompute_from_saved_files_output.txt,M5,MS05-SUITE,log,2791,269117b0cadf87ee935586a51b3f048c59071240,,fb05917,2026-12-29
 M5/audit/which_calibration_audit_2026-12-27/AUDIT.md,M5,MS05-SUITE,audit-record,16364,46a16da3154803a005acb556c8889625f5cb0fe3,,00848e9,2026-12-27
 M5/audit/which_calibration_audit_2026-12-27/diagnostics.npz,M5,MS05-SUITE,other,395449,a74b17226afc5a2c2be7a50cfa486dba5d6df642,,00848e9,2026-12-27
 M5/audit/which_calibration_audit_2026-12-27/diagnostics.py,M5,MS05-SUITE,script,10524,3d975966cc954e29be77d300148cfbd7b6831106,,00848e9,2026-12-27
@@ -1013,7 +1023,7 @@ M5/experiments/03_motors_drive_the_shovel/matlab/trial_comparison_output.txt,M5,
 M5/experiments/03_motors_drive_the_shovel/matlab/trial_shovels_for_matlab.mat,M5,MOTORS-DRIVE-SHOVEL,result-mat,46484,86e6173b04a5623fff489813cc017da1c216caaa,v5/v7,5ec50e9,2026-12-28
 M5/experiments/03_motors_drive_the_shovel/matlab/what_the_operator_wants.m,M5,MOTORS-DRIVE-SHOVEL,script,1820,5120ff966cee09e5bedeff3002039d9c9d9fd11a,,5ec50e9,2026-12-28
 M5/experiments/03_motors_drive_the_shovel/matlab/write_shovels_for_matlab.py,M5,MOTORS-DRIVE-SHOVEL,script,3271,97bcd46d936367f5fd4abb24ad260a796232a217,,5ec50e9,2026-12-28
-M5/experiments/03_motors_drive_the_shovel/results.md,M5,MOTORS-DRIVE-SHOVEL,results-md,9764,2b54cb225878904e840b6e12b43aebc37ccb49cb,,9770768,2026-12-29
+M5/experiments/03_motors_drive_the_shovel/results.md,M5,MOTORS-DRIVE-SHOVEL,results-md,11827,442c062cfbd7dfe752f3a2bb40d6de8f5dc5a464,,9770768,2026-12-29
 M5/experiments/03_motors_drive_the_shovel/results/answers.txt,M5,MOTORS-DRIVE-SHOVEL,other,10705,97e6eccf517e326a7f5d0154aa883574d647686f,,9770768,2026-12-29
 M5/experiments/03_motors_drive_the_shovel/results/answers_python_part.txt,M5,MOTORS-DRIVE-SHOVEL,other,10369,6315f5dd9f5be7747489ef62a4fbf9011e44ba45,,9770768,2026-12-29
 M5/experiments/03_motors_drive_the_shovel/results/figure_1_which_motor_signals.png,M5,MOTORS-DRIVE-SHOVEL,figure,252759,01725c50e56ef427883a7712c5fe4be909ebbb9c,,9770768,2026-12-29
@@ -1092,7 +1102,7 @@ assets/README.md,assets,,document,540,4fc6c8ff33f59cee9f744127e78dc12174ad0e41,,
 assets/logos/iitkharagpurlogo.png,assets,,other,55112,0aa5e3ddff212ac1b70415f00567b81a8a254078,,d9d2e3a,2026-11-16
 assets/logos/material_dynamics_lab_logo.png,assets,,other,19237,4ee54ee638dd5e0f7bb8d761a194b9802bdc1021,,d9d2e3a,2026-11-16
 audit_verify_readonly.m,(root),,script,23753,3cb11e356f1c7fc468d700ae93a452c9b7f615ca,,b830d54,2026-11-18
-claims.md,(root),,document,132164,930f0168297f952e43e15732d1966e3d47c26781,,d9d2e3a,2026-11-16
+claims.md,(root),,document,133293,db98cbbff46dba29204ed4af08cc21839d2975eb,,d9d2e3a,2026-11-16
 deck/README.md,deck,PAPER1,document,3294,00b35aa9e438668883a6ba0beb24242caee5a623,,9fe1c3b,2026-12-02
 deck/build_deck.py,deck,PAPER1,script,31947,a205493a78e2a81d527d0adffcb0d47eb3399c30,,9fe1c3b,2026-12-02
 deck/figures/equations/M1_0.png,deck,PAPER1,figure,43301,f099d16834f74bd8a476da6bc8245b2c0ac04137,,7ef3f04,2026-12-02
@@ -1791,7 +1801,7 @@ reproduction/R0_2026b_M3M4/out/MS04-IND1/M4/experiments/ind1_p08b_noise/MS04_IND
 reproduction/R0_2026b_M3M4/out/MS04-IND1/MS04-IND1_console.txt,reproduction,R0-M3M4-26b,other,1068,825e5f12edc4089ba362f34a8a79f7d92ff445ce,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/out/R0_batch_run_log.txt,reproduction,R0-M3M4-26b,log,5436,f81934f65a201a79e6990a9ced078cb2a9f14c93,,9f870ca,2026-12-22
 reproduction/R0_2026b_M3M4/run_R0_M3M4.m,reproduction,R0-M3M4-26b,script,17602,fcc1da64b334b403f1e19e8f829dc9be4ca22304,,543d9cc,2026-12-22
-research_log.md,(root),,document,260733,17dfa597edcc5348dc3668bf6944ff753f40c224,,d9d2e3a,2026-11-16
+research_log.md,(root),,document,262285,d0688f8f3fed451cce6c0dba3c408565bb92a775,,d9d2e3a,2026-11-16
 scratch/analysis_scripts/export_csv.m,scratch,,script,405,08e693b46b96d7e4be1428dff172e2285e66f553,,d9d2e3a,2026-11-16
 scratch/analysis_scripts/svd_calc.ps1,scratch,,script,1441,6a7c7efa82585519546e2bb597ecf6d9b017e286,,d9d2e3a,2026-11-16
 scratch/deck_tools/inspect_deck.py,scratch,,script,467,ca021de43811b48edc716168f82ba1d9282ed96e,,d9d2e3a,2026-11-16
